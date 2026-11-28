@@ -1,0 +1,33 @@
+name: VKL Firestore to Supabase staging import
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type IMPORT to start a read-only Firestore copy into Supabase staging"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  import:
+    if: ${{ github.event.inputs.confirm == 'IMPORT' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: supabase-migration-prep
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install migration dependencies
+        run: npm install --no-save firebase-admin @supabase/supabase-js
+      - name: Copy Firestore documents into Supabase staging
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/migrate-firestore-to-supabase.mjs
