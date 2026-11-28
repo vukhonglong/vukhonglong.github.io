@@ -1,12 +1,13 @@
-import admin from "firebase-admin";
+import { initializeApp, cert } from "firebase-admin/app";
+import { getFirestore, FieldPath } from "firebase-admin/firestore";
 import { createClient } from "@supabase/supabase-js";
 
 const required = ["FIREBASE_SERVICE_ACCOUNT_JSON", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"];
 for (const key of required) if (!process.env[key]) throw new Error(`Missing GitHub secret: ${key}`);
 
 const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
-admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
-const db = admin.firestore();
+initializeApp({ credential: cert(serviceAccount) });
+const db = getFirestore();
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
   auth: { persistSession: false, autoRefreshToken: false }
 });
@@ -41,7 +42,7 @@ async function saveBatch(rows) {
 async function walkCollection(collectionRef) {
   let last = null;
   while (true) {
-    let query = collectionRef.orderBy(admin.firestore.FieldPath.documentId()).limit(200);
+    let query = collectionRef.orderBy(FieldPath.documentId()).limit(200);
     if (last) query = query.startAfter(last);
     const snap = await query.get();
     if (snap.empty) break;
@@ -50,7 +51,7 @@ async function walkCollection(collectionRef) {
       const data = clean(doc.data());
       const rawUpdated = doc.get("updatedAt") ?? doc.get("updated_at") ?? doc.get("createdAt") ?? null;
       let sourceUpdatedAt = null;
-      if (rawUpdated instanceof admin.firestore.Timestamp) sourceUpdatedAt = rawUpdated.toDate().toISOString();
+      if (rawUpdated?.constructor?.name === "Timestamp") sourceUpdatedAt = rawUpdated.toDate().toISOString();
       else if (typeof rawUpdated === "string" && !Number.isNaN(Date.parse(rawUpdated))) sourceUpdatedAt = new Date(rawUpdated).toISOString();
       else if (rawUpdated instanceof Date) sourceUpdatedAt = rawUpdated.toISOString();
       return {
