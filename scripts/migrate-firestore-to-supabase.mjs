@@ -13,10 +13,11 @@ const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SER
 
 function clean(value) {
   if (value === null || value === undefined) return value ?? null;
-  if (value instanceof admin.firestore.Timestamp) return value.toDate().toISOString();
-  if (value instanceof admin.firestore.DocumentReference) return { __type: "firestore_document_reference", path: value.path };
-  if (value instanceof admin.firestore.GeoPoint) return { __type: "firestore_geopoint", latitude: value.latitude, longitude: value.longitude };
-  if (value instanceof admin.firestore.Bytes) return { __type: "firestore_bytes_base64", value: value.toBase64() };
+  const type = value?.constructor?.name;
+  if (type === "Timestamp") return value.toDate().toISOString();
+  if (type === "DocumentReference") return { __type: "firestore_document_reference", path: value.path };
+  if (type === "GeoPoint") return { __type: "firestore_geopoint", latitude: value.latitude, longitude: value.longitude };
+  if (type === "Bytes" || type === "Blob") return { __type: "firestore_bytes_base64", value: value.toBase64() };
   if (Array.isArray(value)) return value.map(clean);
   if (typeof value === "object") {
     const out = {};
