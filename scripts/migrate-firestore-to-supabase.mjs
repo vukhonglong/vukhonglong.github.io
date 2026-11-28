@@ -12,6 +12,29 @@ const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SER
   auth: { persistSession: false, autoRefreshToken: false }
 });
 
+// Firestore quota protection: keep requests sequential and retry transient quota/rate-limit errors.
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function firestoreCall(label, operation) {
+  const maxAttempts = 10;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const result = await operation();
+      await sleep(250);
+      return result;
+    } catch (error) {
+      const message = String(error?.message ?? error);
+      const retryable = /RESOURCE_EXHAUSTED|Quota exceeded|UNAVAILABLE|DEADLINE_EXCEEDED|429/i.test(message)
+        || [4, 8, 14].includes(Number(error?.code));
+      if (!retryable || attempt === maxAttempts) {
+        throw new Error(`Firestore ${label} failed after ${attempt} attempt(s): ${message}`, { cause: error });
+      }
+      const delay = Math.min(30000, 2000 * (2 ** (attempt - 1)));
+      console.warn(`Firestore quota/rate limit during ${label}; retry ${attempt}/${maxAttempts} in ${Math.round(delay / 1000)}s`);
+      await sleep(delay);
+    }
+  }
+}
+
 function clean(value) {
   if (value === null || value === undefined) return value ?? null;
   const type = value?.constructor?.name;
@@ -42,9 +65,9 @@ async function saveBatch(rows) {
 async function walkCollection(collectionRef) {
   let last = null;
   while (true) {
-    let query = collectionRef.orderBy(FieldPath.documentId()).limit(200);
+    let query = collectionRef.orderBy(FieldPath.documentId()).limit(50);
     if (last) query = query.startAfter(last);
-    const snap = await query.get();
+    const snap = await firestoreCall(`read page ${collectionRef.path}`, () => query.get());
     if (snap.empty) break;
 
     const rows = snap.docs.map(doc => {
@@ -64,11 +87,11 @@ async function walkCollection(collectionRef) {
     await saveBatch(rows);
 
     for (const doc of snap.docs) {
-      const children = await doc.ref.listCollections();
+      const children = await firestoreCall(`list subcollections ${doc.ref.path}`, () => doc.ref.listCollections());
       for (const child of children) await walkCollection(child);
     }
     last = snap.docs[snap.docs.length - 1];
-    if (snap.size < 200) break;
+    if (snap.size < 50) break;
   }
 }
 
@@ -78,7 +101,7 @@ const { data: run, error: runError } = await supabase
 if (runError) throw runError;
 
 try {
-  const topCollections = await db.listCollections();
+  const topCollections = await firestoreCall("list top-level collections", () => db.listCollections());
   for (const collection of topCollections) {
     console.log(`Reading collection: ${collection.path}`);
     await walkCollection(collection);
