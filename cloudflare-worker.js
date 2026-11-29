@@ -156,7 +156,7 @@ function firestoreValue(value) {
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    if (request.method === "GET") return Response.json({ service: "vkl-lucky-wheel", version: "2026-11-29-set-role-1", mode: "one-spin-per-day-vietnam-time" }, { status: 200, headers: cors });
+    if (request.method === "GET") return Response.json({ service: "vkl-lucky-wheel", version: "2026-11-29-x2-1", mode: "one-spin-per-day-vietnam-time" }, { status: 200, headers: cors });
     if (request.method !== "POST") return Response.json({ error: "Method not allowed" }, { status: 405, headers: cors });
 
     try {
@@ -173,6 +173,91 @@ export default {
       const token = await googleAccessToken(env);
       const documentRoot = "projects/" + env.FIREBASE_PROJECT_ID + "/databases/(default)/documents";
       const base = "https://firestore.googleapis.com/v1/" + documentRoot;
+
+      if (action === "claimTopup") {
+        const milestone = Number(body.amount);
+        if (![10000, 20000, 50000, 100000, 200000, 500000].includes(milestone)) {
+          return Response.json({ error: "Mốc thưởng không hợp lệ." }, { status: 400, headers: cors });
+        }
+        const claimId = "topup_x2_" + user.uid + "_" + milestone;
+        const claimCheck = await fetch(base + "/coinTransactions/" + encodeURIComponent(claimId), {
+          headers: { Authorization: "Bearer " + token }
+        });
+        if (claimCheck.ok) {
+          return Response.json({ error: "Bạn đã nhận thưởng mốc này rồi." }, { status: 409, headers: cors });
+        }
+        if (claimCheck.status !== 404) throw new Error("Không kiểm tra được mốc thưởng. Mã lỗi " + claimCheck.status);
+
+        // Chỉ tính giao dịch admin cộng Xu từ 00:00 hôm nay (giờ Việt Nam).
+        const equals = (field, value) => ({
+          fieldFilter: { field: { fieldPath: field }, op: "EQUAL", value: { stringValue: value } }
+        });
+        const rows = await firestoreRequest(base + ":runQuery", token, {
+          method: "POST",
+          body: JSON.stringify({
+            structuredQuery: {
+              from: [{ collectionId: "coinTransactions" }],
+              where: { compositeFilter: { op: "AND", filters: [equals("uid", user.uid), equals("type", "add")] } }
+            }
+          })
+        });
+        const todayStart = Date.parse(date + "T00:00:00+07:00");
+        const eligible = (Array.isArray(rows) ? rows : []).some(row => {
+          const f = row.document && row.document.fields;
+          if (!f) return false;
+          if (!(Date.parse(f.createdAt?.timestampValue || "") >= todayStart)) return false;
+          if (Number(f.amount?.integerValue ?? f.amount?.doubleValue ?? 0) < milestone) return false;
+          const source = f.source?.stringValue || "";
+          if (source) return source === "admin_wallet_adjustment";
+          const note = String(f.note?.stringValue || "").toLowerCase();
+          return !["thưởng nạp x2", "thưởng giới thiệu", "referral"].some(word => note.includes(word));
+        });
+        if (!eligible) {
+          return Response.json({ error: "Admin chưa có giao dịch cộng Xu riêng lẻ đủ mốc này trong hôm nay." }, { status: 409, headers: cors });
+        }
+
+        const wallet = await firestoreRequest(base + "/wallets/" + encodeURIComponent(user.uid), token);
+        const walletFields = wallet.fields || {};
+        const oldBalance = Number(walletFields.coins?.integerValue ?? walletFields.coins?.doubleValue ?? 0);
+        const newBalance = oldBalance + milestone;
+        if (!Number.isSafeInteger(oldBalance) || oldBalance < 0 || !Number.isSafeInteger(newBalance)) {
+          throw new Error("Số dư ví không hợp lệ.");
+        }
+        const timestamp = new Date().toISOString();
+        // Chỉ cộng số dư, không cộng tiến độ xếp hạng. Ghi cả hai hoặc không ghi gì.
+        await firestoreRequest(base + ":commit", token, {
+          method: "POST",
+          body: JSON.stringify({
+            writes: [
+              {
+                update: {
+                  name: documentRoot + "/wallets/" + user.uid,
+                  fields: { coins: firestoreValue(newBalance), updatedAt: { timestampValue: timestamp } }
+                },
+                updateMask: { fieldPaths: ["coins", "updatedAt"] },
+                currentDocument: { updateTime: wallet.updateTime }
+              },
+              {
+                update: {
+                  name: documentRoot + "/coinTransactions/" + claimId,
+                  fields: {
+                    uid: firestoreValue(user.uid),
+                    userId: firestoreValue(String(walletFields.userId?.stringValue || "")),
+                    type: firestoreValue("add"),
+                    amount: firestoreValue(milestone),
+                    balanceAfter: firestoreValue(newBalance),
+                    note: firestoreValue("Thưởng nạp X2 mốc " + milestone.toLocaleString("vi-VN") + " Xu"),
+                    source: firestoreValue("topupX2"),
+                    createdAt: { timestampValue: timestamp }
+                  }
+                },
+                currentDocument: { exists: false }
+              }
+            ]
+          })
+        });
+        return Response.json({ success: true, balance: newBalance }, { status: 200, headers: cors });
+      }
 
       if (action === "setRole") {
         const api = "https://identitytoolkit.googleapis.com/v1/projects/" + env.FIREBASE_PROJECT_ID + "/accounts:";
