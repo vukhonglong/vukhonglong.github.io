@@ -5214,7 +5214,8 @@ window.editAccountId = async function(uid, oldId) {
 
     alert("Đổi ID thành công!");
 
-    window.loadAccountAdminList();
+    if (accountAdmin.cache.has(uid)) accountAdmin.cache.get(uid).userId = id;
+    window.renderAccountAdminList();
 
   } catch (error) {
     console.error(error);
@@ -5222,25 +5223,26 @@ window.editAccountId = async function(uid, oldId) {
   }
 };
 // QUẢN LÝ DANH SÁCH TÀI KHOẢN
-window.loadAccountAdminList = async function() {
-  const list = document.getElementById("vkl-account-admin-list");
-  const search = document.getElementById("vkl-account-search");
+// Chỉ tải từng trang 50 tài khoản; ẩn / hiện / đổi ID không tải lại dữ liệu.
+const ACCOUNT_PAGE_SIZE = 50;
+const accountAdmin = {
+  cache: new Map(),   // uid -> dữ liệu ví đã tải
+  pageIds: [],
+  cursor: null,
+  hasMore: false,
+  total: null,
+  keyword: "",
+  truncated: false,
+  seq: 0,
+  busy: false
+};
 
-  if (!list) return;
+function canManageAccounts() {
+  return window.auth?.currentUser?.email?.toLowerCase() === "haphamngu123@gmail.com";
+}
 
-  if (!window.auth?.currentUser ||
-      window.auth.currentUser.email.toLowerCase() !== "haphamngu123@gmail.com") {
-    list.textContent = "Bạn không có quyền quản lý!";
-    return;
-  }
-
-  list.textContent = "Đang tải danh sách tài khoản...";
-
-  try {
-    const snapshot = await firebase.firestore()
-      .collection("wallets")
-      .get();
-
+// Danh sách ẩn lưu trên máy này, tự hết hạn sau 3 ngày
+function readHiddenAccounts() {
     const storedHidden = JSON.parse(
   localStorage.getItem("vklHiddenAccountUids") || "[]"
 );
@@ -5271,35 +5273,153 @@ localStorage.setItem(
   JSON.stringify(hidden)
 );
 
-const keyword = (search?.value || "").trim().toLowerCase();
+  return hidden;
+}
 
-const allAccounts = snapshot.docs.map(doc => ({
-  uid: doc.id,
-  ...doc.data()
-}));
+function rememberAccounts(docs) {
+  return docs.map(doc => {
+    accountAdmin.cache.set(doc.id, { uid: doc.id, ...doc.data() });
+    return doc.id;
+  });
+}
 
-const removed = new Set(
-  JSON.parse(localStorage.getItem("vklRemovedAccountUids") || "[]")
-);
+async function fetchAccountPage() {
+  const wallets = firebase.firestore().collection("wallets");
+  let query = wallets.orderBy(firebase.firestore.FieldPath.documentId());
+  if (accountAdmin.cursor) query = query.startAfter(accountAdmin.cursor);
+  const snapshot = await query.limit(ACCOUNT_PAGE_SIZE).get();
+  return snapshot.docs;
+}
 
-const accounts = allAccounts.filter(account =>
-  !hidden[account.uid] &&
-  !removed.has(account.uid) &&
-  (
-    String(account.userId || "").toLowerCase().includes(keyword) ||
-    String(account.username || "").toLowerCase().includes(keyword) ||
-    String(account.contactPhone || "").toLowerCase().includes(keyword) ||
-    String(account.contactEmail || "").toLowerCase().includes(keyword)
-  )
-);
+function applyAccountPage(docs) {
+  accountAdmin.pageIds.push(...rememberAccounts(docs));
+  accountAdmin.cursor = docs[docs.length - 1] || accountAdmin.cursor;
+  accountAdmin.hasMore = docs.length === ACCOUNT_PAGE_SIZE;
+}
 
-const hiddenAccounts = allAccounts.filter(account =>
-  hidden[account.uid]
-);
+// Tìm trên máy chủ theo phần đầu của ID, tên, số điện thoại hoặc email
+async function searchAccounts(keyword) {
+  const wallets = firebase.firestore().collection("wallets");
+  const lower = keyword.toLowerCase();
+  const title = lower.replace(/(^|\s)(\S)/g, (m, space, char) => space + char.toUpperCase());
+  const textValues = Array.from(new Set([keyword, lower, title]));
+  const lookups = [["userId", [keyword]], ["contactPhone", [keyword]],
+    ["username", textValues], ["contactEmail", textValues]];
+  const results = await Promise.all(lookups.flatMap(([field, values]) =>
+    values.map(value =>
+      wallets.orderBy(field).startAt(value).endAt(value + "\uf8ff").limit(20).get()
+    )
+  ));
+  results.forEach(snapshot => rememberAccounts(snapshot.docs));
+  accountAdmin.truncated = results.some(snapshot => snapshot.docs.length === 20);
+}
+
+// Tải thông tin các tài khoản đang ẩn mà chưa có sẵn (mỗi tài khoản 1 lượt đọc)
+async function loadMissingHiddenAccounts() {
+  const wallets = firebase.firestore().collection("wallets");
+  const missing = Object.keys(readHiddenAccounts()).filter(uid => !accountAdmin.cache.has(uid));
+  const docs = await Promise.all(missing.map(uid => wallets.doc(uid).get()));
+  rememberAccounts(docs.filter(doc => doc.exists));
+}
+
+window.loadAccountAdminList = async function() {
+  const list = document.getElementById("vkl-account-admin-list");
+  const search = document.getElementById("vkl-account-search");
+
+  if (!list) return;
+
+  if (!canManageAccounts()) {
+    list.textContent = "Bạn không có quyền quản lý!";
+    return;
+  }
+
+  const seq = ++accountAdmin.seq;
+  const keyword = (search?.value || "").trim();
+  list.textContent = keyword ? "Đang tìm tài khoản..." : "Đang tải danh sách tài khoản...";
+
+  try {
+    if (keyword) {
+      await searchAccounts(keyword);
+      await loadMissingHiddenAccounts();
+      if (seq !== accountAdmin.seq) return;
+    } else {
+      accountAdmin.cursor = null;
+      const docs = await fetchAccountPage();
+      if (seq !== accountAdmin.seq) return;
+      accountAdmin.cache.clear();
+      accountAdmin.pageIds = [];
+      applyAccountPage(docs);
+      await loadMissingHiddenAccounts();
+      if (seq !== accountAdmin.seq) return;
+    }
+    accountAdmin.keyword = keyword.toLowerCase();
+    window.renderAccountAdminList();
+
+    if (!keyword && window.vklCountDocs) {
+      window.vklCountDocs("wallets").then(total => {
+        accountAdmin.total = total;
+        if (seq === accountAdmin.seq) window.renderAccountAdminList();
+      }).catch(error => console.warn(error));
+    }
+  } catch (error) {
+    console.error(error);
+    if (seq === accountAdmin.seq) list.textContent = "Lỗi tải tài khoản: " + error.message;
+  }
+};
+
+window.loadMoreAccountAdminList = async function() {
+  if (!canManageAccounts() || accountAdmin.busy || !accountAdmin.hasMore) return;
+  accountAdmin.busy = true;
+  const seq = accountAdmin.seq;
+  try {
+    const docs = await fetchAccountPage();
+    if (seq !== accountAdmin.seq) return;
+    applyAccountPage(docs);
+    window.renderAccountAdminList();
+  } catch (error) {
+    alert("Không tải thêm được: " + error.message);
+  } finally {
+    accountAdmin.busy = false;
+  }
+};
+
+// Vẽ danh sách từ dữ liệu đã tải, không đọc Firestore
+window.renderAccountAdminList = function() {
+  const list = document.getElementById("vkl-account-admin-list");
+  if (!list || !canManageAccounts()) return;
+
+  const hidden = readHiddenAccounts();
+  const keyword = accountAdmin.keyword;
+  const searching = !!keyword;
+  const allAccounts = Array.from(accountAdmin.cache.values());
+
+  const removed = new Set(
+    JSON.parse(localStorage.getItem("vklRemovedAccountUids") || "[]")
+  );
+
+  const source = searching
+    ? allAccounts.filter(account =>
+        ["userId", "username", "contactPhone", "contactEmail"].some(field =>
+          String(account[field] || "").toLowerCase().includes(keyword)
+        )
+      )
+    : accountAdmin.pageIds.map(uid => accountAdmin.cache.get(uid)).filter(Boolean);
+
+  const accounts = source.filter(account =>
+    !hidden[account.uid] && !removed.has(account.uid)
+  );
+
+  const hiddenAccounts = allAccounts.filter(account => hidden[account.uid]);
+
+  const title = searching
+    ? `🔍 KẾT QUẢ TÌM (${accounts.length})${accountAdmin.truncated ? " · còn nữa, hãy gõ thêm" : ""}`
+    : `👥 DANH SÁCH TÀI KHOẢN (đang hiện ${accounts.length}${
+        accountAdmin.total == null ? "" : " · tổng " + accountAdmin.total.toLocaleString("vi-VN")
+      })`;
 
     let html = `
   <div style="padding:12px 0;border-bottom:1px solid #52617f">
-    <b>👥 DANH SÁCH TÀI KHOẢN (${accounts.length})</b>
+    <b>${title}</b>
   </div>
 `;
 
@@ -5325,6 +5445,15 @@ if (accounts.length) {
   `).join("");
 } else {
   html += `<p>Không tìm thấy tài khoản nào.</p>`;
+}
+
+if (!searching && accountAdmin.hasMore) {
+  html += `
+    <button
+      onclick="window.loadMoreAccountAdminList()"
+      style="display:block;width:100%;padding:12px;margin-top:12px;border:0;border-radius:9px;background:#6650ed;color:#ffffff;-webkit-text-fill-color:#ffffff;font-weight:bold">
+      ⬇️ TẢI THÊM ${ACCOUNT_PAGE_SIZE} TÀI KHOẢN
+    </button>`;
 }
 
 html += `
@@ -5360,12 +5489,15 @@ html += `
 `;
 
 list.innerHTML = html;
-
-  } catch (error) {
-    console.error(error);
-    list.textContent = "Lỗi tải tài khoản: " + error.message;
-  }
 };
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter" && event.target?.id === "vkl-account-search") {
+    event.preventDefault();
+    window.loadAccountAdminList();
+  }
+});
+
 // ẨN TÀI KHOẢN TRONG 3 NGÀY
 window.hideAccountFromAdminList = function(uid) {
   if (!window.auth?.currentUser ||
@@ -5388,7 +5520,7 @@ window.hideAccountFromAdminList = function(uid) {
       JSON.stringify(hidden)
     );
 
-    window.loadAccountAdminList();
+    window.renderAccountAdminList();
   } catch (error) {
     alert("Không thể ẩn tài khoản: " + error.message);
   }
@@ -5416,7 +5548,7 @@ window.restoreAccountToAdminList = function(uid) {
       JSON.stringify(hidden)
     );
 
-    window.loadAccountAdminList();
+    window.renderAccountAdminList();
   } catch (error) {
     alert("Không thể hiện lại tài khoản: " + error.message);
   }
@@ -5447,7 +5579,7 @@ window.removeHiddenAccountNow = function(uid) {
     localStorage.setItem("vklHiddenAccountUids", JSON.stringify(hidden));
     localStorage.setItem("vklRemovedAccountUids", JSON.stringify([...removed]));
 
-    window.loadAccountAdminList();
+    window.renderAccountAdminList();
   } catch (error) {
     alert("Không thể thực hiện: " + error.message);
   }
@@ -8958,9 +9090,17 @@ body.dark #serviceStatusGear {
   const ADMIN_EMAIL = "haphamngu123@gmail.com";
   const db = firebase.firestore();
   let activeLevel = "LV0";
-  let inventoryRows = [];
+  let pages = [];          // các trang đã tải của mục đang mở
   let inventoryPage = 0;
+  let totals = { LV0:null, LV12:null };
+  let searchRows = null;   // null = đang xem theo trang
+  let searchTruncated = false;
+  let loadSeq = 0;
+  let searchSeq = 0;
+  let searchTimer = null;
+  let paging = false;
   const PAGE_SIZE = 50;
+  const SEARCH_LIMIT = 20;
 
   function isAdmin(){
     return !!(firebase.auth().currentUser &&
@@ -8981,13 +9121,55 @@ body.dark #serviceStatusGear {
     const hash = Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
     return level.toLowerCase() + "_" + hash;
   }
-  async function refreshCounts(){
-    const [lv0,lv12] = await Promise.all([
-      db.collection("accInventory").where("level","==","LV0").get(),
-      db.collection("accInventory").where("level","==","LV12").get()
-    ]);
-    if(el("vkl-acc-count-lv0")) el("vkl-acc-count-lv0").textContent = lv0.size.toLocaleString("vi-VN");
-    if(el("vkl-acc-count-lv12")) el("vkl-acc-count-lv12").textContent = lv12.size.toLocaleString("vi-VN");
+  // Đếm số tài liệu mà không tải dữ liệu: khoảng 1 lượt đọc cho mỗi 1.000 tài liệu.
+  window.vklCountDocs = async function(collectionId, field, value){
+    const user = firebase.auth().currentUser;
+    if(!user) throw new Error("Chưa đăng nhập.");
+    const structuredQuery = { from:[{ collectionId }] };
+    if(field){
+      structuredQuery.where = { fieldFilter:{ field:{ fieldPath:field }, op:"EQUAL", value:{ stringValue:value } } };
+    }
+    const url = "https://firestore.googleapis.com/v1/projects/" + firebase.app().options.projectId +
+      "/databases/(default)/documents:runAggregationQuery";
+    const response = await fetch(url, {
+      method:"POST",
+      headers:{ Authorization:"Bearer " + await user.getIdToken(), "Content-Type":"application/json" },
+      body: JSON.stringify({ structuredAggregationQuery:{ structuredQuery, aggregations:[{ alias:"total", count:{} }] } })
+    });
+    if(!response.ok) throw new Error("Không đếm được dữ liệu (mã " + response.status + ").");
+    const data = await response.json();
+    const row = (Array.isArray(data) ? data : []).find(item => item.result);
+    const total = Number(row?.result?.aggregateFields?.total?.integerValue);
+    if(!Number.isFinite(total)) throw new Error("Kết quả đếm không hợp lệ.");
+    return total;
+  };
+  function showCounts(){
+    ["LV0","LV12"].forEach(level=>{
+      const box = el("vkl-acc-count-" + level.toLowerCase());
+      if(box) box.textContent = totals[level] == null ? "--" : totals[level].toLocaleString("vi-VN");
+    });
+  }
+  // Cập nhật bộ đếm và bảng thống kê mà trang bán acc đang dùng.
+  async function syncCounts(){
+    const statsRef = db.collection("siteStats").doc("accInventory");
+    try{
+      const [lv0,lv12] = await Promise.all([
+        window.vklCountDocs("accInventory","level","LV0"),
+        window.vklCountDocs("accInventory","level","LV12")
+      ]);
+      totals = { LV0:lv0, LV12:lv12 };
+      showCounts();
+      await statsRef.set({ lv0, lv12, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge:true });
+    }catch(error){
+      console.warn("Không cập nhật được số lượng kho:", error);
+      try{
+        const snap = await statsRef.get();
+        if(snap.exists && totals.LV0 == null){
+          totals = { LV0:Number(snap.data().lv0 || 0), LV12:Number(snap.data().lv12 || 0) };
+          showCounts();
+        }
+      }catch(statsError){ console.warn(statsError); }
+    }
   }
   window.importAccInventory = async function(level,file){
     const status = el("vkl-acc-import-status");
@@ -9048,10 +9230,34 @@ body.dark #serviceStatusGear {
       if(status) status.textContent = "Không nhập được file: " + (error.message || error);
     }
   };
+  function toRows(docs){
+    return docs.map(doc=>({id:doc.id,...doc.data()}))
+      .sort((a,b)=>String(a.account||"").localeCompare(String(b.account||"")));
+  }
+  async function fetchPage(level, after){
+    let query = db.collection("accInventory").where("level","==",level);
+    if(after) query = query.startAfter(after);
+    const snap = await query.limit(PAGE_SIZE).get();
+    return {
+      rows: toRows(snap.docs),
+      lastDoc: snap.docs[snap.docs.length-1] || null,
+      hasNext: snap.docs.length === PAGE_SIZE
+    };
+  }
   window.loadAccInventory = async function(level){
     if(!isAdmin()){ const list=el("vkl-acc-inventory-list"); if(list) list.textContent="Bạn không có quyền truy cập kho ACC."; return; }
     activeLevel = level === "LV12" ? "LV12" : "LV0";
+    const seq = ++loadSeq;
+    pages = [];
     inventoryPage = 0;
+    searchRows = null;
+    searchSeq++;
+    clearTimeout(searchTimer);
+    const search = el("vkl-acc-search");
+    if(search){
+      search.value = "";
+      search.placeholder = "Gõ chữ đầu của tài khoản...";
+    }
     const list = el("vkl-acc-inventory-list");
     if(list) list.textContent = "Đang tải kho " + activeLevel + "...";
     ["LV0","LV12"].forEach(l=>{
@@ -9059,48 +9265,49 @@ body.dark #serviceStatusGear {
       if(b){ b.style.background=l===activeLevel?"#6650ed":"#536078"; }
     });
     try{
-      const snap = await db.collection("accInventory").where("level","==",activeLevel).get();
-      inventoryRows = snap.docs.map(doc=>({id:doc.id,...doc.data()}))
-        .sort((a,b)=>String(a.account||"").localeCompare(String(b.account||"")));
-      // Tận dụng kết quả tải danh sách làm số lượng của cấp đang mở;
-      // chỉ truy vấn cấp còn lại để cập nhật bộ đếm, không đọc lại cấp hiện tại.
-      const otherLevel = activeLevel === "LV0" ? "LV12" : "LV0";
-      const otherSnap = await db.collection("accInventory").where("level","==",otherLevel).get();
-      const count0Value = activeLevel === "LV0" ? snap.size : otherSnap.size;
-      const count12Value = activeLevel === "LV12" ? snap.size : otherSnap.size;
-      const count0 = el("vkl-acc-count-lv0");
-      const count12 = el("vkl-acc-count-lv12");
-      if (count0) count0.textContent = count0Value.toLocaleString("vi-VN");
-      if (count12) count12.textContent = count12Value.toLocaleString("vi-VN");
-      await db.collection("siteStats").doc("accInventory").set({
-        lv0: count0Value,
-        lv12: count12Value,
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      }, { merge: true });
+      const counting = syncCounts().then(()=>{ if(seq===loadSeq && pages.length) renderList(); });
+      const first = await fetchPage(activeLevel, null);
+      if(seq !== loadSeq) return;
+      pages = [first];
       renderList();
+      await counting;
     }catch(error){
       console.error(error);
-      if(list) list.textContent = "Không tải được kho: " + (error.message || error);
+      if(seq === loadSeq && list) list.textContent = "Không tải được kho: " + (error.message || error);
     }
   };
   function renderList(){
     const list=el("vkl-acc-inventory-list");
     if(!list) return;
-    const keyword=String(el("vkl-acc-search")?.value||"").trim().toLowerCase();
-    const filtered=inventoryRows.filter(row=>
-      String(row.account||"").toLowerCase().includes(keyword)
-    );
-    const totalPages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
-    inventoryPage=Math.min(inventoryPage,totalPages-1);
-    const shown=filtered.slice(inventoryPage*PAGE_SIZE,(inventoryPage+1)*PAGE_SIZE);
-    if(!filtered.length){ list.textContent="Chưa có tài khoản nào trong mục "+activeLevel+"."; return; }
-    list.innerHTML = '<div style="font-size:12px;margin-bottom:9px">Tổng: <b>'+filtered.length.toLocaleString("vi-VN")+'</b> tài khoản · Trang '+(inventoryPage+1)+'/'+totalPages+'</div>';
+    const searching = searchRows !== null;
+    const pager = document.querySelector('button[onclick="window.changeAccInventoryPage(1)"]')?.parentElement;
+    if(pager) pager.style.display = searching ? "none" : "flex";
+    const page = pages[inventoryPage];
+    const shown = searching ? searchRows : (page ? page.rows : []);
+    if(!searching && !page) return;
+    if(!shown.length){
+      list.textContent = searching
+        ? "Không tìm thấy tài khoản nào bắt đầu bằng chữ này."
+        : "Chưa có tài khoản nào trong mục "+activeLevel+".";
+      return;
+    }
+    let header;
+    if(searching){
+      header = 'Tìm thấy <b>'+shown.length.toLocaleString("vi-VN")+'</b> tài khoản (cả LV0 và LV12)' +
+        (searchTruncated ? ' · còn nữa, hãy gõ thêm chữ' : '');
+    }else{
+      const total = totals[activeLevel];
+      const totalPages = total == null ? 0 : Math.max(inventoryPage+1, Math.ceil(total/PAGE_SIZE));
+      header = (total == null ? '' : 'Tổng: <b>'+total.toLocaleString("vi-VN")+'</b> tài khoản · ') +
+        'Trang '+(inventoryPage+1)+(totalPages ? '/'+totalPages : '');
+    }
+    list.innerHTML = '<div style="font-size:12px;margin-bottom:9px">'+header+'</div>';
     shown.forEach(row=>{
       const card=document.createElement("div");
       card.style.cssText="padding:10px;margin:8px 0;border:1px solid #64708a;border-radius:9px;overflow-wrap:anywhere";
       const account=document.createElement("div");
       account.style.cssText="font-weight:800;font-size:13px";
-      account.textContent="TK: "+(row.account||"");
+      account.textContent="TK: "+(row.account||"")+(searching ? " ("+(row.level||"")+")" : "");
       const password=document.createElement("div");
       password.style.cssText="font-size:13px;margin-top:5px";
       password.textContent="MK: "+(row.password||"");
@@ -9118,36 +9325,97 @@ body.dark #serviceStatusGear {
       del.style.cssText="padding:8px 12px;border:0;border-radius:7px;background:#dc4661;color:white;font-weight:bold";
       del.onclick=async()=>{
         if(!isAdmin()) return alert("Bạn không có quyền.");
-        if(!confirm("Xóa tài khoản "+(row.account||"")+" khỏi kho "+activeLevel+"?")) return;
+        if(!confirm("Xóa tài khoản "+(row.account||"")+" khỏi kho "+(row.level||activeLevel)+"?")) return;
+        del.disabled = true;
         try{
           await db.collection("accInventory").doc(row.id).delete();
-          inventoryRows=inventoryRows.filter(item=>item.id!==row.id);
-          const activeCount = el(activeLevel === "LV0" ? "vkl-acc-count-lv0" : "vkl-acc-count-lv12");
-          if (activeCount) activeCount.textContent = inventoryRows.length.toLocaleString("vi-VN");
-          const count0 = Number(el("vkl-acc-count-lv0")?.textContent?.replace(/[^0-9]/g,"") || 0);
-          const count12 = Number(el("vkl-acc-count-lv12")?.textContent?.replace(/[^0-9]/g,"") || 0);
-          await db.collection("siteStats").doc("accInventory").set({
-            lv0: activeLevel === "LV0" ? inventoryRows.length : count0,
-            lv12: activeLevel === "LV12" ? inventoryRows.length : count12,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-          }, { merge: true });
-          renderList();
-        }catch(error){ alert("Không xóa được: "+error.message); }
+          pages.forEach(p=>{ p.rows = p.rows.filter(item=>item.id!==row.id); });
+          if(searchRows) searchRows = searchRows.filter(item=>item.id!==row.id);
+          await syncCounts();
+          if(searchRows === null && pages[inventoryPage] && !pages[inventoryPage].rows.length){
+            await window.loadAccInventory(activeLevel);
+          }else{
+            renderList();
+          }
+        }catch(error){ del.disabled = false; alert("Không xóa được: "+error.message); }
       };
       actions.append(copy,del);
       card.append(account,password,actions);
       list.appendChild(card);
     });
   }
-  window.changeAccInventoryPage=function(delta){
-    const keyword=String(el("vkl-acc-search")?.value||"").trim().toLowerCase();
-    const count=inventoryRows.filter(row=>String(row.account||"").toLowerCase().includes(keyword)).length;
-    const pages=Math.max(1,Math.ceil(count/PAGE_SIZE));
-    inventoryPage=Math.max(0,Math.min(pages-1,inventoryPage+delta));
-    renderList();
+  window.changeAccInventoryPage=async function(delta){
+    if(paging || searchRows !== null || !pages.length) return;
+    if(delta < 0){
+      if(inventoryPage > 0){ inventoryPage--; renderList(); }
+      return;
+    }
+    if(pages[inventoryPage+1]){ inventoryPage++; renderList(); return; }
+    const current = pages[inventoryPage];
+    if(!current.hasNext) return;
+    paging = true;
+    const seq = loadSeq;
+    const list = el("vkl-acc-inventory-list");
+    if(list) list.textContent = "Đang tải trang tiếp...";
+    try{
+      const next = await fetchPage(activeLevel, current.lastDoc);
+      if(seq !== loadSeq) return;
+      if(next.rows.length){ pages.push(next); inventoryPage++; }
+      else current.hasNext = false;
+    }catch(error){
+      alert("Không tải được trang tiếp: " + (error.message || error));
+    }finally{
+      paging = false;
+    }
+    if(seq === loadSeq) renderList();
   };
+  // Tìm trực tiếp trên máy chủ, không cần tải cả kho.
+  async function runSearch(){
+    clearTimeout(searchTimer);
+    if(!isAdmin()) return;
+    const seq = ++searchSeq;
+    const keyword = String(el("vkl-acc-search")?.value||"").trim();
+    if(!keyword){ searchRows = null; renderList(); return; }
+    const list = el("vkl-acc-inventory-list");
+    if(list) list.textContent = "Đang tìm...";
+    try{
+      const collection = db.collection("accInventory");
+      const variants = Array.from(new Set([
+        keyword, keyword.toLowerCase(), keyword.charAt(0).toUpperCase()+keyword.slice(1)
+      ]));
+      const requests = variants.map(value =>
+        collection.orderBy("account").startAt(value).endAt(value+"\uf8ff").limit(SEARCH_LIMIT).get()
+          .then(snap => snap.docs)
+      );
+      const prefixCount = requests.length;
+      // Gõ đúng cả tên (không phân biệt hoa thường) cũng tìm ra.
+      if(!keyword.includes("/")){
+        ["LV0","LV12"].forEach(level => requests.push(
+          accountDocId(level,keyword).then(id => collection.doc(id).get())
+            .then(doc => doc.exists ? [doc] : [])
+        ));
+      }
+      const found = new Map();
+      const results = await Promise.all(requests);
+      results.forEach(docs => docs.forEach(doc => found.set(doc.id, doc)));
+      if(seq !== searchSeq) return;
+      searchTruncated = results.slice(0,prefixCount).some(docs => docs.length === SEARCH_LIMIT);
+      searchRows = toRows(Array.from(found.values()));
+      renderList();
+    }catch(error){
+      console.error(error);
+      if(seq === searchSeq && list) list.textContent = "Không tìm được: " + (error.message || error);
+    }
+  }
   document.addEventListener("input",event=>{
-    if(event.target && event.target.id==="vkl-acc-search"){ inventoryPage=0; renderList(); }
+    if(event.target && event.target.id==="vkl-acc-search"){
+      clearTimeout(searchTimer);
+      if(!event.target.value.trim()) runSearch();
+      else searchTimer = setTimeout(runSearch, 800);
+    }
+  });
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Enter" && event.target && event.target.id==="vkl-acc-search"){ event.preventDefault(); runSearch(); }
   });
 })();
 </script>
