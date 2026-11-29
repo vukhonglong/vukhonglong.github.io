@@ -3971,11 +3971,17 @@ window.sendMailboxMessage = async function(){
 
       const result = await db.collection("wallets")
         .where("userId", "==", userId)
-        .limit(1)
+        .limit(20)
         .get();
 
       if(result.empty){
         alert("Không tìm thấy người dùng có ID này!");
+        return;
+      }
+
+      if(result.docs.length > 1){
+        alert("CHƯA GỬI: có " + result.docs.length + " ví trùng ID này:\n" +
+          result.docs.map(doc => "- " + doc.data().username + " (" + doc.id.slice(0, 6) + ")").join("\n"));
         return;
       }
 
@@ -4982,40 +4988,20 @@ function escapeOrderText(value) {
   })[char]);
 }
 // TÌM VÍ KHÁCH HÀNG THEO ID
-window.findWalletById = async function() {
-  if (!currentManager || currentManager.email.toLowerCase() !== managerEmail.toLowerCase()) {
-    alert("Bạn không có quyền quản lý!");
-    return;
-  }
+// Mã ID hệ thống tự cấp khi tạo ví
+function defaultWalletId(uid) {
+  return String(100000 + Array.from(uid)
+    .reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) % 900000, 0));
+}
 
-  const id = document.getElementById("vkl-wallet-admin-id").value.trim();
-  const result = document.getElementById("vkl-wallet-admin-result");
+function showAdminWallet(walletDoc, id, result) {
+  const wallet = walletDoc.data();
 
-  if (!/^\d{6}$/.test(id)) {
-    result.textContent = "Vui lòng nhập ID gồm 6 chữ số.";
-    return;
-  }
+  window.currentWalletAdminUid = walletDoc.id;
 
-  result.textContent = "Đang tìm tài khoản...";
-
-  try {
-    const snapshot = await db.collection("wallets")
-      .where("userId", "==", id)
-      .limit(1)
-      .get();
-
-    if (snapshot.empty) {
-      result.textContent = "Không tìm thấy ví. Khách hàng cần đăng nhập và mở tài khoản ít nhất một lần.";
-      return;
-    }
-
-    const walletDoc = snapshot.docs[0];
-    const wallet = walletDoc.data();
-
-    window.currentWalletAdminUid = walletDoc.id;
-
-    result.innerHTML = `
+  result.innerHTML = `
   <b>🎉 TÌM THẤY TÀI KHOẢN</b>
+  <p>Mã tài khoản: ${escapeOrderText(walletDoc.id.slice(0, 6))}</p>
   <p>Username: ${escapeOrderText(wallet.username)}</p>
   <p>ID: ${id}</p>
   <p>Số dư: ${Number(wallet.coins || 0).toLocaleString("vi-VN")} Xu</p>
@@ -5042,6 +5028,54 @@ window.findWalletById = async function() {
     ➖ TRỪ TIỀN
   </button>
 `;
+}
+window.findWalletById = async function() {
+  if (!currentManager || currentManager.email.toLowerCase() !== managerEmail.toLowerCase()) {
+    alert("Bạn không có quyền quản lý!");
+    return;
+  }
+
+  const id = document.getElementById("vkl-wallet-admin-id").value.trim();
+  const result = document.getElementById("vkl-wallet-admin-result");
+  window.currentWalletAdminUid = null;
+
+  if (!/^\d{6}$/.test(id)) {
+    result.textContent = "Vui lòng nhập ID gồm 6 chữ số.";
+    return;
+  }
+
+  result.textContent = "Đang tìm tài khoản...";
+
+  try {
+    const snapshot = await db.collection("wallets")
+      .where("userId", "==", id)
+      .limit(20)
+      .get();
+
+    if (snapshot.empty) {
+      result.textContent = "Không tìm thấy ví. Khách hàng cần đăng nhập và mở tài khoản ít nhất một lần.";
+      return;
+    }
+
+    if (snapshot.docs.length === 1) {
+      showAdminWallet(snapshot.docs[0], id, result);
+      return;
+    }
+
+    result.innerHTML = `<b style="color:#ffb020">⚠️ CÓ ${snapshot.docs.length} VÍ TRÙNG ID ${id}</b>
+      <p>Hãy kiểm tra kỹ rồi chọn đúng ví của khách.</p>`;
+    snapshot.docs.forEach(doc => {
+      const wallet = doc.data();
+      const button = document.createElement("button");
+      button.type = "button";
+      button.style.cssText = "display:block;width:100%;text-align:left;padding:12px;margin-top:8px;border:1px solid #52617f;border-radius:9px;background:#202b40;color:white;overflow-wrap:anywhere";
+      button.innerHTML = `<b>${escapeOrderText(wallet.username)}</b><br>
+        Số dư: ${Number(wallet.coins || 0).toLocaleString("vi-VN")} Xu<br>
+        Mã tài khoản: ${escapeOrderText(doc.id.slice(0, 6))}<br>
+        ${defaultWalletId(doc.id) === id ? "✅ ID đúng với mã hệ thống tự cấp" : "⚠️ ID khác mã hệ thống tự cấp"}`;
+      button.onclick = () => showAdminWallet(doc, id, result);
+      result.appendChild(button);
+    });
   } catch (error) {
     console.error(error);
     result.textContent = "Lỗi tìm ví: " + error.message;
