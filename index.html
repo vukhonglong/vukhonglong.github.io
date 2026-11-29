@@ -4045,7 +4045,7 @@ function getCustomerLoginEmail() {
     throw new Error("Tên tài khoản phải có 4–20 ký tự, chỉ gồm chữ và số.");
   }
 
-  return username.toLowerCase() + "@login.vukhongglong.com";
+  return username.toLowerCase() + "@login.vukhonglong.github.io";
 }
 window.showForgotPasswordById = function() {
   const box = document.getElementById("vkl-forgot-id-box");
@@ -6008,7 +6008,7 @@ try {
       }
 
       await window.auth.createUserWithEmailAndPassword(
-        username.toLowerCase() + "@login.vukhongglong.com",
+        username.toLowerCase() + "@login.vukhonglong.github.io",
         password
       );
 
@@ -6037,7 +6037,7 @@ try {
 
       const email = isAdminEmail
         ? "haphamngu123@gmail.com"
-        : loginName.toLowerCase() + "@login.vukhongglong.com";
+        : loginName.toLowerCase() + "@login.vukhonglong.github.io";
 
       await window.auth.signInWithEmailAndPassword(email, password);
 
@@ -6560,7 +6560,7 @@ window.customerRegister = async function() {
       throw new Error("Mật khẩu phải có ít nhất 6 ký tự.");
 
     await window.auth.createUserWithEmailAndPassword(
-      username.toLowerCase() + "@login.vukhongglong.com",
+      username.toLowerCase() + "@login.vukhonglong.github.io",
       password
     );
 
@@ -6589,7 +6589,7 @@ window.customerLogin = async function() {
 
     const email = isAdminEmail
       ? "haphamngu123@gmail.com"
-      : username.toLowerCase() + "@login.vukhongglong.com";
+      : username.toLowerCase() + "@login.vukhonglong.github.io";
 
     await window.auth.signInWithEmailAndPassword(email, password);
     alert("Đăng nhập thành công!");
