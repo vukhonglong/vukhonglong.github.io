@@ -35,7 +35,7 @@ async function googleAccessToken(env) {
   const header = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const claims = b64url(JSON.stringify({
     iss: env.FIREBASE_CLIENT_EMAIL,
-    scope: "https://www.googleapis.com/auth/datastore",
+    scope: "https://www.googleapis.com/auth/datastore https://www.googleapis.com/auth/identitytoolkit",
     aud: "https://oauth2.googleapis.com/token",
     iat: now,
     exp: now + 3600
@@ -156,7 +156,7 @@ function firestoreValue(value) {
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    if (request.method === "GET") return Response.json({ service: "vkl-lucky-wheel", version: "2026-11-28-stock-stats-1", mode: "one-spin-per-day-vietnam-time" }, { status: 200, headers: cors });
+    if (request.method === "GET") return Response.json({ service: "vkl-lucky-wheel", version: "2026-11-29-set-role-1", mode: "one-spin-per-day-vietnam-time" }, { status: 200, headers: cors });
     if (request.method !== "POST") return Response.json({ error: "Method not allowed" }, { status: 405, headers: cors });
 
     try {
@@ -173,6 +173,23 @@ export default {
       const token = await googleAccessToken(env);
       const documentRoot = "projects/" + env.FIREBASE_PROJECT_ID + "/databases/(default)/documents";
       const base = "https://firestore.googleapis.com/v1/" + documentRoot;
+
+      if (action === "setRole") {
+        const api = "https://identitytoolkit.googleapis.com/v1/projects/" + env.FIREBASE_PROJECT_ID + "/accounts:";
+        const found = await firestoreRequest(api + "lookup", token, {
+          method: "POST",
+          body: JSON.stringify({ localId: [user.uid] })
+        });
+        const claims = JSON.parse(found.users[0].customAttributes || "{}");
+        if (!claims.role) {
+          claims.role = "authenticated";
+          await firestoreRequest(api + "update", token, {
+            method: "POST",
+            body: JSON.stringify({ localId: user.uid, customAttributes: JSON.stringify(claims) })
+          });
+        }
+        return Response.json({ success: true, role: claims.role }, { status: 200, headers: cors });
+      }
 
       if (action === "savePrizes") {
         if (!isAdmin) return Response.json({ error: "Bạn không có quyền quản lý." }, { status: 403, headers: cors });

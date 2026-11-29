@@ -9593,5 +9593,23 @@ body.dark #svcSection .svc-cat{border-color:#303951}
 #svcSection .service.selected .svc-cta{background:linear-gradient(180deg,#ffb02e,#d9361e);border-color:#ffe39a}
 </style>
 
+<script id="vkl-auto-role">
+firebase.auth().onAuthStateChanged(async function(user) {
+  if (!user) return;
+  try {
+    const t = await user.getIdTokenResult();
+    if (t.claims.role) return;
+    const r = await fetch("https://vkl-lucky-wheel.haphamngu123.workers.dev", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + t.token },
+      body: JSON.stringify({ action: "setRole" })
+    });
+    if (!r.ok) throw new Error((await r.json()).error);
+    await user.getIdToken(true);
+  } catch (e) {
+    console.warn("setRole:", e);
+  }
+});
+</script>
 </body>
 </html>
