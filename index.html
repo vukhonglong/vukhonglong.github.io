@@ -2694,7 +2694,7 @@ ${isOwnerAccount ? `
     <div class="vkl-referral-heading">
       <div style="font-size:42px">🎁</div>
       <h3>GIỚI THIỆU BẠN BÈ</h3>
-      <p>Chia sẻ mã của bạn. Bạn nhận <strong>5.000 Xu</strong> khi lượt giới thiệu được quản lý duyệt.</p>
+      <p>Chia sẻ mã của bạn. Bạn nhận ngay <strong>5.000 Xu</strong> khi có người nhập mã của bạn.</p>
     </div>
 
     <div class="vkl-referral-card vkl-referral-code-card">
@@ -7800,52 +7800,17 @@ window.submitReferralCode = async function () {
   status.textContent = "Đang kiểm tra mã giới thiệu...";
 
   try {
-    const codeRef = db.collection("referralCodes").doc(code);
-    const requestRef = db.collection("referralRequests").doc(user.uid);
-
-    // Chỉ xác minh và ghi nhận lượt giới thiệu ở phía trình duyệt.
-    // Không cho trình duyệt tự cộng Xu hoặc tự tạo lịch sử nhận thưởng.
-    await db.runTransaction(async tx => {
-      const codeSnap = await tx.get(codeRef);
-      const requestSnap = await tx.get(requestRef);
-
-      if (!codeSnap.exists) {
-        throw new Error("Mã giới thiệu không tồn tại.");
-      }
-
-      const codeData = codeSnap.data();
-      const inviterUid = codeData.uid;
-
-      if (inviterUid === user.uid) {
-        throw new Error("Bạn không thể nhập mã của chính mình.");
-      }
-
-      if (codeData.usedBy) {
-        throw new Error("Mã giới thiệu này đã được người khác sử dụng.");
-      }
-
-      if (requestSnap.exists) {
-        throw new Error("Bạn đã gửi mã giới thiệu trước đó.");
-      }
-
-      const now = firebase.firestore.FieldValue.serverTimestamp();
-
-      tx.update(codeRef, {
-        usedBy: user.uid,
-        usedAt: now
-      });
-
-      tx.set(requestRef, {
-        referredUid: user.uid,
-        inviterUid: inviterUid,
-        referralCode: code,
-        status: "pending",
-        createdAt: now
-      });
+    // Máy chủ (Cloudflare Worker) kiểm tra mã và cộng Xu ngay cho người giới thiệu.
+    const response = await fetch("https://vkl-lucky-wheel.haphamngu123.workers.dev", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + await user.getIdToken() },
+      body: JSON.stringify({ action: "redeemReferral", code: code })
     });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Không thể gửi mã giới thiệu.");
 
     input.value = "";
-    status.textContent = "Mã hợp lệ! Yêu cầu đã được ghi nhận, phần thưởng 5.000 Xu sẽ được cộng sau khi quản lý duyệt.";
+    status.textContent = "Mã hợp lệ! Người giới thiệu đã được cộng 5.000 Xu.";
     if (typeof window.loadReferralPanel === "function") {
       window.loadReferralPanel();
     }
