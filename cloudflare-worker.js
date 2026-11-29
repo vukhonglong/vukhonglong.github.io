@@ -156,7 +156,7 @@ function firestoreValue(value) {
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    if (request.method === "GET") return Response.json({ service: "vkl-lucky-wheel", version: "2026-11-29-x2-1", mode: "one-spin-per-day-vietnam-time" }, { status: 200, headers: cors });
+    if (request.method === "GET") return Response.json({ service: "vkl-lucky-wheel", version: "2026-11-30-referral-1", mode: "one-spin-per-day-vietnam-time" }, { status: 200, headers: cors });
     if (request.method !== "POST") return Response.json({ error: "Method not allowed" }, { status: 405, headers: cors });
 
     try {
@@ -173,6 +173,99 @@ export default {
       const token = await googleAccessToken(env);
       const documentRoot = "projects/" + env.FIREBASE_PROJECT_ID + "/databases/(default)/documents";
       const base = "https://firestore.googleapis.com/v1/" + documentRoot;
+
+      if (action === "redeemReferral") {
+        const reward = 5000;
+        const code = String(body.code || "").trim();
+        if (!/^[A-Za-z]{7}$/.test(code)) {
+          return Response.json({ error: "Mã phải gồm đúng 7 chữ cái." }, { status: 400, headers: cors });
+        }
+        const readIfExists = async path => {
+          const response = await fetch(base + path, { headers: { Authorization: "Bearer " + token } });
+          if (response.status === 404) return null;
+          if (!response.ok) throw new Error("Không kiểm tra được mã giới thiệu. Mã lỗi " + response.status);
+          return response.json();
+        };
+        const reject = message => Response.json({ error: message }, { status: 409, headers: cors });
+
+        const codeDoc = await readIfExists("/referralCodes/" + code);
+        const inviterUid = codeDoc?.fields?.uid?.stringValue || "";
+        if (!inviterUid) return reject("Mã giới thiệu không tồn tại.");
+        if (inviterUid === user.uid) return reject("Bạn không thể nhập mã của chính mình.");
+        if (codeDoc.fields.usedBy) return reject("Mã giới thiệu này đã được người khác sử dụng.");
+        if (await readIfExists("/referralRequests/" + user.uid)) return reject("Bạn đã gửi mã giới thiệu trước đó.");
+        if (await readIfExists("/coinTransactions/referral_" + user.uid)) return reject("Giao dịch thưởng đã tồn tại.");
+
+        const wallet = await readIfExists("/wallets/" + encodeURIComponent(inviterUid));
+        if (!wallet) return reject("Không tìm thấy ví người giới thiệu.");
+        const walletFields = wallet.fields || {};
+        const oldBalance = Number(walletFields.coins?.integerValue ?? walletFields.coins?.doubleValue ?? 0);
+        const newBalance = oldBalance + reward;
+        if (!Number.isSafeInteger(oldBalance) || oldBalance < 0 || !Number.isSafeInteger(newBalance)) {
+          throw new Error("Số dư ví không hợp lệ.");
+        }
+        const timestamp = { timestampValue: new Date().toISOString() };
+        try {
+          // Ghi cả bốn hoặc không ghi gì: ví, lịch sử, mã đã dùng, yêu cầu đã duyệt.
+          await firestoreRequest(base + ":commit", token, {
+            method: "POST",
+            body: JSON.stringify({
+              writes: [
+                {
+                  update: {
+                    name: documentRoot + "/wallets/" + inviterUid,
+                    fields: { coins: firestoreValue(newBalance), updatedAt: timestamp }
+                  },
+                  updateMask: { fieldPaths: ["coins", "updatedAt"] },
+                  currentDocument: { updateTime: wallet.updateTime }
+                },
+                {
+                  update: {
+                    name: documentRoot + "/coinTransactions/referral_" + user.uid,
+                    fields: {
+                      uid: firestoreValue(inviterUid),
+                      userId: firestoreValue(String(walletFields.userId?.stringValue || "")),
+                      type: firestoreValue("add"),
+                      amount: firestoreValue(reward),
+                      balanceAfter: firestoreValue(newBalance),
+                      note: firestoreValue("Thưởng giới thiệu"),
+                      source: firestoreValue("referral"),
+                      createdAt: timestamp
+                    }
+                  },
+                  currentDocument: { exists: false }
+                },
+                {
+                  update: {
+                    name: documentRoot + "/referralCodes/" + code,
+                    fields: { usedBy: firestoreValue(user.uid), usedAt: timestamp }
+                  },
+                  updateMask: { fieldPaths: ["usedBy", "usedAt"] },
+                  currentDocument: { updateTime: codeDoc.updateTime }
+                },
+                {
+                  update: {
+                    name: documentRoot + "/referralRequests/" + user.uid,
+                    fields: {
+                      referredUid: firestoreValue(user.uid),
+                      inviterUid: firestoreValue(inviterUid),
+                      referralCode: firestoreValue(code),
+                      status: firestoreValue("approved"),
+                      createdAt: timestamp,
+                      reviewedAt: timestamp
+                    }
+                  },
+                  currentDocument: { exists: false }
+                }
+              ]
+            })
+          });
+        } catch (error) {
+          console.error(error);
+          return reject("Chưa xử lý được mã, vui lòng thử lại.");
+        }
+        return Response.json({ success: true, reward }, { status: 200, headers: cors });
+      }
 
       if (action === "claimTopup") {
         const milestone = Number(body.amount);
