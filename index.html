@@ -2081,7 +2081,7 @@ async function submitConfirmedOrder(){
      const buyer = window.auth && window.auth.currentUser;
      if (!buyer) throw new Error("Vui lòng đăng nhập lại.");
      await vklDb.rpc("buy_clone", {
-       p_order_id: order.id, p_service: "ACC CLONE LV12",
+       p_order_id: order.id, p_service: order.service,
        p_count: Number(order.count), p_date: order.date
      });
    } else {
