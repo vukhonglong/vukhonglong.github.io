@@ -2083,23 +2083,10 @@ async function submitConfirmedOrder(){
    if (isCloneOrder) {
      const buyer = window.auth && window.auth.currentUser;
      if (!buyer) throw new Error("Vui lòng đăng nhập lại.");
-     const idToken = await buyer.getIdToken();
-     const response = await fetch("https://vkl-lucky-wheel.haphamngu123.workers.dev", {
-       method: "POST",
-       headers: {
-         "Content-Type": "application/json",
-         "Authorization": "Bearer " + idToken
-       },
-       body: JSON.stringify({
-         action: "deliverCloneAccounts",
-         orderId: order.id,
-         service: order.service,
-         count: order.count,
-         date: order.date
-       })
+     await vklDb.rpc("buy_clone", {
+       p_order_id: order.id, p_service: order.service,
+       p_count: Number(order.count), p_date: order.date
      });
-     const result = await response.json();
-     if (!response.ok) throw new Error(result.error || "Không thể giao tài khoản tự động.");
    } else {
      await window.saveOrderToFirebase(order);
    }
@@ -3631,10 +3618,10 @@ select {
 </style>
 <!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="vkl-supabase.js?v=2"></script>
 <script>
 (function(){
   const firebaseConfig = {
@@ -3796,7 +3783,7 @@ list.textContent = "Đang tải thư...";
         event.stopPropagation();
         if (!confirm("Bạn có chắc muốn xóa yêu cầu hỗ trợ này?")) return;
         try {
-          await db.collection("supportMessages").doc(message.id).delete();
+          await vklDb.rpc("admin_support_action", { p_id: message.id, p_action: "delete" });
           await window.loadMailboxMessages();
         } catch (error) {
           alert("Không xóa được yêu cầu: " + error.message);
@@ -3808,7 +3795,7 @@ list.textContent = "Đang tải thư...";
         item.style.cursor = "pointer";
         item.onclick = async () => {
           try {
-            await db.collection("supportMessages").doc(message.id).update({ isRead: true });
+            await vklDb.rpc("admin_support_action", { p_id: message.id, p_action: "read" });
             message.isRead = true;
             title.textContent = "✉️ Hỗ trợ: " + (message.topic || "Hỗ trợ khác");
             status.textContent = "Đã đọc";
@@ -3853,7 +3840,7 @@ list.textContent = "Đang tải thư...";
           event.stopPropagation();
           if(!confirm("Bạn có chắc muốn xóa thư này?")) return;
           try{
-            await db.collection("mailboxMessages").doc(message.id).delete();
+            await vklDb.rpc("admin_delete_mail", { p_id: message.id });
             await window.loadMailboxMessages();
           }catch(error){
             alert("Không xóa được thư: " + error.message);
@@ -3869,9 +3856,7 @@ list.textContent = "Đang tải thư...";
 
         item.onclick = async () => {
           try{
-            await db.collection("mailboxMessages")
-              .doc(message.id)
-              .update({isRead:true});
+            await vklDb.rpc("mark_mail_read", { p_id: message.id });
 
             message.isRead = true;
             title.textContent = "✉️ " + message.title;
@@ -3901,18 +3886,7 @@ window.deleteAllMailboxMessages = async function(){
   if(!user || user.email?.toLowerCase() !== "haphamngu123@gmail.com"){ alert("Bạn không có quyền thực hiện thao tác này!"); return; }
   if(!confirm("Bạn có chắc muốn xóa toàn bộ thư cũ trong hộp thư Admin? Thao tác này không thể hoàn tác.")) return;
   try{
-    const snapshot = await db.collection("mailboxMessages").where("recipientUid", "==", user.uid).get();
-    for(let i=0;i<snapshot.docs.length;i+=450){
-      const batch=db.batch();
-      snapshot.docs.slice(i,i+450).forEach(doc=>batch.delete(doc.ref));
-      await batch.commit();
-    }
-    const supportSnapshot = await db.collection("supportMessages").get();
-    for(let i=0;i<supportSnapshot.docs.length;i+=450){
-      const batch=db.batch();
-      supportSnapshot.docs.slice(i,i+450).forEach(doc=>batch.delete(doc.ref));
-      await batch.commit();
-    }
+    await vklDb.rpc("admin_clear_mailbox");
     window.vklSupportInboxUnreadCount = 0;
     await window.loadMailboxMessages();
     alert("Đã xóa toàn bộ thư cũ trong hộp thư Admin!");
@@ -3980,65 +3954,17 @@ window.sendMailboxMessage = async function(){
   }
 
   try{
-    let recipients = [];
-
-    if(recipientType === "private"){
-      if(!userId){
-        alert("Vui lòng nhập ID người nhận!");
-        return;
-      }
-
-      const result = await db.collection("wallets")
-        .where("userId", "==", userId)
-        .limit(20)
-        .get();
-
-      if(result.empty){
-        alert("Không tìm thấy người dùng có ID này!");
-        return;
-      }
-
-      if(result.docs.length > 1){
-        alert("CHƯA GỬI: có " + result.docs.length + " ví trùng ID này:\n" +
-          result.docs.map(doc => "- " + doc.data().username + " (" + doc.id.slice(0, 6) + ")").join("\n"));
-        return;
-      }
-
-      recipients.push(result.docs[0].id);
-
-    }else{
-      const result = await db.collection("wallets").get();
-
-      result.forEach(doc => {
-        recipients.push(doc.id);
-      });
-    }
-
-    if(recipients.length === 0){
-      alert("Không tìm thấy người nhận!");
+    if(recipientType === "private" && !userId){
+      alert("Vui lòng nhập ID người nhận!");
       return;
     }
 
-    for(let i = 0; i < recipients.length; i += 450){
-      const batch = db.batch();
+    const result = await vklDb.rpc("admin_send_mail", {
+      p_target: recipientType === "private" ? "private" : "all",
+      p_user_id: userId, p_title: title, p_body: body
+    });
 
-      recipients.slice(i, i + 450).forEach(uid => {
-        const ref = db.collection("mailboxMessages").doc();
-
-        batch.set(ref, {
-          recipientUid: uid,
-          title: title,
-          body: body,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-          isRead: false,
-          senderUid: user.uid
-        });
-      });
-
-      await batch.commit();
-    }
-
-    alert("Đã gửi thư thành công đến " + recipients.length + " người dùng!");
+    alert("Đã gửi thư thành công đến " + result.sent + " người dùng!");
 
     document.getElementById("vkl-mail-title").value = "";
     document.getElementById("vkl-mail-body").value = "";
@@ -4257,26 +4183,8 @@ let walletSnap = await walletRef.get();
 
 const isAdmin = window.auth.currentUser.email.toLowerCase() === "haphamngu123@gmail.com";
 
-if (isAdmin && walletSnap.exists && walletSnap.data().userId !== "777777") {
-  await walletRef.update({
-    userId: "777777",
-    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-  });
-
-  walletSnap = await walletRef.get();
-}
-
-    if (!walletSnap.exists) {
-      await walletRef.set({
-        userId: String(
-  100000 + Array.from(uid)
-    .reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) % 900000, 0)
-),
-        username: username,
-        coins: 0,
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-
+if (!walletSnap.exists || (isAdmin && walletSnap.data().userId !== "777777")) {
+      await vklDb.rpc("ensure_wallet");
       walletSnap = await walletRef.get();
     }
 // CẬP NHẬT TÊN HIỂN THỊ VÀ ID TÀI KHOẢN TỪ FIRESTORE
@@ -4344,11 +4252,7 @@ window.saveCustomerDisplayName = async function() {
   }
   try {
     if (message) message.textContent = "Đang lưu...";
-    const walletRef = firebase.firestore().collection("wallets").doc(user.uid);
-    await walletRef.set({
-      displayName: name,
-      displayNameUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    }, { merge: true });
+    await vklDb.rpc("set_display_name", { p_name: name });
 
     const title = document.getElementById("vkl-account-display-name");
     const homeName = document.getElementById("home-info-name");
@@ -4479,13 +4383,7 @@ window.saveCustomerContact = async function(type) {
 
     if (message) message.textContent = "Đang lưu...";
 
-    const updateData = {
-      [field]: value,
-      [timeField]:
-        firebase.firestore.FieldValue.serverTimestamp()
-    };
-
-    await ref.set(updateData, { merge: true });
+    await vklDb.rpc("update_contact", { p_type: isPhone ? "phone" : "email", p_value: value });
 
     if (message) {
       message.textContent = "Đã lưu thành công ❤️";
@@ -4624,20 +4522,15 @@ window.saveEventProgress = async function(){
   }
 
   try{
-    await eventProgress.set({
-      name: name,
-      startPercent: startPercent,
-      startAt: firebase.firestore.Timestamp.fromDate(startDate),
-      endAt: firebase.firestore.Timestamp.fromDate(endDate),
-      paused: false,
-      pausedPercent: startPercent,
-      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    await vklDb.rpc("admin_save_event", {
+      p_name: name, p_percent: startPercent,
+      p_start: startDate.toISOString(), p_end: endDate.toISOString()
     });
 
     alert("Đã lưu tiến độ thành công!");
   }catch(error){
     console.error(error);
-    alert("Không lưu được. Hãy kiểm tra quyền Firebase!");
+    alert("Không lưu được: " + error.message);
   }
 };
 
@@ -4662,14 +4555,8 @@ function getCurrentEventPercent(){
 window.pauseEventProgress = async function(){
   if(!currentManager || !progressData || progressData.paused) return;
 
-  const percent = getCurrentEventPercent();
-
   try{
-    await eventProgress.update({
-      paused: true,
-      pausedPercent: percent,
-      pausedAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
+    await vklDb.rpc("admin_event_action", { p_action: "pause" });
 
     alert("Đã tạm dừng tiến độ!");
   }catch(error){
@@ -4682,24 +4569,7 @@ window.resumeEventProgress = async function(){
   if(!currentManager || !progressData || !progressData.paused) return;
 
   try{
-    const now = new Date();
-    const pausedAt = progressData.pausedAt
-      ? progressData.pausedAt.toDate()
-      : now;
-
-    const remaining = Math.max(
-      60000,
-      progressData.endAt.toDate().getTime()-pausedAt.getTime()
-    );
-
-    await eventProgress.update({
-      paused: false,
-      startPercent: Number(progressData.pausedPercent || 0),
-      startAt: firebase.firestore.Timestamp.fromDate(now),
-      endAt: firebase.firestore.Timestamp.fromDate(
-        new Date(now.getTime()+remaining)
-      )
-    });
+    await vklDb.rpc("admin_event_action", { p_action: "resume" });
 
     alert("Đã tiếp tục tiến độ!");
   }catch(error){
@@ -4725,12 +4595,7 @@ window.manualEventProgress = async function(){
   }
 
   try{
-    await eventProgress.update({
-      startPercent: percent,
-      pausedPercent: percent,
-      startAt: firebase.firestore.Timestamp.now(),
-      paused: false
-    });
+    await vklDb.rpc("admin_event_action", { p_action: "percent", p_percent: percent });
 
     input.value = "";
     alert("Đã cập nhật tiến độ!");
@@ -4747,77 +4612,15 @@ window.saveOrderToFirebase = async function(order) {
   }
 
   const uid = user.uid;
-  const walletRef = db.collection("wallets").doc(uid);
-  const orderRef = db.collection("orders").doc(order.id);
-  const trackingRef = db.collection("orderTracking").doc(order.id);
-  const historyRef = db.collection("coinTransactions").doc(order.id);
-
   const amount = Number(order.total);
 
   if (!Number.isSafeInteger(amount) || amount <= 0) {
     throw new Error("Tổng tiền đơn hàng không hợp lệ.");
   }
 
-  await db.runTransaction(async transaction => {
-    const walletSnap = await transaction.get(walletRef);
-
-    if (!walletSnap.exists) {
-      throw new Error("Không tìm thấy ví Xu của bạn.");
-    }
-
-    const wallet = walletSnap.data();
-    const oldBalance = Number(wallet.coins || 0);
-
-    if (oldBalance < amount) {
-      throw new Error(
-        "Số dư không đủ! Bạn cần " +
-        amount.toLocaleString("vi-VN") +
-        " Xu để thanh toán đơn hàng."
-      );
-    }
-
-    const newBalance = oldBalance - amount;
-
-    transaction.update(walletRef, {
-      coins: newBalance,
-      lastOrderId: order.id,
-      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    transaction.set(orderRef, {
-      userId: uid,
-      username: user.email.split("@")[0],
-      service: order.service,
-      count: order.count,
-      quantity: order.quantity,
-      total: amount,
-      codes: order.codes,
-      date: order.date,
-      label: order.label,
-      deliveryStatus: (order.service === "ACC CLONE LV0" || order.service === "ACC CLONE LV12") ? "Chờ giao tài khoản" : "Đã tiếp nhận",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    const isManualAccountOrder = order.service === "ACC CLONE LV0" || order.service === "ACC CLONE LV12";
-    transaction.set(trackingRef, {
-      userId: uid,
-      service: order.service,
-      status: isManualAccountOrder ? "Chờ giao tài khoản" : "Đã tiếp nhận",
-      progress: 0,
-      eta: isManualAccountOrder ? "Chờ admin giao tài khoản" : "Chưa xác định",
-      note: isManualAccountOrder ? "Đơn hàng đã thanh toán và đang chờ admin gửi tài khoản." : "Đơn hàng đã được tiếp nhận.",
-      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    transaction.set(historyRef, {
-      uid: uid,
-      userId: String(wallet.userId),
-      type: "subtract",
-      amount: amount,
-      balanceAfter: newBalance,
-      note: "Thanh toán đơn hàng " + order.id,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
+  await vklDb.rpc("place_order", {
+    p_order_id: order.id, p_service: order.service,
+    p_codes: order.codes, p_date: order.date
   });
 
   return true;
@@ -4901,14 +4704,15 @@ window.lookupOrderProgress = async function() {
   result.textContent = "Đang tìm đơn hàng...";
 
   try {
-    const doc = await db.collection("orderTracking").doc(code).get();
+    const tracking = await vklDb.rpc("track_order", { p_code: code });
 
-    if (!doc.exists) {
+    if (!tracking) {
       result.textContent = "Không tìm thấy đơn hàng. Vui lòng kiểm tra lại mã.";
       return;
     }
 
-    const data = doc.data();
+    // Bỏ ô trống để giống dữ liệu cũ (ô không có thì không tồn tại).
+    const data = Object.fromEntries(Object.entries(tracking).filter(([, value]) => value !== null));
 
     result.innerHTML = `
       <div style="background:#293650;color:white;padding:15px;border-radius:12px;">
@@ -5133,72 +4937,9 @@ window.changeWalletCoins = async function(type) {
   }
 
   try {
-    const walletRef = db.collection("wallets").doc(uid);
-    const historyRef = db.collection("coinTransactions").doc();
-
-    await db.runTransaction(async transaction => {
-      const walletSnap = await transaction.get(walletRef);
-
-      if (!walletSnap.exists) {
-        throw new Error("Không tìm thấy ví khách hàng!");
-      }
-
-      const wallet = walletSnap.data();
-      const oldBalance = Number(wallet.coins || 0);
-
-      const newBalance = type === "add"
-        ? oldBalance + amount
-        : oldBalance - amount;
-let rankIndex = Number(wallet.rankIndex || 0);
-let rankProgress = Number(wallet.rankProgress || 0);
-
-const rankNames = [
-  "Đồng",
-  "Bạc",
-  "Vàng",
-  "Bạch Kim",
-  "Kim Cương",
-  "Tinh Anh",
-  "Thách Đấu"
-];
-
-const rankNeeds = [20000, 70000, 200000, 500000, 700000, 3000000];
-
-if (type === "add") {
-  rankProgress += amount;
-
-  while (
-    rankIndex < rankNeeds.length &&
-    rankProgress >= rankNeeds[rankIndex]
-  ) {
-    rankProgress -= rankNeeds[rankIndex];
-    rankIndex++;
-  }
-}
-
-const rankName = rankNames[rankIndex];
-      if (!Number.isSafeInteger(newBalance) || newBalance < 0) {
-        throw new Error("Số dư không đủ để trừ!");
-      }
-
-      transaction.update(walletRef, {
-  coins: newBalance,
-  rank: rankName,
-  rankIndex: rankIndex,
-  rankProgress: rankProgress,
-  updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-});
-
-      transaction.set(historyRef, {
-        uid: uid,
-        userId: String(wallet.userId),
-        type: type,
-        amount: amount,
-        balanceAfter: newBalance,
-        note: note,
-        source: type === "add" ? "admin_wallet_adjustment" : "admin_wallet_adjustment",
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
+    await vklDb.rpc("admin_adjust_wallet", {
+      p_request_id: vklDb.randomId("ADM-"), p_uid: uid,
+      p_type: type, p_amount: amount, p_note: note
     });
 
     alert(type === "add"
@@ -5260,10 +5001,7 @@ window.editAccountId = async function(uid, oldId) {
 
     if (!confirmed) return;
 
-    await db.collection("wallets").doc(uid).update({
-      userId: id,
-      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
+    await vklDb.rpc("admin_set_wallet_id", { p_uid: uid, p_new_id: id });
 
     alert("Đổi ID thành công!");
 
@@ -5779,39 +5517,13 @@ window.deliverOrderAccounts = async function(orderId){
     if(accounts.length!==Number(order.count||0))throw new Error("Đơn này yêu cầu "+Number(order.count||0)+" tài khoản nhưng bạn đang nhập "+accounts.length+" tài khoản.");
     const trackingSnap=await trackingRef.get();
     if(!trackingSnap.exists)throw new Error("Không tìm thấy dữ liệu tiến độ đơn hàng.");
-    const chunksRef=orderRef.collection("deliveredAccounts");
-    const oldChunks=await chunksRef.get();
-    const batch=db.batch();
-    oldChunks.forEach(doc=>batch.delete(doc.ref));
-    // 20 acc moi tai lieu, giam nguy co vuot gioi han 1 MiB/tai lieu.
-    for(let i=0;i<accounts.length;i+=20){
-      const index=Math.floor(i/20);
-      batch.set(chunksRef.doc("part_"+String(index).padStart(3,"0")),{
-        index:index,accounts:accounts.slice(i,i+20),createdAt:firebase.firestore.FieldValue.serverTimestamp()
-      });
-    }
-    batch.update(orderRef,{
-      deliveredAccountCount:accounts.length,
-      deliveredAccounts:firebase.firestore.FieldValue.delete(),
-      deliveryStatus:"Đã giao tài khoản",
-      deliveredAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-    batch.update(trackingRef,{
-      status:"Đã giao tài khoản",progress:100,eta:"Đã hoàn tất",
-      note:"Admin đã giao đủ "+accounts.length+" tài khoản cho khách.",
-      updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-    await batch.commit();
+    await vklDb.rpc("admin_deliver_accounts",{p_order_id:orderId,p_accounts:accounts});
     alert("ĐÃ GỬI TÀI KHOẢN THÀNH CÔNG!\n\nMã đơn: "+orderId+"\nSố tài khoản: "+accounts.length+"\nKhách có thể vào Lịch sử đơn hàng để xem tài khoản.");
     await window.renderOrderAdmin();
   }catch(error){
     console.error("Lỗi gửi tài khoản:",error);
     const message=error&&error.message?error.message:String(error);
-    if(/quota|resource.?exhausted/i.test(message)){
-      alert("Firestore đang hết hạn mức đọc/ghi hoặc dung lượng. Chia nhỏ dữ liệu không thể vượt hạn mức Firebase. Vui lòng kiểm tra Usage trong Firebase Console.\n\nChi tiết: "+message);
-    }else if(/permission|insufficient/i.test(message)){
-      alert("Firestore chưa có quy tắc cho nơi lưu tài khoản mới. Hãy thêm quy tắc orders/{orderId}/deliveredAccounts/{chunkId} rồi Publish.\n\nChi tiết: "+message);
-    }else alert("Không gửi được tài khoản: "+message);
+    alert("Không gửi được tài khoản: "+message);
   }
 };
 
@@ -5991,14 +5703,9 @@ window.saveOrderProgressSchedule = async function(code) {
   }
 
   try {
-    await db.collection("orderTracking").doc(code).update({
-      status: status,
-      startAt: startAt,
-      endAt: endAt,
-      progress: 0,
-      eta: new Date(endAt).toLocaleString("vi-VN"),
-      note: note,
-      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    await vklDb.rpc("admin_set_tracking", {
+      p_order_id: code, p_status: status,
+      p_start: startAt, p_end: endAt, p_note: note
     });
 
     document.getElementById("vkl-progress-schedule").remove();
@@ -6139,31 +5846,10 @@ let walletSnap = await walletRef.get();
 
 const isAdmin = window.auth.currentUser.email.toLowerCase() === "haphamngu123@gmail.com";
 
-if (isAdmin && walletSnap.exists && walletSnap.data().userId !== "777777") {
-  await walletRef.update({
-    userId: "777777",
-    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-  });
-
-  walletSnap = await walletRef.get();
-}
-
-    if (!walletSnap.exists) {
-      const userId = String(
-        100000 + Array.from(uid)
-          .reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) % 900000, 0)
-      );
-
-      await walletRef.set({
-        userId: userId,
-        username: username,
-        coins: 0,
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-
+if (!walletSnap.exists || (isAdmin && walletSnap.data().userId !== "777777")) {
+      await vklDb.rpc("ensure_wallet");
       walletSnap = await walletRef.get();
     }
-
 // Dùng chung dữ liệu ví vừa tải để điền thông tin liên hệ, tránh đọc Firestore lần nữa.
 const contactPhoneInput = document.getElementById("vkl-contact-phone");
 const contactEmailInput = document.getElementById("vkl-contact-email");
@@ -6524,17 +6210,7 @@ const accountName = user
   ? (user.email || user.displayName || "Khách").split("@")[0]
   : "Khách";
 
-const walletSnap = await firebase.firestore().collection("wallets").doc(user.uid).get();
-const currentDisplayName = walletSnap.exists
-  ? String(walletSnap.data().displayName || accountName)
-  : accountName;
-
-await reviews.add({
-  name: currentDisplayName,
-  rating: selectedRating,
-  comment: comment,
-  createdAt: firebase.firestore.FieldValue.serverTimestamp()
-});
+await vklDb.rpc("submit_review", { p_rating: selectedRating, p_comment: comment });
 
         status.textContent = "Gửi đánh giá thành công! Cảm ơn bạn ❤️";
         if (commentEl) commentEl.value = "";
@@ -7717,60 +7393,16 @@ body.dark .vkl-home-info {
     display.textContent = "Đang tải...";
 
     try {
-      const profileRef = db.collection("referralProfiles").doc(user.uid);
-      let profile = await profileRef.get();
-
-      if (!profile.exists) {
-        let created = false;
-
-        for (let i = 0; i < 10 && !created; i++) {
-          const code = randomCode();
-          const batch = db.batch();
-
-          batch.set(profileRef, {
-            uid: user.uid,
-            code: code,
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
-
-          batch.set(db.collection("referralCodes").doc(code), {
-  uid: user.uid,
-  code: code,
-  createdAt: firebase.firestore.FieldValue.serverTimestamp()
-});
-
-          try {
-            await batch.commit();
-            created = true;
-          } catch (e) {
-            if (e.code !== "already-exists") throw e;
-          }
-        }
-
-        if (!created) throw new Error("Không tạo được mã, vui lòng thử lại.");
-        profile = await profileRef.get();
-      }
-
-      display.textContent = profile.data().code;
-const usedLine = document.getElementById("referral-used-line");
-const codeDoc = await db.collection("referralCodes")
-  .doc(profile.data().code).get();
-
-if (usedLine) {
-  usedLine.classList.toggle(
-    "active",
-    codeDoc.exists && !!codeDoc.data().usedBy
-  );
-}
-      const request = await db.collection("referralRequests")
-        .doc(user.uid).get();
+      const mine = await vklDb.rpc("my_referral_code");
+      display.textContent = mine.code;
+      const usedLine = document.getElementById("referral-used-line");
+      if (usedLine) usedLine.classList.toggle("active", !!mine.used);
 
       const status = document.getElementById("referral-status");
-      if (status && request.exists) {
-        const state = request.data().status;
-        status.textContent = state === "pending"
+      if (status && mine.requestStatus) {
+        status.textContent = mine.requestStatus === "pending"
           ? "Mã đang chờ quản lý duyệt."
-          : state === "approved"
+          : mine.requestStatus === "approved"
           ? "Mã đã được duyệt."
           : "Yêu cầu trước đó đã bị từ chối.";
       }
@@ -7819,14 +7451,7 @@ window.submitReferralCode = async function () {
   status.textContent = "Đang kiểm tra mã giới thiệu...";
 
   try {
-    // Máy chủ (Cloudflare Worker) kiểm tra mã và cộng Xu ngay cho người giới thiệu.
-    const response = await fetch("https://vkl-lucky-wheel.haphamngu123.workers.dev", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + await user.getIdToken() },
-      body: JSON.stringify({ action: "redeemReferral", code: code })
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Không thể gửi mã giới thiệu.");
+    await vklDb.rpc("redeem_referral", { p_code: code });
 
     input.value = "";
     status.textContent = "Mã hợp lệ! Người giới thiệu đã được cộng 5.000 Xu.";
@@ -7922,81 +7547,8 @@ reject.onclick = () => window.reviewReferralRequest(doc.id, "reject");
     }
   };
 
-  window.reviewReferralRequest = async function (referredUid, action) {
-    const user = auth.currentUser;
-    if (!user ||
-        user.email?.toLowerCase() !== "haphamngu123@gmail.com") {
-      alert("Bạn không có quyền quản lý!");
-      return;
-    }
-
-    if (!["approve", "reject"].includes(action)) return;
-
-    try {
-      const requestRef = db.collection("referralRequests").doc(referredUid);
-
-      await db.runTransaction(async tx => {
-        const requestSnap = await tx.get(requestRef);
-        if (!requestSnap.exists ||
-            requestSnap.data().status !== "pending") {
-          throw new Error("Yêu cầu không còn ở trạng thái chờ.");
-        }
-
-        const data = requestSnap.data();
-
-        if (action === "reject") {
-          tx.update(requestRef, {
-            status: "rejected",
-            reviewedAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
-          return;
-        }
-
-        const walletRef = db.collection("wallets").doc(data.inviterUid);
-        const historyRef = db.collection("coinTransactions")
-          .doc("referral_" + referredUid);
-
-        const walletSnap = await tx.get(walletRef);
-        const historySnap = await tx.get(historyRef);
-
-        if (!walletSnap.exists) throw new Error("Không tìm thấy ví người giới thiệu.");
-        if (historySnap.exists) throw new Error("Giao dịch thưởng đã tồn tại.");
-
-        const wallet = walletSnap.data();
-        const oldBalance = Number(wallet.coins || 0);
-        const newBalance = oldBalance + reward;
-
-        if (!Number.isSafeInteger(newBalance)) {
-          throw new Error("Số dư không hợp lệ.");
-        }
-
-        tx.update(walletRef, {
-          coins: newBalance,
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-
-        tx.set(historyRef, {
-          uid: data.inviterUid,
-          userId: String(wallet.userId),
-          type: "add",
-          amount: reward,
-          balanceAfter: newBalance,
-          note: "Thưởng giới thiệu",
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-
-        tx.update(requestRef, {
-          status: "approved",
-          reviewedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-      });
-
-      alert(action === "approve" ? "Đã duyệt +5.000 Xu!" : "Đã từ chối yêu cầu.");
-      window.loadReferralAdminList();
-    } catch (e) {
-      console.error(e);
-      alert("Không xử lý được: " + e.message);
-    }
+  window.reviewReferralRequest = async function () {
+    alert("Mã giới thiệu đã được duyệt tự động, không cần duyệt thủ công.");
   };
 
   const originalShowTab = window.showAccountTab;
@@ -8444,7 +7996,6 @@ window.vklSupportTab = function(tab) {
 
 // Hiển thị tên tài khoản đang đăng nhập trong lời chào hỗ trợ
 window.vklUpdateSupportGreeting = function(user) {
-  window.vklApplySupportLock?.(window.vklGetActiveSupport?.());
   const greeting = document.getElementById("vkl-support-greeting");
   if (!greeting) return;
   const email = user && user.email ? user.email : "";
@@ -8505,22 +8056,9 @@ window.vklSupportSend = async function() {
   const sendButton = document.querySelector(".vkl-support-composer button");
   if (sendButton) sendButton.disabled = true;
   try {
-    let accountId = "";
-    try {
-      const walletSnap = await firebase.firestore().collection("wallets").doc(currentUser.uid).get();
-      if (walletSnap.exists) accountId = String(walletSnap.data().userId || "");
-    } catch (walletError) {
-      console.warn("Không lấy được ID tài khoản hỗ trợ:", walletError);
-    }
-    await firebase.firestore().collection("supportMessages").add({
-      senderUid: currentUser.uid,
-      senderEmail: String(currentUser.email || ""),
-      username: String((currentUser.email || "").split("@")[0] || "Khách hàng").slice(0, 60),
-      accountId: accountId,
-      topic: String(activeSession.topic || "Hỗ trợ khác").slice(0, 100),
-      message: value.slice(0, 3000),
-      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-      isRead: false
+    await vklDb.rpc("send_support", {
+      p_topic: String(activeSession.topic || "Hỗ trợ khác"),
+      p_message: value
     });
   } catch (error) {
     console.error("Không gửi được yêu cầu hỗ trợ:", error);
@@ -8668,18 +8206,8 @@ window.vklSupportSend = async function() {
     status.textContent = "Đang gửi yêu cầu nạp tiền...";
 
     try {
-      const walletSnap = await db.collection("wallets").doc(user.uid).get();
-      const accountId = walletSnap.exists ? String(walletSnap.data().userId || "") : "";
-
-      await db.collection("topupRequests").add({
-        uid: user.uid,
-        username: String((user.email || "").split("@")[0] || "Khách hàng").slice(0, 60),
-        userId: accountId,
-        email: String(user.email || "").slice(0, 120),
-        amount: amount,
-        transferNote: note.slice(0, 120),
-        status: "pending",
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      await vklDb.rpc("create_topup_request", {
+        p_request_id: vklDb.randomId("TOP-"), p_amount: amount, p_note: note
       });
 
       status.textContent = "✅ Đã gửi yêu cầu nạp tiền thành công! Admin sẽ kiểm tra và phản hồi.";
@@ -8687,7 +8215,7 @@ window.vklSupportSend = async function() {
       if (noteInput) noteInput.value = "";
     } catch (error) {
       console.error("Lỗi gửi yêu cầu nạp tiền:", error);
-      status.textContent = "Không gửi được yêu cầu: " + (error.code || error.message || "Lỗi không xác định") + ". Kiểm tra quyền Firestore.";
+      status.textContent = "Không gửi được yêu cầu: " + (error.code || error.message || "Lỗi không xác định");
     } finally {
       if (button) button.disabled = false;
     }
@@ -8790,11 +8318,7 @@ window.vklSupportSend = async function() {
     }
     if (!["reviewed", "rejected"].includes(status)) return;
     try {
-      await db.collection("topupRequests").doc(id).update({
-        status: status,
-        reviewedAt: firebase.firestore.FieldValue.serverTimestamp(),
-        reviewedBy: auth.currentUser.uid
-      });
+      await vklDb.rpc("review_topup", { p_request_id: id, p_status: status });
       await window.renderTopupAdminList();
     } catch (error) {
       alert("Không cập nhật được yêu cầu: " + error.message);
@@ -9074,7 +8598,7 @@ body.dark #serviceStatusGear {
     }
     const next = normalized === "2" ? "ended" : "active";
     try{
-      await statusRef.set({statuses:{[key]:next},updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid},{merge:true});
+      await vklDb.rpc("admin_set_service_status", { p_key: key, p_status: next });
       serviceStatuses[key] = next;
       renderServiceStatus();
     }catch(error){
@@ -9140,27 +8664,7 @@ body.dark #serviceStatusGear {
     return level.toLowerCase() + "_" + hash;
   }
   // Đếm số tài liệu mà không tải dữ liệu: khoảng 1 lượt đọc cho mỗi 1.000 tài liệu.
-  window.vklCountDocs = async function(collectionId, field, value){
-    const user = firebase.auth().currentUser;
-    if(!user) throw new Error("Chưa đăng nhập.");
-    const structuredQuery = { from:[{ collectionId }] };
-    if(field){
-      structuredQuery.where = { fieldFilter:{ field:{ fieldPath:field }, op:"EQUAL", value:{ stringValue:value } } };
-    }
-    const url = "https://firestore.googleapis.com/v1/projects/" + firebase.app().options.projectId +
-      "/databases/(default)/documents:runAggregationQuery";
-    const response = await fetch(url, {
-      method:"POST",
-      headers:{ Authorization:"Bearer " + await user.getIdToken(), "Content-Type":"application/json" },
-      body: JSON.stringify({ structuredAggregationQuery:{ structuredQuery, aggregations:[{ alias:"total", count:{} }] } })
-    });
-    if(!response.ok) throw new Error("Không đếm được dữ liệu (mã " + response.status + ").");
-    const data = await response.json();
-    const row = (Array.isArray(data) ? data : []).find(item => item.result);
-    const total = Number(row?.result?.aggregateFields?.total?.integerValue);
-    if(!Number.isFinite(total)) throw new Error("Kết quả đếm không hợp lệ.");
-    return total;
-  };
+  window.vklCountDocs = (collectionId, field, value) => vklDb.count(collectionId, field, value);
   function showCounts(){
     ["LV0","LV12"].forEach(level=>{
       const box = el("vkl-acc-count-" + level.toLowerCase());
@@ -9177,7 +8681,6 @@ body.dark #serviceStatusGear {
       ]);
       totals = { LV0:lv0, LV12:lv12 };
       showCounts();
-      await statsRef.set({ lv0, lv12, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge:true });
     }catch(error){
       console.warn("Không cập nhật được số lượng kho:", error);
       try{
@@ -9224,20 +8727,7 @@ body.dark #serviceStatusGear {
       let written = 0;
       for(let offset=0; offset<rows.length; offset+=400){
         const chunk = rows.slice(offset,offset+400);
-        const refs = await Promise.all(chunk.map(async row =>
-          db.collection("accInventory").doc(await accountDocId(level,row.account))
-        ));
-        const batch = db.batch();
-        refs.forEach((ref,i)=>{
-          const row = chunk[i];
-          batch.set(ref,{
-            account:row.account,
-            password:row.password,
-            level:level,
-            updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-          });
-        });
-        await batch.commit();
+        await vklDb.rpc("admin_import_accounts",{p_level:level,p_accounts:chunk});
         written += chunk.length;
         if(status) status.textContent = "Đang lưu " + written.toLocaleString("vi-VN") + "/" + rows.length.toLocaleString("vi-VN") + " tài khoản " + level + "...";
       }
@@ -9346,7 +8836,7 @@ body.dark #serviceStatusGear {
         if(!confirm("Xóa tài khoản "+(row.account||"")+" khỏi kho "+(row.level||activeLevel)+"?")) return;
         del.disabled = true;
         try{
-          await db.collection("accInventory").doc(row.id).delete();
+          await vklDb.rpc("admin_delete_account", { p_id: row.id });
           pages.forEach(p=>{ p.rows = p.rows.filter(item=>item.id!==row.id); });
           if(searchRows) searchRows = searchRows.filter(item=>item.id!==row.id);
           await syncCounts();
@@ -9519,14 +9009,7 @@ window.claimTopupMilestone = async function(amount, button) {
     button.textContent = "ĐANG NHẬN...";
   }
   try {
-    // Máy chủ (Cloudflare Worker) kiểm tra điều kiện và cộng Xu.
-    const response = await fetch("https://vkl-lucky-wheel.haphamngu123.workers.dev", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + await user.getIdToken() },
-      body: JSON.stringify({ action: "claimTopup", amount: milestone })
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Không thể nhận thưởng.");
+    const result = await vklDb.rpc("claim_topup", { p_amount: milestone });
     const newBalance = Number(result.balance);
 
     const balance = document.getElementById("vkl-coin-balance");
@@ -9588,5 +9071,5 @@ firebase.auth().onAuthStateChanged(async function(user) {
   }
 });
 </script>
-<!--vkl-bao-tri--><div style="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#101418;color:#fff;font:600 18px/1.6 sans-serif"><div>🛠️ Web đang nâng cấp hệ thống<br><span style="font-weight:400;font-size:15px">Vui lòng quay lại sau ít phút.</span></div></div><!--/vkl-bao-tri--></body>
+</body>
 </html>
