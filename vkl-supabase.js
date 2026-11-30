@@ -225,6 +225,69 @@
   setInterval(refreshDue, 5000);
   document.addEventListener("visibilitychange", refreshDue);
 
+  // ---------- Quản trị: máy chủ chỉ cấp quyền admin khi email đã xác minh ----------
+  const ADMIN_EMAIL = "haphamngu123@gmail.com";
+
+  async function emailVerified(user) {
+    return (await user.getIdTokenResult()).claims.email_verified === true;
+  }
+
+  async function refreshAccount(user) {
+    await user.reload();
+    await user.getIdToken(true);
+  }
+
+  async function checkAdminEmail(user) {
+    const old = document.getElementById("vkl-verify-box");
+    if (old) old.remove();
+    if (!user || String(user.email || "").toLowerCase() !== ADMIN_EMAIL) return;
+    if (await emailVerified(user)) return;
+    // Token cũ có thể chưa cập nhật: lấy lại rồi kiểm tra lần nữa.
+    await refreshAccount(user);
+    if (await emailVerified(user)) { location.reload(); return; }
+
+    const box = document.createElement("div");
+    box.id = "vkl-verify-box";
+    box.style.cssText = "position:fixed;left:12px;right:12px;top:40px;z-index:2147483647;padding:16px;" +
+      "border-radius:14px;background:#fff3cd;color:#3d2b00;border:2px solid #e0a800;" +
+      "font:600 15px/1.5 sans-serif;box-shadow:0 10px 30px #0008";
+    const text = document.createElement("p");
+    text.style.margin = "0 0 10px";
+    text.textContent = "Email admin CHƯA xác minh nên máy chủ chưa cấp quyền quản lý.";
+    const button = (label, action) => {
+      const element = document.createElement("button");
+      element.type = "button";
+      element.textContent = label;
+      element.style.cssText = "display:block;width:100%;margin-top:8px;padding:12px;border:0;" +
+        "border-radius:10px;background:#2540c9;color:#fff;font:700 15px sans-serif";
+      element.onclick = async () => {
+        element.disabled = true;
+        try { await action(); }
+        catch (error) { text.textContent = "Chưa làm được: " + (error.message || error); }
+        finally { element.disabled = false; }
+      };
+      return element;
+    };
+    box.append(text,
+      button("1. Gửi email xác minh", async () => {
+        await user.sendEmailVerification();
+        text.textContent = "Đã gửi tới " + user.email + ". Mở Gmail (xem cả mục Thư rác), bấm đường link, rồi quay lại bấm nút 2.";
+      }),
+      button("2. Tôi đã bấm link trong email", async () => {
+        await refreshAccount(user);
+        if (await emailVerified(user)) location.reload();
+        else text.textContent = "Máy chủ vẫn chưa thấy xác minh. Hãy bấm đường link trong email trước.";
+      }),
+      button("Đóng", async () => box.remove()));
+    document.body.appendChild(box);
+  }
+
+  window.addEventListener("load", () => {
+    firebase.auth().onAuthStateChanged(user => {
+      checkAdminEmail(user).catch(error => console.warn("Không kiểm tra được email admin:", error));
+    });
+  });
+
   // ---------- Truy vấn đọc ----------
   const DOCUMENT_ID = "__id__";
 

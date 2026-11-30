@@ -44,7 +44,7 @@ class Page:
 
 
 SDK = '<script src="https://www.gstatic.com/firebasejs/10.12.2/{}"></script>\n'
-SHIM = '<script src="vkl-supabase.js?v=1"></script>\n'
+SHIM = '<script src="vkl-supabase.js?v=2"></script>\n'
 TEST_HEAD = '<meta name="robots" content="noindex,nofollow">\n</head>'
 TEST_BADGE = ('<div style="position:fixed;left:8px;top:4px;z-index:2147483647;'
               'pointer-events:none;padding:5px 10px;border-radius:99px;background:#d9361e;'
