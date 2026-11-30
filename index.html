@@ -1681,7 +1681,7 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
      <span class="svc-cta">CHỌN NGAY</span>
     </div>
    </button>
-   <button class="service" id="cloneHelpCS" onclick="choose('cloneHelpCS')">
+   <button class="service" id="cloneHelpCS" onclick="openProductPage('cloneHelpCS')">
     <div class="service-art"><img src="banners/cloneLv12.jpg?v=5" alt="Tài khoản clone giúp SK" width="693" height="404" loading="lazy"></div>
     <div class="service-info">
      <b>Acc clone giúp CS</b>
@@ -1961,7 +1961,8 @@ function showServiceCategories(){
 
 // Sản phẩm có trang riêng: ảnh lớn ở trên, phần tạo đơn ở dưới.
 const PRODUCT_PAGES = {
- cloneLv12: { image: "banners/product-ruong-cs.jpg?v=1" }
+ cloneLv12: { image: "banners/product-ruong-cs.jpg?v=1" },
+ cloneHelpCS: { image: "banners/product-giup-cs.jpg?v=1" }
 };
 let productPageScroll = 0;
 
@@ -1977,8 +1978,9 @@ function showProductPage(type){
  const pack = PACKAGES[type];
  const image = document.getElementById("productImage");
  image.src = PRODUCT_PAGES[type].image;
- image.alt = pack.name;
- document.getElementById("productName").textContent = pack.name;
+ const title = document.querySelector("#" + type + " .service-info b").textContent;
+ image.alt = title;
+ document.getElementById("productName").textContent = title;
  document.getElementById("productPrice").textContent = orderPriceText(pack.price) + "/1 acc";
  document.getElementById("productPage").classList.remove("svc-hidden");
  document.body.classList.add("product-open");
