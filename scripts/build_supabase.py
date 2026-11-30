@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Tạo bản web chạy trên Supabase từ bản đang chạy trên Firestore.
 
-Cách dùng (ở thư mục gốc):  python3 scripts/build_supabase.py
-Kết quả: thu.html và vong-quay-thu.html. index.html và wheel.html giữ nguyên.
+Cách dùng (ở thư mục gốc):
+  python3 scripts/build_supabase.py              tạo bản thử thu.html, vong-quay-thu.html
+  python3 scripts/build_supabase.py --bao-tri    che index.html, wheel.html bằng màn hình bảo trì
+  python3 scripts/build_supabase.py --chinh-thuc chuyển index.html, wheel.html sang Supabase
+                                                 (gỡ màn hình bảo trì, xoá hai trang thử)
 Mỗi chỗ cần sửa phải tìm thấy đúng như mô tả, nếu không script dừng ngay.
+Chỉ ghi tệp khi cả hai trang đều sửa thành công.
 """
 import pathlib
 import re
@@ -51,8 +55,33 @@ TEST_BADGE = ('<div style="position:fixed;left:8px;top:4px;z-index:2147483647;'
               'color:#fff;font:700 11px sans-serif">BẢN THỬ SUPABASE</div>\n</body>')
 
 
-def build_index():
-    page = Page("index.html")
+MAINTENANCE_START = "<!--vkl-bao-tri-->"
+MAINTENANCE_END = "<!--/vkl-bao-tri-->"
+MAINTENANCE = (MAINTENANCE_START
+               + '<div style="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;'
+               'justify-content:center;padding:24px;text-align:center;background:#101418;color:#fff;'
+               'font:600 18px/1.6 sans-serif"><div>🛠️ Web đang nâng cấp hệ thống<br>'
+               '<span style="font-weight:400;font-size:15px">Vui lòng quay lại sau ít phút.</span></div></div>'
+               + MAINTENANCE_END)
+
+
+def open_live(name):
+    """Mở trang đang chạy, gỡ màn hình bảo trì nếu có."""
+    page = Page(name)
+    page.text = re.sub(re.escape(MAINTENANCE_START) + ".*?" + re.escape(MAINTENANCE_END), "",
+                       page.text, flags=re.S)
+    if "vkl-supabase.js" in page.text:
+        sys.exit(f"{name}: trang này đã chuyển sang Supabase rồi")
+    return page
+
+
+def add_before_body_end(page, block):
+    end = page.text.rindex("</body>")
+    page.text = page.text[:end] + block + page.text[end:]
+
+
+def build_index(release):
+    page = open_live("index.html")
     page.swap(SDK.format("firebase-firestore-compat.js"), "")
     page.swap(SDK.format("firebase-storage-compat.js"),
               SDK.format("firebase-storage-compat.js") + SHIM)
@@ -257,6 +286,9 @@ def build_index():
     page.swap("window.vklUpdateSupportGreeting = function(user) {\n  window.vklApplySupportLock?.(window.vklGetActiveSupport?.());\n",
               "window.vklUpdateSupportGreeting = function(user) {\n")
 
+    if release:
+        return page
+
     # ----- Chỉ dành cho bản thử -----
     page.swap('await emailjs.send(\n    "service_zta7ls2",\n    "template_m9uu0an",\n    {\n     order_id: order.id,',
               'await Promise.resolve(\n    "service_zta7ls2",\n    "template_m9uu0an",\n    {\n     order_id: order.id,')
@@ -266,11 +298,11 @@ def build_index():
     page.swap("</head>", TEST_HEAD)
     end = page.text.rindex("</body>")
     page.text = page.text[:end] + TEST_BADGE + page.text[end + len("</body>"):]
-    page.save("thu.html")
+    return page
 
 
-def build_wheel():
-    page = Page("wheel.html")
+def build_wheel(release):
+    page = open_live("wheel.html")
     page.swap(SDK.format("firebase-firestore-compat.js"), "")
     page.swap(SDK.format("firebase-auth-compat.js"),
               SDK.format("firebase-auth-compat.js") + SHIM)
@@ -283,18 +315,39 @@ def build_wheel():
               'await vklDb.rpc("save_prizes",{p_prizes:next.map(p=>p.label+" | "+p.weight)})')
     page.cut(" async function workerRequest(action,data={}){", ' const ADMIN="haphamngu123@gmail.com"', "")
     page.cut(' const WORKER_URL="https://', ' const ADMIN="haphamngu123@gmail.com"', "")
+    if release:
+        return page
     page.swap('<a class="back" href="./">', '<a class="back" href="thu.html">')
     page.swap("</head>", TEST_HEAD)
     page.swap("</body>", TEST_BADGE)
-    page.save("vong-quay-thu.html")
+    return page
+
+
+def main(args):
+    if args == ["--bao-tri"]:
+        pages = [open_live(name) for name in ("index.html", "wheel.html")]
+        for page in pages:
+            add_before_body_end(page, MAINTENANCE)
+            page.save(page.name)
+        print("Đã bật màn hình bảo trì")
+        return
+    if args not in ([], ["--chinh-thuc"]):
+        sys.exit(__doc__)
+    release = bool(args)
+    pages = [build_index(release), build_wheel(release)]
+    for page in pages:
+        left = re.findall(r"serverTimestamp|runTransaction|\.batch\(\)|batch\.commit|firebase-firestore",
+                          page.text)
+        if left:
+            sys.exit(f"{page.name}: còn thao tác Firestore: {left}")
+    names = ["index.html", "wheel.html"] if release else ["thu.html", "vong-quay-thu.html"]
+    for page, name in zip(pages, names):
+        page.save(name)
+    if release:
+        for name in ("thu.html", "vong-quay-thu.html"):
+            (ROOT / name).unlink(missing_ok=True)
+    print("Đã tạo " + " và ".join(names))
 
 
 if __name__ == "__main__":
-    build_index()
-    build_wheel()
-    for name in ("thu.html", "vong-quay-thu.html"):
-        text = (ROOT / name).read_text(encoding="utf-8")
-        left = re.findall(r"serverTimestamp|runTransaction|\.batch\(\)|batch\.commit|firebase-firestore", text)
-        if left:
-            sys.exit(f"{name}: còn thao tác Firestore: {left}")
-    print("Đã tạo thu.html và vong-quay-thu.html")
+    main(sys.argv[1:])
