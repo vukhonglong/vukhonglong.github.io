@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#090611">
+<title>Vòng quay may mắn</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="vkl-supabase.js?v=1"></script>
+
+<style>
+:root{color-scheme:dark;--bg:#090611;--panel:#171022;--line:#382451;--purple:#9b5cff;--pink:#ec49d8;--text:#f8f2ff;--muted:#b8a8ca}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#28133f 0,#100a1b 42%,#08060e 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:18px 14px 40px}
+.wrap{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:1000;letter-spacing:1.4px;color:#e8d6ff;text-shadow:0 0 16px #a34cff}.back,.ghost{color:#eadcff;text-decoration:none;border:1px solid var(--line);background:#1a1027;padding:10px 13px;border-radius:12px;font-weight:750}
+.hero{text-align:center;margin:20px 0 18px}.eyebrow{color:#c79bff;font-weight:900;font-size:12px;letter-spacing:3px}.hero h1{font-size:clamp(27px,7vw,42px);margin:9px 0;background:linear-gradient(90deg,#fff,#d5a7ff,#ff8be9);background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0;font-size:14px}
+.panel{background:linear-gradient(145deg,#1c122aee,#100b19ee);border:1px solid #4b2c69;border-radius:24px;padding:20px;box-shadow:0 15px 50px #0008,0 0 28px #8d35db18}
+.userline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#d9c7ed;font-size:13px;margin-bottom:15px}.status{color:#cba5ff}
+.wheel-area{width:min(84vw,430px);margin:10px auto 18px;position:relative;filter:drop-shadow(0 0 22px #9b45ff55)}
+canvas{width:100%;height:auto;display:block;border-radius:50%}
+.pointer{position:absolute;z-index:3;top:-6px;left:50%;width:24px;height:26px;transform:translateX(-50%) rotate(0deg);transform-origin:50% 0;background:linear-gradient(90deg,#b90016,#ff263d 48%,#c90019);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 5px #0009);will-change:transform}.pointer.tick{animation:pointerTick .28s cubic-bezier(.18,.82,.24,1)}@keyframes pointerTick{0%{transform:translateX(-50%) rotate(0deg)}18%{transform:translateX(-50%) rotate(40deg)}42%{transform:translateX(-50%) rotate(-13deg)}64%{transform:translateX(-50%) rotate(9deg)}82%{transform:translateX(-50%) rotate(-4deg)}100%{transform:translateX(-50%) rotate(0deg)}}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:8%;aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid #e8e8e8;box-shadow:0 0 0 1px #888;display:grid;place-items:center;font-size:0;color:transparent;text-shadow:none}
+.spin{display:block;width:min(100%,330px);margin:0 auto;border:0;border-radius:16px;padding:16px 20px;background:linear-gradient(100deg,#8d3be5,#d83fc8);color:white;font-size:17px;font-weight:1000;letter-spacing:1px;box-shadow:0 8px 25px #a43de955;cursor:pointer}
+.spin:disabled{opacity:.5;cursor:not-allowed}#hint{display:none}.hint{text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0;line-height:1.5}
+.result{display:none;margin:17px 0 0;padding:15px;border:1px solid #9954cb;border-radius:16px;background:#28143b;text-align:center}.result b{display:block;color:#f3c7ff;font-size:21px;margin-top:5px}.win-toast{display:none;position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,340px);padding:24px 18px;border:2px solid #f4cf68;border-radius:22px;background:linear-gradient(145deg,#34204b,#160d25);box-shadow:0 18px 70px #000b,0 0 35px #f4cf6844;text-align:center}.win-toast.show{display:block;animation:winPop .35s cubic-bezier(.2,.8,.2,1)}.win-toast .win-title{font-size:13px;font-weight:900;letter-spacing:2px;color:#f4cf68}.win-toast .win-amount{display:block;margin-top:10px;font-size:clamp(30px,9vw,42px);font-weight:1000;color:#7dffb0;text-shadow:0 0 18px #36d98155}.win-toast .win-close{margin-top:18px;padding:9px 24px;border:0;border-radius:12px;background:#8d3be5;color:#fff;font-weight:800}@keyframes winPop{from{opacity:0;transform:translate(-50%,-46%) scale(.88)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+.admin{display:none;margin-top:18px}.admin textarea{width:100%;min-height:120px;background:#0e0916;color:white;border:1px solid #50356a;border-radius:12px;padding:12px;font:inherit;line-height:1.6}.admin button{margin-top:10px}.notice{color:#f5c4e9;font-size:12px;line-height:1.5;margin-top:12px}
+@media(max-width:420px){.panel{padding:15px}.top{margin-bottom:12px}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="back" href="thu.html">← Trang chủ</a><div class="brand">VKL • LUCKY SPIN</div></div>
+ <header class="hero"><div class="eyebrow">VÒNG QUAY MAY MẮN</div><h1>THỬ VẬN MAY CỦA BẠN</h1><p>Đăng nhập tài khoản để tham gia vòng quay</p></header>
+ <section class="panel">
+  <div class="userline"><span id="accountState">Đang kiểm tra đăng nhập...</span><span class="status" id="spinState">● Đang tải</span></div>
+  <div class="wheel-area"><div class="pointer"></div><canvas id="wheel" width="900" height="900"></canvas><div class="hub"></div></div>
+  <button class="spin" id="spinBtn" disabled>QUAY NGAY</button>
+  <p class="hint" id="hint">Vui lòng đăng nhập trên website chính trước khi quay.</p>
+  <div class="result" id="result">KẾT QUẢ CỦA BẠN<b id="prizeText"></b></div>
+  <div class="win-toast" id="winToast" role="dialog" aria-live="polite"><div class="win-title">CHÚC MỪNG BẠN!</div><strong class="win-amount" id="winAmount"></strong><button class="win-close" id="closeWin" type="button">ĐÓNG</button></div>
+  <div class="admin" id="adminBox"><h2>⚙️ CÀI ĐẶT PHẦN THƯỞNG (ADMIN)</h2><p class="hint" style="text-align:left">Mỗi dòng nhập theo dạng: Tên phần thưởng | Tỷ lệ %. Tổng tỷ lệ phải đúng 100%. Ví dụ: 500.000 Xu | 1</p><textarea id="prizeInput"></textarea><button class="spin" id="savePrizes">LƯU DANH SÁCH</button><div class="notice" id="adminMsg"></div></div>
+ </section>
+</div>
+<script>
+(function(){
+ const firebaseConfig={apiKey:"AIzaSyCSdvkb2q8TIDty0fCqOqkJ15KpmFy98sY",authDomain:"vukhonglong-9cfcb.firebaseapp.com",projectId:"vukhonglong-9cfcb",storageBucket:"vukhonglong-9cfcb.firebasestorage.app",messagingSenderId:"821726837864",appId:"1:821726837864:web:6228e0d8fe135eed8c4fdd",measurementId:"G-HL008X522E"};
+ if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+ const auth=firebase.auth(),db=firebase.firestore();
+ const ADMIN="haphamngu123@gmail.com",settingsRef=db.collection("siteSettings").doc("luckyWheel");
+ const defaults=[["500.000 Xu",0.2],["200.000 Xu",0.7],["100.000 Xu",1],["50.000 Xu",1.2],["20.000 Xu",1.5],["10.000 Xu",1.7],["Chúc bạn may mắn lần sau",93.7]];
+ let prizes=defaults.map(([label,weight])=>({label,weight})),user=null,spinning=false,angle=0,hasSpun=false,freeDailyEnabled=false,statusLoadFailed=false,lastPeg=Math.floor(angle/(Math.PI*2/24));
+ const $=id=>document.getElementById(id),canvas=$("wheel"),ctx=canvas.getContext("2d");
+ const colors=["#40e0d0","#ff9800","#32cd32","#ff69b4","#2196f3","#ffd700","#808080"];
+ function draw(){const n=prizes.length,c=450,r=425,step=Math.PI*2/n;ctx.clearRect(0,0,900,900);for(let i=0;i<n;i++){const a=angle+i*step-Math.PI/2;ctx.beginPath();ctx.moveTo(c,c);ctx.arc(c,c,r,a,a+step);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.lineWidth=8;ctx.strokeStyle="#f0caff";ctx.stroke();ctx.save();ctx.translate(c,c);ctx.rotate(a+step/2);ctx.textAlign="right";ctx.fillStyle="#fff";ctx.shadowColor="#210d35";ctx.shadowBlur=5;ctx.font="bold 27px Arial";let label=prizes[i].label;while(ctx.measureText(label).width>300&&label.length>8)label=label.slice(0,-2)+"…";ctx.fillText(label, r-32, 10);ctx.restore();}ctx.beginPath();ctx.arc(c,c,r,0,Math.PI*2);ctx.lineWidth=22;ctx.strokeStyle="#39323f";ctx.stroke();ctx.save();for(let k=0;k<24;k++){const a=angle+k*Math.PI*2/24-Math.PI/2;const x=c+Math.cos(a)*(r-5),y=c+Math.sin(a)*(r-5);ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fillStyle="#ffd700";ctx.shadowColor="#ffbf00";ctx.shadowBlur=9;ctx.shadowOffsetY=2;ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.lineWidth=3;ctx.strokeStyle="#b8860b";ctx.stroke();}ctx.restore();}
+ function pointerTick(){const p=document.querySelector(".pointer");if(!p)return;p.classList.remove("tick");void p.offsetWidth;p.classList.add("tick");}function dayKey(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const v={};for(const p of parts)if(p.type!=="literal")v[p.type]=p.value;return v.year+"-"+v.month+"-"+v.day;}
+ function isAdmin(){return !!user&&(user.email||"").toLowerCase()===ADMIN;}
+ function updateFreeDailyUI(){const status=$("freeDailyStatus"),btn=$("toggleFreeDaily");if(!status||!btn)return;status.textContent="Lượt quay miễn phí toàn hệ thống: "+(freeDailyEnabled?"ĐANG BẬT":"ĐANG TẮT");btn.textContent=freeDailyEnabled?"TẮT LƯỢT QUAY MIỄN PHÍ":"BẬT 1 LƯỢT QUAY MỖI NGÀY";btn.style.background=freeDailyEnabled?"linear-gradient(100deg,#b23a55,#e05276)":"linear-gradient(100deg,#278b58,#38b978)";}
+ function spinDoc(){return isAdmin()?db.collection("luckyWheelSpins").doc():db.collection("luckyWheelSpins").doc(user.uid+"_"+dayKey());}
+ function toXu(value){return String(value??"").replace(/VNĐ|VND|đồng/gi,"Xu").replace(/\s+đ\b/gi," Xu");}function normalizePrizeLabel(value){return toXu(value).normalize("NFC").toLowerCase().replace(/[\s.,]+/g,"").trim();}function parsePrize(item,index){const raw=toXu(item),cut=raw.lastIndexOf("|");if(cut<0)return {label:raw.trim(),weight:defaults[index]?.[1]||1};return {label:raw.slice(0,cut).trim(),weight:Number(raw.slice(cut+1).trim())||0};}
+ async function loadSettings(){try{const s=await settingsRef.get();freeDailyEnabled=!(s.exists&&s.data().freeDailyEnabled===false);if(s.exists&&Array.isArray(s.data().prizes)&&s.data().prizes.length>=2){const saved=s.data().prizes.slice(0,12).map(toXu);const hasLegacy=saved.some(x=>!String(x).includes("|"));const currencyChanged=saved.some((x,i)=>String(x)!==String(s.data().prizes[i]));const hasMystery=saved.some(x=>/bí ẩn|ẩn danh|phần quà|quà ngẫu nhiên|mystery|mystery gift/i.test(String(x)));if(hasLegacy||hasMystery){prizes=defaults.map(([label,weight])=>({label,weight}));}else{prizes=saved.map(parsePrize);}}}catch(e){console.warn(e);}draw();$("prizeInput").value=prizes.map(p=>p.label+" | "+p.weight).join("\n");updateFreeDailyUI();}
+ async function refresh(){if(!user){$("spinBtn").disabled=true;$("accountState").textContent="Bạn chưa đăng nhập";$("spinState").textContent="● Chưa thể quay";$("hint").textContent="Hãy đăng nhập trên trang chủ rồi mở lại trang này.";return;}const signedInUser=user;$("accountState").textContent="Đã đăng nhập: "+(user.displayName||user.email||"Tài khoản");$("adminBox").style.display=isAdmin()?"block":"none";let accountName=user.displayName||user.email||"Tài khoản";try{const walletSnap=await db.collection("wallets").doc(signedInUser.uid).get();if(walletSnap.exists){const walletData=walletSnap.data();accountName=walletData.displayName||walletData.username||accountName;}}catch(e){console.warn("Không tải được tên tài khoản từ ví:",e);}if(user!==signedInUser)return;$("accountState").textContent="Đã đăng nhập: "+accountName;$("adminBox").style.display=isAdmin()?"block":"none";if(isAdmin()){hasSpun=false;$("spinBtn").disabled=spinning;$("spinState").textContent="● Admin: quay không giới hạn";$("hint").textContent="Tài khoản admin có thể quay nhiều lần, không giới hạn lượt.";const latest=await db.collection("luckyWheelSpins").where("uid","==",user.uid).limit(100).get().catch(()=>null);if(latest&&!latest.empty){const records=latest.docs.map(x=>x.data()).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));$("result").style.display="block";$("prizeText").textContent=toXu(records[0].prize||"");}else $("result").style.display="none";}else{statusLoadFailed=false;$("spinBtn").disabled=true;try{const wheelStatus=await vklDb.rpc("wheel_status");statusLoadFailed=false;hasSpun=wheelStatus.dailyUsed===true;$( "spinBtn").disabled=hasSpun||spinning;$( "spinState").textContent=hasSpun?"● Đã quay hôm nay":"● Sẵn sàng";$( "hint").textContent=hasSpun?"Tài khoản này đã sử dụng lượt quay hôm nay.":"Mỗi tài khoản có 1 lượt quay miễn phí mỗi ngày.";if(hasSpun){$("result").style.display="block";const doc=await spinDoc().get();$("prizeText").textContent=doc.exists?toXu(doc.data().prize||""):"";}else $("result").style.display="none";}catch(e){statusLoadFailed=true;$("spinBtn").disabled=true;$("spinState").textContent="● Lỗi tải lượt quay";$("hint").textContent="Không đọc được dữ liệu lượt quay: "+e.message;}}}
+ $("closeWin").addEventListener("click",()=>$("winToast").classList.remove("show"));
+ let waitingFrame=0,waitingLastTime=0;
+ function startWaitingSpin(){
+   waitingLastTime=0;
+   function frame(now){
+     if(!spinning)return;
+     if(waitingLastTime){const dt=Math.min((now-waitingLastTime)/1000,0.05);angle+=dt*Math.PI*2*4.2;const pegNow=Math.floor(angle/(Math.PI*2/24));while(lastPeg<pegNow){lastPeg++;pointerTick();}}
+     waitingLastTime=now;draw();waitingFrame=requestAnimationFrame(frame);
+   }
+   waitingFrame=requestAnimationFrame(frame);
+ }
+ function stopWaitingSpin(){if(waitingFrame)cancelAnimationFrame(waitingFrame);waitingFrame=0;waitingLastTime=0;}
+ function animateToPrize(data,idx){
+   const n=prizes.length,step=Math.PI*2/n,randomPosition=0.08+Math.random()*0.84;
+   const target=((Math.PI*2)-(idx+randomPosition)*step)%(Math.PI*2);
+   const current=((angle%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
+   const delta=(target-current+Math.PI*2)%(Math.PI*2)+Math.PI*2*4;
+   const startAngle=angle,duration=6500,startAt=performance.now();
+   function animate(now){
+     const t=Math.min(1,(now-startAt)/duration),ease=1-Math.pow(1-t,4);
+     angle=startAngle+delta*ease;
+     const pegNow=Math.floor(angle/(Math.PI*2/24));while(lastPeg<pegNow){lastPeg++;pointerTick();}
+     draw();if(t<1)requestAnimationFrame(animate);else finish(data);
+   }
+   requestAnimationFrame(animate);
+ }
+ $("spinBtn").addEventListener("click",async()=>{
+   if(!user||spinning||statusLoadFailed||(!isAdmin()&&hasSpun))return;
+   spinning=true;$("spinBtn").disabled=true;$("hint").textContent="Vòng quay đang chạy, vui lòng chờ máy chủ xác nhận kết quả...";
+   startWaitingSpin();
+   try{
+     const requestId="wheel_"+Date.now()+"_"+Math.random().toString(36).slice(2,12);
+     const data=await vklDb.rpc("spin_wheel",{p_request_id:requestId});
+     stopWaitingSpin();
+     if(Array.isArray(data.prizes)&&data.prizes.length>=2&&data.prizes.length<=12){prizes=data.prizes.map(p=>({label:toXu(p.label),weight:Number(p.weight)}));draw();$("prizeInput").value=prizes.map(p=>p.label+" | "+p.weight).join("\n");}
+     if(!Number.isInteger(data.prizeIndex)||data.prizeIndex<0||data.prizeIndex>=prizes.length||normalizePrizeLabel(prizes[data.prizeIndex].label)!==normalizePrizeLabel(data.prize))throw new Error("Máy chủ trả về phần thưởng không nằm trong danh sách đồng bộ. Lượt quay đã được ghi; vui lòng không quay lại.");
+     
+     animateToPrize(data,data.prizeIndex);
+   }catch(e){
+     stopWaitingSpin();spinning=false;$("spinBtn").disabled=!isAdmin()&&hasSpun;$("spinState").textContent="● Lỗi";$("hint").textContent="Không thể hoàn tất lượt quay.";alert("Không thể quay thưởng: "+(e&&e.message?e.message:String(e)));
+   }
+ });
+ async function finish(data){try{hasSpun=!isAdmin();$("result").style.display="block";$("prizeText").textContent=toXu(data.prize);$("spinState").textContent=isAdmin()?"● Admin: quay không giới hạn":"● Đã quay hôm nay";$("hint").textContent="Kết quả lượt quay đã được lưu.";const amount=Number(String(data.prize||"").replace(/[^0-9]/g,""));const isMoney=amount>0&&!/may mắn|chúc bạn/i.test(String(data.prize||""));if(isMoney){$("winAmount").textContent="+"+amount.toLocaleString("vi-VN")+" Xu";$("winToast").classList.add("show");}spinning=false;if(isAdmin())$("spinBtn").disabled=false;await refresh();}catch(e){$("hint").textContent="Kết quả đã được máy chủ lưu, nhưng chưa cập nhật được trạng thái: "+e.message;}finally{spinning=false;if(isAdmin())$("spinBtn").disabled=false;else refresh();}}
+ $("savePrizes").addEventListener("click",async()=>{if(!user||(user.email||"").toLowerCase()!==ADMIN)return;const lines=$("prizeInput").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(lines.length<2||lines.length>12){$("adminMsg").textContent="Nhập từ 2 đến 12 phần thưởng.";return;}const next=lines.map(line=>{const cut=line.lastIndexOf("|");return cut<0?null:{label:line.slice(0,cut).trim(),weight:Number(line.slice(cut+1).trim())};});if(next.some(p=>!p||!p.label||!Number.isFinite(p.weight)||p.weight<=0||p.weight>100)){$("adminMsg").textContent="Mỗi dòng cần có tên và tỷ lệ lớn hơn 0, tối đa 100. Ví dụ: 500.000 Xu | 1";return;}const total=next.reduce((sum,p)=>sum+p.weight,0);if(Math.abs(total-100)>0.0001){$("adminMsg").textContent="Tổng tỷ lệ hiện là "+total+"%. Vui lòng chỉnh đúng 100%.";return;}try{await vklDb.rpc("save_prizes",{p_prizes:next.map(p=>p.label+" | "+p.weight)});prizes=next;draw();$("adminMsg").textContent="Đã lưu tỷ lệ thành công. Tổng: 100%.";}catch(e){$("adminMsg").textContent="Không lưu được: "+e.message;}});
+ let authResolved=false;let startedUser=null;window.addEventListener("error",e=>{console.error("Wheel page error:",e.error||e.message);$("accountState").textContent="Lỗi tải trang vòng quay";$("spinState").textContent="● Lỗi JavaScript";$("hint").style.display="block";$("hint").textContent="Lỗi trang: "+(e.message||"JavaScript error");});window.addEventListener("unhandledrejection",e=>{console.error("Wheel page promise error:",e.reason);$("spinState").textContent="● Lỗi kết nối";$("hint").style.display="block";$("hint").textContent="Lỗi kết nối: "+(e.reason&&e.reason.message?e.reason.message:String(e.reason));});function startAuthUser(u){if(startedUser===u&&authResolved)return;startedUser=u;user=u;authResolved=true;if(!u){$("accountState").textContent="Chưa đăng nhập";$("spinState").textContent="● Chưa thể quay";$("hint").style.display="block";$("hint").textContent="Không tìm thấy phiên đăng nhập trên trình duyệt này. Hãy đăng nhập lại ở trang chủ rồi mở vòng quay.";refresh();return;}$("accountState").textContent="Đã đăng nhập: "+(u.displayName||u.email||"Tài khoản");$("adminBox").style.display=isAdmin()?"block":"none";$("spinState").textContent="● Đang tải cấu hình";updateFreeDailyUI();loadSettings().then(()=>{if(user===u)refresh();}).catch(e=>{console.error("Lỗi tải cấu hình vòng quay:",e);$("spinBtn").disabled=true;$("spinState").textContent="● Lỗi tải cấu hình";$("hint").style.display="block";$("hint").textContent="Không tải được cấu hình vòng quay: "+e.message;});}auth.onAuthStateChanged(u=>startAuthUser(u),e=>{$("accountState").textContent="Lỗi xác thực Firebase";$("spinState").textContent="● Lỗi";$("hint").style.display="block";$("hint").textContent="Firebase Auth: "+(e&&e.message?e.message:String(e));});try{draw();}catch(e){console.error("Wheel initial draw failed",e);$("hint").style.display="block";$("hint").textContent="Lỗi hiển thị vòng quay: "+e.message;}setTimeout(()=>{if(authResolved)return;const current=auth.currentUser;if(current){startAuthUser(current);}else{$("accountState").textContent="Không nhận được phiên đăng nhập";$("spinState").textContent="● Chưa xác định được tài khoản";$("hint").style.display="block";$("hint").textContent="Firebase không trả về phiên đăng nhập. Lỗi nằm ở kết nối Auth hoặc phiên đăng nhập của trình duyệt.";console.error("Firebase Auth state timeout",{currentUser:!!auth.currentUser,app:firebase.apps.length});}},10000);
+})();
+</script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;padding:5px 10px;border-radius:99px;background:#d9361e;color:#fff;font:700 11px sans-serif">BẢN THỬ SUPABASE</div>
+</body>
+</html>
