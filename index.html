@@ -1980,7 +1980,6 @@ function showProductPage(type){
  image.alt = pack.name;
  document.getElementById("productName").textContent = pack.name;
  document.getElementById("productPrice").textContent = orderPriceText(pack.price) + "/1 acc";
- document.querySelector("#orderSection h2").textContent = "✦ Tạo đơn";
  document.getElementById("productPage").classList.remove("svc-hidden");
  document.body.classList.add("product-open");
  window.scrollTo(0, 0);
@@ -1991,7 +1990,6 @@ function hideProductPage(){
  document.body.classList.remove("product-open");
  document.getElementById("productPage").classList.add("svc-hidden");
  document.getElementById("orderSection").classList.add("svc-hidden");
- document.querySelector("#orderSection h2").textContent = "✦ Tạo đơn sự kiện";
  closeOrderConfirm();
  clearSelectedService();
  window.scrollTo(0, productPageScroll);
