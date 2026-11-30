@@ -2772,16 +2772,16 @@ if (isOwnerAccount) {
         <p style="font-size:13px;line-height:1.5">Tải file TXT riêng cho từng cấp. Mỗi dòng theo định dạng <b>tài khoản mật khẩu</b>.</p>
         <div style="margin:12px 0">
           <label style="display:block;padding:12px;border-radius:12px;background:#16a36a;color:#fff;text-align:center;cursor:pointer">
-            📥 NHẬP FILE ACC CLONE RƯƠNG CS
+            📥 NHẬP FILE ACC LV12
             <input id="vkl-acc-file-lv12" type="file" accept=".txt,text/plain" style="display:none" onchange="window.importAccInventory('LV12',this.files&&this.files[0]);this.value=''">
           </label>
         </div>
         <div id="vkl-acc-import-status" style="font-size:13px;line-height:1.5;margin:8px 0"></div>
         <div id="vkl-acc-inventory-counts" style="display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0">
-          <div style="padding:12px;border-radius:10px;background:#293650"><small>ACC CLONE RƯƠNG CS</small><div id="vkl-acc-count-lv12" style="font-size:22px;font-weight:900">--</div></div>
+          <div style="padding:12px;border-radius:10px;background:#293650"><small>Acc lv12</small><div id="vkl-acc-count-lv12" style="font-size:22px;font-weight:900">--</div></div>
         </div>
         <div style="display:flex;gap:8px;margin:12px 0">
-          <button type="button" id="vkl-acc-tab-lv12" onclick="window.loadAccInventory('LV12')" style="flex:1;padding:11px;border:0;border-radius:9px;background:#16a36a;color:#fff;font-weight:bold">DANH SÁCH ACC CLONE RƯƠNG CS</button>
+          <button type="button" id="vkl-acc-tab-lv12" onclick="window.loadAccInventory('LV12')" style="flex:1;padding:11px;border:0;border-radius:9px;background:#16a36a;color:#fff;font-weight:bold">DANH SÁCH ACC LV12</button>
         </div>
         <input id="vkl-acc-search" type="search" placeholder="Tìm tài khoản trong danh sách..." style="width:100%;box-sizing:border-box;padding:12px;border-radius:9px;margin:5px 0 10px">
         <div id="vkl-acc-inventory-list" style="padding:10px;border-radius:10px;background:#293650;min-height:70px">Chọn kho Acc clone rương CS để xem.</div>
@@ -8787,7 +8787,7 @@ body.dark #serviceStatusGear {
     }
     let header;
     if(searching){
-      header = 'Tìm thấy <b>'+shown.length.toLocaleString("vi-VN")+'</b> tài khoản ACC CLONE RƯƠNG CS' +
+      header = 'Tìm thấy <b>'+shown.length.toLocaleString("vi-VN")+'</b> tài khoản Acc lv12' +
         (searchTruncated ? ' · còn nữa, hãy gõ thêm chữ' : '');
     }else{
       const total = totals[activeLevel];
