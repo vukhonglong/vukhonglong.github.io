@@ -1671,8 +1671,8 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
      <span class="svc-cta">CHỌN NGAY</span>
     </div>
    </button>
-   <button class="service" id="cloneLv12" onclick="choose('cloneLv12')">
-    <div class="service-art"><img src="banners/cloneRuongCS.jpg?v=1" alt="Acc clone rương CS" width="693" height="404" loading="lazy"></div>
+   <button class="service" id="cloneLv12" onclick="openProductPage('cloneLv12')">
+    <div class="service-art"><img src="banners/cloneLv12.jpg?v=5" alt="Acc clone rương CS" width="693" height="404" loading="lazy"></div>
     <div class="service-info">
      <b>Acc clone rương CS</b>
      <small>Tài khoản clone rương CS</small>
@@ -1693,6 +1693,16 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
    </button>
 
   </div>
+ </section>
+
+ <section class="section svc-hidden" id="productPage">
+  <div class="product-bar">
+   <button type="button" onclick="leaveProductPage()">← Quay lại</button>
+   <button type="button" onclick="openMainTab('history')">📜 Lịch sử</button>
+  </div>
+  <img id="productImage" alt="" width="1600" height="739">
+  <h2 id="productName"></h2>
+  <div class="price" id="productPrice"></div>
  </section>
 
  <section class="section svc-hidden" id="orderSection">
@@ -1948,6 +1958,56 @@ function showServiceCategories(){
  clearSelectedService();
  setServiceView("");
 }
+
+// Sản phẩm có trang riêng: ảnh lớn ở trên, phần tạo đơn ở dưới.
+const PRODUCT_PAGES = {
+ cloneLv12: { image: "banners/product-ruong-cs.jpg?v=1" }
+};
+let productPageScroll = 0;
+
+function openProductPage(type){
+ if (!PRODUCT_PAGES[type]) return choose(type);
+ productPageScroll = window.scrollY;
+ showProductPage(type);
+ history.pushState({ vklProduct: type }, "");
+}
+
+function showProductPage(type){
+ choose(type);
+ const pack = PACKAGES[type];
+ const image = document.getElementById("productImage");
+ image.src = PRODUCT_PAGES[type].image;
+ image.alt = pack.name;
+ document.getElementById("productName").textContent = pack.name;
+ document.getElementById("productPrice").textContent = orderPriceText(pack.price) + "/1 acc";
+ document.querySelector("#orderSection h2").textContent = "✦ Tạo đơn";
+ document.getElementById("productPage").classList.remove("svc-hidden");
+ document.body.classList.add("product-open");
+ window.scrollTo(0, 0);
+}
+
+function hideProductPage(){
+ if (!document.body.classList.contains("product-open")) return;
+ document.body.classList.remove("product-open");
+ document.getElementById("productPage").classList.add("svc-hidden");
+ document.getElementById("orderSection").classList.add("svc-hidden");
+ document.querySelector("#orderSection h2").textContent = "✦ Tạo đơn sự kiện";
+ closeOrderConfirm();
+ clearSelectedService();
+ window.scrollTo(0, productPageScroll);
+}
+
+function leaveProductPage(){
+ if (history.state && history.state.vklProduct) history.back();
+ else hideProductPage();
+}
+
+// Nút/vuốt "quay lại" của trình duyệt cũng đóng trang sản phẩm.
+window.addEventListener("popstate", event => {
+ const type = event.state && event.state.vklProduct;
+ if (type && PRODUCT_PAGES[type]) showProductPage(type);
+ else hideProductPage();
+});
 
 function choose(type){
  if (!PACKAGES[type]) return;
@@ -9015,6 +9075,16 @@ window.claimTopupMilestone = async function(amount, button) {
 <style>
 /* THẺ DỊCH VỤ DẠNG BANNER */
 .svc-hidden{display:none!important}
+/* Trang riêng của một sản phẩm */
+body.product-open main.container > :not(#productPage):not(#orderSection),
+body.product-open #vkl-reviews,
+body.product-open #orderSection > p.muted{display:none!important}
+body.product-open main.container{padding-bottom:110px}
+#productPage{margin-top:0}
+.product-bar{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px}
+.product-bar button{border:0;border-radius:12px;padding:11px 15px;background:#6547ed;color:#fff;font-size:14px;font-weight:800}
+#productImage{display:block;width:100%;height:auto;border-radius:14px}
+#productPage h2{margin-top:14px}
 #svcSection .svc-cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #svcSection .svc-cat{display:flex;flex-direction:column;align-items:center;padding:0 0 12px;overflow:hidden;border:2px solid #929baa;border-radius:18px;background:transparent;color:inherit;font-family:inherit}
 #svcSection .svc-cat img{display:block;width:100%;height:auto}
