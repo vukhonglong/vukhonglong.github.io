@@ -8618,14 +8618,14 @@ body.dark #serviceStatusGear {
 
 
 <script>
-/* KHO ACC LV0 / LV12 - ADMIN ONLY */
+/* KHO ACC LV12 - ADMIN ONLY */
 (function(){
   const ADMIN_EMAIL = "haphamngu123@gmail.com";
   const db = firebase.firestore();
   let activeLevel = "LV12";
   let pages = [];          // các trang đã tải của mục đang mở
   let inventoryPage = 0;
-  let totals = { LV0:null, LV12:null };
+  let totals = { LV12:null };
   let searchRows = null;   // null = đang xem theo trang
   let searchTruncated = false;
   let loadSeq = 0;
@@ -8657,27 +8657,22 @@ body.dark #serviceStatusGear {
   // Đếm số tài liệu mà không tải dữ liệu: khoảng 1 lượt đọc cho mỗi 1.000 tài liệu.
   window.vklCountDocs = (collectionId, field, value) => vklDb.count(collectionId, field, value);
   function showCounts(){
-    ["LV0","LV12"].forEach(level=>{
-      const box = el("vkl-acc-count-" + level.toLowerCase());
-      if(box) box.textContent = totals[level] == null ? "--" : totals[level].toLocaleString("vi-VN");
-    });
+    const box = el("vkl-acc-count-lv12");
+    if(box) box.textContent = totals.LV12 == null ? "--" : totals.LV12.toLocaleString("vi-VN");
   }
   // Cập nhật bộ đếm và bảng thống kê mà trang bán acc đang dùng.
   async function syncCounts(){
     const statsRef = db.collection("siteStats").doc("accInventory");
     try{
-      const [lv0,lv12] = await Promise.all([
-        window.vklCountDocs("accInventory","level","LV0"),
-        window.vklCountDocs("accInventory","level","LV12")
-      ]);
-      totals = { LV0:lv0, LV12:lv12 };
+      const lv12 = await window.vklCountDocs("accInventory","level","LV12");
+      totals = { LV12:lv12 };
       showCounts();
     }catch(error){
       console.warn("Không cập nhật được số lượng kho:", error);
       try{
         const snap = await statsRef.get();
-        if(snap.exists && totals.LV0 == null){
-          totals = { LV0:Number(snap.data().lv0 || 0), LV12:Number(snap.data().lv12 || 0) };
+        if(snap.exists && totals.LV12 == null){
+          totals = { LV12:Number(snap.data().lv12 || 0) };
           showCounts();
         }
       }catch(statsError){ console.warn(statsError); }
