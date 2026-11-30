@@ -1684,10 +1684,10 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
    </button>
 
    <button class="service" id="cloneLv12" onclick="choose('cloneLv12')">
-    <div class="service-art"><img src="banners/cloneLv12.jpg?v=5" alt="ACC CLONE LV12" width="693" height="404" loading="lazy"></div>
+    <div class="service-art"><img src="banners/cloneLv12.jpg?v=5" alt="Acc clone rương CS" width="693" height="404" loading="lazy"></div>
     <div class="service-info">
-     <b>ACC CLONE LV12</b>
-     <small>Tài khoản clone cấp 12</small>
+     <b>Acc clone rương CS</b>
+     <small>Tài khoản clone rương CS</small>
      <div class="price">1.500 Xu</div>
      <span class="badge">❤️</span>
      <span class="svc-cta">CHỌN NGAY</span>
@@ -1899,7 +1899,7 @@ const PACKAGES = {
  },
 
  cloneLv12: {
-  name: "ACC CLONE LV12",
+  name: "Acc clone rương CS",
   price: 1500,
   quantity: 1,
   label: "Tổng số acc clone"
@@ -1970,7 +1970,7 @@ function choose(type){
 }
 
 function isCloneService(){
- return selected === "cloneLv0" || selected === "cloneLv12";
+ return selected === "cloneLv12";
 }
 
 function getCloneQuantity(){
@@ -2077,14 +2077,14 @@ async function submitConfirmedOrder(){
  if(!pendingOrder) return;
 
  const order = pendingOrder;
- const isCloneOrder = order.service === "ACC CLONE LV0" || order.service === "ACC CLONE LV12";
+ const isCloneOrder = order.service === "Acc clone rương CS" || order.service === "ACC CLONE LV0" || order.service === "ACC CLONE LV12";
 
  try {
    if (isCloneOrder) {
      const buyer = window.auth && window.auth.currentUser;
      if (!buyer) throw new Error("Vui lòng đăng nhập lại.");
      await vklDb.rpc("buy_clone", {
-       p_order_id: order.id, p_service: order.service,
+       p_order_id: order.id, p_service: "ACC CLONE LV12",
        p_count: Number(order.count), p_date: order.date
      });
    } else {
@@ -2773,27 +2773,21 @@ if (isOwnerAccount) {
         <button type="button" class="vkl-admin-back" onclick="window.showAdminSection('')">← QUAY LẠI DANH MỤC</button>
         <h3>🗄️ KHO QUẢN LÝ ACC</h3>
         <p style="font-size:13px;line-height:1.5">Tải file TXT riêng cho từng cấp. Mỗi dòng theo định dạng <b>tài khoản mật khẩu</b>.</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0">
-          <label style="margin:0;padding:12px;border-radius:12px;background:#6650ed;color:#fff;text-align:center;cursor:pointer">
-            📥 NHẬP FILE LV0
-            <input id="vkl-acc-file-lv0" type="file" accept=".txt,text/plain" style="display:none" onchange="window.importAccInventory('LV0',this.files&&this.files[0]);this.value=''">
-          </label>
-          <label style="margin:0;padding:12px;border-radius:12px;background:#16a36a;color:#fff;text-align:center;cursor:pointer">
-            📥 NHẬP FILE LV12
+        <div style="margin:12px 0">
+          <label style="display:block;padding:12px;border-radius:12px;background:#16a36a;color:#fff;text-align:center;cursor:pointer">
+            📥 NHẬP FILE ACC CLONE RƯƠNG CS
             <input id="vkl-acc-file-lv12" type="file" accept=".txt,text/plain" style="display:none" onchange="window.importAccInventory('LV12',this.files&&this.files[0]);this.value=''">
           </label>
         </div>
         <div id="vkl-acc-import-status" style="font-size:13px;line-height:1.5;margin:8px 0"></div>
-        <div id="vkl-acc-inventory-counts" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0">
-          <div style="padding:12px;border-radius:10px;background:#293650"><small>LV0</small><div id="vkl-acc-count-lv0" style="font-size:22px;font-weight:900">--</div></div>
-          <div style="padding:12px;border-radius:10px;background:#293650"><small>LV12</small><div id="vkl-acc-count-lv12" style="font-size:22px;font-weight:900">--</div></div>
+        <div id="vkl-acc-inventory-counts" style="display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0">
+          <div style="padding:12px;border-radius:10px;background:#293650"><small>ACC CLONE RƯƠNG CS</small><div id="vkl-acc-count-lv12" style="font-size:22px;font-weight:900">--</div></div>
         </div>
         <div style="display:flex;gap:8px;margin:12px 0">
-          <button type="button" id="vkl-acc-tab-lv0" onclick="window.loadAccInventory('LV0')" style="flex:1;padding:11px;border:0;border-radius:9px;background:#6650ed;color:#fff;font-weight:bold">DANH SÁCH LV0</button>
-          <button type="button" id="vkl-acc-tab-lv12" onclick="window.loadAccInventory('LV12')" style="flex:1;padding:11px;border:0;border-radius:9px;background:#536078;color:#fff;font-weight:bold">DANH SÁCH LV12</button>
+          <button type="button" id="vkl-acc-tab-lv12" onclick="window.loadAccInventory('LV12')" style="flex:1;padding:11px;border:0;border-radius:9px;background:#16a36a;color:#fff;font-weight:bold">DANH SÁCH ACC CLONE RƯƠNG CS</button>
         </div>
         <input id="vkl-acc-search" type="search" placeholder="Tìm tài khoản trong danh sách..." style="width:100%;box-sizing:border-box;padding:12px;border-radius:9px;margin:5px 0 10px">
-        <div id="vkl-acc-inventory-list" style="padding:10px;border-radius:10px;background:#293650;min-height:70px">Chọn LV0 hoặc LV12 để xem kho.</div>
+        <div id="vkl-acc-inventory-list" style="padding:10px;border-radius:10px;background:#293650;min-height:70px">Chọn kho Acc clone rương CS để xem.</div>
         <div style="display:flex;gap:8px;margin-top:10px">
           <button type="button" onclick="window.changeAccInventoryPage(-1)" style="flex:1;padding:10px;border:0;border-radius:9px;background:#536078;color:#fff;font-weight:bold">← TRƯỚC</button>
           <button type="button" onclick="window.changeAccInventoryPage(1)" style="flex:1;padding:10px;border:0;border-radius:9px;background:#6650ed;color:#fff;font-weight:bold">TIẾP →</button>
@@ -4643,11 +4637,11 @@ window.loadCustomerOrderHistory = async function(){
     if(!rows.length){area.textContent="Bạn chưa có đơn hàng nào.";return;}
     for(const order of rows){
       const item=document.createElement("div"); item.className="history-item";
-      const title=document.createElement("b"); title.textContent=(order.service||"Đơn hàng")+" - "+order.id;
+      const title=document.createElement("b"); title.textContent=((order.service==="ACC CLONE LV12"||order.service==="Acc clone rương CS")?"Acc clone rương CS":(order.service||"Đơn hàng"))+" - "+order.id;
       const detail=document.createElement("p"); detail.className="muted";
       detail.textContent="Số lượng: "+(order.count||1)+" · "+money(Number(order.total||0))+" · "+(order.date||"");
       const status=document.createElement("p"); status.className="muted";
-      const isAccountOrder=order.service==="ACC CLONE LV0"||order.service==="ACC CLONE LV12";
+      const isAccountOrder=order.service==="ACC CLONE LV0"||order.service==="ACC CLONE LV12"||order.service==="Acc clone rương CS";
       const legacyAccounts=Array.isArray(order.deliveredAccounts)?order.deliveredAccounts:[];
       const hasChunkedAccounts=isAccountOrder&&Number(order.deliveredAccountCount||0)>0;
       status.textContent=isAccountOrder?("Trạng thái: "+(order.deliveryStatus||(legacyAccounts.length||hasChunkedAccounts?"Đã giao tài khoản":"Chờ giao tài khoản"))):(order.deliveryStatus||"Đã tiếp nhận");
@@ -5458,7 +5452,7 @@ window.renderOrderAdmin = async function() {
       html += `
         <div style="display:block;width:calc(100% + 28px);max-width:none;min-width:0;margin-left:-14px;box-sizing:border-box;background:#293650;padding:13px;border-radius:12px;margin-top:12px;">
           <b>${escapeOrderText(id)}</b>
-          <p>Dịch vụ: ${escapeOrderText(order.service)}</p>
+          <p>Dịch vụ: ${escapeOrderText(order.service === "ACC CLONE LV12" || order.service === "Acc clone rương CS" ? "Acc clone rương CS" : order.service)}</p>
           <p>${order.codes ? "Số dòng mã" : "Số lượng tài khoản"}: ${escapeOrderText(order.count)}</p>
           <p>Số lượng: ${escapeOrderText(order.quantity)}</p>
           <p>Tổng tiền: ${escapeOrderText(order.total)}</p>
@@ -6352,7 +6346,7 @@ window.showAdminSection = function(section) {
   if (section === "topup-requests" && window.renderTopupAdminList) window.renderTopupAdminList();
   if (section === "orders" && window.renderOrderAdmin) window.renderOrderAdmin();
   if (section === "accounts" && window.loadAccountAdminList) window.loadAccountAdminList();
-  if (section === "acc-inventory" && window.loadAccInventory) window.loadAccInventory("LV0");
+  if (section === "acc-inventory" && window.loadAccInventory) window.loadAccInventory("LV12");
 };
 window.showAccountTab = function(tab) {
   const tabs = ["info", "security", "intro", "topup"];
@@ -8631,7 +8625,7 @@ body.dark #serviceStatusGear {
 (function(){
   const ADMIN_EMAIL = "haphamngu123@gmail.com";
   const db = firebase.firestore();
-  let activeLevel = "LV0";
+  let activeLevel = "LV12";
   let pages = [];          // các trang đã tải của mục đang mở
   let inventoryPage = 0;
   let totals = { LV0:null, LV12:null };
@@ -8754,7 +8748,7 @@ body.dark #serviceStatusGear {
   }
   window.loadAccInventory = async function(level){
     if(!isAdmin()){ const list=el("vkl-acc-inventory-list"); if(list) list.textContent="Bạn không có quyền truy cập kho ACC."; return; }
-    activeLevel = level === "LV12" ? "LV12" : "LV0";
+    activeLevel = "LV12";
     const seq = ++loadSeq;
     pages = [];
     inventoryPage = 0;
@@ -8768,7 +8762,7 @@ body.dark #serviceStatusGear {
     }
     const list = el("vkl-acc-inventory-list");
     if(list) list.textContent = "Đang tải kho " + activeLevel + "...";
-    ["LV0","LV12"].forEach(l=>{
+    ["LV12"].forEach(l=>{
       const b=el("vkl-acc-tab-"+l.toLowerCase());
       if(b){ b.style.background=l===activeLevel?"#6650ed":"#536078"; }
     });
@@ -8796,12 +8790,12 @@ body.dark #serviceStatusGear {
     if(!shown.length){
       list.textContent = searching
         ? "Không tìm thấy tài khoản nào bắt đầu bằng chữ này."
-        : "Chưa có tài khoản nào trong mục "+activeLevel+".";
+        : "Chưa có tài khoản nào trong kho Acc clone rương CS.";
       return;
     }
     let header;
     if(searching){
-      header = 'Tìm thấy <b>'+shown.length.toLocaleString("vi-VN")+'</b> tài khoản (cả LV0 và LV12)' +
+      header = 'Tìm thấy <b>'+shown.length.toLocaleString("vi-VN")+'</b> tài khoản ACC CLONE RƯƠNG CS' +
         (searchTruncated ? ' · còn nữa, hãy gõ thêm chữ' : '');
     }else{
       const total = totals[activeLevel];
@@ -8898,7 +8892,7 @@ body.dark #serviceStatusGear {
       const prefixCount = requests.length;
       // Gõ đúng cả tên (không phân biệt hoa thường) cũng tìm ra.
       if(!keyword.includes("/")){
-        ["LV0","LV12"].forEach(level => requests.push(
+        ["LV12"].forEach(level => requests.push(
           accountDocId(level,keyword).then(id => collection.doc(id).get())
             .then(doc => doc.exists ? [doc] : [])
         ));
