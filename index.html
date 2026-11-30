@@ -1681,6 +1681,16 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
      <span class="svc-cta">CHỌN NGAY</span>
     </div>
    </button>
+   <button class="service" id="cloneHelpCS" onclick="choose('cloneHelpCS')">
+    <div class="service-art"><img src="banners/cloneLv12.jpg?v=5" alt="Acc clone giúp chung sức" width="693" height="404" loading="lazy"></div>
+    <div class="service-info">
+     <b>Acc clone giúp chung sức</b>
+     <small>Tài khoản clone giúp chung sức</small>
+     <div class="price">1.000 Xu</div>
+     <span class="badge">❤️</span>
+     <span class="svc-cta">CHỌN NGAY</span>
+    </div>
+   </button>
 
   </div>
  </section>
@@ -1884,6 +1894,12 @@ const PACKAGES = {
   price: 1500,
   quantity: 1,
   label: "Tổng số acc clone"
+ },
+ cloneHelpCS: {
+  name: "Acc clone giúp chung sức",
+  price: 1000,
+  quantity: 1,
+  label: "Tổng số acc clone"
  }
 };
 
@@ -1951,7 +1967,7 @@ function choose(type){
 }
 
 function isCloneService(){
- return selected === "cloneLv12";
+ return selected === "cloneLv12" || selected === "cloneHelpCS";
 }
 
 function getCloneQuantity(){
@@ -2058,7 +2074,7 @@ async function submitConfirmedOrder(){
  if(!pendingOrder) return;
 
  const order = pendingOrder;
- const isCloneOrder = order.service === "Acc clone rương CS" || order.service === "ACC CLONE LV0" || order.service === "ACC CLONE LV12";
+ const isCloneOrder = order.service === "Acc clone rương CS" || order.service === "Acc clone giúp chung sức" || order.service === "ACC CLONE LV0" || order.service === "ACC CLONE LV12";
 
  try {
    if (isCloneOrder) {
@@ -4622,7 +4638,7 @@ window.loadCustomerOrderHistory = async function(){
       const detail=document.createElement("p"); detail.className="muted";
       detail.textContent="Số lượng: "+(order.count||1)+" · "+money(Number(order.total||0))+" · "+(order.date||"");
       const status=document.createElement("p"); status.className="muted";
-      const isAccountOrder=order.service==="ACC CLONE LV0"||order.service==="ACC CLONE LV12"||order.service==="Acc clone rương CS";
+      const isAccountOrder=order.service==="ACC CLONE LV0"||order.service==="ACC CLONE LV12"||order.service==="Acc clone rương CS"||order.service==="Acc clone giúp chung sức";
       const legacyAccounts=Array.isArray(order.deliveredAccounts)?order.deliveredAccounts:[];
       const hasChunkedAccounts=isAccountOrder&&Number(order.deliveredAccountCount||0)>0;
       status.textContent=isAccountOrder?("Trạng thái: "+(order.deliveryStatus||(legacyAccounts.length||hasChunkedAccounts?"Đã giao tài khoản":"Chờ giao tài khoản"))):(order.deliveryStatus||"Đã tiếp nhận");
@@ -5437,7 +5453,7 @@ window.renderOrderAdmin = async function() {
           <p>${order.codes ? "Số dòng mã" : "Số lượng tài khoản"}: ${escapeOrderText(order.count)}</p>
           <p>Số lượng: ${escapeOrderText(order.quantity)}</p>
           <p>Tổng tiền: ${escapeOrderText(order.total)}</p>
-          ${(order.service === "ACC CLONE LV0" || order.service === "ACC CLONE LV12") ? `
+          ${(order.service === "ACC CLONE LV0" || order.service === "ACC CLONE LV12" || order.service === "Acc clone rương CS" || order.service === "Acc clone giúp chung sức") ? `
             <p>Trạng thái giao: ${escapeOrderText(order.deliveryStatus || "Chờ giao tài khoản")}</p>
             <label style="display:block;margin:9px 0 5px;color:#fff">Nhập TK và MK (mỗi dòng một tài khoản, cách nhau bằng dấu cách)</label>
             <textarea id="vkl-delivery-${id}" placeholder="taikhoan1 matkhau1&#10;taikhoan2 matkhau2" style="width:100%;min-height:90px;box-sizing:border-box;padding:10px;border-radius:8px;background:#fff;color:#172033"></textarea>
@@ -5486,7 +5502,7 @@ window.deliverOrderAccounts = async function(orderId){
     const orderSnap=await orderRef.get();
     if(!orderSnap.exists)throw new Error("Không tìm thấy đơn hàng.");
     const order=orderSnap.data();
-    if(order.service!=="ACC CLONE LV0"&&order.service!=="ACC CLONE LV12")throw new Error("Đơn hàng này không phải đơn ACC CLONE.");
+    if(order.service!=="ACC CLONE LV0"&&order.service!=="ACC CLONE LV12"&&order.service!=="Acc clone rương CS"&&order.service!=="Acc clone giúp chung sức")throw new Error("Đơn hàng này không phải đơn ACC CLONE.");
     const already=Number(order.deliveredAccountCount||0)>0||(Array.isArray(order.deliveredAccounts)&&order.deliveredAccounts.length>0);
     if(already&&!confirm("Đơn này đã có tài khoản được giao. Bạn có chắc muốn thay thế toàn bộ tài khoản đã gửi?"))return;
     if(accounts.length!==Number(order.count||0))throw new Error("Đơn này yêu cầu "+Number(order.count||0)+" tài khoản nhưng bạn đang nhập "+accounts.length+" tài khoản.");
