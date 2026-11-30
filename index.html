@@ -1403,6 +1403,23 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
   .wheel-bottom-link small { font-size:8px; }
 }
 </style>
+
+<script id="vkl-prevent-double-tap-zoom">
+(function () {
+  // iOS Safari có thể vẫn phóng to khi chạm nhanh 2-3 lần dù đã đặt touch-action.
+  // Chỉ chặn double-tap zoom; không chặn thao tác pinch bằng hai ngón tay.
+  let lastTouchEnd = 0;
+  document.addEventListener("touchend", function (event) {
+    if (event.touches && event.touches.length > 0) return;
+    const now = Date.now();
+    if (now - lastTouchEnd <= 350) {
+      if (event.cancelable) event.preventDefault();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+})();
+</script>
+
 </head>
 
 <body>
