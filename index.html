@@ -3947,7 +3947,58 @@ select {
     }
 
     const db = firebase.firestore();
-    // HỘP THƯ KHÁCH HÀNG
+    // THEO DÕI ĐƠN HÀNG MỚI DÀNH RIÊNG CHO ADMIN
+window.vklNewOrderUnread = false;
+window.vklOrderNoticeUnsubscribe = null;
+window.vklUpdateMailboxDot = function(){
+  const dot = document.getElementById("mail-unread-dot");
+  if(!dot) return;
+  dot.style.display = (
+    window.vklMailboxUnread ||
+    (window.vklIsAdmin && (
+      window.vklNewOrderUnread ||
+      (window.vklPendingTopupCount || 0) > 0 ||
+      (window.vklSupportInboxUnreadCount || 0) > 0
+    ))
+  ) ? "block" : "none";
+};
+window.vklMarkLatestOrderSeen = async function(){
+  if(!window.vklIsAdmin) return;
+  try{
+    const snapshot = await db.collection("orders").orderBy("createdAt","desc").limit(1).get();
+    const latestId = snapshot.docs.length ? snapshot.docs[0].id : "";
+    if(latestId) localStorage.setItem("vkl_admin_last_seen_order", latestId);
+    window.vklNewOrderUnread = false;
+    window.vklUpdateMailboxDot();
+  }catch(error){
+    console.warn("Không đánh dấu được thông báo đơn hàng:", error);
+  }
+};
+window.vklStartOrderNotice = function(){
+  if(window.vklOrderNoticeUnsubscribe){
+    window.vklOrderNoticeUnsubscribe();
+    window.vklOrderNoticeUnsubscribe = null;
+  }
+  window.vklNewOrderUnread = false;
+  if(!window.vklIsAdmin) { window.vklUpdateMailboxDot(); return; }
+  window.vklOrderNoticeUnsubscribe = db.collection("orders")
+    .orderBy("createdAt","desc").limit(1)
+    .onSnapshot(snapshot => {
+      const latestId = snapshot.docs.length ? snapshot.docs[0].id : "";
+      if(!latestId) return;
+      let seen = "";
+      try{ seen = localStorage.getItem("vkl_admin_last_seen_order") || ""; }catch(error){}
+      if(!seen){
+        try{ localStorage.setItem("vkl_admin_last_seen_order", latestId); }catch(error){}
+        window.vklNewOrderUnread = false;
+      }else if(latestId !== seen){
+        window.vklNewOrderUnread = true;
+      }
+      window.vklUpdateMailboxDot();
+    }, error => console.error("Lỗi theo dõi đơn hàng mới:", error));
+};
+
+// HỘP THƯ KHÁCH HÀNG
 window.loadMailboxMessages = async function(){
   const list = document.getElementById("vkl-mailbox-list");
   const dot = document.getElementById("mail-unread-dot");
@@ -3955,6 +4006,7 @@ window.loadMailboxMessages = async function(){
   if(!list) return;
 
   const user = window.auth.currentUser;
+  if(user && user.email?.toLowerCase() === "haphamngu123@gmail.com") window.vklMarkLatestOrderSeen();
 
   if(!user){
     list.textContent = "Vui lòng đăng nhập để xem hộp thư.";
@@ -4028,7 +4080,7 @@ list.textContent = "Đang tải thư...";
     const unread = messages.some(m => m.isRead === false);
     window.vklMailboxUnread = unread;
 
-    if(dot) dot.style.display = (unread || (window.vklIsAdmin && ((window.vklPendingTopupCount || 0) > 0 || (window.vklSupportInboxUnreadCount || 0) > 0))) ? "block" : "none";
+    if(dot) window.vklUpdateMailboxDot();
 
     list.innerHTML = "";
 
@@ -4170,9 +4222,7 @@ list.textContent = "Đang tải thư...";
             status.textContent = "Đã đọc";
 
             window.vklMailboxUnread = messages.some(m => m.isRead === false);
-            if(dot){
-              dot.style.display = (window.vklMailboxUnread || (window.vklIsAdmin && (window.vklPendingTopupCount || 0) > 0)) ? "block" : "none";
-            }
+            if(dot) window.vklUpdateMailboxDot();
           }catch(error){
             console.error("Lỗi đánh dấu thư:", error);
           }
@@ -4203,6 +4253,7 @@ window.deleteAllMailboxMessages = async function(){
 // THEO DÕI YÊU CẦU NẠP TIỀN MỚI CHO ADMIN
 firebase.auth().onAuthStateChanged(user => {
   window.vklIsAdmin = !!(user && user.email?.toLowerCase() === "haphamngu123@gmail.com");
+  window.vklStartOrderNotice();
   if (window.vklSupportInboxUnsubscribe) {
     window.vklSupportInboxUnsubscribe();
     window.vklSupportInboxUnsubscribe = null;
@@ -4223,7 +4274,7 @@ firebase.auth().onAuthStateChanged(user => {
       window.vklSupportInboxUnreadCount = snapshot.size;
       const dot = document.getElementById("mail-unread-dot");
       if (dot) {
-        dot.style.display = (snapshot.size > 0 || window.vklMailboxUnread || (window.vklPendingTopupCount || 0) > 0) ? "block" : "none";
+        window.vklUpdateMailboxDot();
       }
     }, error => console.error("Lỗi theo dõi thư hỗ trợ:", error));
 
@@ -4231,7 +4282,7 @@ firebase.auth().onAuthStateChanged(user => {
     window.vklPendingTopupCount = snapshot.size;
     const dot = document.getElementById("mail-unread-dot");
     if(dot){
-      dot.style.display = (snapshot.size > 0 || window.vklMailboxUnread || (window.vklSupportInboxUnreadCount || 0) > 0) ? "block" : "none";
+      window.vklUpdateMailboxDot();
     }
   }, error => console.error("Lỗi theo dõi yêu cầu nạp tiền:", error));
 });
