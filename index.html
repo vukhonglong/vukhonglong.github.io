@@ -3518,7 +3518,10 @@ if(type === "progress"){
     </div>
 
     <div class="progress-lookup-box" style="margin-top:14px">
-      <h3 style="margin:0 0 12px;text-align:center">📋 ĐƠN CHUNG SỨC ĐÃ ĐẶT</h3>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+        <h3 style="margin:0;text-align:center;flex:1">📋 ĐƠN CHUNG SỨC ĐÃ ĐẶT</h3>
+        <button id="vkl-toggle-chungsuc-orders" onclick="toggleCustomerChungSucOrders()" style="padding:8px 11px;border:0;border-radius:9px;background:#5265d8;color:#fff;font-size:12px;font-weight:900;white-space:nowrap">ẨN TẤT CẢ</button>
+      </div>
       <div id="vkl-chungsuc-orders" aria-live="polite">Đang tải đơn hàng...</div>
     </div>
 
@@ -4994,6 +4997,18 @@ window.loadCustomerOrderHistory = async function(){
   }catch(error){console.error("Lỗi tải lịch sử đơn hàng:",error);area.textContent="Không tải được lịch sử đơn hàng: "+(error.message||error);}
 };
 
+window.toggleCustomerChungSucOrders = function(){
+  const area = document.getElementById("vkl-chungsuc-orders");
+  const button = document.getElementById("vkl-toggle-chungsuc-orders");
+  const user = window.auth && window.auth.currentUser;
+  if(!area || !button || !user) return;
+  const key = "vkl-hide-chungsuc-orders:" + user.uid;
+  const hidden = area.style.display !== "none";
+  area.style.display = hidden ? "none" : "block";
+  button.textContent = hidden ? "HIỆN TẤT CẢ" : "ẨN TẤT CẢ";
+  try{ localStorage.setItem(key, hidden ? "1" : "0"); }catch(error){ console.warn("Không lưu được trạng thái ẩn đơn:",error); }
+};
+
 window.loadCustomerChungSucOrders = async function(){
   const area = document.getElementById("vkl-chungsuc-orders");
   if(!area) return;
@@ -5033,6 +5048,12 @@ window.loadCustomerChungSucOrders = async function(){
       card.append(title,code,detail,date,status);
       area.appendChild(card);
     });
+    const hideKey = "vkl-hide-chungsuc-orders:" + user.uid;
+    let hideAll = false;
+    try{ hideAll = localStorage.getItem(hideKey) === "1"; }catch(error){ console.warn("Không đọc được trạng thái ẩn đơn:",error); }
+    area.style.display = hideAll ? "none" : "block";
+    const toggleButton = document.getElementById("vkl-toggle-chungsuc-orders");
+    if(toggleButton) toggleButton.textContent = hideAll ? "HIỆN TẤT CẢ" : "ẨN TẤT CẢ";
   }catch(error){
     console.error("Lỗi tải đơn Chung Sức:",error);
     area.textContent="Không tải được đơn Chung Sức: "+(error.message||error);
