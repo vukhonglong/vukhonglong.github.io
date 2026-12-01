@@ -5012,6 +5012,8 @@ window.toggleCustomerChungSucOrders = function(){
 window.loadCustomerChungSucOrders = async function(){
   const area = document.getElementById("vkl-chungsuc-orders");
   if(!area) return;
+  const toggleButton = document.getElementById("vkl-toggle-chungsuc-orders");
+  if(toggleButton) toggleButton.textContent = "📃";
   const user = window.auth && window.auth.currentUser;
   if(!user){ area.textContent = "Vui lòng đăng nhập để xem các đơn Chung Sức đã đặt."; return; }
   area.textContent = "Đang tải đơn Chung Sức...";
@@ -5052,6 +5054,7 @@ window.loadCustomerChungSucOrders = async function(){
     let hideAll = false;
     try{ hideAll = localStorage.getItem(hideKey) === "1"; }catch(error){ console.warn("Không đọc được trạng thái ẩn đơn:",error); }
     area.style.display = hideAll ? "none" : "block";
+    if(toggleButton) toggleButton.textContent = "📃";
     const toggleButton = document.getElementById("vkl-toggle-chungsuc-orders");
     if(toggleButton) toggleButton.textContent = hideAll ? "HIỆN TẤT CẢ" : "ẨN TẤT CẢ";
   }catch(error){
