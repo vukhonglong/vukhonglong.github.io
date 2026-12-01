@@ -2438,6 +2438,7 @@ if(type === "mailbox"){
 
 <div id="vkl-mailbox-admin" style="display:none;text-align:left;margin-top:25px">
   <hr>
+  <button id="vkl-clear-old-mails" type="button" style="padding:9px 13px;border:0;border-radius:8px;background:#dc4661;color:white;font-weight:bold;margin:8px 0">🗑️ XÓA TẤT CẢ THƯ CŨ</button>
   <h3>✉️ GỬI THÔNG BÁO</h3>
 
   <label>Người nhận</label>
@@ -4011,6 +4012,22 @@ window.loadMailboxMessages = async function(){
   }
 
   const isAdmin = user.email?.toLowerCase() === "haphamngu123@gmail.com";
+const clearOldMailsButton = document.getElementById("vkl-clear-old-mails");
+if (clearOldMailsButton && isAdmin) {
+  clearOldMailsButton.onclick = async () => {
+    if (!confirm("Bạn có chắc muốn xóa tất cả thư cũ trong hộp thư không?")) return;
+    clearOldMailsButton.disabled = true;
+    try {
+      await vklDb.rpc("admin_clear_mailbox");
+      alert("Đã xóa tất cả thư cũ.");
+      await window.loadMailboxMessages();
+    } catch (error) {
+      alert("Không xóa được thư: " + (error?.message || error));
+    } finally {
+      clearOldMailsButton.disabled = false;
+    }
+  };
+}
 const adminBox = document.getElementById("vkl-mailbox-admin");
 if(adminBox) adminBox.style.display = isAdmin ? "block" : "none";
 const recipientSelect = document.getElementById("vkl-mail-recipient");
