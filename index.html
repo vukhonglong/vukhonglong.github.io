@@ -9404,6 +9404,15 @@ body.dark #svcSection .svc-cat{border-color:#303951}
   border: 0 !important;
   box-shadow: none !important;
 }
+
+/* KHO ACC: bỏ nền của hai ô chuyển danh sách, giữ nguyên nút và chữ */
+#vkl-admin-panel-acc-inventory #vkl-acc-tab-lv12,
+#vkl-admin-panel-acc-inventory #vkl-acc-tab-ruong_cs {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
 </style>
 
 <script id="vkl-auto-role">
@@ -9426,12 +9435,3 @@ firebase.auth().onAuthStateChanged(async function(user) {
 </script>
 </body>
 </html>
-
-
-/* KHO ACC: bỏ nền của hai ô chuyển danh sách, giữ nguyên nút và chữ */
-#vkl-acc-tab-lv12,
-#vkl-acc-tab-ruong_cs {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
