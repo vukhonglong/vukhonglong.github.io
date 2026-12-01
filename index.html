@@ -1704,6 +1704,26 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
     </div>
    </button>
 
+   <button type="button" class="service" id="buffLike1" onclick="alert('Gói Buff like 1 sắp mở bán, bạn quay lại sau nhé!')">
+    <div class="service-art"><img src="banners/cat-like.jpg?v=3" alt="Buff like 1" width="693" height="404" loading="lazy"></div>
+    <div class="service-info">
+     <b>Buff like 1</b>
+     <small>Buff like Liên Quân</small>
+     <div class="price">Sắp mở bán</div>
+     <span class="badge">❤️</span>
+     <span class="svc-cta">CHỌN NGAY</span>
+    </div>
+   </button>
+   <button type="button" class="service" id="buffLike2" onclick="alert('Gói Buff like 2 sắp mở bán, bạn quay lại sau nhé!')">
+    <div class="service-art"><img src="banners/cat-like.jpg?v=3" alt="Buff like 2" width="693" height="404" loading="lazy"></div>
+    <div class="service-info">
+     <b>Buff like 2</b>
+     <small>Buff like Liên Quân</small>
+     <div class="price">Sắp mở bán</div>
+     <span class="badge">❤️</span>
+     <span class="svc-cta">CHỌN NGAY</span>
+    </div>
+   </button>
    <button class="service" id="garena5000" onclick="openProductPage('garena5000')">
     <div class="service-art"><img src="banners/cat-garena.jpg?v=1" alt="Thẻ Garena 5.000" width="693" height="404" loading="lazy"></div>
     <div class="service-info">
@@ -2036,18 +2056,20 @@ const CATEGORY_TITLES = {
 
 function serviceCategory(key){
  if (key.startsWith("clone")) return "clone";
+ if (key.startsWith("buffLike")) return "like";
  return key.startsWith("garena") ? "garena" : "event";
 }
 
 function showServiceCategory(category){
  clearSelectedService();
- Object.keys(PACKAGES).forEach(key => {
-  document.getElementById(key).classList.toggle("svc-hidden", serviceCategory(key) !== category);
+ const cards = Array.from(document.querySelectorAll("#serviceList .service"));
+ cards.forEach(card => {
+  card.classList.toggle("svc-hidden", serviceCategory(card.id) !== category);
  });
  document.getElementById("svcBarTitle").textContent = CATEGORY_TITLES[category];
  setServiceView(category);
  // Mục chưa có gói nào thì hiện lời nhắn.
- const empty = !Object.keys(PACKAGES).some(key => serviceCategory(key) === category);
+ const empty = !cards.some(card => serviceCategory(card.id) === category);
  document.getElementById("svcEmpty").classList.toggle("svc-hidden", !empty);
 }
 
