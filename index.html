@@ -4124,6 +4124,39 @@ list.textContent = "Đang tải thư...";
       return;
     }
 
+    // Lấy tên hiển thị mới nhất từ ví, không dùng tên đăng ký đã lưu trong đơn/thư.
+    async function getLatestCustomerName(uid, accountId) {
+      try {
+        let walletSnap = null;
+        if (uid) {
+          walletSnap = await db.collection("wallets").doc(String(uid)).get();
+        }
+        if ((!walletSnap || !walletSnap.exists) && accountId) {
+          const walletQuery = await db.collection("wallets")
+            .where("userId", "==", String(accountId)).limit(1).get();
+          if (!walletQuery.empty) walletSnap = walletQuery.docs[0];
+        }
+        if (walletSnap && walletSnap.exists) {
+          const wallet = walletSnap.data() || {};
+          return wallet.displayName || wallet.username || "";
+        }
+      } catch (nameError) {
+        console.warn("Không tải được tên hiển thị mới nhất:", nameError);
+      }
+      return "";
+    }
+
+    if (isAdmin) {
+      await Promise.all(recentOrders.map(async order => {
+        order.currentDisplayName = await getLatestCustomerName(order.userId, order.accountId);
+      }));
+      await Promise.all(supportInboxMessages.map(async message => {
+        message.currentDisplayName = await getLatestCustomerName(
+          message.userId || message.uid, message.accountId
+        );
+      }));
+    }
+
     // Hiển thị các đơn hàng gần đây cho Admin.
     if (isAdmin && recentOrders.length) {
       const heading = document.createElement("b");
@@ -4141,7 +4174,7 @@ list.textContent = "Đang tải thư...";
         const detail = document.createElement("p");
         detail.style.cssText = "margin:8px 0 4px;overflow-wrap:anywhere";
         const isBundleOrder = order.service === "RƯƠNG SS" || order.service === "FULL SK";
-        detail.textContent = "Khách: " + (order.username || order.displayName || order.userName || order.userId || "Không rõ") +
+        detail.textContent = "Khách: " + (order.currentDisplayName || order.displayName || order.username || order.userName || order.userId || "Không rõ") +
           (isBundleOrder
             ? " · Số gói: " + (order.count || 1) + " · Tổng acc giúp: " + (order.quantity || 0)
             : " · Số lượng: " + (order.quantity || order.count || 1)) +
@@ -4165,7 +4198,7 @@ list.textContent = "Đang tải thư...";
       title.textContent = (message.isRead === false ? "🔴 " : "✉️ ") + "Hỗ trợ: " + (message.topic || "Hỗ trợ khác");
       const sender = document.createElement("small");
       sender.style.cssText = "display:block;margin-top:7px;opacity:.8";
-      sender.textContent = "Khách: " + (message.username || "Không rõ") +
+      sender.textContent = "Khách: " + (message.currentDisplayName || message.displayName || message.username || "Không rõ") +
         " · ID: " + (message.accountId || "Chưa có") +
         (message.senderEmail ? " · " + message.senderEmail : "");
       const content = document.createElement("p");
