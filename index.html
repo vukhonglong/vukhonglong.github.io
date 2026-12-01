@@ -1602,12 +1602,19 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
     <b>MUA THẺ GARENA</b>
     <span class="svc-cta">XEM TẤT CẢ</span>
    </button>
+   <button type="button" class="svc-cat" data-cat="like" onclick="showServiceCategory('like')">
+    <img src="banners/cat-like.jpg?v=1" alt="" width="693" height="404">
+    <b>BUFF LIKE LQ</b>
+    <span class="svc-cta">XEM TẤT CẢ</span>
+   </button>
   </div>
 
   <div class="svc-bar svc-hidden" id="svcBar">
    <button type="button" onclick="showServiceCategories()">← Quay lại</button>
    <b id="svcBarTitle"></b>
   </div>
+
+  <p class="muted svc-hidden" id="svcEmpty" style="margin-top:18px;text-align:center">Các gói đang được cập nhật, bạn quay lại sau nhé!</p>
 
   <div class="services svc-hidden" id="serviceList">
 
@@ -2013,7 +2020,9 @@ function setServiceView(category){
  document.querySelector("#svcSection .svc-cats").classList.toggle("svc-hidden", inCategory);
  document.getElementById("svcBar").classList.toggle("svc-hidden", !inCategory);
  document.getElementById("serviceList").classList.toggle("svc-hidden", !inCategory);
- document.getElementById("svcHint").textContent = inCategory ? "Chọn một gói" : "Chọn một mục";
+ document.getElementById("svcEmpty").classList.add("svc-hidden");
+ document.getElementById("svcHint").textContent =
+  category === "like" ? "Sắp ra mắt" : inCategory ? "Chọn một gói" : "Chọn một mục";
  document.getElementById("orderSection").classList.add("svc-hidden");
  document.getElementById("svcSection").scrollIntoView({behavior:"smooth", block:"start"});
 }
@@ -2021,7 +2030,8 @@ function setServiceView(category){
 const CATEGORY_TITLES = {
  clone: "ACC CLONE",
  event: "SỰ KIỆN CHUNG SỨC",
- garena: "MUA THẺ GARENA"
+ garena: "MUA THẺ GARENA",
+ like: "BUFF LIKE LQ"
 };
 
 function serviceCategory(key){
@@ -2036,6 +2046,9 @@ function showServiceCategory(category){
  });
  document.getElementById("svcBarTitle").textContent = CATEGORY_TITLES[category];
  setServiceView(category);
+ // Mục chưa có gói nào thì hiện lời nhắn.
+ const empty = !Object.keys(PACKAGES).some(key => serviceCategory(key) === category);
+ document.getElementById("svcEmpty").classList.toggle("svc-hidden", !empty);
 }
 
 function showServiceCategories(){
