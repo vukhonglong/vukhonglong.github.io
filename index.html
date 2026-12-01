@@ -9231,7 +9231,7 @@ body.dark #serviceStatusGear {
       results.forEach(docs => docs.forEach(doc => found.set(doc.id, doc)));
       if(seq !== searchSeq) return;
       searchTruncated = results.slice(0,prefixCount).some(docs => docs.length === SEARCH_LIMIT);
-      searchRows = toRows(Array.from(found.values()));
+      searchRows = toRows(Array.from(found.values()).filter(doc=>doc.data().level===activeLevel));
       renderList();
     }catch(error){
       console.error(error);
