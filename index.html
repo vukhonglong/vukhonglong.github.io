@@ -3025,6 +3025,7 @@ if (isOwnerAccount) {
           </label>
         </div>
         <div id="vkl-acc-import-status" style="font-size:13px;line-height:1.5;margin:8px 0"></div>
+        <button type="button" onclick="window.clearAllAccInventory()" style="width:100%;padding:11px;margin:8px 0;border:0;border-radius:9px;background:#dc2626;color:#fff;font-weight:900">🗑️ XÓA SẠCH TOÀN BỘ KHO ACC</button>
         <div id="vkl-acc-inventory-counts" style="display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0">
           <div style="padding:12px;border-radius:10px;background:#293650"><small>Acc lv12</small><div id="vkl-acc-count-lv12" style="font-size:22px;font-weight:900">--</div></div>
         </div>
@@ -9120,6 +9121,49 @@ body.dark #serviceStatusGear {
       list.appendChild(card);
     });
   }
+  // Xóa toàn bộ tài khoản còn trong kho, không đụng đến đơn hàng/lịch sử đã giao.
+  window.clearAllAccInventory = async function(){
+    if(!isAdmin()) return alert("Bạn không có quyền quản lý kho ACC.");
+    if(!confirm("XÓA SẠCH toàn bộ tài khoản đang tồn trong kho ACC LV0 và LV12?\\n\\nChỉ xóa kho acc_inventory; không xóa đơn hàng, tài khoản đã giao hoặc lịch sử giao dịch.")) return;
+    const status=el("vkl-acc-import-status");
+    const button=document.querySelector('button[onclick="window.clearAllAccInventory()"]');
+    if(button) button.disabled=true;
+    try{
+      const levels=["LV0","LV12"];
+      const ids=[];
+      for(const level of levels){
+        let cursor=null;
+        while(true){
+          let q=db.collection("accInventory").where("level","==",level);
+          if(cursor) q=q.startAfter(cursor);
+          const snap=await q.limit(PAGE_SIZE).get();
+          if(!snap.docs.length) break;
+          snap.docs.forEach(doc=>ids.push(doc.id));
+          cursor=snap.docs[snap.docs.length-1];
+          if(snap.docs.length<PAGE_SIZE) break;
+        }
+      }
+      if(!ids.length){
+        if(status) status.textContent="Kho ACC đã trống.";
+        await window.loadAccInventory("LV12");
+        return;
+      }
+      let removed=0;
+      for(const id of ids){
+        await vklDb.rpc("admin_delete_account",{p_id:id});
+        removed++;
+        if(status) status.textContent="Đang xóa kho ACC: "+removed.toLocaleString("vi-VN")+"/"+ids.length.toLocaleString("vi-VN")+" tài khoản...";
+      }
+      if(status) status.textContent="Đã xóa sạch "+removed.toLocaleString("vi-VN")+" tài khoản trong kho. Đơn hàng và lịch sử giao tài khoản được giữ nguyên.";
+      await window.loadAccInventory("LV12");
+    }catch(error){
+      console.error("Lỗi xóa kho ACC:",error);
+      if(status) status.textContent="Đã xóa một phần. Lỗi tại bước tiếp theo: "+(error.message||error)+" Hãy bấm xóa lại để tiếp tục.";
+      await window.loadAccInventory("LV12");
+    }finally{
+      if(button) button.disabled=false;
+    }
+  };
   window.changeAccInventoryPage=async function(delta){
     if(paging || searchRows !== null || !pages.length) return;
     if(delta < 0){
