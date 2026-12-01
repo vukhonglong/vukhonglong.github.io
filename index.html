@@ -9135,7 +9135,7 @@ body.dark #serviceStatusGear {
   // Xóa toàn bộ tài khoản còn trong kho, không đụng đến đơn hàng/lịch sử đã giao.
   window.clearAllAccInventory = async function(){
     if(!isAdmin()) return alert("Bạn không có quyền quản lý kho ACC.");
-    if(!confirm("XÓA SẠCH toàn bộ tài khoản đang tồn trong kho ACC LV0 và LV12?\\n\\nChỉ xóa kho acc_inventory; không xóa đơn hàng, tài khoản đã giao hoặc lịch sử giao dịch.")) return;
+    if(!confirm("XÓA SẠCH toàn bộ tài khoản đang tồn trong kho ACC LV0, LV12 và ACC CLONE RƯƠNG CS?\\n\\nChỉ xóa kho acc_inventory; không xóa đơn hàng, tài khoản đã giao hoặc lịch sử giao dịch.")) return;
     const status=el("vkl-acc-import-status");
     const button=document.querySelector('button[onclick="window.clearAllAccInventory()"]');
     if(button) button.disabled=true;
