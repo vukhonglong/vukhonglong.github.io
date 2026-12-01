@@ -6362,10 +6362,15 @@ window.loadTransferHistory = async function() {
       return;
     }
 
-    historyEl.innerHTML = items.map(item => `
+    historyEl.innerHTML = items.map(item => {
+      const note = item.note || "Nạp Tiền";
+      const displayNote = note.includes("Nạp tự động qua Sacombank (mã 104120714)")
+        ? "Nạp thành công"
+        : note;
+      return `
       <div style="padding:10px 0;border-bottom:1px solid #ddd">
         <div style="display:flex;justify-content:space-between;gap:8px">
-          <span>${item.note || "Nạp Tiền"}</span>
+          <span>${displayNote}</span>
           <strong style="color:#16a34a;white-space:nowrap">
             +${Number(item.amount || 0).toLocaleString("vi-VN")} Xu
           </strong>
@@ -6380,7 +6385,8 @@ window.loadTransferHistory = async function() {
             : "Chưa có thời gian"}
         </small>
       </div>
-    `).join("");
+    `;
+    }).join("");
 
   } catch (error) {
     console.error("Lỗi tải lịch sử nạp Xu:", error);
