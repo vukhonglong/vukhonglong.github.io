@@ -5055,8 +5055,6 @@ window.loadCustomerChungSucOrders = async function(){
     try{ hideAll = localStorage.getItem(hideKey) === "1"; }catch(error){ console.warn("Không đọc được trạng thái ẩn đơn:",error); }
     area.style.display = hideAll ? "none" : "block";
     if(toggleButton) toggleButton.textContent = "📃";
-    const toggleButton = document.getElementById("vkl-toggle-chungsuc-orders");
-    if(toggleButton) toggleButton.textContent = hideAll ? "HIỆN TẤT CẢ" : "ẨN TẤT CẢ";
   }catch(error){
     console.error("Lỗi tải đơn Chung Sức:",error);
     area.textContent="Không tải được đơn Chung Sức: "+(error.message||error);
