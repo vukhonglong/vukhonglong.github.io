@@ -4140,8 +4140,11 @@ list.textContent = "Đang tải thư...";
         title.textContent = "🛒 " + (order.service || "Đơn hàng") + " · " + order.id;
         const detail = document.createElement("p");
         detail.style.cssText = "margin:8px 0 4px;overflow-wrap:anywhere";
+        const isBundleOrder = order.service === "RƯƠNG SS" || order.service === "FULL SK";
         detail.textContent = "Khách: " + (order.username || order.displayName || order.userName || order.userId || "Không rõ") +
-          " · Số lượng: " + (order.quantity || order.count || 1) +
+          (isBundleOrder
+            ? " · Số gói: " + (order.count || 1) + " · Tổng acc giúp: " + (order.quantity || 0)
+            : " · Số lượng: " + (order.quantity || order.count || 1)) +
           " · Tổng: " + money(Number(order.total || 0));
         const date = document.createElement("small");
         date.textContent = "Ngày đặt: " + (order.date || (order.createdAt?.toDate ? order.createdAt.toDate().toLocaleString("vi-VN") : "—"));
