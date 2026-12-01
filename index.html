@@ -4043,6 +4043,18 @@ list.textContent = "Đang tải thư...";
       });
     });
 
+    // Đơn hàng mới nhất hiển thị trực tiếp trong hộp thư Admin.
+    let recentOrders = [];
+    if (isAdmin) {
+      try {
+        const orderSnapshot = await db.collection("orders")
+          .orderBy("createdAt", "desc").limit(30).get();
+        recentOrders = orderSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      } catch (orderError) {
+        console.error("Không tải được đơn hàng trong hộp thư:", orderError);
+      }
+    }
+
     // Tin nhắn hỗ trợ được tải riêng để lỗi quyền ở supportMessages
     // không làm hỏng toàn bộ hộp thư cá nhân.
     let supportInboxMessages = [];
@@ -4107,9 +4119,35 @@ list.textContent = "Đang tải thư...";
       list.appendChild(warning);
     }
 
-    if(messages.length === 0 && pendingTopupCount === 0 && supportInboxMessages.length === 0 && !supportInboxError){
+    if(messages.length === 0 && pendingTopupCount === 0 && supportInboxMessages.length === 0 && recentOrders.length === 0 && !supportInboxError){
       list.textContent = "Bạn chưa có thư nào.";
       return;
+    }
+
+    // Hiển thị các đơn hàng gần đây cho Admin.
+    if (isAdmin && recentOrders.length) {
+      const heading = document.createElement("b");
+      heading.textContent = "📦 ĐƠN HÀNG MỚI NHẤT";
+      heading.style.cssText = "display:block;margin:16px 0 8px";
+      list.appendChild(heading);
+      recentOrders.forEach(order => {
+        const item = document.createElement("div");
+        item.style.cssText =
+          "text-align:left;padding:14px;margin:10px 0;border:1px solid #e5a13b;border-radius:13px;" +
+          "background:" + (document.body.classList.contains("dark") ? "#302719" : "#fff5df") + ";" +
+          "color:" + (document.body.classList.contains("dark") ? "#fff" : "#29251d") + ";";
+        const title = document.createElement("b");
+        title.textContent = "🛒 " + (order.service || "Đơn hàng") + " · " + order.id;
+        const detail = document.createElement("p");
+        detail.style.cssText = "margin:8px 0 4px;overflow-wrap:anywhere";
+        detail.textContent = "Khách: " + (order.username || order.displayName || order.userName || order.userId || "Không rõ") +
+          " · Số lượng: " + (order.quantity || order.count || 1) +
+          " · Tổng: " + money(Number(order.total || 0));
+        const date = document.createElement("small");
+        date.textContent = "Ngày đặt: " + (order.date || (order.createdAt?.toDate ? order.createdAt.toDate().toLocaleString("vi-VN") : "—"));
+        item.append(title, detail, date);
+        list.appendChild(item);
+      });
     }
 
     // Hiển thị yêu cầu hỗ trợ do khách gửi.
