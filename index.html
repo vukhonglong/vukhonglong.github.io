@@ -4152,6 +4152,16 @@ list.textContent = "Đang tải thư...";
       }));
     }
 
+    // Ẩn các đơn đã bấm Xóa khỏi danh sách hộp thư Admin trên thiết bị này.
+    let hiddenAdminOrderIds = [];
+    try {
+      hiddenAdminOrderIds = JSON.parse(localStorage.getItem("vklHiddenAdminOrderIds") || "[]");
+      if (!Array.isArray(hiddenAdminOrderIds)) hiddenAdminOrderIds = [];
+    } catch (_) {
+      hiddenAdminOrderIds = [];
+    }
+    recentOrders = recentOrders.filter(order => !hiddenAdminOrderIds.includes(String(order.id)));
+
     // Hiển thị các đơn hàng gần đây cho Admin.
     if (isAdmin && recentOrders.length) {
       const heading = document.createElement("b");
@@ -4176,7 +4186,29 @@ list.textContent = "Đang tải thư...";
           " · Tổng: " + money(Number(order.total || 0));
         const date = document.createElement("small");
         date.textContent = "Ngày đặt: " + (order.date || (order.createdAt?.toDate ? order.createdAt.toDate().toLocaleString("vi-VN") : "—"));
-        item.append(title, detail, date);
+        const deleteOrderButton = document.createElement("button");
+        deleteOrderButton.type = "button";
+        deleteOrderButton.textContent = "Xóa";
+        deleteOrderButton.style.cssText = "display:block;margin-top:10px;padding:7px 14px;border:0;border-radius:8px;background:#dc4661;color:white;font-weight:bold";
+        deleteOrderButton.onclick = (event) => {
+          event.stopPropagation();
+          if (!confirm("Ẩn đơn hàng này khỏi hộp thư Admin?")) return;
+          try {
+            const ids = JSON.parse(localStorage.getItem("vklHiddenAdminOrderIds") || "[]");
+            const safeIds = Array.isArray(ids) ? ids : [];
+            if (!safeIds.includes(String(order.id))) safeIds.push(String(order.id));
+            localStorage.setItem("vklHiddenAdminOrderIds", JSON.stringify(safeIds));
+            item.remove();
+            if (!list.querySelector('[data-admin-order-card="1"]')) {
+              const remaining = Array.from(list.children).some(el => el.textContent.includes("🛒 "));
+              if (!remaining) heading.remove();
+            }
+          } catch (error) {
+            alert("Không thể ẩn đơn hàng: " + error.message);
+          }
+        };
+        item.setAttribute("data-admin-order-card", "1");
+        item.append(title, detail, date, deleteOrderButton);
         list.appendChild(item);
       });
     }
