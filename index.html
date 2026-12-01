@@ -3018,19 +3018,25 @@ if (isOwnerAccount) {
         <button type="button" class="vkl-admin-back" onclick="window.showAdminSection('')">← QUAY LẠI DANH MỤC</button>
         <h3>🗄️ KHO QUẢN LÝ ACC</h3>
         <p style="font-size:13px;line-height:1.5">Tải file TXT riêng cho từng cấp. Mỗi dòng theo định dạng <b>tài khoản mật khẩu</b>.</p>
-        <div style="margin:12px 0">
+        <div style="display:grid;grid-template-columns:1fr;gap:9px;margin:12px 0">
           <label style="display:block;padding:12px;border-radius:12px;background:#16a36a;color:#fff;text-align:center;cursor:pointer">
-            📥 NHẬP FILE ACC CLONE RƯƠNG CS
+            📥 NHẬP FILE ACC LV12
             <input id="vkl-acc-file-lv12" type="file" accept=".txt,text/plain" style="display:none" onchange="window.importAccInventory('LV12',this.files&&this.files[0]);this.value=''">
+          </label>
+          <label style="display:block;padding:12px;border-radius:12px;background:#2563eb;color:#fff;text-align:center;cursor:pointer">
+            📥 NHẬP FILE ACC CLONE RƯƠNG CS
+            <input id="vkl-acc-file-ruong-cs" type="file" accept=".txt,text/plain" style="display:none" onchange="window.importAccInventory('RUONG_CS',this.files&&this.files[0]);this.value=''">
           </label>
         </div>
         <div id="vkl-acc-import-status" style="font-size:13px;line-height:1.5;margin:8px 0"></div>
         <button type="button" onclick="window.clearAllAccInventory()" style="width:100%;padding:11px;margin:8px 0;border:0;border-radius:9px;background:#dc2626;color:#fff;font-weight:900">🗑️ XÓA SẠCH TOÀN BỘ KHO ACC</button>
-        <div id="vkl-acc-inventory-counts" style="display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0">
-          <div style="padding:12px;border-radius:10px;background:#293650"><small>Acc clone rương CS</small><div id="vkl-acc-count-lv12" style="font-size:22px;font-weight:900">--</div></div>
+        <div id="vkl-acc-inventory-counts" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0">
+          <div style="padding:12px;border-radius:10px;background:#293650"><small>Acc LV12</small><div id="vkl-acc-count-lv12" style="font-size:22px;font-weight:900">--</div></div>
+          <div style="padding:12px;border-radius:10px;background:#293650"><small>Acc clone rương CS</small><div id="vkl-acc-count-ruong-cs" style="font-size:22px;font-weight:900">--</div></div>
         </div>
         <div style="display:flex;gap:8px;margin:12px 0">
-          <button type="button" id="vkl-acc-tab-lv12" onclick="window.loadAccInventory('LV12')" style="flex:1;padding:11px;border:0;border-radius:9px;background:#16a36a;color:#fff;font-weight:bold">DANH SÁCH ACC CLONE RƯƠNG CS</button>
+          <button type="button" id="vkl-acc-tab-lv12" onclick="window.loadAccInventory('LV12')" style="flex:1;padding:11px;border:0;border-radius:9px;background:#16a36a;color:#fff;font-weight:bold">DANH SÁCH ACC LV12</button>
+          <button type="button" id="vkl-acc-tab-ruong_cs" onclick="window.loadAccInventory('RUONG_CS')" style="flex:1;padding:11px;border:0;border-radius:9px;background:#536078;color:#fff;font-weight:bold">ACC CLONE RƯƠNG CS</button>
         </div>
         <input id="vkl-acc-search" type="search" placeholder="Tìm tài khoản trong danh sách..." style="width:100%;box-sizing:border-box;padding:12px;border-radius:9px;margin:5px 0 10px">
         <div id="vkl-acc-inventory-list" style="padding:10px;border-radius:10px;background:#293650;min-height:70px">Chọn kho Acc clone rương CS để xem.</div>
@@ -8901,14 +8907,14 @@ body.dark #serviceStatusGear {
 
 
 <script>
-/* KHO ACC LV12 - ADMIN ONLY */
+/* QUẢN LÝ KHO ACC - ADMIN ONLY */
 (function(){
   const ADMIN_EMAIL = "haphamngu123@gmail.com";
   const db = firebase.firestore();
   let activeLevel = "LV12";
   let pages = [];          // các trang đã tải của mục đang mở
   let inventoryPage = 0;
-  let totals = { LV12:null };
+  let totals = { LV12:null, RUONG_CS:null };
   let searchRows = null;   // null = đang xem theo trang
   let searchTruncated = false;
   let loadSeq = 0;
@@ -8940,22 +8946,27 @@ body.dark #serviceStatusGear {
   // Đếm số tài liệu mà không tải dữ liệu: khoảng 1 lượt đọc cho mỗi 1.000 tài liệu.
   window.vklCountDocs = (collectionId, field, value) => vklDb.count(collectionId, field, value);
   function showCounts(){
-    const box = el("vkl-acc-count-lv12");
-    if(box) box.textContent = totals.LV12 == null ? "--" : totals.LV12.toLocaleString("vi-VN");
+    const lv12Box = el("vkl-acc-count-lv12");
+    const ruongBox = el("vkl-acc-count-ruong-cs");
+    if(lv12Box) lv12Box.textContent = totals.LV12 == null ? "--" : totals.LV12.toLocaleString("vi-VN");
+    if(ruongBox) ruongBox.textContent = totals.RUONG_CS == null ? "--" : totals.RUONG_CS.toLocaleString("vi-VN");
   }
   // Cập nhật bộ đếm và bảng thống kê mà trang bán acc đang dùng.
   async function syncCounts(){
     const statsRef = db.collection("siteStats").doc("accInventory");
     try{
-      const lv12 = await window.vklCountDocs("accInventory","level","LV12");
-      totals = { LV12:lv12 };
+      const [lv12, ruongCs] = await Promise.all([
+        window.vklCountDocs("accInventory","level","LV12"),
+        window.vklCountDocs("accInventory","level","RUONG_CS")
+      ]);
+      totals = { LV12:lv12, RUONG_CS:ruongCs };
       showCounts();
     }catch(error){
       console.warn("Không cập nhật được số lượng kho:", error);
       try{
         const snap = await statsRef.get();
         if(snap.exists && totals.LV12 == null){
-          totals = { LV12:Number(snap.data().lv12 || 0) };
+          totals.LV12 = Number(snap.data().lv12 || 0);
           showCounts();
         }
       }catch(statsError){ console.warn(statsError); }
@@ -9023,7 +9034,7 @@ body.dark #serviceStatusGear {
   }
   window.loadAccInventory = async function(level){
     if(!isAdmin()){ const list=el("vkl-acc-inventory-list"); if(list) list.textContent="Bạn không có quyền truy cập kho ACC."; return; }
-    activeLevel = "LV12";
+    activeLevel = level === "RUONG_CS" ? "RUONG_CS" : "LV12";
     const seq = ++loadSeq;
     pages = [];
     inventoryPage = 0;
@@ -9037,8 +9048,8 @@ body.dark #serviceStatusGear {
     }
     const list = el("vkl-acc-inventory-list");
     if(list) list.textContent = "Đang tải kho " + activeLevel + "...";
-    ["LV12"].forEach(l=>{
-      const b=el("vkl-acc-tab-"+l.toLowerCase());
+    ["LV12","RUONG_CS"].forEach(l=>{
+      const b=el("vkl-acc-tab-"+(l==="RUONG_CS"?"ruong_cs":l.toLowerCase()));
       if(b){ b.style.background=l===activeLevel?"#6650ed":"#536078"; }
     });
     try{
@@ -9065,12 +9076,12 @@ body.dark #serviceStatusGear {
     if(!shown.length){
       list.textContent = searching
         ? "Không tìm thấy tài khoản nào bắt đầu bằng chữ này."
-        : "Chưa có tài khoản nào trong kho Acc clone rương CS.";
+        : "Chưa có tài khoản nào trong kho "+(activeLevel==="LV12"?"Acc LV12.":"Acc clone rương CS.");
       return;
     }
     let header;
     if(searching){
-      header = 'Tìm thấy <b>'+shown.length.toLocaleString("vi-VN")+'</b> tài khoản Acc clone rương CS' +
+      header = 'Tìm thấy <b>'+shown.length.toLocaleString("vi-VN")+'</b> tài khoản '+(activeLevel==="LV12"?"Acc LV12":"Acc clone rương CS") +
         (searchTruncated ? ' · còn nữa, hãy gõ thêm chữ' : '');
     }else{
       const total = totals[activeLevel];
@@ -9129,7 +9140,7 @@ body.dark #serviceStatusGear {
     const button=document.querySelector('button[onclick="window.clearAllAccInventory()"]');
     if(button) button.disabled=true;
     try{
-      const levels=["LV0","LV12"];
+      const levels=["LV0","LV12","RUONG_CS"];
       const ids=[];
       for(const level of levels){
         let cursor=null;
@@ -9210,7 +9221,7 @@ body.dark #serviceStatusGear {
       const prefixCount = requests.length;
       // Gõ đúng cả tên (không phân biệt hoa thường) cũng tìm ra.
       if(!keyword.includes("/")){
-        ["LV12"].forEach(level => requests.push(
+        [activeLevel].forEach(level => requests.push(
           accountDocId(level,keyword).then(id => collection.doc(id).get())
             .then(doc => doc.exists ? [doc] : [])
         ));
