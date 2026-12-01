@@ -4316,6 +4316,45 @@ window.auth = firebase.auth();
 const googleProvider = new firebase.auth.GoogleAuthProvider();
 // ĐĂNG NHẬP VÀ ĐĂNG KÝ KHÁCH HÀNG
 // MỞ TRANG TÀI KHOẢN
+// Dự phòng khởi tạo hàm tải ví nếu script chính chưa đăng ký được.
+if (typeof window.loadCustomerWallet !== "function") {
+  window.loadCustomerWallet = async function(uid, username) {
+    const balanceEl = document.getElementById("vkl-coin-balance");
+    const homeBalanceEl = document.getElementById("home-info-balance");
+    try {
+      const user = window.auth && window.auth.currentUser;
+      if (!user || user.uid !== uid) throw new Error("Phiên đăng nhập không hợp lệ.");
+      const walletRef = firebase.firestore().collection("wallets").doc(uid);
+      let snap = await walletRef.get();
+      if (!snap.exists || (user.email?.toLowerCase() === "haphamngu123@gmail.com" && snap.data().userId !== "777777")) {
+        if (!window.vklDb) throw new Error("Chưa kết nối được hệ thống ví.");
+        await window.vklDb.rpc("ensure_wallet");
+        snap = await walletRef.get();
+      }
+      if (!snap.exists) throw new Error("Không tìm thấy dữ liệu ví.");
+      const data = snap.data();
+      const coins = Number(data.coins || 0).toLocaleString("vi-VN") + " Xu";
+      const displayName = data.displayName || username || "Người dùng";
+      const nameEl = document.getElementById("vkl-account-display-name");
+      const nameInput = document.getElementById("vkl-display-name-input");
+      const accountIdEl = document.querySelector(".rainbow-id");
+      const homeName = document.getElementById("home-info-name");
+      const homeId = document.getElementById("home-info-id");
+      if (balanceEl) balanceEl.textContent = coins;
+      if (homeBalanceEl) homeBalanceEl.textContent = coins;
+      if (nameEl) nameEl.textContent = displayName;
+      if (nameInput) nameInput.value = displayName;
+      if (accountIdEl) accountIdEl.textContent = data.userId || "Chưa có ID";
+      if (homeName) homeName.textContent = displayName;
+      if (homeId) homeId.textContent = data.userId || "Chưa có ID";
+    } catch (error) {
+      console.error("Lỗi tải ví (dự phòng):", error);
+      if (balanceEl) balanceEl.textContent = "Chưa tải được";
+      if (homeBalanceEl) homeBalanceEl.textContent = "Chưa tải được";
+    }
+  };
+}
+
 window.openCustomerAuth = function() {
   try {
     openModal("account");
