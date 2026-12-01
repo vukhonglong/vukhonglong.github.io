@@ -2435,9 +2435,6 @@ if(type === "mailbox"){
       <div id="vkl-mailbox-list">
   Đang tải thư...
 </div>
-<div id="vkl-mailbox-tools" style="display:none;margin:12px 0">
-  <button onclick="window.deleteAllMailboxMessages()" style="width:100%;padding:11px;border:0;border-radius:10px;background:#dc4661;color:white;font-weight:bold">🗑️ XÓA TẤT CẢ THƯ CŨ</button>
-</div>
 
 <div id="vkl-mailbox-admin" style="display:none;text-align:left;margin-top:25px">
   <hr>
@@ -4015,9 +4012,7 @@ window.loadMailboxMessages = async function(){
 
   const isAdmin = user.email?.toLowerCase() === "haphamngu123@gmail.com";
 const adminBox = document.getElementById("vkl-mailbox-admin");
-const mailboxTools = document.getElementById("vkl-mailbox-tools");
 if(adminBox) adminBox.style.display = isAdmin ? "block" : "none";
-if(mailboxTools) mailboxTools.style.display = isAdmin ? "block" : "none";
 const recipientSelect = document.getElementById("vkl-mail-recipient");
 const userIdInput = document.getElementById("vkl-mail-userid");
 
@@ -4309,19 +4304,6 @@ list.textContent = "Đang tải thư...";
     const detail = error && error.message ? error.message : String(error || "Lỗi không xác định");
     list.textContent = "Không tải được hộp thư: " + detail;
   }
-};
-
-// XÓA TOÀN BỘ THƯ TRONG HỘP THƯ ADMIN
-window.deleteAllMailboxMessages = async function(){
-  const user = window.auth.currentUser;
-  if(!user || user.email?.toLowerCase() !== "haphamngu123@gmail.com"){ alert("Bạn không có quyền thực hiện thao tác này!"); return; }
-  if(!confirm("Bạn có chắc muốn xóa toàn bộ thư cũ trong hộp thư Admin? Thao tác này không thể hoàn tác.")) return;
-  try{
-    await vklDb.rpc("admin_clear_mailbox");
-    window.vklSupportInboxUnreadCount = 0;
-    await window.loadMailboxMessages();
-    alert("Đã xóa toàn bộ thư cũ trong hộp thư Admin!");
-  }catch(error){ console.error("Lỗi xóa thư:",error); alert("Không xóa được thư: "+error.message); }
 };
 
 // THEO DÕI YÊU CẦU NẠP TIỀN MỚI CHO ADMIN
