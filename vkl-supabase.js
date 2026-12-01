@@ -102,7 +102,19 @@
   // ---------- Gọi máy chủ ----------
   async function request(path, options) {
     const headers = Object.assign({ apikey: SUPABASE_KEY }, options.headers || {});
-    const token = await accessToken();
+    // Chặn cả trường hợp Firebase Auth/token bị treo trước khi fetch Supabase bắt đầu.
+    let token;
+    try {
+      token = await Promise.race([
+        accessToken(),
+        new Promise((_, reject) => setTimeout(
+          () => reject(new Error("Xác thực tài khoản quá thời gian chờ 10 giây. Vui lòng đăng xuất rồi đăng nhập lại.")),
+          10000
+        ))
+      ]);
+    } catch (error) {
+      throw error;
+    }
     if (token) headers.Authorization = "Bearer " + token;
     let response;
     try {
