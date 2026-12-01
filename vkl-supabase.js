@@ -58,6 +58,16 @@
 
   let roleRequest = null;
   let roleUid = "";
+  function withTimeout(promise, label, ms) {
+    let timer;
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(label + " quá thời gian chờ " + Math.round(ms / 1000) + " giây.")), ms);
+      })
+    ]).finally(() => clearTimeout(timer));
+  }
+
   async function fetchWithTimeout(url, options, label) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 12000);
@@ -74,10 +84,10 @@
   }
 
   async function accessToken() {
-    await waitForAuth();
+    await withTimeout(waitForAuth(), "Chờ Firebase xác nhận đăng nhập", 10000);
     const user = firebase.auth().currentUser;
     if (!user) return null;
-    const result = await user.getIdTokenResult();
+    const result = await withTimeout(user.getIdTokenResult(), "Lấy mã đăng nhập Firebase", 12000);
     if (result.claims.role) return result.token;
     // Tài khoản mới chưa có quyền "authenticated": xin một lần rồi lấy token mới.
     if (!roleRequest || roleUid !== user.uid) {
@@ -89,14 +99,14 @@
           body: JSON.stringify({ action: "setRole" })
         }, "Cấp quyền đăng nhập");
         if (!response.ok) throw new Error("Không cấp được quyền cho tài khoản. Vui lòng thử lại.");
-        await user.getIdToken(true);
+        await withTimeout(user.getIdToken(true), "Làm mới mã đăng nhập Firebase", 12000);
       })().catch(error => {
         roleRequest = null;
         throw error;
       });
     }
-    await roleRequest;
-    return user.getIdToken();
+    await withTimeout(roleRequest, "Cấp quyền truy cập dữ liệu", 15000);
+    return withTimeout(user.getIdToken(), "Lấy mã truy cập dữ liệu", 12000);
   }
 
   // ---------- Gọi máy chủ ----------
@@ -112,7 +122,7 @@
         body: options.body
       }, "Kết nối dữ liệu Supabase");
     } catch (error) {
-      throw new Error("Không kết nối được máy chủ. Vui lòng kiểm tra mạng và thử lại.");
+      throw error;
     }
     if (!response.ok) {
       let info = {};
