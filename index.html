@@ -2328,7 +2328,6 @@ async function submitConfirmedOrder(){
     "Mã đơn: " + order.id + "\n" +
     "Dịch vụ: " + order.service + "\n" +
     (order.codes ? "Số dòng mã: " : "Số lượng tài khoản: ") + order.count + "\n" +
-    order.label + ": " + numberFormat(order.quantity) + "\n" +
     "Tổng tiền: " + money(order.total) +
     "\nTrạng thái: Đã tiếp nhận");
   } catch(error) {
