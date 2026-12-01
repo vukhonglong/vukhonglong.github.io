@@ -3034,7 +3034,7 @@ if (isOwnerAccount) {
           <div style="padding:12px;border-radius:10px;background:#293650"><small>Acc LV12</small><div id="vkl-acc-count-lv12" style="font-size:22px;font-weight:900">--</div></div>
           <div style="padding:12px;border-radius:10px;background:#293650"><small>Acc clone rương CS</small><div id="vkl-acc-count-ruong-cs" style="font-size:22px;font-weight:900">--</div></div>
         </div>
-        <div style="display:flex;gap:8px;margin:12px 0">
+        <div id="vkl-acc-tabs-wrap" style="display:flex;gap:8px;margin:12px 0;background:transparent;border:0;box-shadow:none">
           <button type="button" id="vkl-acc-tab-lv12" onclick="window.loadAccInventory('LV12')" style="flex:1;padding:11px;border:0;border-radius:9px;background:#16a36a;color:#fff;font-weight:bold">DANH SÁCH ACC LV12</button>
           <button type="button" id="vkl-acc-tab-ruong_cs" onclick="window.loadAccInventory('RUONG_CS')" style="flex:1;padding:11px;border:0;border-radius:9px;background:#536078;color:#fff;font-weight:bold">ACC CLONE RƯƠNG CS</button>
         </div>
@@ -9405,6 +9405,15 @@ body.dark #svcSection .svc-cat{border-color:#303951}
   box-shadow: none !important;
 }
 
+/* Chỉ xóa nền khung bao quanh hai nút chuyển danh sách; không tác động lên nút */
+#vkl-admin-panel-acc-inventory #vkl-acc-tabs-wrap {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
 /* Giữ màu nền riêng của hai nút chuyển danh sách ACC */
 #vkl-admin-panel-acc-inventory #vkl-acc-tab-lv12 {
   background: #16a36a !important;
