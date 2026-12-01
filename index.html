@@ -6364,7 +6364,7 @@ window.loadTransferHistory = async function() {
 
     historyEl.innerHTML = items.map(item => {
       const note = item.note || "Nạp Tiền";
-      const displayNote = note.includes("Nạp tự động qua Sacombank (mã 104120714)")
+      const displayNote = note.startsWith("Nạp tự động qua Sacombank")
         ? "Nạp thành công"
         : note;
       return `
