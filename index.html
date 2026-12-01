@@ -5005,6 +5005,7 @@ window.saveOrderToFirebase = async function(order) {
 window.loadCustomerOrderHistory = async function(){
   const area = document.getElementById("vkl-customer-order-history");
   if(!area) return;
+  const db = firebase.firestore();
   const user = window.auth && window.auth.currentUser;
   if(!user){ area.textContent = "Vui lòng đăng nhập để xem lịch sử đơn hàng."; return; }
   area.textContent = "Đang tải lịch sử đơn hàng...";
@@ -6313,7 +6314,9 @@ if (!balanceEl && !homeBalanceEl) return;
     const walletRef = db.collection("wallets").doc(uid);
 let walletSnap = await walletRef.get();
 
-const isAdmin = window.auth.currentUser.email.toLowerCase() === "haphamngu123@gmail.com";
+const currentUser = window.auth && window.auth.currentUser;
+if (!currentUser || currentUser.uid !== uid) throw new Error("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
+const isAdmin = String(currentUser.email || "").toLowerCase() === "haphamngu123@gmail.com";
 
 if (!walletSnap.exists || (isAdmin && walletSnap.data().userId !== "777777")) {
       await vklDb.rpc("ensure_wallet");
@@ -6456,7 +6459,11 @@ rankImage.style.setProperty("--rank-glow", glowColors[index]);
 
   } catch (error) {
     console.error("Lỗi tải ví Xu:", error);
-    balanceEl.textContent = "Lỗi ví: " + (error.code || error.message);
+    const message = "Không tải được thông tin: " + (error.code || error.message || "Lỗi kết nối");
+    if (balanceEl) balanceEl.textContent = message;
+    if (homeBalanceEl) homeBalanceEl.textContent = message;
+    const historyEl = document.getElementById("vkl-coin-history");
+    if (historyEl && options && options.includeHistory === true) historyEl.textContent = message;
   }
 };
 
