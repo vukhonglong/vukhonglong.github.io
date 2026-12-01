@@ -1597,6 +1597,11 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
     <b>SỰ KIỆN CHUNG SỨC</b>
     <span class="svc-cta">XEM TẤT CẢ</span>
    </button>
+   <button type="button" class="svc-cat" data-cat="garena" onclick="showServiceCategory('garena')">
+    <img src="banners/cat-garena.jpg?v=1" alt="" width="693" height="404">
+    <b>MUA THẺ GARENA</b>
+    <span class="svc-cta">XEM TẤT CẢ</span>
+   </button>
   </div>
 
   <div class="svc-bar svc-hidden" id="svcBar">
@@ -1687,6 +1692,47 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
      <b>Acc clone giúp CS</b>
      <small>Tài khoản clone giúp SK</small>
      <div class="price">1.000 Xu</div>
+     <span class="badge">❤️</span>
+     <span class="svc-cta">CHỌN NGAY</span>
+    </div>
+   </button>
+
+   <button class="service" id="garena5000" onclick="openProductPage('garena5000')">
+    <div class="service-art"><img src="banners/cat-garena.jpg?v=1" alt="Thẻ Garena 5.000" width="693" height="404" loading="lazy"></div>
+    <div class="service-info">
+     <b>Thẻ Garena 5.000</b>
+     <small>Thẻ nạp game Garena</small>
+     <div class="price"><s>5.000 Xu</s> <strong>4.900 Xu</strong></div>
+     <span class="badge">❤️</span>
+     <span class="svc-cta">CHỌN NGAY</span>
+    </div>
+   </button>
+   <button class="service" id="garena10000" onclick="openProductPage('garena10000')">
+    <div class="service-art"><img src="banners/cat-garena.jpg?v=1" alt="Thẻ Garena 10.000" width="693" height="404" loading="lazy"></div>
+    <div class="service-info">
+     <b>Thẻ Garena 10.000</b>
+     <small>Thẻ nạp game Garena</small>
+     <div class="price"><s>10.000 Xu</s> <strong>9.900 Xu</strong></div>
+     <span class="badge">❤️</span>
+     <span class="svc-cta">CHỌN NGAY</span>
+    </div>
+   </button>
+   <button class="service" id="garena20000" onclick="openProductPage('garena20000')">
+    <div class="service-art"><img src="banners/cat-garena.jpg?v=1" alt="Thẻ Garena 20.000" width="693" height="404" loading="lazy"></div>
+    <div class="service-info">
+     <b>Thẻ Garena 20.000</b>
+     <small>Thẻ nạp game Garena</small>
+     <div class="price"><s>20.000 Xu</s> <strong>19.500 Xu</strong></div>
+     <span class="badge">❤️</span>
+     <span class="svc-cta">CHỌN NGAY</span>
+    </div>
+   </button>
+   <button class="service" id="garena50000" onclick="openProductPage('garena50000')">
+    <div class="service-art"><img src="banners/cat-garena.jpg?v=1" alt="Thẻ Garena 50.000" width="693" height="404" loading="lazy"></div>
+    <div class="service-info">
+     <b>Thẻ Garena 50.000</b>
+     <small>Thẻ nạp game Garena</small>
+     <div class="price"><s>50.000 Xu</s> <strong>49.000 Xu</strong></div>
      <span class="badge">❤️</span>
      <span class="svc-cta">CHỌN NGAY</span>
     </div>
@@ -1910,6 +1956,34 @@ const PACKAGES = {
   price: 1000,
   quantity: 1,
   label: "Tổng số acc clone"
+ },
+ garena5000: {
+  name: "Thẻ Garena 5.000",
+  price: 4900,
+  oldPrice: 5000,
+  quantity: 1,
+  label: "Số lượng thẻ"
+ },
+ garena10000: {
+  name: "Thẻ Garena 10.000",
+  price: 9900,
+  oldPrice: 10000,
+  quantity: 1,
+  label: "Số lượng thẻ"
+ },
+ garena20000: {
+  name: "Thẻ Garena 20.000",
+  price: 19500,
+  oldPrice: 20000,
+  quantity: 1,
+  label: "Số lượng thẻ"
+ },
+ garena50000: {
+  name: "Thẻ Garena 50.000",
+  price: 49000,
+  oldPrice: 50000,
+  quantity: 1,
+  label: "Số lượng thẻ"
  }
 };
 
@@ -1944,13 +2018,23 @@ function setServiceView(category){
  document.getElementById("svcSection").scrollIntoView({behavior:"smooth", block:"start"});
 }
 
+const CATEGORY_TITLES = {
+ clone: "ACC CLONE",
+ event: "SỰ KIỆN CHUNG SỨC",
+ garena: "MUA THẺ GARENA"
+};
+
+function serviceCategory(key){
+ if (key.startsWith("clone")) return "clone";
+ return key.startsWith("garena") ? "garena" : "event";
+}
+
 function showServiceCategory(category){
- const wantClone = category === "clone";
  clearSelectedService();
  Object.keys(PACKAGES).forEach(key => {
-  document.getElementById(key).classList.toggle("svc-hidden", key.startsWith("clone") !== wantClone);
+  document.getElementById(key).classList.toggle("svc-hidden", serviceCategory(key) !== category);
  });
- document.getElementById("svcBarTitle").textContent = wantClone ? "ACC CLONE" : "SỰ KIỆN CHUNG SỨC";
+ document.getElementById("svcBarTitle").textContent = CATEGORY_TITLES[category];
  setServiceView(category);
 }
 
@@ -1962,7 +2046,11 @@ function showServiceCategories(){
 // Sản phẩm có trang riêng: ảnh lớn ở trên, phần tạo đơn ở dưới.
 const PRODUCT_PAGES = {
  cloneLv12: { image: "banners/product-ruong-cs.jpg?v=1" },
- cloneHelpCS: { image: "banners/product-giup-cs.jpg?v=1" }
+ cloneHelpCS: { image: "banners/product-giup-cs.jpg?v=1" },
+ garena5000: { image: "banners/product-garena.jpg?v=1" },
+ garena10000: { image: "banners/product-garena.jpg?v=1" },
+ garena20000: { image: "banners/product-garena.jpg?v=1" },
+ garena50000: { image: "banners/product-garena.jpg?v=1" }
 };
 let productPageScroll = 0;
 
@@ -1981,7 +2069,13 @@ function showProductPage(type){
  const title = document.querySelector("#" + type + " .service-info b").textContent;
  image.alt = title;
  document.getElementById("productName").textContent = title;
- document.getElementById("productPrice").textContent = orderPriceText(pack.price) + "/1 acc";
+ const priceBox = document.getElementById("productPrice");
+ priceBox.textContent = orderPriceText(pack.price) + (isGarenaService() ? "/1 thẻ" : "/1 acc");
+ if (pack.oldPrice) {
+  const old = document.createElement("s");
+  old.textContent = money(pack.oldPrice);
+  priceBox.prepend(old, " ");
+ }
  document.getElementById("productPage").classList.remove("svc-hidden");
  document.body.classList.add("product-open");
  window.scrollTo(0, 0);
@@ -2017,9 +2111,11 @@ function choose(type){
   document.getElementById(key).classList.toggle("selected", key === type);
  });
  const pack = PACKAGES[type];
- const cloneMode = isCloneService();
+ const cloneMode = isQuantityService();
  document.getElementById("codeInputSection").style.display = cloneMode ? "none" : "block";
  document.getElementById("cloneQuantitySection").style.display = cloneMode ? "block" : "none";
+ document.querySelector('label[for="cloneQuantity"]').textContent =
+  isGarenaService() ? "Số lượng thẻ" : "Số lượng tài khoản";
  document.getElementById("selectedText").textContent =
   "Đã chọn: " + pack.name + " - " + orderPriceText(pack.price) + (cloneMode ? "/1" : "/gói");
  document.getElementById("quantityLabel").textContent = "Trạng Thái";
@@ -2028,6 +2124,19 @@ function choose(type){
 
 function isCloneService(){
  return selected === "cloneLv12" || selected === "cloneHelpCS";
+}
+
+function isGarenaService(){
+ return selected.startsWith("garena");
+}
+
+// Dịch vụ mua theo số lượng (không cần nhập mã sự kiện).
+function isQuantityService(){
+ return isCloneService() || isGarenaService();
+}
+
+function isCardOrderName(service){
+ return String(service || "").startsWith("Thẻ Garena ");
 }
 
 function getCloneQuantity(){
@@ -2053,7 +2162,7 @@ function getCodes(){
 }
 
 function update(){
- const cloneMode = isCloneService();
+ const cloneMode = isQuantityService();
  const count = cloneMode ? getCloneQuantity() : getCodes().length;
  const pack = selected ? PACKAGES[selected] : null;
  const quantity = pack ? (cloneMode ? count : count * pack.quantity) : 0;
@@ -2090,11 +2199,12 @@ function createOrder(){
   return;
  }
 
- const cloneMode = isCloneService();
+ const cloneMode = isQuantityService();
+ const cardMode = isGarenaService();
  const codes = cloneMode ? [] : getCodes();
  const requestedCount = cloneMode ? getCloneQuantity() : codes.length;
  if(requestedCount <= 0){
-  alert(cloneMode ? "Vui lòng chọn số lượng tài khoản!" : "Vui lòng nhập mã sự kiện!");
+  alert(cardMode ? "Vui lòng chọn số lượng thẻ!" : cloneMode ? "Vui lòng chọn số lượng tài khoản!" : "Vui lòng nhập mã sự kiện!");
   return;
  }
  const pack = PACKAGES[selected];
@@ -2106,17 +2216,18 @@ function createOrder(){
   total: requestedCount * pack.price,
   codes: codes.join("\n"),
   date: new Date().toLocaleString("vi-VN"),
-  label: cloneMode ? "Số lượng tài khoản" : pack.label
+  label: cardMode ? pack.label : cloneMode ? "Số lượng tài khoản" : pack.label
  };
 
  document.getElementById("confirmOrderDetails").innerHTML =
   '<div class="confirm-order-details">' +
   '<b>Dịch vụ:</b> ' + pendingOrder.service + '<br><br>' +
-  '<b>' + (cloneMode ? "Số lượng tài khoản:" : "Số dòng mã:") + '</b> ' + pendingOrder.count + '<br><br>' +
+  (cardMode ? "" : '<b>' + (cloneMode ? "Số lượng tài khoản:" : "Số dòng mã:") + '</b> ' + pendingOrder.count + '<br><br>') +
   '<b>' + pendingOrder.label + ':</b> ' + numberFormat(pendingOrder.quantity) + '<br><br>' +
   '<b>Tổng tiền:</b> ' + orderPriceText(pendingOrder.total) +
   (cloneMode ? "" : '<br><br><b>Danh sách mã:</b><br>' +
    pendingOrder.codes.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>")) +
+  (cardMode ? '<br><br>Admin sẽ gửi seri và mã thẻ vào mục Lịch sử.' : "") +
   '</div>';
 
  document.getElementById("confirmOrderModal").style.display =
@@ -2135,6 +2246,8 @@ async function submitConfirmedOrder(){
 
  const order = pendingOrder;
  const isCloneOrder = order.service === "Acc clone rương CS" || order.service === "Tài khoản clone giúp SK" || order.service === "ACC CLONE LV0" || order.service === "ACC CLONE LV12";
+
+ if (isCardOrderName(order.service)) return submitCardOrder(order);
 
  try {
    if (isCloneOrder) {
@@ -2228,6 +2341,60 @@ async function submitConfirmedOrder(){
   document.getElementById("codes").value = "";
  document.getElementById("cloneQuantity").value = "1";
  update();
+}
+
+let cardOrderSending = false;
+
+async function submitCardOrder(order){
+ if (cardOrderSending) return;
+ cardOrderSending = true;
+ try {
+  const buyer = window.auth && window.auth.currentUser;
+  if (!buyer) throw new Error("Vui lòng đăng nhập lại.");
+  await vklDb.rpc("buy_card", {
+   p_order_id: order.id, p_service: order.service,
+   p_count: Number(order.count), p_date: order.date
+  });
+ } catch(error) {
+  console.error("Lỗi mua thẻ:", error);
+  alert(error.code === "PGRST202"
+   ? "Mục thẻ Garena sắp mở bán. Bạn chưa bị trừ Xu, vui lòng thử lại sau."
+   : (error.message || "Không thể xử lý đơn hàng. Vui lòng thử lại hoặc liên hệ hỗ trợ."));
+  cardOrderSending = false;
+  return;
+ }
+
+ closeOrderConfirm();
+ document.getElementById("cloneQuantity").value = "1";
+ update();
+ cardOrderSending = false;
+ alert("TẠO ĐƠN THÀNH CÔNG!\n\n" +
+  "Mã đơn: " + order.id +
+  "\nDịch vụ: " + order.service +
+  "\nSố lượng thẻ: " + order.count +
+  "\nTổng tiền: " + orderPriceText(order.total) +
+  "\nTrạng thái: Chờ gửi thẻ" +
+  "\n\nSeri và mã thẻ sẽ hiện trong mục Lịch sử sau khi admin gửi.");
+
+ // Email báo cho admin biết có đơn thẻ cần gửi.
+ try {
+  const buyer = window.auth.currentUser;
+  await emailjs.send("service_zta7ls2", "template_m9uu0an", {
+   order_id: order.id,
+   service: order.service,
+   count: order.count,
+   quantity: numberFormat(order.quantity),
+   total: orderPriceText(order.total),
+   codes: "",
+   date: order.date,
+   buyer_name: buyer.email ? buyer.email.split("@")[0] : "Không xác định",
+   buyer_email: buyer.email || "Không xác định",
+   delivery_status: "Chờ gửi thẻ",
+   order_type: "ĐƠN THẺ GARENA"
+  }, { publicKey: "aWRDUtsq1sqapgcZJ" });
+ } catch(error) {
+  console.error("Lỗi gửi email đơn thẻ:", error);
+ }
 }
 
 function toggleContactMenu(){
@@ -4698,13 +4865,15 @@ window.loadCustomerOrderHistory = async function(){
       const detail=document.createElement("p"); detail.className="muted";
       detail.textContent="Số lượng: "+(order.count||1)+" · "+money(Number(order.total||0))+" · "+(order.date||"");
       const status=document.createElement("p"); status.className="muted";
-      const isAccountOrder=order.service==="ACC CLONE LV0"||order.service==="ACC CLONE LV12"||order.service==="Acc clone rương CS"||order.service==="Tài khoản clone giúp SK";
+      const isCard=isCardOrderName(order.service);
+      const isAccountOrder=isCard||order.service==="ACC CLONE LV0"||order.service==="ACC CLONE LV12"||order.service==="Acc clone rương CS"||order.service==="Tài khoản clone giúp SK";
       const legacyAccounts=Array.isArray(order.deliveredAccounts)?order.deliveredAccounts:[];
       const hasChunkedAccounts=isAccountOrder&&Number(order.deliveredAccountCount||0)>0;
       status.textContent=isAccountOrder?("Trạng thái: "+(order.deliveryStatus||(legacyAccounts.length||hasChunkedAccounts?"Đã giao tài khoản":"Chờ giao tài khoản"))):(order.deliveryStatus||"Đã tiếp nhận");
+      const viewLabel=isCard?"👁️ XEM THẺ":"👁️ XEM TÀI KHOẢN";
       item.append(title,detail,status);
       if(isAccountOrder&&(legacyAccounts.length||hasChunkedAccounts)){
-        const view=document.createElement("button"); view.type="button"; view.textContent="👁️ XEM TÀI KHOẢN";
+        const view=document.createElement("button"); view.type="button"; view.textContent=viewLabel;
         view.style.cssText="width:100%;padding:11px;margin-top:8px;border:0;border-radius:9px;background:#16a36a;color:white;font-weight:bold";
         const credentials=document.createElement("pre"); credentials.className="vkl-delivered-credentials";
         credentials.style.cssText="display:none;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;margin-top:8px;border-radius:8px;font:14px/1.6 inherit;box-sizing:border-box;width:100%;";
@@ -4712,7 +4881,7 @@ window.loadCustomerOrderHistory = async function(){
         let loaded=legacyAccounts.length>0||!hasChunkedAccounts;
         view.onclick=async()=>{
           const opening=credentials.style.display==="none";
-          if(!opening){credentials.style.display="none";view.textContent="👁️ XEM TÀI KHOẢN";return;}
+          if(!opening){credentials.style.display="none";view.textContent=viewLabel;return;}
           if(!loaded){
             view.disabled=true; view.textContent="ĐANG TẢI...";
             try{
@@ -4720,19 +4889,19 @@ window.loadCustomerOrderHistory = async function(){
               accounts=[]; parts.forEach(part=>{const a=part.data().accounts;if(Array.isArray(a))accounts.push(...a);});
               loaded=true;
             }catch(error){
-              console.error("Lỗi tải tài khoản đã giao:",error);
+              console.error("Lỗi tải hàng đã giao:",error);
               view.disabled=false; view.textContent="THỬ TẢI LẠI";
-              alert("Không tải được tài khoản: "+(error.message||error));
+              alert((isCard?"Không tải được thẻ: ":"Không tải được tài khoản: ")+(error.message||error));
               return;
             }
             view.disabled=false;
           }
-          credentials.textContent=accounts.map((a,i)=>(i+1)+". TK: "+String(a.account||"")+"\nMK: "+String(a.password||"")).join("\n\n");
-          credentials.style.display="block"; view.textContent="ẨN TÀI KHOẢN";
+          credentials.textContent=accounts.map((a,i)=>(i+1)+(isCard?". Seri: ":". TK: ")+String(a.account||"")+(isCard?"\nMã thẻ: ":"\nMK: ")+String(a.password||"")).join("\n\n");
+          credentials.style.display="block"; view.textContent=isCard?"ẨN THẺ":"ẨN TÀI KHOẢN";
         };
         item.append(view,credentials);
       }else if(isAccountOrder){
-        const pending=document.createElement("p"); pending.className="muted"; pending.textContent="Tài khoản sẽ hiển thị tại đây sau khi admin gửi."; item.appendChild(pending);
+        const pending=document.createElement("p"); pending.className="muted"; pending.textContent=(isCard?"Seri và mã thẻ":"Tài khoản")+" sẽ hiển thị tại đây sau khi admin gửi."; item.appendChild(pending);
       }
       area.appendChild(item);
     }
@@ -5513,6 +5682,14 @@ window.renderOrderAdmin = async function() {
           <p>${order.codes ? "Số dòng mã" : "Số lượng tài khoản"}: ${escapeOrderText(order.count)}</p>
           <p>Số lượng: ${escapeOrderText(order.quantity)}</p>
           <p>Tổng tiền: ${escapeOrderText(order.total)}</p>
+          ${isCardOrderName(order.service) ? `
+            <p>Trạng thái giao: ${escapeOrderText(order.deliveryStatus || "Chờ gửi thẻ")}</p>
+            <label style="display:block;margin:9px 0 5px;color:#fff">Nhập SERI và MÃ THẺ (mỗi dòng một thẻ, cách nhau bằng dấu cách)</label>
+            <textarea id="vkl-delivery-${id}" placeholder="seri1 mathe1&#10;seri2 mathe2" style="width:100%;min-height:90px;box-sizing:border-box;padding:10px;border-radius:8px;background:#fff;color:#172033"></textarea>
+            <button type="button" onclick="window.deliverOrderCards('${id}')" style="width:100%;padding:11px;margin-top:8px;border:0;border-radius:9px;background:#16a36a;color:white;font-weight:bold">
+              ${Number(order.deliveredAccountCount || 0) > 0 ? "CẬP NHẬT THẺ" : "GỬI THẺ CHO KHÁCH"}
+            </button>
+          ` : ""}
           ${(order.service === "ACC CLONE LV0" || order.service === "ACC CLONE LV12" || order.service === "Acc clone rương CS" || order.service === "Tài khoản clone giúp SK") ? `
             <p>Trạng thái giao: ${escapeOrderText(order.deliveryStatus || "Chờ giao tài khoản")}</p>
             <label style="display:block;margin:9px 0 5px;color:#fff">Nhập TK và MK (mỗi dòng một tài khoản, cách nhau bằng dấu cách)</label>
@@ -5541,6 +5718,30 @@ window.renderOrderAdmin = async function() {
   }
 };
 
+
+window.deliverOrderCards = async function(orderId){
+  if(!currentManager||currentManager.email!==managerEmail||!currentManager.emailVerified){alert("Bạn không có quyền gửi thẻ.");return;}
+  const input=document.getElementById("vkl-delivery-"+orderId);
+  const lines=String(input&&input.value||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const cards=[],seen=new Set();
+  for(const line of lines){
+    const match=line.match(/^(\S+)\s+(.+)$/);
+    if(!match){alert("Dòng không hợp lệ: "+line+"\nĐịnh dạng: seri mãthẻ");return;}
+    const serial=match[1],code=match[2].trim(),key=serial.toLowerCase();
+    if(seen.has(key)){alert("Seri bị lặp: "+serial);return;}
+    seen.add(key);cards.push({account:serial,password:code});
+  }
+  if(!cards.length){alert("Vui lòng nhập ít nhất một thẻ.");return;}
+  if(!confirm("Gửi "+cards.length+" thẻ cho đơn "+orderId+"?\nNếu đơn đã có thẻ, thẻ cũ sẽ được thay bằng danh sách này."))return;
+  try{
+    await vklDb.rpc("admin_deliver_cards",{p_order_id:orderId,p_cards:cards});
+    alert("ĐÃ GỬI THẺ THÀNH CÔNG!\n\nMã đơn: "+orderId+"\nSố thẻ: "+cards.length+"\nKhách xem trong mục Lịch sử đơn hàng.");
+    await window.renderOrderAdmin();
+  }catch(error){
+    console.error("Lỗi gửi thẻ:",error);
+    alert("Không gửi được thẻ: "+(error&&error.message?error.message:String(error)));
+  }
+};
 
 window.deliverOrderAccounts = async function(orderId){
   if(!currentManager||currentManager.email!==managerEmail||!currentManager.emailVerified){alert("Bạn không có quyền gửi tài khoản.");return;}
@@ -9104,6 +9305,8 @@ body.dark #svcSection .svc-cat{border-color:#303951}
 #svcSection .service-info{display:flex;flex:1;flex-direction:column;align-items:center;width:100%;box-sizing:border-box;padding:11px 8px 13px}
 #svcSection .service-info b{font-size:14px;font-weight:900}
 #svcSection .price{display:inline-block;margin-top:9px;padding:5px 16px;border-radius:999px;border:1px solid #f3c1b8;background:#fbeae7;color:#c9301c;font-size:15px}
+#svcSection .price s,#productPrice s{margin-right:4px;color:#7b8190;font-weight:600;font-size:.85em}
+#productPrice s{font-size:.8em}
 #svcSection .svc-cta{display:inline-block;margin-top:10px;padding:8px 22px;border-radius:10px 3px;border:2px solid #9bd8ff;background:linear-gradient(180deg,#3f9bff,#2540c9);color:#fff;font-size:13px;font-weight:900;font-style:italic;text-shadow:0 1px 2px #001a66;box-shadow:0 3px 8px #2540c955;white-space:nowrap}
 #svcSection .service.selected .svc-cta{background:linear-gradient(180deg,#ffb02e,#d9361e);border-color:#ffe39a}
 </style>
