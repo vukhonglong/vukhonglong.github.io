@@ -3187,6 +3187,26 @@ let transferContent = transferUser
 
   body.innerHTML = `
    <h2 style="text-align:center">💳 THÔNG TIN THANH TOÁN</h2>
+   <div style="border-top:2px solid #48516b;margin:28px 0"></div>
+   <div class="payment-box" style="background:#eaf4ff;padding:20px;border-radius:16px;margin-top:18px;text-align:center">
+    <h3 style="display:flex;align-items:center;justify-content:center;gap:9px"><span style="display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:8px;background:#1769aa;color:white;font-size:18px;font-weight:900">S</span>SACOMBANK</h3>
+    <p class="muted">SỐ TÀI KHOẢN</p>
+    <strong style="display:block;font-size:24px;margin:12px 0">060319616562</strong>
+    <button type="button" onclick="copyPayment('060319616562')" style="border:0;background:#d7eaff;color:#155b9a;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:700">📋 Sao chép</button>
+    <p class="muted" style="margin-top:18px">CHỦ TÀI KHOẢN</p>
+    <strong style="font-size:18px">NGUYEN NGOC SON</strong>
+    <p class="muted" style="margin-top:18px">NỘI DUNG CHUYỂN KHOẢN</p>
+    <strong id="vkl-sacombank-content" style="font-size:19px;color:#1769aa">${transferContent}</strong>
+    <br><br>
+    <button type="button" onclick="copyPayment(document.getElementById('vkl-sacombank-content')?.textContent || '')" style="border:0;background:#d7eaff;color:#155b9a;padding:8px 9px;border-radius:7px;font-size:12px;font-weight:700">📋 Sao chép nội dung</button>
+    <label for="vkl-sacombank-amount" style="text-align:left;margin-top:20px">SỐ TIỀN MUỐN NẠP (VNĐ)</label>
+    <input id="vkl-sacombank-amount" type="number" inputmode="numeric" min="2000" step="1000" placeholder="Nhập số tiền muốn nạp" oninput="window.updateSacombankQR()" style="width:100%;padding:13px;border:1px solid #b9d3ed;border-radius:11px;background:#fff;color:#172033;font-size:17px;font-weight:800;text-align:center">
+    <p id="vkl-sacombank-hint" class="muted" style="margin:9px 0 0">Nhập số tiền từ 2.000đ để tạo mã QR chuyển khoản.</p>
+   </div>
+   <div style="text-align:center;margin-top:18px">
+    <p class="muted">QUÉT MÃ QR SACOMBANK</p>
+    <img id="vkl-sacombank-qr" alt="QR chuyển khoản Sacombank" onclick="showQR(this.src)" style="display:none;width:100%;max-width:280px;margin:0 auto;border-radius:14px;cursor:zoom-in">
+   </div>
    <div class="payment-box" style="
     background:#f3f5ff;
     padding:20px;
@@ -3275,26 +3295,6 @@ let transferContent = transferUser
      style="width:100%;max-width:280px;border-radius:14px;cursor:zoom-in">
    </div>
 
-   <div style="border-top:2px solid #48516b;margin:28px 0"></div>
-   <div class="payment-box" style="background:#eaf4ff;padding:20px;border-radius:16px;margin-top:18px;text-align:center">
-    <h3 style="display:flex;align-items:center;justify-content:center;gap:9px"><span style="display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:8px;background:#1769aa;color:white;font-size:18px;font-weight:900">S</span>SACOMBANK</h3>
-    <p class="muted">SỐ TÀI KHOẢN</p>
-    <strong style="display:block;font-size:24px;margin:12px 0">060319616562</strong>
-    <button type="button" onclick="copyPayment('060319616562')" style="border:0;background:#d7eaff;color:#155b9a;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:700">📋 Sao chép</button>
-    <p class="muted" style="margin-top:18px">CHỦ TÀI KHOẢN</p>
-    <strong style="font-size:18px">NGUYEN NGOC SON</strong>
-    <p class="muted" style="margin-top:18px">NỘI DUNG CHUYỂN KHOẢN</p>
-    <strong id="vkl-sacombank-content" style="font-size:19px;color:#1769aa">${transferContent}</strong>
-    <br><br>
-    <button type="button" onclick="copyPayment(document.getElementById('vkl-sacombank-content')?.textContent || '')" style="border:0;background:#d7eaff;color:#155b9a;padding:8px 9px;border-radius:7px;font-size:12px;font-weight:700">📋 Sao chép nội dung</button>
-    <label for="vkl-sacombank-amount" style="text-align:left;margin-top:20px">SỐ TIỀN MUỐN NẠP (VNĐ)</label>
-    <input id="vkl-sacombank-amount" type="number" inputmode="numeric" min="2000" step="1000" placeholder="Nhập số tiền muốn nạp" oninput="window.updateSacombankQR()" style="width:100%;padding:13px;border:1px solid #b9d3ed;border-radius:11px;background:#fff;color:#172033;font-size:17px;font-weight:800;text-align:center">
-    <p id="vkl-sacombank-hint" class="muted" style="margin:9px 0 0">Nhập số tiền từ 2.000đ để tạo mã QR chuyển khoản.</p>
-   </div>
-   <div style="text-align:center;margin-top:18px">
-    <p class="muted">QUÉT MÃ QR SACOMBANK</p>
-    <img id="vkl-sacombank-qr" alt="QR chuyển khoản Sacombank" onclick="showQR(this.src)" style="display:none;width:100%;max-width:280px;border-radius:14px;cursor:zoom-in">
-   </div>
    <p class="muted" style="text-align:center;margin-top:20px">
     Vui lòng chuyển khoản đúng thông tin và số tiền đơn hàng.
    </p>
