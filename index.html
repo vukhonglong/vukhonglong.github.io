@@ -5666,9 +5666,7 @@ window.renderAccountAdminList = function() {
 
   const title = searching
     ? `🔍 KẾT QUẢ TÌM (${accounts.length})${accountAdmin.truncated ? " · còn nữa, hãy gõ thêm" : ""}`
-    : `👥 DANH SÁCH TÀI KHOẢN (đang hiện ${accounts.length}${
-        accountAdmin.total == null ? "" : " · tổng " + accountAdmin.total.toLocaleString("vi-VN")
-      })`;
+    : "👥 DANH SÁCH TÀI KHOẢN";
 
     let html = `
   <div style="padding:12px 0;border-bottom:1px solid #52617f">
