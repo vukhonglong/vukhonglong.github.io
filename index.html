@@ -2324,14 +2324,14 @@ async function submitConfirmedOrder(){
     { publicKey: "aWRDUtsq1sqapgcZJ" }
    );
 
-   alert("TẠO ĐƠN THÀNH CÔNG!\\n\\n" +
-    "Mã đơn: " + order.id + "\\n" +
-    "Dịch vụ: " + order.service + "\\n" +
-    (order.codes ? "Số dòng mã: " : "Số lượng tài khoản: ") + order.count + "\\n" +
-    order.label + ": " + numberFormat(order.quantity) + "\\n" +
+   alert("TẠO ĐƠN THÀNH CÔNG!\n\n" +
+    "Mã đơn: " + order.id + "\n" +
+    "Dịch vụ: " + order.service + "\n" +
+    (order.codes ? "Số dòng mã: " : "Số lượng tài khoản: ") + order.count + "\n" +
+    order.label + ": " + numberFormat(order.quantity) + "\n" +
     "Tổng tiền: " + money(order.total) +
-    "\\nTrạng thái: Đã tiếp nhận" +
-    "\\n\\nĐơn đã được lưu và email thông báo đã gửi!");
+    "\nTrạng thái: Đã tiếp nhận" +
+    "\n\nĐơn đã được lưu và email thông báo đã gửi!");
   } catch(error) {
    console.error("Lỗi gửi email:", {
     status: error && error.status,
