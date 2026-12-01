@@ -37,7 +37,8 @@
     site_settings: 30000,
     support_messages: 60000,
     topup_requests: 60000,
-    reviews: 300000
+    reviews: 300000,
+    orders: 5000
   };
   const READ_ONLY_RPC = new Set(["track_order", "wheel_status"]);
 
