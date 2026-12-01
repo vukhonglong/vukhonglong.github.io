@@ -3517,6 +3517,11 @@ if(type === "progress"){
       <div id="vkl-order-result" style="margin-top:15px"></div>
     </div>
 
+    <div class="progress-lookup-box" style="margin-top:14px">
+      <h3 style="margin:0 0 12px;text-align:center">📋 ĐƠN CHUNG SỨC ĐÃ ĐẶT</h3>
+      <div id="vkl-chungsuc-orders" aria-live="polite">Đang tải đơn hàng...</div>
+    </div>
+
     <div id="vkl-progress-admin" style="margin-top:18px"></div>
 
   `;
@@ -3526,6 +3531,9 @@ if(window.renderOrderAdmin){
 }
 if(window.renderEventProgress){
   window.renderEventProgress();
+}
+if(window.loadCustomerChungSucOrders){
+  window.loadCustomerChungSucOrders();
 }
 }
  
@@ -4984,6 +4992,51 @@ window.loadCustomerOrderHistory = async function(){
       area.appendChild(item);
     }
   }catch(error){console.error("Lỗi tải lịch sử đơn hàng:",error);area.textContent="Không tải được lịch sử đơn hàng: "+(error.message||error);}
+};
+
+window.loadCustomerChungSucOrders = async function(){
+  const area = document.getElementById("vkl-chungsuc-orders");
+  if(!area) return;
+  const user = window.auth && window.auth.currentUser;
+  if(!user){ area.textContent = "Vui lòng đăng nhập để xem các đơn Chung Sức đã đặt."; return; }
+  area.textContent = "Đang tải đơn Chung Sức...";
+  // Chỉ hiển thị các gói thuộc danh mục Sự kiện Chung Sức; không lấy ACC CLONE hoặc thẻ Garena.
+  const chungSucServices = new Set(["RƯƠNG SS","FULL SK","1.000 VÉ","5.000 VÉ","10.000 VÉ","20.000 VÉ"]);
+  try{
+    const snapshot = await db.collection("orders").where("userId","==",user.uid).limit(100).get();
+    const rows = snapshot.docs
+      .map(doc=>({id:doc.id,...doc.data()}))
+      .filter(order=>chungSucServices.has(String(order.service||"").trim()))
+      .sort((a,b)=>{
+        const timeOf=v=>v&&typeof v.toMillis==="function"?v.toMillis():(v?new Date(v).getTime():0);
+        return timeOf(b.createdAt||b.date)-timeOf(a.createdAt||a.date);
+      });
+    area.innerHTML = "";
+    if(!rows.length){ area.textContent = "Bạn chưa đặt đơn Chung Sức nào."; return; }
+    rows.forEach(order=>{
+      const card=document.createElement("div");
+      card.style.cssText="padding:12px;margin:0 0 10px;border:1px solid #929baa;border-radius:10px;background:rgba(128,140,160,.12)";
+      const title=document.createElement("b");
+      title.textContent="📦 "+order.service;
+      const code=document.createElement("p");
+      code.style.cssText="margin:7px 0;overflow-wrap:anywhere";
+      code.textContent="Mã đơn: "+order.id;
+      const detail=document.createElement("p");
+      detail.style.cssText="margin:7px 0";
+      detail.textContent="Số lượng: "+(order.count||1)+" · "+money(Number(order.total||0));
+      const date=document.createElement("p");
+      date.style.cssText="margin:7px 0;font-size:12px;opacity:.8";
+      date.textContent="Ngày đặt: "+(order.date||"Chưa rõ");
+      const status=document.createElement("p");
+      status.style.cssText="margin:7px 0 0;font-weight:700";
+      status.textContent="Trạng thái: "+(order.deliveryStatus||"Đã tiếp nhận");
+      card.append(title,code,detail,date,status);
+      area.appendChild(card);
+    });
+  }catch(error){
+    console.error("Lỗi tải đơn Chung Sức:",error);
+    area.textContent="Không tải được đơn Chung Sức: "+(error.message||error);
+  }
 };
 
 window.lookupOrderProgress = async function() {
