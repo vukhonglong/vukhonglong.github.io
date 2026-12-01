@@ -2423,11 +2423,6 @@ function toggleContactMenu(){
  menu.classList.toggle("show");
 }
 function openModal(type){
- if(type === "mailbox" && window.vklIsAdmin){
-   window.vklNewOrderUnread = false;
-   localStorage.removeItem("vkl_new_order_unread");
-   if(window.updateMailboxNotificationDot) window.updateMailboxNotificationDot();
- }
  document.body.classList.add("tabs-hidden");
  const body = document.getElementById("modalBody");
 
@@ -3930,7 +3925,7 @@ select {
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
-<script src="vkl-supabase.js?v=6"></script>
+<script src="vkl-supabase.js?v=2"></script>
 <script>
 (function(){
   const firebaseConfig = {
@@ -4030,7 +4025,7 @@ list.textContent = "Đang tải thư...";
     const unread = messages.some(m => m.isRead === false);
     window.vklMailboxUnread = unread;
 
-    if(dot) window.updateMailboxNotificationDot();
+    if(dot) dot.style.display = (unread || (window.vklIsAdmin && ((window.vklPendingTopupCount || 0) > 0 || (window.vklSupportInboxUnreadCount || 0) > 0))) ? "block" : "none";
 
     list.innerHTML = "";
 
@@ -4202,17 +4197,6 @@ window.deleteAllMailboxMessages = async function(){
   }catch(error){ console.error("Lỗi xóa thư:",error); alert("Không xóa được thư: "+error.message); }
 };
 
-// Gộp trạng thái chấm đỏ của hộp thư, hỗ trợ, nạp tiền và đơn hàng mới.
-window.updateMailboxNotificationDot = function(){
-  const dot = document.getElementById("mail-unread-dot");
-  if(!dot) return;
-  const show = !!(window.vklMailboxUnread ||
-    (window.vklPendingTopupCount || 0) > 0 ||
-    (window.vklSupportInboxUnreadCount || 0) > 0 ||
-    window.vklNewOrderUnread);
-  dot.style.display = show ? "block" : "none";
-};
-
 // THEO DÕI YÊU CẦU NẠP TIỀN MỚI CHO ADMIN
 firebase.auth().onAuthStateChanged(user => {
   window.vklIsAdmin = !!(user && user.email?.toLowerCase() === "haphamngu123@gmail.com");
@@ -4224,44 +4208,28 @@ firebase.auth().onAuthStateChanged(user => {
     window.vklPendingTopupUnsubscribe();
     window.vklPendingTopupUnsubscribe = null;
   }
-  if (window.vklNewOrderUnsubscribe) {
-    window.vklNewOrderUnsubscribe();
-    window.vklNewOrderUnsubscribe = null;
-  }
   if(!window.vklIsAdmin){
     window.vklPendingTopupCount = 0;
     window.vklSupportInboxUnreadCount = 0;
-    window.vklNewOrderUnread = false;
     return;
   }
-
-  // Báo chấm đỏ khi có đơn mới được tạo trong lúc admin đang online.
-  window.vklNewOrderUnread = localStorage.getItem("vkl_new_order_unread") === "1";
-  let firstOrderSnapshot = true;
-  window.vklNewOrderUnsubscribe = db.collection("orders")
-    .orderBy("createdAt", "desc")
-    .limit(1)
-    .onSnapshot(snapshot => {
-      if (!firstOrderSnapshot && snapshot.docChanges().some(change => change.type === "added")) {
-        window.vklNewOrderUnread = true;
-        localStorage.setItem("vkl_new_order_unread", "1");
-      }
-      firstOrderSnapshot = false;
-      window.updateMailboxNotificationDot();
-    }, error => console.error("Lỗi theo dõi đơn hàng mới:", error));
 
   window.vklSupportInboxUnsubscribe = db.collection("supportMessages")
     .where("isRead", "==", false)
     .onSnapshot(snapshot => {
       window.vklSupportInboxUnreadCount = snapshot.size;
       const dot = document.getElementById("mail-unread-dot");
-      if (dot) window.updateMailboxNotificationDot();
+      if (dot) {
+        dot.style.display = (snapshot.size > 0 || window.vklMailboxUnread || (window.vklPendingTopupCount || 0) > 0) ? "block" : "none";
+      }
     }, error => console.error("Lỗi theo dõi thư hỗ trợ:", error));
 
   window.vklPendingTopupUnsubscribe = db.collection("topupRequests").where("status", "==", "pending").onSnapshot(snapshot => {
     window.vklPendingTopupCount = snapshot.size;
     const dot = document.getElementById("mail-unread-dot");
-    if(dot) window.updateMailboxNotificationDot();
+    if(dot){
+      dot.style.display = (snapshot.size > 0 || window.vklMailboxUnread || (window.vklSupportInboxUnreadCount || 0) > 0) ? "block" : "none";
+    }
   }, error => console.error("Lỗi theo dõi yêu cầu nạp tiền:", error));
 });
 
@@ -4316,45 +4284,6 @@ window.auth = firebase.auth();
 const googleProvider = new firebase.auth.GoogleAuthProvider();
 // ĐĂNG NHẬP VÀ ĐĂNG KÝ KHÁCH HÀNG
 // MỞ TRANG TÀI KHOẢN
-// Dự phòng khởi tạo hàm tải ví nếu script chính chưa đăng ký được.
-if (typeof window.loadCustomerWallet !== "function") {
-  window.loadCustomerWallet = async function(uid, username) {
-    const balanceEl = document.getElementById("vkl-coin-balance");
-    const homeBalanceEl = document.getElementById("home-info-balance");
-    try {
-      const user = window.auth && window.auth.currentUser;
-      if (!user || user.uid !== uid) throw new Error("Phiên đăng nhập không hợp lệ.");
-      const walletRef = firebase.firestore().collection("wallets").doc(uid);
-      let snap = await walletRef.get();
-      if (!snap.exists || (user.email?.toLowerCase() === "haphamngu123@gmail.com" && snap.data().userId !== "777777")) {
-        if (!window.vklDb) throw new Error("Chưa kết nối được hệ thống ví.");
-        await window.vklDb.rpc("ensure_wallet");
-        snap = await walletRef.get();
-      }
-      if (!snap.exists) throw new Error("Không tìm thấy dữ liệu ví.");
-      const data = snap.data();
-      const coins = Number(data.coins || 0).toLocaleString("vi-VN") + " Xu";
-      const displayName = data.displayName || username || "Người dùng";
-      const nameEl = document.getElementById("vkl-account-display-name");
-      const nameInput = document.getElementById("vkl-display-name-input");
-      const accountIdEl = document.querySelector(".rainbow-id");
-      const homeName = document.getElementById("home-info-name");
-      const homeId = document.getElementById("home-info-id");
-      if (balanceEl) balanceEl.textContent = coins;
-      if (homeBalanceEl) homeBalanceEl.textContent = coins;
-      if (nameEl) nameEl.textContent = displayName;
-      if (nameInput) nameInput.value = displayName;
-      if (accountIdEl) accountIdEl.textContent = data.userId || "Chưa có ID";
-      if (homeName) homeName.textContent = displayName;
-      if (homeId) homeId.textContent = data.userId || "Chưa có ID";
-    } catch (error) {
-      console.error("Lỗi tải ví (dự phòng):", error);
-      if (balanceEl) balanceEl.textContent = "Chưa tải được";
-      if (homeBalanceEl) homeBalanceEl.textContent = "Chưa tải được";
-    }
-  };
-}
-
 window.openCustomerAuth = function() {
   try {
     openModal("account");
@@ -5005,7 +4934,6 @@ window.saveOrderToFirebase = async function(order) {
 window.loadCustomerOrderHistory = async function(){
   const area = document.getElementById("vkl-customer-order-history");
   if(!area) return;
-  const db = firebase.firestore();
   const user = window.auth && window.auth.currentUser;
   if(!user){ area.textContent = "Vui lòng đăng nhập để xem lịch sử đơn hàng."; return; }
   area.textContent = "Đang tải lịch sử đơn hàng...";
@@ -6314,9 +6242,7 @@ if (!balanceEl && !homeBalanceEl) return;
     const walletRef = db.collection("wallets").doc(uid);
 let walletSnap = await walletRef.get();
 
-const currentUser = window.auth && window.auth.currentUser;
-if (!currentUser || currentUser.uid !== uid) throw new Error("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
-const isAdmin = String(currentUser.email || "").toLowerCase() === "haphamngu123@gmail.com";
+const isAdmin = window.auth.currentUser.email.toLowerCase() === "haphamngu123@gmail.com";
 
 if (!walletSnap.exists || (isAdmin && walletSnap.data().userId !== "777777")) {
       await vklDb.rpc("ensure_wallet");
@@ -6459,11 +6385,7 @@ rankImage.style.setProperty("--rank-glow", glowColors[index]);
 
   } catch (error) {
     console.error("Lỗi tải ví Xu:", error);
-    const message = "Không tải được thông tin: " + (error.code || error.message || "Lỗi kết nối");
-    if (balanceEl) balanceEl.textContent = message;
-    if (homeBalanceEl) homeBalanceEl.textContent = message;
-    const historyEl = document.getElementById("vkl-coin-history");
-    if (historyEl && options && options.includeHistory === true) historyEl.textContent = message;
+    balanceEl.textContent = "Lỗi ví: " + (error.code || error.message);
   }
 };
 

@@ -58,21 +58,6 @@
 
   let roleRequest = null;
   let roleUid = "";
-  async function fetchWithTimeout(url, options, label) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
-    try {
-      return await fetch(url, Object.assign({}, options, { signal: controller.signal }));
-    } catch (error) {
-      if (error && error.name === "AbortError") {
-        throw new Error(label + " quá thời gian chờ 12 giây. Vui lòng tải lại trang.");
-      }
-      throw error;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
   async function accessToken() {
     await waitForAuth();
     const user = firebase.auth().currentUser;
@@ -83,11 +68,11 @@
     if (!roleRequest || roleUid !== user.uid) {
       roleUid = user.uid;
       roleRequest = (async () => {
-        const response = await fetchWithTimeout(ROLE_URL, {
+        const response = await fetch(ROLE_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Authorization": "Bearer " + result.token },
           body: JSON.stringify({ action: "setRole" })
-        }, "Cấp quyền đăng nhập");
+        });
         if (!response.ok) throw new Error("Không cấp được quyền cho tài khoản. Vui lòng thử lại.");
         await user.getIdToken(true);
       })().catch(error => {
@@ -102,29 +87,16 @@
   // ---------- Gọi máy chủ ----------
   async function request(path, options) {
     const headers = Object.assign({ apikey: SUPABASE_KEY }, options.headers || {});
-    // Chặn cả trường hợp Firebase Auth/token bị treo trước khi fetch Supabase bắt đầu.
-    let token;
-    try {
-      token = await Promise.race([
-        accessToken(),
-        new Promise((_, reject) => setTimeout(
-          () => reject(new Error("Xác thực tài khoản quá thời gian chờ 10 giây. Vui lòng đăng xuất rồi đăng nhập lại.")),
-          10000
-        ))
-      ]);
-    } catch (error) {
-      throw error;
-    }
+    const token = await accessToken();
     if (token) headers.Authorization = "Bearer " + token;
     let response;
     try {
-      response = await fetchWithTimeout(SUPABASE_URL + "/rest/v1/" + path, {
+      response = await fetch(SUPABASE_URL + "/rest/v1/" + path, {
         method: options.method || "GET",
         headers,
         body: options.body
-      }, "Kết nối dữ liệu Supabase");
+      });
     } catch (error) {
-      if (error && /quá thời gian chờ/.test(error.message || "")) throw error;
       throw new Error("Không kết nối được máy chủ. Vui lòng kiểm tra mạng và thử lại.");
     }
     if (!response.ok) {
