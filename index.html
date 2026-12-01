@@ -2423,6 +2423,11 @@ function toggleContactMenu(){
  menu.classList.toggle("show");
 }
 function openModal(type){
+ if(type === "mailbox" && window.vklIsAdmin){
+   window.vklNewOrderUnread = false;
+   localStorage.removeItem("vkl_new_order_unread");
+   if(window.updateMailboxNotificationDot) window.updateMailboxNotificationDot();
+ }
  document.body.classList.add("tabs-hidden");
  const body = document.getElementById("modalBody");
 
@@ -4025,7 +4030,7 @@ list.textContent = "Đang tải thư...";
     const unread = messages.some(m => m.isRead === false);
     window.vklMailboxUnread = unread;
 
-    if(dot) dot.style.display = (unread || (window.vklIsAdmin && ((window.vklPendingTopupCount || 0) > 0 || (window.vklSupportInboxUnreadCount || 0) > 0))) ? "block" : "none";
+    if(dot) window.updateMailboxNotificationDot();
 
     list.innerHTML = "";
 
@@ -4197,6 +4202,17 @@ window.deleteAllMailboxMessages = async function(){
   }catch(error){ console.error("Lỗi xóa thư:",error); alert("Không xóa được thư: "+error.message); }
 };
 
+// Gộp trạng thái chấm đỏ của hộp thư, hỗ trợ, nạp tiền và đơn hàng mới.
+window.updateMailboxNotificationDot = function(){
+  const dot = document.getElementById("mail-unread-dot");
+  if(!dot) return;
+  const show = !!(window.vklMailboxUnread ||
+    (window.vklPendingTopupCount || 0) > 0 ||
+    (window.vklSupportInboxUnreadCount || 0) > 0 ||
+    window.vklNewOrderUnread);
+  dot.style.display = show ? "block" : "none";
+};
+
 // THEO DÕI YÊU CẦU NẠP TIỀN MỚI CHO ADMIN
 firebase.auth().onAuthStateChanged(user => {
   window.vklIsAdmin = !!(user && user.email?.toLowerCase() === "haphamngu123@gmail.com");
@@ -4208,28 +4224,44 @@ firebase.auth().onAuthStateChanged(user => {
     window.vklPendingTopupUnsubscribe();
     window.vklPendingTopupUnsubscribe = null;
   }
+  if (window.vklNewOrderUnsubscribe) {
+    window.vklNewOrderUnsubscribe();
+    window.vklNewOrderUnsubscribe = null;
+  }
   if(!window.vklIsAdmin){
     window.vklPendingTopupCount = 0;
     window.vklSupportInboxUnreadCount = 0;
+    window.vklNewOrderUnread = false;
     return;
   }
+
+  // Báo chấm đỏ khi có đơn mới được tạo trong lúc admin đang online.
+  window.vklNewOrderUnread = localStorage.getItem("vkl_new_order_unread") === "1";
+  let firstOrderSnapshot = true;
+  window.vklNewOrderUnsubscribe = db.collection("orders")
+    .orderBy("createdAt", "desc")
+    .limit(1)
+    .onSnapshot(snapshot => {
+      if (!firstOrderSnapshot && snapshot.docChanges().some(change => change.type === "added")) {
+        window.vklNewOrderUnread = true;
+        localStorage.setItem("vkl_new_order_unread", "1");
+      }
+      firstOrderSnapshot = false;
+      window.updateMailboxNotificationDot();
+    }, error => console.error("Lỗi theo dõi đơn hàng mới:", error));
 
   window.vklSupportInboxUnsubscribe = db.collection("supportMessages")
     .where("isRead", "==", false)
     .onSnapshot(snapshot => {
       window.vklSupportInboxUnreadCount = snapshot.size;
       const dot = document.getElementById("mail-unread-dot");
-      if (dot) {
-        dot.style.display = (snapshot.size > 0 || window.vklMailboxUnread || (window.vklPendingTopupCount || 0) > 0) ? "block" : "none";
-      }
+      if (dot) window.updateMailboxNotificationDot();
     }, error => console.error("Lỗi theo dõi thư hỗ trợ:", error));
 
   window.vklPendingTopupUnsubscribe = db.collection("topupRequests").where("status", "==", "pending").onSnapshot(snapshot => {
     window.vklPendingTopupCount = snapshot.size;
     const dot = document.getElementById("mail-unread-dot");
-    if(dot){
-      dot.style.display = (snapshot.size > 0 || window.vklMailboxUnread || (window.vklSupportInboxUnreadCount || 0) > 0) ? "block" : "none";
-    }
+    if(dot) window.updateMailboxNotificationDot();
   }, error => console.error("Lỗi theo dõi yêu cầu nạp tiền:", error));
 });
 
