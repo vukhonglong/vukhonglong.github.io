@@ -3518,9 +3518,9 @@ if(type === "progress"){
     </div>
 
     <div class="progress-lookup-box" style="margin-top:14px">
-      <div style="display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-bottom:12px">
-        <h3 style="margin:0;text-align:center;white-space:nowrap;font-size:clamp(12px,3.6vw,18px)">📋 ĐƠN CHUNG SỨC ĐÃ ĐẶT</h3>
-        <button id="vkl-toggle-chungsuc-orders" onclick="toggleCustomerChungSucOrders()" style="align-self:flex-end;padding:8px 11px;border:0;border-radius:9px;background:#5265d8;color:#fff;font-size:12px;font-weight:900;white-space:nowrap">ẨN TẤT CẢ</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+        <h3 style="margin:0;text-align:center;flex:1">📋 ĐƠN CHUNG SỨC ĐÃ ĐẶT</h3>
+        <button id="vkl-toggle-chungsuc-orders" title="Ẩn/hiện tất cả đơn" aria-label="Ẩn/hiện tất cả đơn" onclick="toggleCustomerChungSucOrders()" style="padding:8px 11px;border:0;border-radius:9px;background:#5265d8;color:#fff;font-size:16px;font-weight:900;line-height:1">📃</button>
       </div>
       <div id="vkl-chungsuc-orders" aria-live="polite">Đang tải đơn hàng...</div>
     </div>
@@ -5005,7 +5005,7 @@ window.toggleCustomerChungSucOrders = function(){
   const key = "vkl-hide-chungsuc-orders:" + user.uid;
   const hidden = area.style.display !== "none";
   area.style.display = hidden ? "none" : "block";
-  button.textContent = hidden ? "HIỆN TẤT CẢ" : "ẨN TẤT CẢ";
+  button.textContent = "📃";
   try{ localStorage.setItem(key, hidden ? "1" : "0"); }catch(error){ console.warn("Không lưu được trạng thái ẩn đơn:",error); }
 };
 
