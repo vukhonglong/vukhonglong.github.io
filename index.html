@@ -9219,7 +9219,7 @@ window.loadTopupMilestones = async function() {
     const adminAdds = adminAddsSnap.docs.map(doc => doc.data()).filter(t => {
       const createdAtMs = t.createdAt && typeof t.createdAt.toDate === "function" ? t.createdAt.toDate().getTime() : 0;
       if (createdAtMs < todayStartMs) return false;
-      if (t.source === "admin_wallet_adjustment") return true;
+      if (t.source === "admin_wallet_adjustment" || t.source === "sepay") return true;
       if (t.source) return false;
       const note = String(t.note || "").toLowerCase();
       return !note.includes("thưởng nạp x2") && !note.includes("thưởng giới thiệu") && !note.includes("referral");
