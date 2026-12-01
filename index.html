@@ -2312,7 +2312,7 @@ async function submitConfirmedOrder(){
      order_id: order.id,
      service: order.service,
      count: order.count,
-     quantity: numberFormat(order.quantity),
+     quantity: numberFormat(order.quantity) + " acc (" + order.count + " dòng mã)",
      total: orderPriceText(order.total),
      codes: order.codes || "",
      date: order.date,
