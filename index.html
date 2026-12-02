@@ -1971,14 +1971,14 @@ const PACKAGES = {
   name: "RƯƠNG SS",
   price: 5000,
   quantity: 4,
-  label: "Tổng số acc giúp"
+  label: ""
  },
 
  full: {
   name: "FULL SK",
   price: 10000,
   quantity: 8,
-  label: "Tổng số acc giúp"
+  label: ""
  },
 
  ticket1000: {
@@ -2450,7 +2450,7 @@ function createOrder(){
   '<div class="confirm-order-details">' +
   '<b>Dịch vụ:</b> ' + pendingOrder.service + '<br><br>' +
   (cardMode ? "" : '<b>' + (cloneMode ? "Số lượng tài khoản:" : "Số dòng mã:") + '</b> ' + pendingOrder.count + '<br><br>') +
-  '<b>' + pendingOrder.label + ':</b> ' + numberFormat(pendingOrder.quantity) + '<br><br>' +
+  (pendingOrder.label ? '<b>' + pendingOrder.label + ':</b> ' + numberFormat(pendingOrder.quantity) + '<br><br>' : "") +
   '<b>Tổng tiền:</b> ' + orderPriceText(pendingOrder.total) +
   (cloneMode || cardMode ? "" :
    '<div style="margin-top:14px;padding:12px;border:1px solid #8792a5;border-radius:10px;text-align:left">' +
