@@ -9934,12 +9934,13 @@ window.loadTopupMilestones = async function() {
     const milestones = [10000, 20000, 50000, 100000, 200000, 500000];
     const claimsSnap = await db.collection("coinTransactions").where("uid", "==", user.uid).get();
     const claimedIds = new Set(claimsSnap.docs.map(doc => doc.id));
+    const totalAdminAdded = adminAdds.reduce((sum, t) => sum + Math.max(0, Number(t.amount || 0)), 0);
     const money = value => Number(value).toLocaleString("vi-VN");
 
     list.innerHTML = "";
     milestones.forEach(amount => {
       const claimed = claimedIds.has("topup_x2_" + user.uid + "_" + amount);
-      const unlocked = adminAdds.some(t => Number(t.amount || 0) >= amount);
+      const unlocked = totalAdminAdded >= amount;
       const card = document.createElement("div");
       card.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:1px solid " + (claimed ? "#86c9a6" : unlocked ? "#e8b85e" : "#d7dbe3") + ";border-radius:14px;background:" + (claimed ? "#e8f8ef" : unlocked ? "linear-gradient(100deg,#fff0c2,#ffe0a1)" : "#f1f3f7") + ";color:#54230c";
       const info = document.createElement("div");
