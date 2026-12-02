@@ -6324,10 +6324,25 @@ window.renderOrderAdmin = async function() {
               ${(Number(order.deliveredAccountCount || 0) > 0 || (Array.isArray(order.deliveredAccounts) && order.deliveredAccounts.length)) ? "CẬP NHẬT TÀI KHOẢN" : "GỬI TÀI KHOẢN CHO KHÁCH"}
             </button>
           ` : ""}
+          ${order.source === "buffLike" ? `
+            <p>Trạng thái: ${escapeOrderText(order.deliveryStatus || "Chờ buff")}</p>
+            <label style="display:block;margin:9px 0 5px;color:#fff">Trạng thái đơn</label>
+            <select id="vkl-buff-status-${id}" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;background:#fff;color:#172033">
+              <option>Chờ buff</option><option>Đang buff</option><option>Tạm dừng</option><option>Hoàn thành</option>
+            </select>
+            <label style="display:block;margin:9px 0 5px;color:#fff">Số like đã buff (tối đa ${escapeOrderText(order.count)})</label>
+            <input id="vkl-buff-done-${id}" type="number" inputmode="numeric" min="0" max="${escapeOrderText(order.count)}" placeholder="0" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;background:#fff;color:#172033">
+            <label style="display:block;margin:9px 0 5px;color:#fff">Ghi chú cho khách (không bắt buộc)</label>
+            <input id="vkl-buff-note-${id}" type="text" maxlength="200" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;background:#fff;color:#172033">
+            <button type="button" onclick="window.saveBuffProgress('${id}')"
+              style="width:100%;padding:11px;margin-top:8px;border:0;border-radius:9px;background:#16a36a;color:white;font-weight:bold;">
+              LƯU TIẾN ĐỘ BUFF
+            </button>
+          ` : `
           <button onclick="window.updateOrderProgress('${id}')"
             style="width:100%;padding:11px;margin-top:8px;border:0;border-radius:9px;background:#16a36a;color:white;font-weight:bold;">
             CẬP NHẬT TIẾN ĐỘ
-          </button>
+          </button>`}
           <button type="button" onclick="window.hideOrderAdmin('${id}')"
             style="width:100%;padding:10px;margin-top:8px;border:0;border-radius:9px;background:#596579;color:white;font-weight:bold;">
             🙈 ẨN ĐƠN HÀNG NÀY
@@ -6557,6 +6572,33 @@ window.updateOrderProgress = async function(code) {
   `;
 
   document.body.appendChild(modal);
+};
+
+window.saveBuffProgress = async function(id) {
+  if (!currentManager || currentManager.email !== managerEmail) {
+    alert("Bạn không có quyền quản lý đơn hàng.");
+    return;
+  }
+  const status = document.getElementById("vkl-buff-status-" + id).value;
+  const done = Math.floor(Number(document.getElementById("vkl-buff-done-" + id).value || 0));
+  const note = document.getElementById("vkl-buff-note-" + id).value.trim();
+  if (!Number.isFinite(done) || done < 0) {
+    alert("Số like đã buff không hợp lệ.");
+    return;
+  }
+  try {
+    await vklDb.rpc("admin_buff_progress", {
+      p_order_id: id, p_status: status, p_done: done, p_note: note
+    });
+    alert("Đã cập nhật tiến độ đơn Buff like!");
+    await window.renderOrderAdmin();
+  } catch (error) {
+    console.error("Lỗi cập nhật tiến độ buff:", error);
+    const msg = String(error && error.message || "");
+    alert(error && error.code === "PGRST202"
+      ? "Chưa bật tính năng này (cần chạy file SQL 7)."
+      : (msg || "Không cập nhật được tiến độ."));
+  }
 };
 
 window.saveOrderProgressSchedule = async function(code) {
