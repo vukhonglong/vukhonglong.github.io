@@ -1714,7 +1714,7 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
      <span class="svc-cta">CHỌN NGAY</span>
     </div>
    </button>
-   <button type="button" class="service" id="buffLike2" onclick="alert('Gói Buff like 2 sắp mở bán, bạn quay lại sau nhé!')">
+   <button type="button" class="service" id="buffLike2" onclick="openProductPage('buffLike2')">
     <div class="service-art"><img src="banners/cat-like.jpg?v=3" alt="Buff like 2" width="693" height="404" loading="lazy"></div>
     <div class="service-info">
      <b>Buff like 2</b>
@@ -1778,7 +1778,6 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
   <div class="price" id="productPrice"></div>
 
   <div id="buffBox" class="svc-hidden">
-   <span class="buff-label">Chọn loại buff</span>
    <div id="buffModels"></div>
 
    <label class="buff-label" for="buffTarget">Tên nhân vật Liên Quân hoặc UID (*)</label>
@@ -2109,7 +2108,8 @@ const PRODUCT_PAGES = {
  garena10000: { image: "banners/product-garena.jpg?v=1" },
  garena20000: { image: "banners/product-garena.jpg?v=1" },
  garena50000: { image: "banners/product-garena.jpg?v=1" },
- buffLike1: { image: "banners/product-like.jpg?v=1" }
+ buffLike1: { image: "banners/product-like.jpg?v=1" },
+ buffLike2: { image: "banners/product-like.jpg?v=1" }
 };
 let productPageScroll = 0;
 
@@ -2122,9 +2122,11 @@ function openProductPage(type){
 
 function showProductPage(type){
  // Buff like dùng mẫu đặt đơn riêng, không dùng phần tạo đơn chung.
- const isBuff = type === "buffLike1";
+ const isBuff = type.startsWith("buffLike");
  if (isBuff) {
   clearSelectedService();
+  buffModel = type === "buffLike2" ? "moment" : "profile";
+  document.getElementById("buffAmount").value = "";
   document.getElementById("orderSection").classList.add("svc-hidden");
   renderBuffForm();
  } else choose(type);
@@ -2157,7 +2159,7 @@ const BUFF_MODELS = {
  signature: { icon: "✍️", name: "Like chữ ký", desc: "Tăng tym cho chữ ký hồ sơ Liên Quân.",
   unit: "tym", min: 5, per: 5, price: null, quick: [5, 10, 25, 50, 100, 500] }
 };
-let buffModel = "profile";
+let buffModel = "profile"; // Buff like 1 = profile, Buff like 2 = moment
 
 function buffPriceText(model){
  if (model.price === null) return "Đang cập nhật giá";
@@ -2176,10 +2178,9 @@ function buffAmountError(){
 
 function renderBuffForm(){
  const list = document.getElementById("buffModels");
- list.innerHTML = Object.entries(BUFF_MODELS).map(([id, m]) =>
-  '<button type="button" class="buff-model' + (id === buffModel ? " active" : "") + '" aria-pressed="' + (id === buffModel) +
-  '" onclick="chooseBuffModel(\'' + id + '\')"><b>' + m.icon + " " + m.name + "</b><small>" + m.desc +
-  "</small><em>" + buffPriceText(m) + "</em></button>").join("");
+ list.innerHTML = Object.entries(BUFF_MODELS).filter(([id]) => id === buffModel).map(([id, m]) =>
+  '<div class="buff-model active"><b>' + m.icon + " " + m.name + "</b><small>" + m.desc +
+  "</small><em>" + buffPriceText(m) + "</em></div>").join("");
  const model = BUFF_MODELS[buffModel];
  const input = document.getElementById("buffAmount");
  input.min = model.min;
