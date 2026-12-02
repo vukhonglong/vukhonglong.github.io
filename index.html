@@ -1704,7 +1704,7 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
     </div>
    </button>
 
-   <button type="button" class="service" id="buffLike1" onclick="alert('Gói Buff like 1 sắp mở bán, bạn quay lại sau nhé!')">
+   <button type="button" class="service" id="buffLike1" onclick="openProductPage('buffLike1')">
     <div class="service-art"><img src="banners/cat-like.jpg?v=3" alt="Buff like 1" width="693" height="404" loading="lazy"></div>
     <div class="service-info">
      <b>Buff like 1</b>
@@ -1776,6 +1776,29 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
   <img id="productImage" alt="" width="1600" height="739">
   <h2 id="productName"></h2>
   <div class="price" id="productPrice"></div>
+
+  <div id="buffBox" class="svc-hidden">
+   <span class="buff-label">Chọn loại buff</span>
+   <div id="buffModels"></div>
+
+   <label class="buff-label" for="buffTarget">Tên nhân vật Liên Quân hoặc UID (*)</label>
+   <input id="buffTarget" type="text" maxlength="60" autocomplete="off" placeholder="Nhập chính xác tên nhân vật hoặc UID">
+   <p class="buff-hint">Shop không cần mật khẩu game của bạn.</p>
+
+   <label class="buff-label" for="buffAmount" id="buffAmountLabel"></label>
+   <input id="buffAmount" type="number" inputmode="numeric" oninput="updateBuffSummary()">
+   <div id="buffQuick"></div>
+
+   <label class="buff-label" for="buffNote">Ghi chú (tùy chọn)</label>
+   <input id="buffNote" type="text" maxlength="120" autocomplete="off" placeholder="Ví dụ: buff giúp mình buổi tối">
+
+   <div class="buff-summary">
+    <div><span>Số lượng đặt</span><b id="buffSumAmount"></b></div>
+    <div><span>Đơn giá</span><b id="buffSumPrice"></b></div>
+    <div class="buff-total"><span>Tổng thanh toán</span><b id="buffSumTotal"></b></div>
+   </div>
+   <button type="button" id="buffSubmit" onclick="submitBuffOrder()">ĐẶT ĐƠN NGAY</button>
+  </div>
  </section>
 
  <section class="section svc-hidden" id="orderSection">
@@ -2085,7 +2108,8 @@ const PRODUCT_PAGES = {
  garena5000: { image: "banners/product-garena.jpg?v=1" },
  garena10000: { image: "banners/product-garena.jpg?v=1" },
  garena20000: { image: "banners/product-garena.jpg?v=1" },
- garena50000: { image: "banners/product-garena.jpg?v=1" }
+ garena50000: { image: "banners/product-garena.jpg?v=1" },
+ buffLike1: { image: "banners/product-like.jpg?v=1" }
 };
 let productPageScroll = 0;
 
@@ -2097,7 +2121,14 @@ function openProductPage(type){
 }
 
 function showProductPage(type){
- choose(type);
+ // Buff like dùng mẫu đặt đơn riêng, không dùng phần tạo đơn chung.
+ const isBuff = type === "buffLike1";
+ if (isBuff) {
+  clearSelectedService();
+  document.getElementById("orderSection").classList.add("svc-hidden");
+  renderBuffForm();
+ } else choose(type);
+ document.getElementById("buffBox").classList.toggle("svc-hidden", !isBuff);
  const pack = PACKAGES[type];
  const image = document.getElementById("productImage");
  image.src = PRODUCT_PAGES[type].image;
@@ -2105,8 +2136,9 @@ function showProductPage(type){
  image.alt = title;
  document.getElementById("productName").textContent = title;
  const priceBox = document.getElementById("productPrice");
- priceBox.textContent = orderPriceText(pack.price) + (isGarenaService() ? "/1 thẻ" : "/1 acc");
- if (pack.oldPrice) {
+ priceBox.classList.toggle("svc-hidden", isBuff);
+ if (!isBuff) priceBox.textContent = orderPriceText(pack.price) + (isGarenaService() ? "/1 thẻ" : "/1 acc");
+ if (pack && pack.oldPrice) {
   const old = document.createElement("s");
   old.textContent = money(pack.oldPrice);
   priceBox.prepend(old, " ");
@@ -2114,6 +2146,88 @@ function showProductPage(type){
  document.getElementById("productPage").classList.remove("svc-hidden");
  document.body.classList.add("product-open");
  window.scrollTo(0, 0);
+}
+
+// BUFF LIKE: price = số Xu cho mỗi "per" lượt. null = chưa có giá, chưa mở bán.
+const BUFF_MODELS = {
+ profile: { icon: "⚡", name: "Like trang cá nhân", desc: "Tăng like cho trang cá nhân Liên Quân.",
+  unit: "like", min: 100, per: 1, price: null, quick: [100, 500, 1000, 5000, 10000, 50000] },
+ moment: { icon: "📸", name: "Like khoảnh khắc", desc: "Tăng like cho khoảnh khắc Liên Quân.",
+  unit: "like", min: 100, per: 1, price: null, quick: [100, 500, 1000, 5000, 10000, 50000] },
+ signature: { icon: "✍️", name: "Like chữ ký", desc: "Tăng tym cho chữ ký hồ sơ Liên Quân.",
+  unit: "tym", min: 5, per: 5, price: null, quick: [5, 10, 25, 50, 100, 500] }
+};
+let buffModel = "profile";
+
+function buffPriceText(model){
+ if (model.price === null) return "Đang cập nhật giá";
+ return money(model.price) + " / " + (model.per > 1 ? model.per + " " : "") + model.unit;
+}
+
+function buffAmountError(){
+ const model = BUFF_MODELS[buffModel];
+ const amount = Number(document.getElementById("buffAmount").value);
+ if (!Number.isInteger(amount) || amount < model.min) {
+  return "Số lượng tối thiểu là " + numberFormat(model.min) + " " + model.unit + ".";
+ }
+ if (amount % model.per !== 0) return "Số lượng phải chia hết cho " + model.per + ".";
+ return "";
+}
+
+function renderBuffForm(){
+ const list = document.getElementById("buffModels");
+ list.innerHTML = Object.entries(BUFF_MODELS).map(([id, m]) =>
+  '<button type="button" class="buff-model' + (id === buffModel ? " active" : "") + '" aria-pressed="' + (id === buffModel) +
+  '" onclick="chooseBuffModel(\'' + id + '\')"><b>' + m.icon + " " + m.name + "</b><small>" + m.desc +
+  "</small><em>" + buffPriceText(m) + "</em></button>").join("");
+ const model = BUFF_MODELS[buffModel];
+ const input = document.getElementById("buffAmount");
+ input.min = model.min;
+ input.step = model.per;
+ if (!input.value) input.value = model.min;
+ document.getElementById("buffAmountLabel").textContent =
+  "Số lượng " + model.unit + " (*) – tối thiểu " + numberFormat(model.min);
+ document.getElementById("buffQuick").innerHTML = model.quick.map(n =>
+  '<button type="button" data-amount="' + n + '" onclick="setBuffAmount(' + n + ')">' +
+  numberFormat(n) + " " + model.unit + "</button>").join("");
+ updateBuffSummary();
+}
+
+function chooseBuffModel(id){
+ if (id === buffModel) return;
+ buffModel = id;
+ document.getElementById("buffAmount").value = "";
+ renderBuffForm();
+}
+
+function setBuffAmount(n){
+ document.getElementById("buffAmount").value = n;
+ updateBuffSummary();
+}
+
+function updateBuffSummary(){
+ const model = BUFF_MODELS[buffModel];
+ const amount = Math.max(0, Math.floor(Number(document.getElementById("buffAmount").value) || 0));
+ document.querySelectorAll("#buffQuick button").forEach(button => {
+  button.classList.toggle("active", Number(button.dataset.amount) === amount);
+ });
+ document.getElementById("buffSumAmount").textContent = numberFormat(amount) + " " + model.unit;
+ document.getElementById("buffSumPrice").textContent = buffPriceText(model);
+ document.getElementById("buffSumTotal").textContent =
+  model.price === null || buffAmountError() ? "—" : money(amount / model.per * model.price);
+}
+
+function submitBuffOrder(){
+ const target = document.getElementById("buffTarget");
+ if (!target.value.trim()) {
+  alert("Vui lòng nhập tên nhân vật hoặc UID.");
+  target.focus();
+  return;
+ }
+ const error = buffAmountError();
+ if (error) return alert(error);
+ // Chưa mở bán: không trừ Xu, không tạo đơn.
+ alert("Dịch vụ Buff like sắp mở bán, bạn quay lại sau nhé! Bạn chưa bị trừ Xu.");
 }
 
 function hideProductPage(){
@@ -9683,6 +9797,32 @@ body.dark #svcSection .svc-cat{border-color:#303951}
 #svcSection .price{display:inline-block;margin-top:9px;padding:5px 16px;border-radius:999px;border:1px solid #f3c1b8;background:#fbeae7;color:#c9301c;font-size:15px}
 #svcSection .price s,#productPrice s{margin-right:4px;color:#7b8190;font-weight:600;font-size:.85em}
 #productPrice s{font-size:.8em}
+#buffBox{margin-top:6px}
+#buffBox .buff-label{display:block;margin:18px 0 8px;font-size:14px;font-weight:900}
+#buffModels{display:grid;gap:10px}
+#buffBox .buff-model{display:grid;gap:4px;width:100%;padding:13px 14px;border:2px solid #dce2f4;border-radius:14px;background:#fafbff;color:#151a30;text-align:left;font:inherit;cursor:pointer}
+#buffBox .buff-model b{font-size:15px;font-weight:900}
+#buffBox .buff-model small{font-size:12px;line-height:1.45;color:#5d667f}
+#buffBox .buff-model em{font-style:normal;font-size:13px;font-weight:900;color:#c9301c}
+#buffBox .buff-model.active{border-color:#2f86f6;background:#e8f2ff}
+#buffBox input{display:block;width:100%;box-sizing:border-box;margin:0;padding:14px;border:1px solid #c9d1e6;border-radius:13px;background:#fafbff;color:#151a30;font:inherit;font-size:16px;outline:none}
+#buffBox input:focus{border-color:#2f86f6}
+#buffBox .buff-hint{margin:7px 0 0;font-size:12px;color:#5d667f}
+#buffQuick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+#buffQuick button{padding:11px 2px;border:1px solid #c9d1e6;border-radius:11px;background:#fafbff;color:#38415a;font:inherit;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer}
+#buffQuick button.active{border-color:#2f86f6;background:#2f86f6;color:#fff}
+#buffBox .buff-summary{margin-top:18px;padding:6px 14px;border:1px solid #c9d1e6;border-radius:14px;background:#fafbff;color:#151a30}
+#buffBox .buff-summary div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;font-size:13px}
+#buffBox .buff-summary b{text-align:right}
+#buffBox .buff-summary .buff-total{border-top:1px solid #c9d1e6;font-size:15px;font-weight:900}
+#buffBox .buff-total b{font-size:20px;color:#c9301c}
+#buffSubmit{width:100%;margin-top:14px;padding:15px;border:2px solid #9bd8ff;border-radius:13px;background:linear-gradient(180deg,#3f9bff,#2540c9);color:#fff;font:inherit;font-size:16px;font-weight:900;cursor:pointer}
+body.dark #buffBox .buff-model,body.dark #buffBox input,body.dark #buffQuick button,body.dark #buffBox .buff-summary{background:#151c2e;border-color:#3a4560;color:#f1f3fa}
+body.dark #buffBox .buff-model.active{border-color:#4aa3ff;background:#1d2b4a}
+body.dark #buffQuick button.active{background:#2f86f6;border-color:#2f86f6;color:#fff}
+body.dark #buffBox .buff-model small,body.dark #buffBox .buff-hint{color:#a3adc6}
+body.dark #buffBox .buff-model em,body.dark #buffBox .buff-total b{color:#ff8a75}
+body.dark #buffBox .buff-summary .buff-total{border-color:#3a4560}
 #svcSection .price s{display:block;margin-right:0}
 #svcSection .price strong{white-space:nowrap}
 #svcSection .service[id^="garena"] .price{align-self:stretch;padding-left:4px;padding-right:4px;white-space:nowrap}
