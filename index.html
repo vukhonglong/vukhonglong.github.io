@@ -1781,11 +1781,6 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
    <div id="buffModels"></div>
 
    <div id="buffMoment" class="svc-hidden">
-    <span class="buff-label">Chế độ phân phối like bài viết (Khoảnh khắc):</span>
-    <div id="buffMode">
-     <label class="buff-mode"><input type="radio" name="buffMode" value="Xoay vòng đều bài" checked><span>Xoay vòng đều bài<small>(Nhanh &amp; Chuẩn)</small></span></label>
-     <label class="buff-mode"><input type="radio" name="buffMode" value="1 nick like hết bài (delay 20s)"><span>1 nick like hết bài<small>(Delay 20s)</small></span></label>
-    </div>
     <p class="buff-hint">💡 Yêu cầu: nick mục tiêu phải có bài viết Khoảnh Khắc công khai để nhận like.</p>
     <div class="buff-rules">
      <b>⚡ QUY TẮC TỐC ĐỘ GARENA &amp; CÁCH TỐI ƯU:</b>
@@ -2149,8 +2144,6 @@ function showProductPage(type){
  document.getElementById("buffBox").classList.toggle("svc-hidden", !isBuff);
  const isMoment = type === "buffLike2";
  document.getElementById("buffMoment").classList.toggle("svc-hidden", !isMoment);
- // Chế độ phân phối được ghi vào đầu ghi chú nên chừa chỗ cho nó.
- document.getElementById("buffNote").maxLength = isMoment ? 80 : 120;
  const pack = PACKAGES[type];
  const image = document.getElementById("productImage");
  image.src = PRODUCT_PAGES[type].image;
@@ -2242,11 +2235,7 @@ async function submitBuffOrder(){
  if (buffSending) return;
  const model = BUFF_MODELS[buffModel];
  const target = document.getElementById("buffTarget").value.trim();
- let note = document.getElementById("buffNote").value.trim();
- if (buffModel === "moment") {
-  const mode = document.querySelector('input[name="buffMode"]:checked').value;
-  note = "Chế độ: " + mode + (note ? " | " + note : "");
- }
+ const note = document.getElementById("buffNote").value.trim();
  const buyer = window.auth && window.auth.currentUser;
  if (!buyer) return alert("Vui lòng đăng nhập để đặt đơn.");
  if (!target) {
@@ -9901,28 +9890,16 @@ body.dark #svcSection .svc-cat{border-color:#303951}
 #buffBox .buff-summary .buff-total{border-top:1px solid #c9d1e6;font-size:15px;font-weight:900}
 #buffBox .buff-total b{font-size:20px;color:#c9301c}
 #buffSubmit{width:100%;margin-top:14px;padding:15px;border:2px solid #9bd8ff;border-radius:13px;background:linear-gradient(180deg,#3f9bff,#2540c9);color:#fff;font:inherit;font-size:16px;font-weight:900;cursor:pointer}
-body.dark #buffBox .buff-model,body.dark #buffBox input,body.dark #buffQuick button,body.dark #buffBox .buff-summary{background:#151c2e;border-color:#3a4560;color:#f1f3fa}
-body.dark #buffBox .buff-model.active{border-color:#4aa3ff;background:#1d2b4a}
 body.dark #buffQuick button.active{background:#2f86f6;border-color:#2f86f6;color:#fff}
-#buffMode{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#buffBox .buff-mode{display:flex;align-items:center;gap:8px;padding:11px 10px;border:2px solid #dce2f4;border-radius:13px;background:#fafbff;font-size:13px;font-weight:800;line-height:1.35;cursor:pointer}
-#buffBox .buff-mode input{width:18px;height:18px;margin:0;padding:0;flex:none}
-#buffBox .buff-mode small{display:block;font-weight:600;color:#5d667f}
-#buffBox .buff-mode:has(input:checked){border-color:#2f86f6;background:#e8f2ff}
 #buffBox .buff-rules{margin-top:12px;padding:13px;border:2px dashed #8b7cf0;border-radius:14px;background:#f3f0ff;font-size:13px;line-height:1.55;color:#2a2f45}
 #buffBox .buff-rules b{display:block;margin-bottom:6px;color:#5b3fd6;font-size:13px}
 #buffBox .buff-rules p{margin:6px 0}
 #buffBox .buff-rules .buff-tip{color:#0b8a5c}
 #buffBox .buff-rules .buff-warn{padding-top:8px;border-top:1px dashed #b9b0f3;color:#9a6a00;font-style:italic}
-body.dark #buffBox .buff-mode{background:#151c2e;border-color:#3a4560;color:#f1f3fa}
-body.dark #buffBox .buff-mode:has(input:checked){border-color:#4aa3ff;background:#1d2b4a}
-body.dark #buffBox .buff-mode small{color:#a3adc6}
 body.dark #buffBox .buff-rules{background:#1a1730;border-color:#6a5bd0;color:#e6e9f5}
 body.dark #buffBox .buff-rules b{color:#a99bff}
 body.dark #buffBox .buff-rules .buff-tip{color:#3ddba0}
 body.dark #buffBox .buff-rules .buff-warn{color:#f2c14e;border-color:#4a4270}
-body.dark #buffBox .buff-model small,body.dark #buffBox .buff-hint{color:#a3adc6}
-body.dark #buffBox .buff-model em,body.dark #buffBox .buff-total b{color:#ff8a75}
 body.dark #buffBox .buff-summary .buff-total{border-color:#3a4560}
 #svcSection .price s{display:block;margin-right:0}
 #svcSection .price strong{white-space:nowrap}
