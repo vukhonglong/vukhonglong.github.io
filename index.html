@@ -1709,7 +1709,7 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
     <div class="service-info">
      <b>Buff like 1</b>
      <small>Buff like Liên Quân</small>
-     <div class="price">Sắp mở bán</div>
+     <div class="price">1 Xu / 1 like</div>
      <span class="badge">❤️</span>
      <span class="svc-cta">CHỌN NGAY</span>
     </div>
@@ -1719,7 +1719,7 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
     <div class="service-info">
      <b>Buff like 2</b>
      <small>Buff like Liên Quân</small>
-     <div class="price">Sắp mở bán</div>
+     <div class="price">1 Xu / 1 like</div>
      <span class="badge">❤️</span>
      <span class="svc-cta">CHỌN NGAY</span>
     </div>
@@ -2075,7 +2075,7 @@ function setServiceView(category){
  document.getElementById("serviceList").classList.toggle("svc-hidden", !inCategory);
  document.getElementById("svcEmpty").classList.add("svc-hidden");
  document.getElementById("svcHint").textContent =
-  category === "like" ? "Sắp ra mắt" : inCategory ? "Chọn một gói" : "Chọn một mục";
+  inCategory ? "Chọn một gói" : "Chọn một mục";
  document.getElementById("orderSection").classList.add("svc-hidden");
  document.getElementById("svcSection").scrollIntoView({behavior:"smooth", block:"start"});
 }
