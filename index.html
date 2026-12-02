@@ -3730,6 +3730,14 @@ if(type === "progress"){
       <div id="vkl-chungsuc-orders" aria-live="polite">Đang tải đơn hàng...</div>
     </div>
 
+    <div class="progress-lookup-box" style="margin-top:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+        <h3 style="margin:0;text-align:center;flex:1">📋 ĐƠN BUFF LIKE ĐÃ ĐẶT</h3>
+        <button id="vkl-toggle-bufflike-orders" title="Ẩn/hiện tất cả đơn" aria-label="Ẩn/hiện tất cả đơn" onclick="toggleCustomerBuffLikeOrders()" style="padding:8px 11px;border:0;border-radius:9px;background:#5265d8;color:#fff;font-size:16px;font-weight:900;line-height:1">📃</button>
+      </div>
+      <div id="vkl-bufflike-orders" aria-live="polite">Đang tải đơn Buff Like...</div>
+    </div>
+
     <div id="vkl-progress-admin" style="margin-top:18px"></div>
 
   `;
@@ -3742,6 +3750,9 @@ if(window.renderEventProgress){
 }
 if(window.loadCustomerChungSucOrders){
   window.loadCustomerChungSucOrders();
+}
+if(window.loadCustomerBuffLikeOrders){
+  window.loadCustomerBuffLikeOrders();
 }
 }
  
@@ -5421,6 +5432,81 @@ window.loadCustomerChungSucOrders = async function(){
   }catch(error){
     console.error("Lỗi tải đơn Chung Sức:",error);
     area.textContent="Không tải được đơn Chung Sức: "+(error.message||error);
+  }
+};
+
+window.toggleCustomerBuffLikeOrders = function(){
+  const area = document.getElementById("vkl-bufflike-orders");
+  const button = document.getElementById("vkl-toggle-bufflike-orders");
+  const user = window.auth && window.auth.currentUser;
+  if(!area || !button || !user) return;
+  const key = "vkl-hide-bufflike-orders:" + user.uid;
+  const hidden = area.style.display !== "none";
+  area.style.display = hidden ? "none" : "block";
+  button.textContent = "📃";
+  try{ localStorage.setItem(key, hidden ? "1" : "0"); }catch(error){ console.warn("Không lưu được trạng thái ẩn đơn Buff Like:",error); }
+};
+
+window.loadCustomerBuffLikeOrders = async function(){
+  const area = document.getElementById("vkl-bufflike-orders");
+  if(!area) return;
+  const toggleButton = document.getElementById("vkl-toggle-bufflike-orders");
+  if(toggleButton) toggleButton.textContent = "📃";
+  const user = window.auth && window.auth.currentUser;
+  if(!user){ area.textContent = "Vui lòng đăng nhập để xem các đơn Buff Like đã đặt."; return; }
+  area.textContent = "Đang tải đơn Buff Like...";
+  try{
+    const snapshot = await db.collection("orders").where("userId","==",user.uid).limit(100).get();
+    const rows = snapshot.docs
+      .map(doc=>({id:doc.id,...doc.data()}))
+      .filter(order=>/^buff like/i.test(String(order.service||"").trim()))
+      .sort((a,b)=>{
+        const timeOf=v=>v&&typeof v.toMillis==="function"?v.toMillis():(v?new Date(v).getTime():0);
+        return timeOf(b.createdAt||b.date)-timeOf(a.createdAt||a.date);
+      });
+    area.innerHTML = "";
+    if(!rows.length){ area.textContent = "Bạn chưa đặt đơn Buff Like nào."; return; }
+    rows.forEach(order=>{
+      const card=document.createElement("div");
+      card.style.cssText="padding:12px;margin:0 0 10px;border:1px solid #929baa;border-radius:10px;background:rgba(128,140,160,.12)";
+      const title=document.createElement("b");
+      title.textContent="⚡ "+(order.service||"BUFF LIKE");
+      const code=document.createElement("p");
+      code.style.cssText="margin:7px 0;overflow-wrap:anywhere";
+      code.textContent="Mã đơn: "+order.id;
+      const detail=document.createElement("p");
+      detail.style.cssText="margin:7px 0";
+      detail.textContent="Số lượng: "+numberFormat(Number(order.count||0))+" like · "+money(Number(order.total||0));
+      const target=document.createElement("p");
+      target.style.cssText="margin:7px 0;overflow-wrap:anywhere";
+      const codes=String(order.codes||"");
+      const targetMatch=codes.match(/Nhân vật\/UID\s*:\s*([^\n]+)/i);
+      target.textContent="Nhân vật/UID: "+(order.target|| (targetMatch?targetMatch[1].trim():"Không có thông tin"));
+      const noteMatch=codes.match(/Ghi chú\s*:\s*([\s\S]*)/i);
+      const date=document.createElement("p");
+      date.style.cssText="margin:7px 0;font-size:12px;opacity:.8";
+      date.textContent="Ngày đặt: "+(order.date||"Chưa rõ");
+      const status=document.createElement("p");
+      status.style.cssText="margin:7px 0 0;font-weight:700";
+      status.textContent="Trạng thái: "+(order.deliveryStatus||"Chờ buff");
+      card.append(title,code,detail,target);
+      if(noteMatch && noteMatch[1].trim()){
+        const note=document.createElement("p");
+        note.style.cssText="margin:7px 0;overflow-wrap:anywhere";
+        note.textContent="Ghi chú: "+noteMatch[1].trim();
+        card.appendChild(note);
+      }
+      card.append(date,status);
+      area.appendChild(card);
+    });
+    const hideKey="vkl-hide-bufflike-orders:"+user.uid;
+    let hideAll=false;
+    try{ hideAll=localStorage.getItem(hideKey)==="1"; }catch(error){ console.warn("Không đọc được trạng thái ẩn đơn Buff Like:",error); }
+    area.style.display=hideAll?"none":"block";
+    if(toggleButton) toggleButton.textContent="📃";
+  }catch(error){
+    console.error("Lỗi tải đơn Buff Like:",error);
+    area.textContent="Không tải được đơn Buff Like: "+(error.message||error);
   }
 };
 
