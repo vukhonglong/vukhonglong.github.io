@@ -2252,7 +2252,7 @@ async function submitBuffOrder(){
    "\nTổng tiền: " + money(total))) return;
 
  const order = {
-  id: "VKL-" + Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("").toUpperCase(),
+  id: "VKL-" + Array.from(crypto.getRandomValues(new Uint8Array(7)), b => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[b % 36]).join(""),
   service: model.service, count: amount, total,
   date: new Date().toLocaleString("vi-VN")
  };
@@ -2431,7 +2431,7 @@ function createOrder(){
  }
  const pack = PACKAGES[selected];
  pendingOrder = {
-  id: "VKL-" + Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("").toUpperCase(),
+  id: "VKL-" + Array.from(crypto.getRandomValues(new Uint8Array(7)), b => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[b % 36]).join(""),
   service: pack.name,
   count: requestedCount,
   quantity: cloneMode ? requestedCount : requestedCount * pack.quantity,
@@ -3692,7 +3692,7 @@ if(type === "progress"){
       <input
         id="vkl-order-code"
         type="text"
-        placeholder="Ví dụ: VKL-XXXXXXXX"
+        placeholder="Ví dụ: VKL-A1B2C3D"
         style="
           width:100%;
           box-sizing:border-box;
@@ -6251,7 +6251,7 @@ window.renderOrderAdmin = async function() {
 
     const allOrders = [];
     snapshot.forEach(doc => {
-      if (!/^VKL-[A-F0-9]{32}$/.test(doc.id)) return;
+      if (!/^VKL-(?:[A-Z0-9]{7}|[A-F0-9]{32})$/.test(doc.id)) return;
       allOrders.push({ id: doc.id, order: doc.data() });
     });
 
@@ -6278,7 +6278,7 @@ window.renderOrderAdmin = async function() {
           <input
             id="vkl-admin-order-code"
             type="text"
-            placeholder="Nhập mã đơn VKL-XXXXXX"
+            placeholder="Nhập mã đơn VKL-A1B2C3D"
             style="width:100%;box-sizing:border-box;padding:12px;margin-top:10px;border:1px solid #52617f;border-radius:8px;background:#293650;color:white;"
           >
           <button
@@ -6447,7 +6447,7 @@ window.hideAllOrderAdmin = async function() {
     try { ids = JSON.parse(localStorage.getItem(key) || "[]"); } catch (error) {}
     const hidden = new Set(ids);
     snapshot.forEach(doc => {
-      if (/^VKL-[A-F0-9]{32}$/.test(doc.id)) hidden.add(doc.id);
+      if (/^VKL-(?:[A-Z0-9]{7}|[A-F0-9]{32})$/.test(doc.id)) hidden.add(doc.id);
     });
     localStorage.setItem(key, JSON.stringify([...hidden]));
     window.renderOrderAdmin();
@@ -6475,7 +6475,7 @@ window.updateOrderProgressByCode = async function() {
   const input = document.getElementById("vkl-admin-order-code");
   const code = input ? input.value.trim().toUpperCase() : "";
 
-  if (!/^VKL-[A-F0-9]{32}$/.test(code)) {
+  if (!/^VKL-(?:[A-Z0-9]{7}|[A-F0-9]{32})$/.test(code)) {
     alert("Mã đơn không đúng định dạng.");
     return;
   }
