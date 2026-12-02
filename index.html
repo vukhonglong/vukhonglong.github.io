@@ -3669,7 +3669,10 @@ if (transferUser) {
 
 if(type === "progress"){
   body.innerHTML = `
-    <h2 style="text-align:center">📊 THEO DÕI TIẾN ĐỘ</h2>
+    <div style="display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:12px">
+      <h2 style="text-align:center;margin:0">📊 THEO DÕI TIẾN ĐỘ</h2>
+      <button id="vkl-progress-admin-gear" type="button" onclick="window.openProgressOrderManagement()" title="Quản lý tiến độ đơn hàng" aria-label="Quản lý tiến độ đơn hàng" style="display:none;position:absolute;right:0;width:38px;height:38px;padding:0;border:0;border-radius:10px;background:#5265d8;color:#fff;font-size:20px;line-height:1">⚙️</button>
+    </div>
       
       </p>
     </div>
@@ -3753,6 +3756,9 @@ if(window.loadCustomerChungSucOrders){
 }
 if(window.loadCustomerBuffLikeOrders){
   window.loadCustomerBuffLikeOrders();
+}
+if(window.updateProgressAdminGear){
+  window.updateProgressAdminGear();
 }
 }
  
@@ -5156,6 +5162,7 @@ window.auth.onAuthStateChanged(user=>{
     user.email.toLowerCase() === managerEmail.toLowerCase()
       ? user : null;
 
+  if(window.updateProgressAdminGear) window.updateProgressAdminGear();
   renderEventProgress();
 });
 
@@ -5433,6 +5440,25 @@ window.loadCustomerChungSucOrders = async function(){
     console.error("Lỗi tải đơn Chung Sức:",error);
     area.textContent="Không tải được đơn Chung Sức: "+(error.message||error);
   }
+};
+
+window.updateProgressAdminGear = function(){
+  const button=document.getElementById("vkl-progress-admin-gear");
+  if(!button) return;
+  const user=window.auth && window.auth.currentUser;
+  button.style.display=user && user.email && user.email.toLowerCase()==="haphamngu123@gmail.com"?"inline-flex":"none";
+};
+
+window.openProgressOrderManagement = function(){
+  const user=window.auth && window.auth.currentUser;
+  if(!user || !user.email || user.email.toLowerCase()!=="haphamngu123@gmail.com"){
+    alert("Bạn không có quyền quản lý!");
+    return;
+  }
+  closeModal();
+  openModal("account");
+  window.showAccountTab("topup");
+  window.showAdminSection("orders");
 };
 
 window.toggleCustomerBuffLikeOrders = function(){
