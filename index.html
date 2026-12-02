@@ -2153,11 +2153,9 @@ function showProductPage(type){
 // BUFF LIKE: price = số Xu cho mỗi "per" lượt. null = chưa có giá, chưa mở bán.
 const BUFF_MODELS = {
  profile: { icon: "⚡", name: "Like trang cá nhân", desc: "Tăng like cho trang cá nhân Liên Quân.",
-  unit: "like", min: 100, per: 1, price: null, quick: [100, 500, 1000, 5000, 10000, 50000] },
+  service: "Buff like 1", unit: "like", min: 100, max: 100000, per: 1, price: 1, quick: [100, 500, 1000, 5000, 10000, 50000] },
  moment: { icon: "📸", name: "Like khoảnh khắc", desc: "Tăng like cho khoảnh khắc Liên Quân.",
-  unit: "like", min: 100, per: 1, price: null, quick: [100, 500, 1000, 5000, 10000, 50000] },
- signature: { icon: "✍️", name: "Like chữ ký", desc: "Tăng tym cho chữ ký hồ sơ Liên Quân.",
-  unit: "tym", min: 5, per: 5, price: null, quick: [5, 10, 25, 50, 100, 500] }
+  service: "Buff like 2", unit: "like", min: 100, max: 100000, per: 1, price: 1, quick: [100, 500, 1000, 5000, 10000, 50000] }
 };
 let buffModel = "profile"; // Buff like 1 = profile, Buff like 2 = moment
 
@@ -2172,6 +2170,7 @@ function buffAmountError(){
  if (!Number.isInteger(amount) || amount < model.min) {
   return "Số lượng tối thiểu là " + numberFormat(model.min) + " " + model.unit + ".";
  }
+ if (amount > model.max) return "Số lượng tối đa là " + numberFormat(model.max) + " " + model.unit + ".";
  if (amount % model.per !== 0) return "Số lượng phải chia hết cho " + model.per + ".";
  return "";
 }
@@ -2218,17 +2217,77 @@ function updateBuffSummary(){
   model.price === null || buffAmountError() ? "—" : money(amount / model.per * model.price);
 }
 
-function submitBuffOrder(){
- const target = document.getElementById("buffTarget");
- if (!target.value.trim()) {
+let buffSending = false;
+async function submitBuffOrder(){
+ if (buffSending) return;
+ const model = BUFF_MODELS[buffModel];
+ const target = document.getElementById("buffTarget").value.trim();
+ const note = document.getElementById("buffNote").value.trim();
+ const buyer = window.auth && window.auth.currentUser;
+ if (!buyer) return alert("Vui lòng đăng nhập để đặt đơn.");
+ if (!target) {
   alert("Vui lòng nhập tên nhân vật hoặc UID.");
-  target.focus();
+  document.getElementById("buffTarget").focus();
   return;
  }
  const error = buffAmountError();
  if (error) return alert(error);
- // Chưa mở bán: không trừ Xu, không tạo đơn.
- alert("Dịch vụ Buff like sắp mở bán, bạn quay lại sau nhé! Bạn chưa bị trừ Xu.");
+ const amount = Number(document.getElementById("buffAmount").value);
+ const total = amount / model.per * model.price;
+ if (!confirm("Xác nhận đặt " + model.service + "?\n\nNhân vật/UID: " + target +
+   "\nSố lượng: " + numberFormat(amount) + " " + model.unit +
+   "\nTổng tiền: " + money(total))) return;
+
+ const order = {
+  id: "VKL-" + Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("").toUpperCase(),
+  service: model.service, count: amount, total,
+  date: new Date().toLocaleString("vi-VN")
+ };
+ buffSending = true;
+ const button = document.getElementById("buffSubmit");
+ button.disabled = true;
+ try {
+  await vklDb.rpc("buy_like", {
+   p_order_id: order.id, p_service: order.service, p_count: amount,
+   p_target: target, p_note: note, p_date: order.date
+  });
+ } catch (e) {
+  console.error("Lỗi mua like:", e);
+  alert(e.code === "PGRST202"
+   ? "Mục Buff like sắp mở bán. Bạn chưa bị trừ Xu, vui lòng thử lại sau."
+   : (e.message || "Không thể xử lý đơn hàng. Vui lòng thử lại hoặc liên hệ hỗ trợ."));
+  buffSending = false;
+  button.disabled = false;
+  return;
+ }
+
+ let emailNote = "";
+ try {
+  await emailjs.send("service_zta7ls2", "template_m9uu0an", {
+   order_id: order.id,
+   service: order.service,
+   count: amount,
+   quantity: numberFormat(amount),
+   total: money(total),
+   codes: "\u00a0\nNhân vật/UID : " + target + (note ? "\nGhi chú : " + note : ""),
+   date: order.date,
+   buyer_name: buyer.email ? buyer.email.split("@")[0] : "Không xác định",
+   buyer_email: buyer.email || "Không xác định",
+   delivery_status: "Chờ buff",
+   order_type: "ĐƠN BUFF LIKE"
+  }, { publicKey: "aWRDUtsq1sqapgcZJ" });
+ } catch (e) {
+  console.error("Lỗi gửi email đơn buff like:", e);
+  emailNote = "\nEmail báo admin chưa gửi được, đơn vẫn được lưu. Bạn có thể nhắn admin để được xử lý.";
+ }
+ buffSending = false;
+ button.disabled = false;
+ document.getElementById("buffNote").value = "";
+ alert("TẠO ĐƠN THÀNH CÔNG!\n\nMã đơn: " + order.id +
+  "\nDịch vụ: " + order.service +
+  "\nSố lượng: " + numberFormat(amount) + " " + model.unit +
+  "\nTổng tiền: " + money(total) +
+  "\nTrạng thái: Chờ buff\n\nBạn có thể xem tiến độ trong mục Lịch sử." + emailNote);
 }
 
 function hideProductPage(){
