@@ -1520,6 +1520,10 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
     <span>Số Dư :</span>
     <strong id="home-info-balance">Đang tải...</strong>
   </div>
+  <div class="home-info-row">
+    <span>Xu Ảo :</span>
+    <strong id="home-info-virtual-balance">Đang tải...</strong>
+  </div>
 
 </section>
 
@@ -2438,7 +2442,8 @@ function createOrder(){
   total: requestedCount * pack.price,
   codes: codes.join("\n"),
   date: new Date().toLocaleString("vi-VN"),
-  label: cardMode ? pack.label : cloneMode ? "Số lượng tài khoản" : pack.label
+  label: cardMode ? pack.label : cloneMode ? "Số lượng tài khoản" : pack.label,
+  paymentMethod: "coins"
  };
 
  document.getElementById("confirmOrderDetails").innerHTML =
@@ -2447,6 +2452,12 @@ function createOrder(){
   (cardMode ? "" : '<b>' + (cloneMode ? "Số lượng tài khoản:" : "Số dòng mã:") + '</b> ' + pendingOrder.count + '<br><br>') +
   '<b>' + pendingOrder.label + ':</b> ' + numberFormat(pendingOrder.quantity) + '<br><br>' +
   '<b>Tổng tiền:</b> ' + orderPriceText(pendingOrder.total) +
+  (cloneMode || cardMode ? "" :
+   '<div style="margin-top:14px;padding:12px;border:1px solid #8792a5;border-radius:10px;text-align:left">' +
+   '<b>Chọn ví thanh toán:</b>' +
+   '<label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer"><input type="radio" name="vkl-payment-wallet" value="coins" checked onchange="if(pendingOrder)pendingOrder.paymentMethod=this.value"> Xu thường</label>' +
+   '<label style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer"><input type="radio" name="vkl-payment-wallet" value="virtual_coins" onchange="if(pendingOrder)pendingOrder.paymentMethod=this.value"> Xu Ảo</label>' +
+   '</div>') +
   (cloneMode ? "" : '<br><br><b>Danh sách mã:</b><br>' +
    pendingOrder.codes.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>")) +
   (cardMode ? '<br><br>Admin sẽ gửi seri và mã thẻ vào mục Lịch sử.' : "") +
@@ -4887,6 +4898,9 @@ if (accountIdEl) {
   accountIdEl.textContent = walletData.userId || "Chưa có ID";
 }
     const coins = Number(walletSnap.data().coins || 0);
+    const virtualCoins = Number(walletSnap.data().virtual_coins || 0);
+    const virtualBalanceEl = document.getElementById("home-info-virtual-balance");
+    if (virtualBalanceEl) virtualBalanceEl.textContent = virtualCoins.toLocaleString("vi-VN") + " Xu Ảo";
     if (balanceEl) {
   balanceEl.textContent = coins.toLocaleString("vi-VN") + " Xu";
 }
@@ -5308,7 +5322,8 @@ window.saveOrderToFirebase = async function(order) {
 
   await vklDb.rpc("place_order", {
     p_order_id: order.id, p_service: order.service,
-    p_codes: order.codes, p_date: order.date
+    p_codes: order.codes, p_date: order.date,
+    p_payment_method: order.paymentMethod || "coins"
   });
 
   return true;
@@ -6771,6 +6786,9 @@ if (accountIdEl) {
   accountIdEl.textContent = walletSnap.data().userId || "Chưa có ID";
 }
     const coins = Number(walletSnap.data().coins || 0);
+    const virtualCoins = Number(walletSnap.data().virtual_coins || 0);
+    const virtualBalanceEl = document.getElementById("home-info-virtual-balance");
+    if (virtualBalanceEl) virtualBalanceEl.textContent = virtualCoins.toLocaleString("vi-VN") + " Xu Ảo";
     if (balanceEl) {
   balanceEl.textContent = coins.toLocaleString("vi-VN") + " Xu";
 }
@@ -9967,13 +9985,10 @@ window.claimTopupMilestone = async function(amount, button) {
   }
   try {
     const result = await vklDb.rpc("claim_topup", { p_amount: milestone });
-    const newBalance = Number(result.balance);
-
-    const balance = document.getElementById("vkl-coin-balance");
-    const homeBalance = document.getElementById("home-info-balance");
-    if (balance) balance.textContent = newBalance.toLocaleString("vi-VN") + " Xu";
-    if (homeBalance) homeBalance.textContent = newBalance.toLocaleString("vi-VN") + " Xu";
-    alert("Đã cộng +" + milestone.toLocaleString("vi-VN") + " Xu vào ví thành công!");
+    const newVirtualBalance = Number(result.virtualBalance ?? result.virtual_balance ?? 0);
+    const virtualBalance = document.getElementById("home-info-virtual-balance");
+    if (virtualBalance) virtualBalance.textContent = newVirtualBalance.toLocaleString("vi-VN") + " Xu Ảo";
+    alert("Đã cộng +" + milestone.toLocaleString("vi-VN") + " Xu Ảo vào ví thành công!");
     await window.loadTopupMilestones();
   } catch (error) {
     console.error("Lỗi nhận thưởng X2:", error);
