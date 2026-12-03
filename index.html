@@ -10376,5 +10376,22 @@ else vklApplyLineIcons();
 .vkl-home-info h1 .vkl-line-icon{width:20px;height:20px;margin-right:5px}
 </style>
 
+<style id="vkl-fix-header-over-stars">
+.header {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10030 !important;
+  isolation: isolate !important;
+}
+#vkl-reviews,
+#vkl-star-picker,
+#vkl-star-picker button {
+  z-index: auto !important;
+}
+#vkl-star-picker button {
+  position: static !important;
+}
+</style>
 </body>
 </html>
