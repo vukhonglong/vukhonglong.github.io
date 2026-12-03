@@ -1318,21 +1318,16 @@ body.dark .vkl-delivered-credentials {
 }
 
 /* HIỆU ỨNG LOGO: đứng yên, phát sáng xanh + vệt sáng quét ngang tên */
-@keyframes vklLogoGlow{
-  0%,100%{filter:drop-shadow(0 0 2px rgba(255,90,200,.35)) drop-shadow(0 0 5px rgba(190,90,255,.25))}
-  50%{filter:drop-shadow(0 0 3px rgba(255,130,220,.85)) drop-shadow(0 0 8px rgba(190,90,255,.55))}
-}
 @keyframes vklSweepLR{0%{transform:translate3d(-100%,0,0)}60%,100%{transform:translate3d(260%,0,0)}}
 @keyframes vklSweepRL{0%,40%{transform:translate3d(100%,0,0)}100%{transform:translate3d(-260%,0,0)}}
 .vkl-logo-wrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 0 -14px -12px;line-height:0}
-.vkl-logo-fx{animation:vklLogoGlow 2.4s ease-in-out infinite}
+.vkl-logo-fx{filter:drop-shadow(0 0 3px rgba(255,100,220,.45)) drop-shadow(0 0 7px rgba(190,90,255,.3))}
 /* lớp vệt sáng: chỉ hiện trong nét chữ (mặt nạ cố định), vệt di chuyển bằng transform */
 .vkl-shine{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
   -webkit-mask-image:url("banners/logo-vukhonglong-3-shine.png?v=2");mask-image:url("banners/logo-vukhonglong-3-shine.png?v=2");
   -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.vkl-shine{mix-blend-mode:screen}
 .vkl-shine i{position:absolute;top:0;bottom:0;width:40%;will-change:transform;
-  background:linear-gradient(105deg,rgba(255,150,230,0) 0%,rgba(255,150,230,.25) 25%,rgba(255,210,245,.8) 50%,rgba(255,150,230,.25) 75%,rgba(255,150,230,0) 100%)}
+  background:linear-gradient(105deg,rgba(255,150,230,0) 0%,rgba(255,150,230,.25) 25%,rgba(255,225,248,.7) 50%,rgba(255,150,230,.25) 75%,rgba(255,150,230,0) 100%)}
 /* dòng tên VUKHONGLONG ở dưới: quét từ trái qua phải */
 .vkl-shine-lr{clip-path:inset(52% 0 20% 30%)}
 .vkl-shine-lr i{left:0;transform:translate3d(-100%,0,0);animation:vklSweepLR 3.6s linear infinite}
@@ -1340,7 +1335,7 @@ body.dark .vkl-delivered-credentials {
 .vkl-shine-rl{clip-path:inset(33% 0 47% 42%)}
 .vkl-shine-rl i{right:0;left:auto;transform:translate3d(100%,0,0);animation:vklSweepRL 3.6s linear infinite}
 #vklLogoFx{position:absolute;left:-14px;right:-14px;top:-24px;bottom:-24px;width:calc(100% + 28px);height:calc(100% + 48px);z-index:2;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.vkl-logo-fx,.vkl-shine i{animation:none}.vkl-shine{display:none}}
+@media (prefers-reduced-motion:reduce){.vkl-shine i{animation:none}.vkl-shine{display:none}}
 
 /* FOOTER VUKHONGLONG */
 #vkl-site-footer{
@@ -1632,12 +1627,11 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
 </section>
 
 <script>
-/* HIỆU ỨNG LOGO: tia chớp, lấp lánh, vệt chém sáng (vẽ bằng canvas, chồng lên logo) */
+/* HIỆU ỨNG LOGO: tia chớp, lấp lánh, vệt chém sáng (canvas nhẹ, không dùng shadowBlur) */
 (function(){
   var cv=document.getElementById("vklLogoFx"); if(!cv) return;
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  var ctx=cv.getContext("2d"), W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
-  var PX=14,PY=24;
+  var ctx=cv.getContext("2d"), W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),PX=14,PY=24;
   function size(){var r=cv.getBoundingClientRect();W=r.width-2*PX;H=r.height-2*PY;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,PX*dpr,PY*dpr)}
   size(); window.addEventListener("resize",size);
   var rnd=Math.random;
@@ -1646,77 +1640,73 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
     for(var i=1;i<seg;i++){var t=i/seg;pts.push([x1+(x2-x1)*t+(rnd()-.5)*jit,y1+(y2-y1)*t+(rnd()-.5)*jit])}
     pts.push([x2,y2]);return pts;
   }
-  function stroke(pts,a,w){
+  function path(pts){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1])}
+  function drawBolt(pts,a){
     ctx.lineJoin="round";ctx.lineCap="round";
-    function pass(col,lw,blur,alpha){
-      ctx.shadowColor="rgba(255,120,230,1)";ctx.shadowBlur=blur;
-      ctx.strokeStyle=col;ctx.globalAlpha=alpha;ctx.lineWidth=lw;
-      ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
-      for(var i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.stroke();
-    }
-    pass("rgba(255,110,220,1)",w*2.6,8,a*.7);
-    pass("rgba(255,255,255,1)",w,3,a);
+    path(pts);ctx.strokeStyle="rgba(255,90,215,"+(a*.55)+")";ctx.lineWidth=5.5;ctx.stroke();
+    path(pts);ctx.strokeStyle="rgba(255,255,255,"+a+")";ctx.lineWidth=1.9;ctx.stroke();
+  }
+  function glowAt(x,y,r,a){
+    var g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,"rgba(255,235,252,"+a+")");g.addColorStop(.5,"rgba(255,120,225,"+(a*.5)+")");g.addColorStop(1,"rgba(255,90,215,0)");
+    ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
   }
   function star(x,y,r,a){
-    ctx.save();ctx.translate(x,y);ctx.globalAlpha=a;ctx.shadowColor="rgba(255,150,240,1)";ctx.shadowBlur=6;
-    ctx.fillStyle="#fff";ctx.beginPath();
-    for(var i=0;i<8;i++){var ang=i*Math.PI/4,rad=i%2?r*.22:r;ctx.lineTo(Math.cos(ang)*rad,Math.sin(ang)*rad)}
-    ctx.closePath();ctx.fill();ctx.restore();
+    ctx.globalAlpha=a;ctx.fillStyle="#fff";ctx.beginPath();
+    for(var i=0;i<8;i++){var ang=i*Math.PI/4,rad=i%2?r*.2:r;ctx.lineTo(x+Math.cos(ang)*rad,y+Math.sin(ang)*rad)}
+    ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+    glowAt(x,y,r*1.8,a*.5);
   }
-  var fx=[], now0=performance.now();
+  var fx=[],stars=[],slash=null,t0=performance.now();
   function addBolt(){
-    // 1) tia chớp quanh nhân vật, 2) tia chớp chạy dọc dải tên
-    var k=rnd(), list=[];
-    if(k<.5){
-      var cx=.2*W,cy=.55*H,a0=rnd()*Math.PI*2,r1=.34*H,r2=.5*H;
-      for(var n=0;n<2+Math.floor(rnd()*2);n++){
-        var a=a0+n*.9+rnd()*.5;
-        list.push(bolt(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1,cx+Math.cos(a)*r2*1.35,cy+Math.sin(a)*r2*1.15,5,6));
-      }
+    var list=[],gx,gy,gr;
+    if(rnd()<.55){
+      var cx=.2*W,cy=.55*H,a0=rnd()*Math.PI*2,n=3+Math.floor(rnd()*2);
+      for(var i=0;i<n;i++){var a=a0+i*(Math.PI*2/n)+rnd()*.5;
+        list.push(bolt(cx+Math.cos(a)*.3*H,cy+Math.sin(a)*.3*H,cx+Math.cos(a)*.62*H*1.3,cy+Math.sin(a)*.6*H,6,7))}
+      gx=cx;gy=cy;gr=.75*H;
     }else{
-      var x=(.46+rnd()*.3)*W,y=(.36+rnd()*.12)*H;
-      list.push(bolt(x,y,x+(.12+rnd()*.12)*W,y+(rnd()-.5)*H*.18,6,5));
-      list.push(bolt(x+.05*W,y+H*.02,x-.1*W,y+H*.14,5,5));
+      var x=(.42+rnd()*.25)*W,y=(.34+rnd()*.12)*H;
+      list.push(bolt(x,y,x+(.2+rnd()*.15)*W,y+(rnd()-.5)*H*.2,7,6));
+      list.push(bolt(x+.08*W,y+H*.02,x-.05*W,y+H*.22,6,6));
+      list.push(bolt(x+.18*W,y,x+.3*W,y+H*.3,6,6));
+      gx=x+.15*W;gy=y+.05*H;gr=.65*H;
     }
-    fx.push({t:performance.now(),dur:240,bolts:list,type:"bolt"});
+    fx.push({t:performance.now(),dur:260,bolts:list,gx:gx,gy:gy,gr:gr});
   }
-  var stars=[];
   function addStar(){
     var spots=[[.52,.64],[.64,.7],[.78,.62],[.9,.68],[.46,.42],[.6,.4],[.82,.42],[.35,.6],[.7,.58]];
     var p=spots[Math.floor(rnd()*spots.length)];
-    stars.push({x:p[0]*W+(rnd()-.5)*8,y:p[1]*H+(rnd()-.5)*6,r:5+rnd()*5,t:performance.now(),dur:650+rnd()*300});
+    stars.push({x:p[0]*W+(rnd()-.5)*8,y:p[1]*H+(rnd()-.5)*6,r:5+rnd()*5,t:performance.now(),dur:600+rnd()*300});
   }
-  var slash=null;
-  function addSlash(){slash={t:performance.now(),dur:520,y:(.4+rnd()*.35)*H}}
-  var nextBolt=now0+900, nextStar=now0+300, nextSlash=now0+2200;
+  var nextBolt=t0+700,nextStar=t0+300,nextSlash=t0+2000,last=0;
   function frame(now){
     requestAnimationFrame(frame);
-    if(document.hidden) return;
-    if(now>nextBolt){addBolt();nextBolt=now+800+rnd()*1200}
-    if(now>nextStar){addStar();nextStar=now+260+rnd()*380}
-    if(now>nextSlash){addSlash();nextSlash=now+4200+rnd()*2500}
+    if(document.hidden||now-last<33) return; // ~30 khung/giây là đủ mượt, đỡ tốn máy
+    last=now;
+    if(now>nextBolt){addBolt();nextBolt=now+900+rnd()*1100}
+    if(now>nextStar){addStar();nextStar=now+280+rnd()*380}
+    if(now>nextSlash){slash={t:now,dur:480,y:(.4+rnd()*.35)*H};nextSlash=now+3800+rnd()*2200}
     ctx.clearRect(-PX,-PY,W+2*PX,H+2*PY);ctx.globalCompositeOperation="lighter";
     fx=fx.filter(function(f){return now-f.t<f.dur});
     fx.forEach(function(f){
-      var u=(now-f.t)/f.dur, a=u<.25?u/.25:1-(u-.25)/.75;
-      // nhấp nháy như tia chớp thật
-      if(Math.floor(u*8)%2===1) a*=.45;
-      f.bolts.forEach(function(b){stroke(b,Math.max(0,a),1.7)});
+      var u=(now-f.t)/f.dur,a=u<.2?u/.2:1-(u-.2)/.8;
+      if(Math.floor(u*7)%2===1)a*=.5;
+      glowAt(f.gx,f.gy,f.gr,Math.max(0,a)*.5);
+      f.bolts.forEach(function(b){drawBolt(b,Math.max(0,a))});
     });
     stars=stars.filter(function(s){return now-s.t<s.dur});
-    stars.forEach(function(s){var u=(now-s.t)/s.dur;star(s.x,s.y,s.r*(.4+Math.sin(u*Math.PI)*.8),Math.sin(u*Math.PI))});
+    stars.forEach(function(s){var u=(now-s.t)/s.dur,k=Math.sin(u*Math.PI);star(s.x,s.y,s.r*(.4+k*.8),k)});
     if(slash){
       var u=(now-slash.t)/slash.dur;
       if(u>=1)slash=null;else{
-        var x=-.1*W+u*1.3*W, tail=.38*W;
-        var g=ctx.createLinearGradient(x-tail,0,x,0);
-        g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(1,"rgba(255,255,255,.95)");
-        ctx.save();ctx.shadowColor="rgba(255,120,230,1)";ctx.shadowBlur=7;ctx.strokeStyle=g;ctx.lineWidth=2.6;ctx.lineCap="round";
-        ctx.globalAlpha=Math.sin(u*Math.PI);ctx.beginPath();
-        ctx.moveTo(x-tail,slash.y+H*.05);ctx.quadraticCurveTo(x-tail*.4,slash.y-H*.09,x,slash.y);ctx.stroke();ctx.restore();
+        var x=-.1*W+u*1.3*W,tail=.4*W,g=ctx.createLinearGradient(x-tail,0,x,0);
+        g.addColorStop(0,"rgba(255,170,235,0)");g.addColorStop(1,"rgba(255,255,255,1)");
+        ctx.strokeStyle=g;ctx.lineWidth=2.6;ctx.lineCap="round";ctx.globalAlpha=Math.sin(u*Math.PI);
+        ctx.beginPath();ctx.moveTo(x-tail,slash.y+H*.05);ctx.quadraticCurveTo(x-tail*.4,slash.y-H*.09,x,slash.y);ctx.stroke();ctx.globalAlpha=1;
       }
     }
-    ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+    ctx.globalCompositeOperation="source-over";
   }
   requestAnimationFrame(frame);
 })();
