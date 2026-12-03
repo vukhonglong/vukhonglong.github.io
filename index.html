@@ -10367,7 +10367,7 @@ else vklApplyLineIcons();
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>',
   trash:'<path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6m4 4v7m6-7v7"/>'
  };
- function svg(k){if(k==='settings')return '<img class="vkl-line-icon" src="https://www.svgrepo.com/show/547161/settings.svg" alt="" width="24" height="24" style="width:24px;height:24px;object-fit:contain;display:block">'';return '<svg class="vkl-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[k]||p.chart)+'</svg>'}
+ function svg(k){if(k==='settings')return '<img class="vkl-line-icon" src="https://www.svgrepo.com/show/547161/settings.svg" alt="" width="24" height="24" style="width:24px;height:24px;object-fit:contain;display:block">';return '<svg class="vkl-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[k]||p.chart)+'</svg>'}
  function put(el,k){if(el&&!el.dataset.vklIcon){el.innerHTML=svg(k);el.dataset.vklIcon='1'}}
  function apply(){
   const mailboxTab=document.querySelectorAll('.home-tabs button')[2];
