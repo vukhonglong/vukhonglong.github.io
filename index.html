@@ -446,6 +446,33 @@ body.dark #home-info-virtual-balance {
   }
 }
 
+/* Ô SỐ DƯ Ở GÓC PHẢI + BẢNG THÔNG TIN NỔI */
+#vklBalanceChip{
+  display:flex;align-items:center;gap:6px;height:42px;padding:0 10px 0 5px;
+  border:1px solid #c0c4ce;border-radius:999px;background:#eef0f5;
+  box-shadow:0 3px 10px #66708522;cursor:pointer;max-width:130px;
+  -webkit-tap-highlight-color:transparent;
+}
+.vkl-chip-avatar{
+  flex:none;width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,#3970ef,#853df1);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+}
+.vkl-chip-text{font-weight:800;font-size:13px;color:#3b2a9c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.dark #vklBalanceChip{background:#29344e;border-color:#46516b}
+body.dark .vkl-chip-text{color:#e8ecff}
+.vkl-home-info{display:none !important}
+.vkl-home-info.vkl-open{
+  display:block !important;position:fixed !important;left:12px;right:12px;
+  max-width:736px;margin:0 auto !important;z-index:90;
+  box-shadow:0 18px 40px rgba(10,15,40,.35);max-height:calc(100vh - 140px);overflow:auto;
+}
+.vkl-info-close{
+  position:absolute;right:10px;top:10px;width:32px;height:32px;border:0;border-radius:50%;
+  background:rgba(0,0,0,.12);color:inherit;font-size:15px;font-weight:700;cursor:pointer;z-index:2;
+}
+#vklInfoBackdrop{display:none;position:fixed;inset:0;z-index:89;background:rgba(10,15,40,.4)}
+#vklInfoBackdrop.vkl-open{display:block}
 /* NÚT ĐỔI GIAO DIỆN */
 .theme-toggle {
   width: 42px;
@@ -1456,10 +1483,15 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
 
 <header class="header">
   <div class="logo" style="display:flex;align-items:center;gap:3px;min-width:0;flex:1">
-    <span class="vkl-logo-wrap"><img class="vkl-logo-fx" src="banners/logo-vukhonglong-3.png?v=1" alt="VUKHONGLONG" width="900" height="339" style="display:block;height:98px;width:auto;max-width:100%;margin:0;object-fit:contain;object-position:left center"></span>
+    <span class="vkl-logo-wrap"><img class="vkl-logo-fx" src="banners/logo-vukhonglong-3.png?v=1" alt="VUKHONGLONG" width="900" height="339" style="display:block;height:84px;width:auto;max-width:100%;margin:0;object-fit:contain;object-position:left center"></span>
   </div>
 
   <div style="display:flex;align-items:center;gap:9px">
+    <button type="button" id="vklBalanceChip" onclick="vklToggleInfoPanel()" aria-label="Thông tin của bạn">
+      <span class="vkl-chip-avatar" id="vklChipAvatar">?</span>
+      <span class="vkl-chip-text" id="vklChipText">Đăng nhập</span>
+    </button>
+
     <button class="theme-toggle" id="themeToggle"
       onclick="toggleTheme()" title="Đổi giao diện">
       🌙
@@ -1469,7 +1501,8 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
 
 <main class="container">
 
- <section class="hero vkl-home-info" style="position:relative;">
+ <section class="hero vkl-home-info" id="vklHomeInfoPanel" style="position:relative;">
+  <button type="button" class="vkl-info-close" onclick="vklToggleInfoPanel(false)" aria-label="Đóng">✕</button>
   <h1>👤 THÔNG TIN CỦA BẠN</h1>
 <div id="rank-display" style="
   position:absolute;
@@ -1523,6 +1556,39 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
   </div>
 
 </section>
+
+<div id="vklInfoBackdrop" onclick="vklToggleInfoPanel(false)"></div>
+<script>
+(function(){
+  function sync(){
+    var n=document.getElementById("home-info-name"), b=document.getElementById("home-info-balance");
+    var av=document.getElementById("vklChipAvatar"), tx=document.getElementById("vklChipText");
+    if(!av||!tx) return;
+    var name=n?n.textContent.trim():"", bal=b?b.textContent.trim():"";
+    var ok=/\d/.test(bal);
+    tx.textContent=ok?bal:(bal==="Chưa tải được"?"Chưa tải được":"Đăng nhập");
+    var c=name&&!/^(Đang tải|Vui lòng)/i.test(name)?Array.from(name)[0].toUpperCase():"?";
+    av.textContent=c;
+  }
+  window.vklToggleInfoPanel=function(force){
+    var p=document.getElementById("vklHomeInfoPanel"), bd=document.getElementById("vklInfoBackdrop");
+    if(!p||!bd) return;
+    var open=typeof force==="boolean"?force:!p.classList.contains("vkl-open");
+    if(open){
+      var h=document.querySelector("header.header");
+      p.style.setProperty("top",(h?h.getBoundingClientRect().bottom+8:90)+"px","important");
+    }
+    p.classList.toggle("vkl-open",open);
+    bd.classList.toggle("vkl-open",open);
+  };
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") vklToggleInfoPanel(false); });
+  ["home-info-name","home-info-balance"].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    new MutationObserver(sync).observe(el,{childList:true,characterData:true,subtree:true});
+  });
+  sync();
+})();
+</script>
 
 <a class="wheel-bottom-bar" id="homeWheelBanner" href="#" onclick="event.preventDefault();openMainTab('events')" aria-label="Mở mục Sự kiện">
   <span class="wheel-bottom-link">
