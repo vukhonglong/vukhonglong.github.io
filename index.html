@@ -1289,12 +1289,12 @@ body.dark .vkl-delivered-credentials {
   0%,100%{filter:drop-shadow(0 0 2px rgba(40,140,255,.35)) drop-shadow(0 0 6px rgba(40,140,255,.25))}
   50%{filter:drop-shadow(0 0 5px rgba(80,190,255,.9)) drop-shadow(0 0 14px rgba(40,140,255,.65))}
 }
-@keyframes vklShineLR{0%{background-position:130% 0}60%,100%{background-position:-30% 0}}
-@keyframes vklShineRL{0%,40%{background-position:-30% 0}100%{background-position:130% 0}}
+@keyframes vklShineLR{0%{background-position:-30% 0}60%,100%{background-position:130% 0}}
+@keyframes vklShineRL{0%,40%{background-position:130% 0}100%{background-position:-30% 0}}
 .vkl-logo-wrap{position:relative;display:block;width:fit-content;max-width:100%;margin:-8px 0 -8px 1px;line-height:0}
 .vkl-logo-fx{animation:vklLogoGlow 2.4s ease-in-out infinite}
 .vkl-logo-wrap::before,.vkl-logo-wrap::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   -webkit-mask-image:url("banners/logo-vukhonglong.png?v=1");mask-image:url("banners/logo-vukhonglong.png?v=1");
   -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   background-repeat:no-repeat;background-size:45% 100%;
