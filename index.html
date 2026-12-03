@@ -1349,6 +1349,7 @@ body.dark .vkl-delivered-credentials {
 .vkl-shine-rl{clip-path:inset(33% 0 47% 42%)}
 .vkl-shine-rl i{right:0;left:auto;transform:translate3d(100%,0,0);animation:vklSweepRL 3.6s linear infinite}
 #vklLogoFx{position:absolute;left:0;right:0;top:10px;bottom:10px;width:100%;height:calc(100% - 20px);z-index:2;pointer-events:none}
+.vkl-char-gl{animation:none !important;transform:none !important}
 @media (prefers-reduced-motion:reduce){.vkl-char,.vkl-glow,.vkl-shine i{animation:none}.vkl-shine{display:none}}
 
 /* FOOTER VUKHONGLONG */
@@ -1721,6 +1722,69 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
       }
     }
     ctx.globalCompositeOperation="source-over";
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+/* NHÂN VẬT: tóc, áo và hào quang đung đưa như trong video (bóp méo ảnh bằng WebGL, nhẹ máy) */
+(function(){
+  var img=document.querySelector(".vkl-char"); if(!img) return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  var wrap=img.parentNode, cv=document.createElement("canvas");
+  cv.className="vkl-char vkl-char-gl"; cv.setAttribute("aria-hidden","true");
+  var gl=cv.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:false});
+  if(!gl) return;
+  function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
+  try{
+    var vs=sh(gl.VERTEX_SHADER,"attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}");
+    var fs=sh(gl.FRAGMENT_SHADER,[
+      "precision mediump float;varying vec2 uv;uniform sampler2D tex;uniform float t;",
+      "void main(){",
+      // vùng nhân vật (đầu, thân, tóc bay về bên phải), loại trừ chữ phía dưới bên phải
+      " vec2 c=(uv-vec2(.30,.40))/vec2(.24,.46); float m=1.-smoothstep(.55,1.,length(c));",
+      " float tail=smoothstep(.22,.52,uv.x);",            // càng xa đầu, tóc càng lay mạnh
+      " float lift=smoothstep(.1,.5,uv.y)*.6+.4;",
+      " vec2 d;",
+      " d.y=.016*sin(uv.x*15.-t*2.3+uv.y*5.)*m*tail;",
+      " d.x=.006*sin(uv.y*20.+t*1.9)*m*(tail*.8+.2)+.002*sin(t*1.1)*m;",
+      " d.y+=.006*sin(t*1.25)*m*(1.-uv.y);",             // nhún nhẹ như đang thở
+      " vec4 col=texture2D(tex,uv+d*lift);",
+      " gl_FragColor=col;}"
+    ].join("\n"));
+    var pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    var tu=gl.getUniformLocation(pr,"t");
+  }catch(e){return}
+  var tex=gl.createTexture(), src=new Image(), ready=false, W=0,H=0;
+  function size(){
+    var r=wrap.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
+    W=Math.max(2,Math.round(r.width*dpr)); H=Math.max(2,Math.round(r.height*dpr));
+    cv.width=W;cv.height=H;gl.viewport(0,0,W,H);
+  }
+  src.onload=function(){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    wrap.insertBefore(cv,img.nextSibling); img.style.display="none";
+    size(); ready=true; window.addEventListener("resize",size);
+    window.__vklCharGl=function(t){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(tu,t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+  };
+  src.src=img.getAttribute("src");
+  var last=0;
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!ready||document.hidden||now-last<33) return; last=now;
+    window.__vklCharGl(now/1000);
   }
   requestAnimationFrame(frame);
 })();
