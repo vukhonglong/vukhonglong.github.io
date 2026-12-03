@@ -10275,5 +10275,48 @@ firebase.auth().onAuthStateChanged(async function(user) {
   }
 });
 </script>
+
+<script>
+function vklApplyLineIcons(){
+ const paths={
+  home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  wallet:'<rect x="2.5" y="5" width="19" height="15" rx="2.5"/><path d="M2.5 9h19M16 15h2"/>',
+  history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  inbox:'<path d="M4 4h16v16H4z"/><path d="M4 13h4l2 3h4l2-3h4"/>',
+  user:'<circle cx="12" cy="8" r="3.5"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  box:'<path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
+  star:'<path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  zap:'<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>',
+  search:'<circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/>',
+  card:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M2.5 9h19M6 14h5"/>',
+  book:'<path d="M5 3h14v18H5z"/><path d="M8 3v18"/>',
+  message:'<path d="M4 4h16v13H8l-4 4z"/><path d="M8 9h8M8 13h5"/>'
+ };
+ const make=(key)=>'<svg class="vkl-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[key]||paths.star)+'</svg>';
+ document.querySelectorAll('.home-tabs button').forEach((b,i)=>{
+  const keys=['home','wallet','history','inbox','user'];
+  const s=b.querySelector('span'); if(s) s.innerHTML=make(keys[i]);
+ });
+ document.querySelectorAll('#quick .action').forEach((b,i)=>{
+  const s=b.querySelector('.emoji'); if(s) s.innerHTML=make(i===0?'history':'box');
+ });
+ const heading=document.querySelector('#svcSection .svc-head-icon');
+ if(heading) heading.innerHTML=make('zap');
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',vklApplyLineIcons);
+else vklApplyLineIcons();
+</script>
+<style>
+.vkl-line-icon{display:inline-block;width:27px;height:27px;vertical-align:middle;flex:none}
+.home-tabs button:nth-child(1){color:#3977ef}
+.home-tabs button:nth-child(2){color:#7652ec}
+.home-tabs button:nth-child(3){color:#159ee4}
+.home-tabs button:nth-child(4){color:#10b9a5}
+.home-tabs button:nth-child(5){color:#20b978}
+#quick .action .vkl-line-icon{width:30px;height:30px;color:#3977ef}
+#quick .action:nth-child(2) .vkl-line-icon{color:#169bdc}
+#svcSection .svc-head-icon .vkl-line-icon{width:24px;height:24px;color:#7652ec}
+</style>
+
 </body>
 </html>
