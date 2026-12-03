@@ -1335,13 +1335,8 @@ body.dark .vkl-delivered-credentials {
   mask-image:radial-gradient(ellipse 16.5% 45% at 25.5% 50%,#000 94%,transparent 100%);
   transform-origin:25% 88%;animation:vklCharMove 3.4s ease-in-out infinite;will-change:transform}
 .vkl-logo-wrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 0 -14px -3px;line-height:0}
-.vkl-logo-fx{filter:contrast(1.08) saturate(1.04) drop-shadow(0 0 1px rgba(255,100,220,.18));animation:vklOutlineGlow 6.5s ease-in-out infinite}
-@keyframes vklOutlineGlow{
-  0%,42%,100%{filter:contrast(1.08) saturate(1.04) drop-shadow(0 0 1px rgba(255,100,220,.18)) drop-shadow(0 0 2px rgba(190,90,255,.12))}
-  56%{filter:contrast(1.08) saturate(1.04) drop-shadow(0 0 2px rgba(255,190,240,.32)) drop-shadow(0 0 4px rgba(220,120,255,.25))}
-  70%,84%{filter:contrast(1.08) saturate(1.05) drop-shadow(0 0 3px rgba(255,190,240,.58)) drop-shadow(0 0 8px rgba(220,120,255,.48)) drop-shadow(0 0 13px rgba(190,130,255,.24))}
-  95%{filter:contrast(1.08) saturate(1.04) drop-shadow(0 0 2px rgba(255,160,225,.25)) drop-shadow(0 0 4px rgba(190,90,255,.18))}
-}
+.vkl-logo-fx{filter:contrast(1.08) saturate(1.04) drop-shadow(0 0 1px rgba(255,100,220,.18));animation:none;filter:contrast(1.08) saturate(1.05) drop-shadow(0 0 3px rgba(255,190,240,.58)) drop-shadow(0 0 8px rgba(220,120,255,.48)) drop-shadow(0 0 13px rgba(190,130,255,.24))}
+
 /* lớp vệt sáng: chỉ hiện trong nét chữ (mặt nạ cố định), vệt di chuyển bằng transform */
 .vkl-shine{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;
   -webkit-mask-image:url("banners/logo-vukhonglong-3-shine.png?v=2");mask-image:url("banners/logo-vukhonglong-3-shine.png?v=2");
