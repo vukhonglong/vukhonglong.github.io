@@ -450,7 +450,7 @@ body.dark #home-info-virtual-balance {
 #vklBalanceChip{
   display:flex;align-items:center;gap:6px;height:42px;padding:0 10px 0 5px;
   border:1px solid #c0c4ce;border-radius:999px;background:#eef0f5;
-  box-shadow:0 3px 10px #66708522;cursor:pointer;max-width:130px;
+  box-shadow:0 3px 10px #66708522;cursor:pointer;max-width:none;flex:0 0 auto;
   -webkit-tap-highlight-color:transparent;
 }
 .vkl-chip-avatar{
@@ -458,7 +458,7 @@ body.dark #home-info-virtual-balance {
   background:linear-gradient(135deg,#3970ef,#853df1);color:#fff;
   display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
 }
-.vkl-chip-text{font-weight:800;font-size:13px;color:#3b2a9c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vkl-chip-text{font-weight:800;font-size:13px;color:#3b2a9c;white-space:nowrap;overflow:visible;text-overflow:clip;flex:0 0 auto}
 body.dark #vklBalanceChip{background:#29344e;border-color:#46516b}
 body.dark .vkl-chip-text{color:#e8ecff}
 .vkl-home-info{display:none !important}
