@@ -1335,6 +1335,8 @@ body.dark .vkl-delivered-credentials {
   mask-image:radial-gradient(ellipse 16.5% 45% at 25.5% 50%,#000 94%,transparent 100%);
   transform-origin:25% 88%;animation:vklCharMove 3.4s ease-in-out infinite;will-change:transform}
 .vkl-logo-wrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 0 -14px -3px;line-height:0}
+.vkl-logo-wrap::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(112deg,transparent 0%,transparent 42%,rgba(255,255,255,0) 45%,rgba(255,238,255,.68) 49%,rgba(255,255,255,.18) 51%,transparent 56%,transparent 100%);background-size:220% 100%;background-position:150% 0;background-repeat:no-repeat;opacity:0;animation:vklLogoFlare 5.2s ease-in-out infinite}
+@keyframes vklLogoFlare{0%,58%,100%{background-position:150% 0;opacity:0}68%{opacity:.72}82%{background-position:-60% 0;opacity:.58}90%{opacity:0}}
 .vkl-logo-fx{filter:contrast(1.08) saturate(1.04) drop-shadow(0 0 1px rgba(255,100,220,.22)) drop-shadow(0 0 3px rgba(190,90,255,.14));animation:vklSoftFlash 4.8s ease-in-out infinite}
 @keyframes vklSoftFlash{
   0%,72%,100%{filter:contrast(1.08) saturate(1.04) brightness(1.02) drop-shadow(0 0 1px rgba(255,100,220,.22)) drop-shadow(0 0 3px rgba(190,90,255,.14))}
@@ -1355,7 +1357,7 @@ body.dark .vkl-delivered-credentials {
 .vkl-shine-rl i{right:0;left:auto;transform:translate3d(100%,0,0);animation:vklSweepRL 3.6s linear infinite}
 #vklLogoFx{position:absolute;left:0;right:0;top:10px;bottom:10px;width:100%;height:calc(100% - 20px);z-index:2;pointer-events:none}
 .vkl-char,.vkl-char-gl{display:none !important}
-@media (prefers-reduced-motion:reduce){.vkl-char,.vkl-glow,.vkl-shine i{animation:none}.vkl-shine{display:none}}
+@media (prefers-reduced-motion:reduce){.vkl-char,.vkl-glow,.vkl-shine i,.vkl-logo-wrap::after{animation:none}.vkl-shine{display:none}}
 
 /* FOOTER VUKHONGLONG */
 #vkl-site-footer{
