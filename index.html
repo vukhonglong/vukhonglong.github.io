@@ -3013,6 +3013,11 @@ body.dark .vkl-admin-back {background:#293650; color:#fff; border-color:#52617f}
 <style>
 .vkl-account-tab {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   padding: 12px 4px;
   border: 1px solid #aeb5c1;
   border-radius: 12px;
@@ -3024,7 +3029,17 @@ body.dark .vkl-admin-back {background:#293650; color:#fff; border-color:#52617f}
 }
 
 .vkl-account-tab span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 24px;
+  margin: 0 auto;
   font-size: 23px;
+}
+#vkl-account-tabs .vkl-account-tab br {display:none}
+#vkl-account-tabs .vkl-account-tab[onclick*="topup"] .vkl-line-icon {
+  filter: brightness(0) invert(1);
 }
 
 .vkl-account-tab.active {
