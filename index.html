@@ -1283,6 +1283,15 @@ body.dark .vkl-delivered-credentials {
   color: #f1f3fa !important;
   border: 1px solid #3a4560 !important;
 }
+
+/* HIỆU ỨNG LOGO: nổi nhẹ + phát sáng xanh nhấp nháy */
+@keyframes vklLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes vklLogoGlow{
+  0%,100%{filter:drop-shadow(0 0 2px rgba(40,140,255,.35)) drop-shadow(0 0 6px rgba(40,140,255,.25))}
+  50%{filter:drop-shadow(0 0 5px rgba(80,190,255,.9)) drop-shadow(0 0 14px rgba(40,140,255,.65))}
+}
+.vkl-logo-fx{animation:vklLogoFloat 3.2s ease-in-out infinite,vklLogoGlow 2.4s ease-in-out infinite;will-change:transform,filter}
+@media (prefers-reduced-motion:reduce){.vkl-logo-fx{animation:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
 
@@ -1434,7 +1443,7 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
 
 <header class="header">
   <div class="logo" style="display:flex;align-items:center;gap:3px;min-width:0;flex:1">
-    <img src="banners/logo-vukhonglong.png?v=1" alt="VUKHONGLONG" width="800" height="266" style="display:block;height:84px;width:auto;max-width:100%;margin:-8px 0 -8px 1px;object-fit:contain;object-position:left center">
+    <img class="vkl-logo-fx" src="banners/logo-vukhonglong.png?v=1" alt="VUKHONGLONG" width="800" height="266" style="display:block;height:84px;width:auto;max-width:100%;margin:-8px 0 -8px 1px;object-fit:contain;object-position:left center">
   </div>
 
   <div style="display:flex;align-items:center;gap:9px">
