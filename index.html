@@ -1711,7 +1711,7 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
     last=now;
     if(now>nextBolt){addBolt();nextBolt=now+900+rnd()*1100}
     if(now>nextStar){addStar();nextStar=now+280+rnd()*380}
-    if(now>nextSlash){slash={t:now,dur:480,y:(.4+rnd()*.35)*H};nextSlash=now+3800+rnd()*2200}
+    /* đã bỏ vệt chém ngang */
     ctx.clearRect(-PX,-PY,W+2*PX,H+2*PY);ctx.globalCompositeOperation="lighter";
     fx=fx.filter(function(f){return now-f.t<f.dur});
     fx.forEach(function(f){
