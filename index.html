@@ -2211,7 +2211,7 @@ function clearSelectedService(){
  update();
 }
 
-function setServiceView(category){
+function setServiceView(category, shouldScroll = true){
  const inCategory = !!category;
  document.querySelector("#svcSection .svc-cats").classList.toggle("svc-hidden", inCategory);
  document.getElementById("svcBar").classList.toggle("svc-hidden", !inCategory);
@@ -2220,7 +2220,7 @@ function setServiceView(category){
  document.getElementById("svcHint").textContent =
   inCategory ? "Chọn một gói" : "Chọn một mục";
  document.getElementById("orderSection").classList.add("svc-hidden");
- document.getElementById("svcSection").scrollIntoView({behavior:"smooth", block:"start"});
+ if(shouldScroll) document.getElementById("svcSection").scrollIntoView({behavior:"smooth", block:"start"});
 }
 
 const CATEGORY_TITLES = {
@@ -2236,14 +2236,14 @@ function serviceCategory(key){
  return key.startsWith("garena") ? "garena" : "event";
 }
 
-function showServiceCategory(category){
+function showServiceCategory(category, shouldScroll = true){
  clearSelectedService();
  const cards = Array.from(document.querySelectorAll("#serviceList .service"));
  cards.forEach(card => {
   card.classList.toggle("svc-hidden", serviceCategory(card.id) !== category);
  });
  document.getElementById("svcBarTitle").textContent = CATEGORY_TITLES[category];
- setServiceView(category);
+ setServiceView(category, shouldScroll);
  // Mục chưa có gói nào thì hiện lời nhắn.
  const empty = !cards.some(card => serviceCategory(card.id) === category);
  document.getElementById("svcEmpty").classList.toggle("svc-hidden", !empty);
@@ -4167,7 +4167,7 @@ XEM THÊM
       <button type="button" onclick="openMainTab('history')">Lịch sử</button>
       <button type="button" onclick="openModal('progress')">Theo dõi tiến độ</button>
       <button type="button" onclick="showServiceCategory('clone')">Acc clone</button>
-      <button type="button" onclick="showServiceCategory('event')">Chung Sức</button>
+      <button type="button" onclick="showServiceCategory('event',false);window.scrollTo({top:document.getElementById('svcSection').getBoundingClientRect().top+window.scrollY-10,behavior:'auto'})">Chung Sức</button>
       <button type="button" onclick="showServiceCategory('like')">Buff like</button>
       <button type="button" onclick="showServiceCategory('garena')">Mua thẻ</button>
     </div>
