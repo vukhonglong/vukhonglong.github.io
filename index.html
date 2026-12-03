@@ -1337,11 +1337,11 @@ body.dark .vkl-delivered-credentials {
 .vkl-logo-wrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 0 -14px -3px;line-height:0}
 .vkl-logo-wrap::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(112deg,transparent 0%,transparent 42%,rgba(255,255,255,0) 45%,rgba(255,238,255,.68) 49%,rgba(255,255,255,.18) 51%,transparent 56%,transparent 100%);background-size:220% 100%;background-position:150% 0;background-repeat:no-repeat;opacity:0;animation:vklLogoFlare 5.2s ease-in-out infinite}
 @keyframes vklLogoFlare{0%,58%,100%{background-position:150% 0;opacity:0}68%{opacity:.72}82%{background-position:-60% 0;opacity:.58}90%{opacity:0}}
-.vkl-logo-fx{filter:contrast(1.08) saturate(1.04) drop-shadow(0 0 1px rgba(255,100,220,.22)) drop-shadow(0 0 3px rgba(190,90,255,.14));animation:vklSoftFlash 4.8s ease-in-out infinite}
-@keyframes vklSoftFlash{
-  0%,72%,100%{filter:contrast(1.08) saturate(1.04) brightness(1.02) drop-shadow(0 0 1px rgba(255,100,220,.22)) drop-shadow(0 0 3px rgba(190,90,255,.14))}
-  82%{filter:contrast(1.1) saturate(1.08) brightness(1.12) drop-shadow(0 0 3px rgba(255,170,235,.42)) drop-shadow(0 0 8px rgba(190,90,255,.3))}
-  90%{filter:contrast(1.08) saturate(1.04) brightness(1.03) drop-shadow(0 0 1px rgba(255,100,220,.22)) drop-shadow(0 0 3px rgba(190,90,255,.14))}
+.vkl-logo-fx{filter:contrast(1.08) saturate(1.04) drop-shadow(0 0 1px rgba(255,100,220,.18));animation:vklOutlineGlow 4.8s ease-in-out infinite}
+@keyframes vklOutlineGlow{
+  0%,70%,100%{filter:contrast(1.08) saturate(1.04) drop-shadow(0 0 1px rgba(255,100,220,.18)) drop-shadow(0 0 2px rgba(190,90,255,.12))}
+  82%{filter:contrast(1.08) saturate(1.05) drop-shadow(0 0 2px rgba(255,190,240,.55)) drop-shadow(0 0 6px rgba(220,120,255,.48)) drop-shadow(0 0 11px rgba(190,130,255,.22))}
+  92%{filter:contrast(1.08) saturate(1.04) drop-shadow(0 0 1px rgba(255,100,220,.18)) drop-shadow(0 0 2px rgba(190,90,255,.12))}
 }
 /* lớp vệt sáng: chỉ hiện trong nét chữ (mặt nạ cố định), vệt di chuyển bằng transform */
 .vkl-shine{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;
