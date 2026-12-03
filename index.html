@@ -3562,13 +3562,13 @@ let transferContent = transferUser
     <h3 style="display:flex;align-items:center;justify-content:center;gap:9px"><span style="display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:8px;background:#1769aa;color:white;font-size:18px;font-weight:900">S</span>SACOMBANK</h3>
     <p class="muted">SỐ TÀI KHOẢN</p>
     <strong style="display:block;font-size:24px;margin:12px 0">060319616562</strong>
-    <button type="button" onclick="copyPayment('060319616562')" style="border:0;background:#d7eaff;color:#155b9a;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:700">📋 Sao chép</button>
+    <button type="button" onclick="copyPayment('060319616562')" style="border:0;background:#d7eaff;color:#155b9a;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:700"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-3px;margin-right:4px"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Sao chép</button>
     <p class="muted" style="margin-top:18px">CHỦ TÀI KHOẢN</p>
     <strong style="font-size:18px">NGUYEN NGOC SON</strong>
     <p class="muted" style="margin-top:18px">NỘI DUNG CHUYỂN KHOẢN</p>
     <strong id="vkl-sacombank-content" style="font-size:19px;color:#1769aa">${transferContent}</strong>
     <br><br>
-    <button type="button" onclick="copyPayment(document.getElementById('vkl-sacombank-content')?.textContent || '')" style="border:0;background:#d7eaff;color:#155b9a;padding:8px 9px;border-radius:7px;font-size:12px;font-weight:700">📋 Sao chép nội dung</button>
+    <button type="button" onclick="copyPayment(document.getElementById('vkl-sacombank-content')?.textContent || '')" style="border:0;background:#d7eaff;color:#155b9a;padding:8px 9px;border-radius:7px;font-size:12px;font-weight:700"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-3px;margin-right:4px"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Sao chép nội dung</button>
     <label for="vkl-sacombank-amount" style="text-align:left;margin-top:20px">SỐ TIỀN MUỐN NẠP (VNĐ)</label>
     <input id="vkl-sacombank-amount" type="number" inputmode="numeric" min="2000" step="1000" placeholder="Nhập số tiền muốn nạp" oninput="window.updateSacombankQR()" style="width:100%;padding:13px;border:1px solid #b9d3ed;border-radius:11px;background:#fff;color:#172033;font-size:17px;font-weight:800;text-align:center">
     <p id="vkl-sacombank-hint" class="muted" style="margin:9px 0 0">Nhập số tiền từ 2.000đ để tạo mã QR chuyển khoản.</p>
@@ -3599,7 +3599,7 @@ let transferContent = transferUser
 
     <button onclick="copyPayment('0902287225')"
      style="border:0;background:#e3e8ff;color:#3158d9;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:700">
-     📋 Sao chép
+     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-3px;margin-right:4px"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Sao chép
     </button>
 
     <p class="muted" style="margin-top:18px">CHỦ TÀI KHOẢN</p>
@@ -3609,7 +3609,7 @@ let transferContent = transferUser
 <br><br>
 <button onclick="copyPayment('${transferContent}')"
  style="border:0;background:#e3e8ff;color:#3158d9;padding:8px 9px;border-radius:7px;font-size:12px;font-weight:700">
- 📋 Sao chép nội dung
+ <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-3px;margin-right:4px"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Sao chép nội dung
 </button>
    </div>
 
@@ -3645,7 +3645,7 @@ let transferContent = transferUser
 
     <button onclick="copyPayment('0902287225')"
      style="border:0;background:#ffe0ef;color:#c02675;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:700">
-     📋 Sao chép
+     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-3px;margin-right:4px"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Sao chép
     </button>
 
     <p class="muted" style="margin-top:18px">CHỦ TÀI KHOẢN</p>
@@ -3655,7 +3655,7 @@ let transferContent = transferUser
 <br><br>
 <button onclick="copyPayment('${transferContent}')"
  style="border:0;background:#ffe0ef;color:#c02675;padding:8px 9px;border-radius:7px;font-size:12px;font-weight:700">
- 📋 Sao chép nội dung
+ <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-3px;margin-right:4px"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Sao chép nội dung
 </button>
    </div>
 
@@ -3676,7 +3676,7 @@ let transferContent = transferUser
   background:rgba(128,128,128,.12);
 ">
   <h3 style="margin:0 0 12px;text-align:center">
-    📜 LỊCH SỬ NẠP TIỀN
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-4px;margin-right:5px"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>LỊCH SỬ NẠP TIỀN
   </h3>
   <div id="vkl-transfer-history">
     <span style="color:#888">Đang tải lịch sử...</span>
