@@ -1318,8 +1318,8 @@ body.dark .vkl-delivered-credentials {
 }
 
 /* HIỆU ỨNG LOGO: đứng yên, phát sáng xanh + vệt sáng quét ngang tên */
-@keyframes vklSweepLR{0%{transform:translate3d(-100%,0,0)}60%,100%{transform:translate3d(260%,0,0)}}
-@keyframes vklSweepRL{0%,40%{transform:translate3d(100%,0,0)}100%{transform:translate3d(-260%,0,0)}}
+@keyframes vklSweepLR{0%{transform:translate3d(-100%,0,0) skewX(-22deg)}60%,100%{transform:translate3d(260%,0,0) skewX(-22deg)}}
+@keyframes vklSweepRL{0%,40%{transform:translate3d(100%,0,0) skewX(22deg)}100%{transform:translate3d(-260%,0,0) skewX(22deg)}}
 @keyframes vklGlowPulse{0%,100%{opacity:.25}50%{opacity:.95}}
 .vkl-glow{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;z-index:0;pointer-events:none;opacity:.95;
   filter:blur(7px) saturate(1.6) brightness(1.25);transform:scale(1.04);animation:vklGlowPulse 2s ease-in-out infinite;will-change:opacity}
@@ -1340,14 +1340,22 @@ body.dark .vkl-delivered-credentials {
 .vkl-shine{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;
   -webkit-mask-image:url("banners/logo-vukhonglong-3-shine.png?v=2");mask-image:url("banners/logo-vukhonglong-3-shine.png?v=2");
   -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.vkl-shine i{position:absolute;top:0;bottom:0;width:40%;will-change:transform;
-  background:linear-gradient(105deg,rgba(255,150,230,0) 0%,rgba(255,150,230,.25) 25%,rgba(255,225,248,.7) 50%,rgba(255,150,230,.25) 75%,rgba(255,150,230,0) 100%)}
+.vkl-shine i{position:absolute;top:0;bottom:0;width:55%;will-change:transform;background-repeat:no-repeat;
+  background-image:
+   linear-gradient(90deg,rgba(255,200,240,0),rgba(255,235,250,.85) 55%,rgba(255,200,240,0)),
+   linear-gradient(90deg,rgba(255,200,240,0),rgba(255,240,252,.7) 45%,rgba(255,200,240,0)),
+   linear-gradient(90deg,rgba(255,200,240,0),rgba(255,235,250,.9) 60%,rgba(255,200,240,0)),
+   linear-gradient(90deg,rgba(255,200,240,0),rgba(255,240,252,.65) 50%,rgba(255,200,240,0)),
+   linear-gradient(90deg,rgba(255,200,240,0),rgba(255,235,250,.5) 50%,rgba(255,200,240,0));
+  background-size:100% 7%,70% 5%,90% 8%,60% 5%,80% 6%;
+  background-position:0 54%,30% 60%,10% 66%,40% 72%,20% 77%}
 /* dòng tên VUKHONGLONG ở dưới: quét từ trái qua phải */
 .vkl-shine-lr{clip-path:inset(52% 0 20% 30%)}
-.vkl-shine-lr i{left:0;transform:translate3d(-100%,0,0);animation:vklSweepLR 3.6s linear infinite}
+.vkl-shine-lr i{left:0;transform:translate3d(-100%,0,0) skewX(-22deg);animation:vklSweepLR 3.6s linear infinite}
 /* dòng LIÊN QUÂN MOBILE ở trên: quét từ phải qua trái */
 .vkl-shine-rl{clip-path:inset(33% 0 47% 42%)}
-.vkl-shine-rl i{right:0;left:auto;transform:translate3d(100%,0,0);animation:vklSweepRL 3.6s linear infinite}
+.vkl-shine-rl i{background-position:0 35%,30% 39%,10% 43%,40% 47%,20% 51%}
+.vkl-shine-rl i{right:0;left:auto;transform:translate3d(100%,0,0) skewX(22deg);animation:vklSweepRL 3.6s linear infinite}
 #vklLogoFx{position:absolute;left:0;right:0;top:10px;bottom:10px;width:100%;height:calc(100% - 20px);z-index:2;pointer-events:none}
 .vkl-char,.vkl-char-gl{display:none !important}
 @media (prefers-reduced-motion:reduce){.vkl-char,.vkl-glow,.vkl-shine i{animation:none}.vkl-shine{display:none}}
