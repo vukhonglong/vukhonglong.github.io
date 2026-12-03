@@ -1331,8 +1331,8 @@ body.dark .vkl-delivered-credentials {
 }
 /* nhân vật nhún nhẹ như đang thở: chỉ vùng đầu, thân, tay (có viền mờ để không lộ mép) */
 .vkl-char{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;z-index:1;pointer-events:none;
-  -webkit-mask-image:radial-gradient(ellipse 17% 44% at 29% 38%,#000 55%,transparent 100%);
-  mask-image:radial-gradient(ellipse 17% 44% at 29% 38%,#000 55%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 16.5% 45% at 25.5% 50%,#000 94%,transparent 100%);
+  mask-image:radial-gradient(ellipse 16.5% 45% at 25.5% 50%,#000 94%,transparent 100%);
   transform-origin:25% 88%;animation:vklCharMove 3.4s ease-in-out infinite;will-change:transform}
 .vkl-logo-wrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 0 -14px -3px;line-height:0}
 .vkl-logo-fx{filter:drop-shadow(0 0 3px rgba(255,100,220,.45)) drop-shadow(0 0 7px rgba(190,90,255,.3))}
@@ -1743,8 +1743,8 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
       "precision mediump float;varying vec2 uv;uniform sampler2D tex;uniform float t;",
       "void main(){",
       // vùng nhân vật (đầu, thân, tóc bay về bên phải), loại trừ chữ phía dưới bên phải
-      " vec2 c=(uv-vec2(.30,.40))/vec2(.24,.46); float m=1.-smoothstep(.55,1.,length(c));",
-      " float tail=smoothstep(.22,.52,uv.x);",            // càng xa đầu, tóc càng lay mạnh
+      " vec2 c=(uv-vec2(.255,.50))/vec2(.165,.45); float m=1.-smoothstep(.62,.98,length(c));",
+      " float tail=.35+.65*smoothstep(-.5,.8,c.x);",            // càng xa đầu, tóc càng lay mạnh
       " float lift=smoothstep(.1,.5,uv.y)*.6+.4;",
       " vec2 d;",
       " d.y=.016*sin(uv.x*15.-t*2.3+uv.y*5.)*m*tail;",
