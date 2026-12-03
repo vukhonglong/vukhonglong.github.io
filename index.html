@@ -4095,6 +4095,39 @@ body.dark #vkl-reviews .vkl-review-item strong {
 }
 </style>
 <style>
+/* GIAO DIỆN ĐÁNH GIÁ KIỂU TỔNG KẾT + THẺ NHẬN XÉT */
+#vkl-reviews .vkl-rv-summary{margin:18px 0;padding:16px 16px 14px;border-radius:18px;
+  background:linear-gradient(135deg,#f3f1ff,#fdf1f6);border:1px solid #e3e0f5}
+body.dark #vkl-reviews .vkl-rv-summary{background:linear-gradient(135deg,#232d49,#2b2342);border-color:#3b4668}
+#vkl-reviews .vkl-rv-top{display:flex;align-items:center;gap:14px}
+#vkl-reviews .vkl-rv-score{font-size:46px;font-weight:900;line-height:1;color:#1d1f5c}
+body.dark #vkl-reviews .vkl-rv-score{color:#fff}
+#vkl-reviews .vkl-rv-avgstars{color:#f59e0b;font-size:22px;letter-spacing:2px;line-height:1.1}
+#vkl-reviews .vkl-rv-count{margin-top:4px;font-size:13px;font-weight:700;color:#4a5578}
+body.dark #vkl-reviews .vkl-rv-count{color:#b6c2e6}
+#vkl-reviews .vkl-rv-bars{margin-top:14px;display:grid;gap:7px}
+#vkl-reviews .vkl-rv-row{display:grid;grid-template-columns:30px 1fr 28px;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#59607a}
+body.dark #vkl-reviews .vkl-rv-row{color:#b6c2e6}
+#vkl-reviews .vkl-rv-row .n{text-align:right}
+#vkl-reviews .vkl-rv-track{height:8px;border-radius:99px;background:#dfe3f1;overflow:hidden}
+body.dark #vkl-reviews .vkl-rv-track{background:#39445e}
+#vkl-reviews .vkl-rv-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#fcc419)}
+#vkl-reviews .vkl-rv-title{display:flex;align-items:center;gap:8px;font-size:18px !important;margin:18px 0 8px !important}
+#vkl-reviews .vkl-rv-title span{color:#2f6bff}
+#vkl-reviews .vkl-review-item.vkl-rv-card{margin-top:10px !important;padding:12px 14px !important;border-radius:16px !important;
+  background:#fff !important;border:1px solid #e3e6f2;font-size:15px !important}
+body.dark #vkl-reviews .vkl-review-item.vkl-rv-card{background:#222c44 !important;border-color:#39445e}
+#vkl-reviews .vkl-rv-head{display:flex;align-items:center;gap:10px}
+#vkl-reviews .vkl-rv-avatar{flex:none;width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,#3970ef,#853df1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+#vkl-reviews .vkl-rv-who{flex:1;min-width:0}
+#vkl-reviews .vkl-rv-who b{display:block;font-size:15px;line-height:1.2;color:#111}
+body.dark #vkl-reviews .vkl-rv-who b{color:#fff}
+#vkl-reviews .vkl-rv-who small{display:block;font-size:12px;color:#8a90a6}
+#vkl-reviews .vkl-rv-card .vkl-review-stars{font-size:15px !important;letter-spacing:1px;color:#f59e0b}
+#vkl-reviews .vkl-rv-card p{margin:8px 0 0 !important;font-size:15px !important;line-height:1.4}
+</style>
+<style>
 #vkl-reviews h2 {
   color: #000000 !important;
 }
@@ -4107,9 +4140,15 @@ body.dark #vkl-reviews h2 {
     Hãy chia sẻ cảm nhận của bạn về website!
   </p>
 
-  <div style="text-align:center;margin:22px 0">
-    <div id="vkl-average" style="font-size:32px;font-weight:900">--/5</div>
-    <div id="vkl-count" style="color:#aab8df">Chưa có đánh giá</div>
+  <div class="vkl-rv-summary" id="vkl-rv-summary">
+    <div class="vkl-rv-top">
+      <div id="vkl-average" class="vkl-rv-score">--</div>
+      <div class="vkl-rv-topright">
+        <div id="vkl-avg-stars" class="vkl-rv-avgstars">☆☆☆☆☆</div>
+        <div id="vkl-count" class="vkl-rv-count">Chưa có đánh giá</div>
+      </div>
+    </div>
+    <div id="vkl-bars" class="vkl-rv-bars"></div>
   </div>
 
   <div style="text-align:center">
@@ -4138,7 +4177,7 @@ body.dark #vkl-reviews h2 {
 
   <p id="vkl-status" style="text-align:center;color:#aab8df"></p>
 
-  <h3>Đánh giá gần đây</h3>
+  <h3 class="vkl-rv-title"><span>✔</span> Khách hàng nói gì</h3>
   <div id="vkl-review-list">Đang tải đánh giá...</div>
 
 <button id="vkl-more" type="button" style="
@@ -7244,21 +7283,49 @@ if (!firebase.apps.length) {
     function renderReviewList(snapshot) {
       const count = snapshot.size;
       let total = 0;
+      const dist = [0, 0, 0, 0, 0, 0];
 
       snapshot.forEach(doc => {
-        total += Number(doc.data().rating) || 0;
+        const r = Math.max(0, Math.min(5, Math.round(Number(doc.data().rating) || 0)));
+        total += r;
+        dist[r]++;
       });
 
       const average = document.getElementById("vkl-average");
       const countEl = document.getElementById("vkl-count");
+      const avgStars = document.getElementById("vkl-avg-stars");
+      const bars = document.getElementById("vkl-bars");
+      const avg = count ? total / count : 0;
 
-      if (average) {
-        average.textContent = count
-          ? (total / count).toFixed(1) + "/5"
-          : "--/5";
+      if (average) average.textContent = count ? avg.toFixed(1).replace(".", ",") : "--";
+      if (avgStars) {
+        const full = Math.round(avg);
+        avgStars.textContent = "★".repeat(full) + "☆".repeat(5 - full);
       }
+      if (countEl) countEl.textContent = count
+        ? count + " đánh giá từ khách hàng"
+        : "Chưa có đánh giá";
 
-      if (countEl) countEl.textContent = count + " lượt đánh giá";
+      if (bars) {
+        bars.replaceChildren();
+        for (let star = 5; star >= 1; star--) {
+          const row = document.createElement("div");
+          row.className = "vkl-rv-row";
+          const label = document.createElement("span");
+          label.textContent = star + "★";
+          const track = document.createElement("div");
+          track.className = "vkl-rv-track";
+          const fill = document.createElement("div");
+          fill.className = "vkl-rv-fill";
+          fill.style.width = (count ? dist[star] * 100 / count : 0) + "%";
+          track.appendChild(fill);
+          const num = document.createElement("span");
+          num.className = "n";
+          num.textContent = dist[star];
+          row.append(label, track, num);
+          bars.appendChild(row);
+        }
+      }
 
       list.replaceChildren();
 
@@ -7269,28 +7336,36 @@ if (!firebase.apps.length) {
       docs.forEach(doc => {
         const data = doc.data();
         const item = document.createElement("div");
-        item.className = "vkl-review-item";
-const rawName = String(data.displayName || data.name || "Khách").trim() || "Khách";
-const name = document.createElement("strong");
-name.style.cssText = "display:block;color:#dbe4ff;font-size:13px;margin-bottom:4px;";
-name.textContent = rawName.slice(0, 2) + "••••";
+        item.className = "vkl-review-item vkl-rv-card";
+
+        const rawName = String(data.displayName || data.name || "Khách").trim() || "Khách";
+        const avatar = document.createElement("div");
+        avatar.className = "vkl-rv-avatar";
+        avatar.textContent = Array.from(rawName)[0].toUpperCase();
+
+        const who = document.createElement("div");
+        who.className = "vkl-rv-who";
+        const name = document.createElement("b");
+        name.textContent = Array.from(rawName).slice(0, 2).join("") + "••••";
+        const time = document.createElement("small");
+        time.textContent = data.createdAt && data.createdAt.toDate
+          ? data.createdAt.toDate().toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" })
+          : "Chưa có thời gian";
+        who.append(name, time);
+
         const rating = document.createElement("div");
         rating.className = "vkl-review-stars";
-
         const score = Math.max(0, Math.min(5, Number(data.rating) || 0));
         rating.textContent = "★".repeat(score) + "☆".repeat(5 - score);
+
+        const head = document.createElement("div");
+        head.className = "vkl-rv-head";
+        head.append(avatar, who, rating);
 
         const comment = document.createElement("p");
         comment.textContent = data.comment || "Không có nhận xét.";
 
-        const time = document.createElement("small");
-        time.style.cssText =
-          "display:block;color:#999;font-size:12px;margin-top:6px;";
-        time.textContent = data.createdAt && data.createdAt.toDate
-          ? data.createdAt.toDate().toLocaleString("vi-VN")
-          : "Chưa có thời gian";
-
-        item.append(name, rating, comment, time);
+        item.append(head, comment);
         list.appendChild(item);
       });
 
@@ -7354,7 +7429,7 @@ await vklDb.rpc("submit_review", { p_rating: selectedRating, p_comment: comment 
       }
     });
 
-    reviews.orderBy("createdAt", "desc").limit(50).onSnapshot(
+    reviews.orderBy("createdAt", "desc").limit(200).onSnapshot(
       snapshot => {
         latestReviewSnapshot = snapshot;
         renderReviewList(snapshot);
