@@ -1672,13 +1672,13 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
    <span>💸</span>Chuyển Khoản
   </button>
 
-  <button onclick="openMainTab('history')">
-   <span>📜</span>Lịch sử
-  </button>
-
   <button onclick="openModal('mailbox')" style="position:relative">
    <span>📬</span>Hộp thư
    <i id="mail-unread-dot" style="display:none;position:absolute;left:calc(50% + 8px);top:3px;width:10px;height:10px;border-radius:50%;background:#ff263f;border:1.5px solid #fff"></i>
+  </button>
+
+  <button onclick="openMainTab('history')">
+   <span>📜</span>Lịch sử
   </button>
 
   <button onclick="openMainTab('account')">
@@ -10294,7 +10294,7 @@ function vklApplyLineIcons(){
  };
  const make=(key)=>'<svg class="vkl-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[key]||paths.star)+'</svg>';
  document.querySelectorAll('.home-tabs button').forEach((b,i)=>{
-  const keys=['home','wallet','history','inbox','user'];
+  const keys=['home','wallet','mail','history','user'];
   const s=b.querySelector('span'); if(s) s.innerHTML=make(keys[i]);
  });
  document.querySelectorAll('#quick .action').forEach((b,i)=>{
@@ -10340,7 +10340,7 @@ else vklApplyLineIcons();
  function svg(k){return '<svg class="vkl-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[k]||p.chart)+'</svg>'}
  function put(el,k){if(el&&!el.dataset.vklIcon){el.innerHTML=svg(k);el.dataset.vklIcon='1'}}
  function apply(){
-  const mailboxTab=document.querySelectorAll('.home-tabs button')[3];
+  const mailboxTab=document.querySelectorAll('.home-tabs button')[2];
   if(mailboxTab) put(mailboxTab.querySelector('span'),'mail');
   document.querySelectorAll('#vkl-account-tabs .vkl-account-tab').forEach((b,i)=>put(b.querySelector('span'),['user','lock','gift','settings'][i]||'settings'));
   document.querySelectorAll('#vkl-admin-menu .vkl-admin-menu-button').forEach((b,i)=>put(b.querySelector('span:not(.vkl-admin-menu-arrow)'),['download','coins','package','users','warehouse'][i]||'settings'));
