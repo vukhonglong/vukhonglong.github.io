@@ -3832,7 +3832,7 @@ if(type === "progress"){
   body.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:12px">
       <h2 style="display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="23" height="23" aria-hidden="true" focusable="false" style="vertical-align:middle;fill:currentColor;overflow:hidden"><path d="M370.944 394.459429H182.857143v352.658285h188.086857v-352.658285z m-47.030857 305.627428H229.888V441.417143h94.025143v258.633143zM606.025143 182.857143H418.011429v564.260571h188.050285V182.857143z m-46.994286 517.229714h-94.061714V229.888h94.061714v470.198857zM182.857143 794.112h658.285714V841.142857H182.857143v-47.030857z m470.198857-46.994286H841.142857V300.397714h-188.086857V747.154286zM700.086857 347.428571h94.025143v352.658286h-94.025143V347.428571z" fill="currentColor"/></svg>THEO DÕI TIẾN ĐỘ</h2>
-      <button id="vkl-progress-admin-gear" type="button" onclick="window.openProgressOrderManagement()" title="Quản lý tiến độ đơn hàng" aria-label="Quản lý tiến độ đơn hàng" style="display:none;position:absolute;right:0;width:38px;height:38px;padding:0;border:0;border-radius:10px;background:transparent;color:inherit;line-height:1;box-shadow:none"><img src="https://www.svgrepo.com/show/547161/settings.svg" alt="" width="21" height="21" style="width:21px;height:21px;object-fit:contain;display:block;margin:auto"></button>
+      <button id="vkl-progress-admin-gear" type="button" onclick="window.openProgressOrderManagement()" title="Quản lý tiến độ đơn hàng" aria-label="Quản lý tiến độ đơn hàng" style="display:none;position:absolute;right:0;width:38px;height:38px;padding:0;border:0;border-radius:10px;background:transparent;color:inherit;line-height:1;box-shadow:none"><img src="https://www.svgrepo.com/show/547161/settings.svg" alt="" width="21" height="21" style="width:21px;height:21px;object-fit:contain;display:block;margin:auto;filter:brightness(0) invert(1)"></button>
     </div>
       
       </p>
@@ -8771,39 +8771,38 @@ window.closeRankProgress = function() {
 </script>
 <!-- KHUNG HỖ TRỢ KHÁCH HÀNG -->
 <div id="vkl-chat-widget">
-  <button id="vkl-chat-toggle" aria-label="Mở hỗ trợ khách hàng" style="display:flex;align-items:center;justify-content:center"><img src="https://www.svgrepo.com/show/547397/customer-service.svg" alt="" width="26" height="26" style="width:26px;height:26px;object-fit:contain;display:block;margin:auto"></button>
+  <button id="vkl-chat-toggle" aria-label="Mở hỗ trợ khách hàng" style="display:flex;align-items:center;justify-content:center"><img src="https://www.svgrepo.com/show/547397/customer-service.svg" alt="" width="26" height="26" style="width:26px;height:26px;object-fit:contain;display:block;margin:auto;filter:brightness(0) invert(1)"></button>
   <div id="vkl-chat-backdrop" onclick="vklToggleChat()" aria-hidden="true"></div>
   <div id="vkl-chat-panel" aria-label="Hỗ trợ khách hàng">
     <div id="vkl-chat-header">
       <div class="vkl-support-grip"></div>
       <div class="vkl-support-heading">
-        <div class="vkl-support-icon"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.5a2.5 2.5 0 0 1-1-2Z"/><path d="M8 8h8M8 12h5"/></svg></div>
-          <div><strong>Hỗ trợ khách hàng</strong><small>Chạy 24/7 · admin trả lời khi có mặt</small></div>
+           <div><strong>Hỗ trợ khách hàng</strong><small>Chạy 24/7 · admin trả lời khi có mặt</small></div>
       </div>
       <button class="vkl-support-close" onclick="vklToggleChat()" aria-label="Đóng">×</button>
     </div>
     <nav class="vkl-support-tabs vkl-support-tabs-two">
       <button class="active" data-tab="help" onclick="vklSupportTab('help')">Trợ giúp</button>
-      <button data-tab="contact" onclick="vklSupportTab('contact')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:6px"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 10.2 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.8 3.2 2 2 0 0 1 3.8 1h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.9L7 9a16 16 0 0 0 8 8l1.6-1.7a2 2 0 0 1 1.9-.6l2.8.5a2 2 0 0 1 1.7 1.3Z"/></svg>Liên hệ</button>
+      <button data-tab="contact" onclick="vklSupportTab('contact')">Liên hệ</button>
     </nav>
     <section id="vkl-support-help" class="vkl-support-view active">
       <div id="vkl-chat-messages">
         <div class="vkl-support-welcome">
-          <strong id="vkl-support-greeting">Xin Chào! 👋</strong>
+          <strong id="vkl-support-greeting">Xin Chào!</strong>
           <p>Chọn nhanh vấn đề hoặc gõ trực tiếp. Mô tả càng rõ, admin xử lý càng nhanh.</p>
         </div>
         <div class="vkl-support-topics">
-          <button onclick="vklChatChoose('Nạp tiền')" class="vkl-topic-deposit">💳 Nạp tiền chưa được cộng</button>
-          <button onclick="vklChatChoose('Nạp sai nội dung')">✍️ Nạp sai nội dung</button>
-          <button onclick="vklChatChoose('Đơn chạy chậm')">🐢 Đơn chạy chậm</button>
-          <button onclick="vklChatChoose('Đơn bị lỗi / sai mã')">⚠️ Đơn bị lỗi / sai mã</button>
-          <button onclick="vklChatChoose('Muốn huỷ đơn')">🚫 Muốn huỷ đơn</button>
-          <button onclick="vklChatChoose('Acc clone lỗi')">🎮 Acc clone lỗi</button>
+          <button onclick="vklChatChoose('Nạp tiền')" class="vkl-topic-deposit">Nạp tiền chưa được cộng</button>
+          <button onclick="vklChatChoose('Nạp sai nội dung')">Nạp sai nội dung</button>
+          <button onclick="vklChatChoose('Đơn chạy chậm')">Đơn chạy chậm</button>
+          <button onclick="vklChatChoose('Đơn bị lỗi / sai mã')">Đơn bị lỗi / sai mã</button>
+          <button onclick="vklChatChoose('Muốn huỷ đơn')">Muốn huỷ đơn</button>
+          <button onclick="vklChatChoose('Acc clone lỗi')">Acc clone lỗi</button>
         </div>
       </div>
       <div class="vkl-support-composer">
         <textarea id="vkl-support-input" rows="1" placeholder="Nhập tin nhắn..." maxlength="1000" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();vklSupportSend()}"></textarea>
-        <button onclick="vklSupportSend()" aria-label="Gửi tin nhắn"><span style="display:block;line-height:1;transform:translate(2px,-2px)">➤</span></button>
+        <button onclick="vklSupportSend()" aria-label="Gửi tin nhắn">Gửi</button>
       </div>
       <div id="vkl-support-active" style="display:none;flex:none;margin:0;padding:7px 0 0;border:0;border-top:0;border-radius:0;background:transparent!important;box-shadow:none;text-align:center;">
         <button type="button" onclick="vklEndSupport()">Kết thúc hỗ trợ</button>
