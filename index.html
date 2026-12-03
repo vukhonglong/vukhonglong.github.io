@@ -10340,6 +10340,8 @@ else vklApplyLineIcons();
  function svg(k){return '<svg class="vkl-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[k]||p.chart)+'</svg>'}
  function put(el,k){if(el&&!el.dataset.vklIcon){el.innerHTML=svg(k);el.dataset.vklIcon='1'}}
  function apply(){
+  const mailboxTab=document.querySelectorAll('.home-tabs button')[3];
+  if(mailboxTab) put(mailboxTab.querySelector('span'),'mail');
   document.querySelectorAll('#vkl-account-tabs .vkl-account-tab').forEach((b,i)=>put(b.querySelector('span'),['user','lock','gift','settings'][i]||'settings'));
   document.querySelectorAll('#vkl-admin-menu .vkl-admin-menu-button').forEach((b,i)=>put(b.querySelector('span:not(.vkl-admin-menu-arrow)'),['download','coins','package','users','warehouse'][i]||'settings'));
   const progress=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Xem tiến độ'));
