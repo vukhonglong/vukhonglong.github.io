@@ -3373,7 +3373,7 @@ if (isOwnerAccount) {
           style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0;border:0;border-radius:8px">
         <button onclick="window.findWalletById()"
           style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:9px;background:#6650ed;color:white;font-weight:bold">
-          🔍 TÌM TÀI KHOẢN
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>TÌM TÀI KHOẢN
         </button>
         <div id="vkl-wallet-admin-result" style="margin-top:12px;padding:12px;background:#293650;border-radius:10px">
           Chưa tìm tài khoản
@@ -5923,7 +5923,7 @@ function showAdminWallet(walletDoc, id, result) {
   window.currentWalletAdminUid = walletDoc.id;
 
   result.innerHTML = `
-  <b>🎉 TÌM THẤY TÀI KHOẢN</b>
+  <b><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="vertical-align:-4px;margin-right:6px;fill:none;stroke:#34d399;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/><path d="m16 11 2 2 4-4"/></svg>TÌM THẤY TÀI KHOẢN</b>
   <p>Mã tài khoản: ${escapeOrderText(walletDoc.id.slice(0, 6))}</p>
   <p>Username: ${escapeOrderText(wallet.username)}</p>
   <p>ID: ${id}</p>
@@ -5943,12 +5943,12 @@ function showAdminWallet(walletDoc, id, result) {
 
   <button onclick="window.changeWalletCoins('add')"
     style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:9px;background:#16a36a;color:white;font-weight:bold">
-    ➕ CỘNG TIỀN
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M12 5v14M5 12h14"/></svg>CỘNG TIỀN
   </button>
 
   <button onclick="window.changeWalletCoins('subtract')"
     style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:9px;background:#e53935;color:white;font-weight:bold">
-    ➖ TRỪ TIỀN
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M5 12h14"/></svg>TRỪ TIỀN
   </button>
 `;
 }
