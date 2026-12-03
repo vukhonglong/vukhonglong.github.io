@@ -136,7 +136,7 @@ body:not(.dark) #codes::placeholder {
  max-width:760px;
  margin:auto;
  display:grid;
- grid-template-columns:repeat(4,1fr);
+ grid-template-columns:repeat(5,1fr);
  align-items:center;
 }
 .nav button{
@@ -1318,7 +1318,7 @@ body { padding-bottom:calc(82px + env(safe-area-inset-bottom)) !important; }
 .nav.home-tabs {
   position:fixed; left:0; right:0; bottom:-9px; z-index:80;
   width:100%; max-width:760px; margin:0 auto;
-  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
   align-items:center; gap:2px; padding:3px 5px calc(8px + env(safe-area-inset-bottom));
   border:0; border-top:1px solid #aeb5c1; border-radius:0;
   background:#b8bec9ee; backdrop-filter:blur(15px);
@@ -1334,8 +1334,8 @@ body.tabs-hidden .nav.home-tabs {
   min-width:0; border:0!important; outline:none!important;
   background:transparent!important; color:#11182d!important;
   border-radius:12px!important; box-shadow:none!important;
-  font-size:11px; font-weight:800; line-height:1.25;
-  padding:5px 2px; white-space:normal;
+  font-size:10px; font-weight:800; line-height:1.25;
+  padding:5px 1px; white-space:nowrap;
   -webkit-tap-highlight-color:transparent;
 }
 .nav.home-tabs button span { display:block; font-size:22px; margin-bottom:4px; }
@@ -1460,34 +1460,11 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
   </div>
 
   <div style="display:flex;align-items:center;gap:9px">
-    <button onclick="openModal('mailbox')" style="
-      width:42px;height:42px;border:1px solid #c0c4ce;
-      border-radius:13px;background:#eef0f5;
-      font-size:21px;position:relative">
-      📬
-      <span id="mail-unread-dot" style="
-        display:none;position:absolute;right:3px;top:3px;
-        width:9px;height:9px;border-radius:50%;
-        background:#ff263f;border:1px solid white">
-      </span>
-    </button>
-
     <button class="theme-toggle" id="themeToggle"
       onclick="toggleTheme()" title="Đổi giao diện">
       🌙
     </button>
   </div>
-  <style>
-body.dark button[onclick="openModal('mailbox')"] {
-  background: #29344e !important;
-  border-color: #46516b !important;
-}
-
-body:not(.dark) button[onclick="openModal('mailbox')"] {
-  background: #eef0f5 !important;
-  border-color: #c0c4ce !important;
-}
-</style>
 </header>
 
 <main class="container">
@@ -1566,6 +1543,11 @@ body:not(.dark) button[onclick="openModal('mailbox')"] {
 
   <button onclick="openMainTab('history')">
    <span>📜</span>Lịch sử
+  </button>
+
+  <button onclick="openModal('mailbox')" style="position:relative">
+   <span>📬</span>Hộp thư
+   <i id="mail-unread-dot" style="display:none;position:absolute;left:calc(50% + 8px);top:3px;width:10px;height:10px;border-radius:50%;background:#ff263f;border:1.5px solid #fff"></i>
   </button>
 
   <button onclick="openMainTab('account')">
