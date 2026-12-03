@@ -10392,17 +10392,19 @@ else vklApplyLineIcons();
 </style>
 
 <style id="vkl-fix-header-over-stars">
+/* Giữ header đúng lớp gốc, không để logo/số dư che nội dung trang */
 .header {
   position: -webkit-sticky !important;
   position: sticky !important;
   top: 0 !important;
-  z-index: 10030 !important;
-  isolation: isolate !important;
+  z-index: 10 !important;
+  isolation: auto !important;
 }
+/* Ngăn khu vực chọn sao nổi đè lên header */
 #vkl-reviews,
 #vkl-star-picker,
 #vkl-star-picker button {
-  z-index: auto !important;
+  z-index: 0 !important;
 }
 #vkl-star-picker button {
   position: static !important;
