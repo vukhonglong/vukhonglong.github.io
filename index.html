@@ -19,7 +19,7 @@ body{
 button{font:inherit;cursor:pointer}
 .header{
  position:sticky;top:0;z-index:10;background:#fff;
- padding:15px 10px 15px 18px;display:flex;align-items:center;
+ padding:15px 2px 15px 18px;display:flex;align-items:center;
  justify-content:space-between;border-bottom:1px solid #e6eaff
 }
 .logo{font-size:19px;font-weight:950;color:#3158d9}
@@ -1481,7 +1481,7 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
 
 </head>
 
-<body>
+<body class="dark">
 
 <header class="header">
   <div class="logo" style="display:flex;align-items:center;gap:3px;min-width:0;flex:1">
@@ -1494,10 +1494,6 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
       <span class="vkl-chip-text" id="vklChipText">Đăng nhập</span>
     </button>
 
-    <button class="theme-toggle" id="themeToggle"
-      onclick="toggleTheme()" title="Đổi giao diện">
-      🌙
-    </button>
   </div>
 </header>
 
@@ -2000,7 +1996,7 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
 
 <script>
 function applyTheme(theme){
- const isDark = theme === "dark";
+ const isDark = true;
  document.body.classList.toggle("dark", isDark);
 
  // Cập nhật màu trạng thái dịch vụ ngay khi đổi giao diện
@@ -2035,7 +2031,7 @@ function toggleTheme(){
  applyTheme(nextTheme);
 }
 
-applyTheme(localStorage.getItem("vkl_theme") || "light");
+applyTheme("dark");
 const PACKAGES = {
  ss: {
   name: "RƯƠNG SS",
