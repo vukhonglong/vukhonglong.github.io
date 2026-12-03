@@ -5563,7 +5563,7 @@ window.toggleCustomerChungSucOrders = function(){
   const key = "vkl-hide-chungsuc-orders:" + user.uid;
   const hidden = area.style.display !== "none";
   area.style.display = hidden ? "none" : "block";
-  button.textContent = "📃";
+  button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="19" height="19" aria-hidden="true" focusable="false" style="vertical-align:middle;fill:currentColor;overflow:hidden"><path d="M288 576c0-17.664 14.336-32 32-32h145.005714l-39.533714-39.497143a33.28 33.28 0 0 1 46.994286-47.030857l94.061714 94.061714c9.691429 9.728 12.324571 24.466286 6.656 36.973715a32.731429 32.731429 0 0 1-7.570286 12.617142l-93.476571 93.476572a33.024 33.024 0 0 1-46.738286-46.738286l39.862857-39.862857H320a32 32 0 0 1-32-32z m448 256H288A64 64 0 0 1 224 768v-64a32 32 0 0 1 64 0v32c0 17.664 14.336 32 32 32h384a32 32 0 0 0 32-32V288A32 32 0 0 0 704 256H320a32 32 0 0 0-32 32v160a32 32 0 0 1-64 0V256a64 64 0 0 1 64-64h448A64 64 0 0 1 800 256v512a64 64 0 0 1-64 64z" fill="currentColor"/></svg>';
   try{ localStorage.setItem(key, hidden ? "1" : "0"); }catch(error){ console.warn("Không lưu được trạng thái ẩn đơn:",error); }
 };
 
@@ -5571,7 +5571,7 @@ window.loadCustomerChungSucOrders = async function(){
   const area = document.getElementById("vkl-chungsuc-orders");
   if(!area) return;
   const toggleButton = document.getElementById("vkl-toggle-chungsuc-orders");
-  if(toggleButton) toggleButton.textContent = "📃";
+  if(toggleButton) toggleButton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="19" height="19" aria-hidden="true" focusable="false" style="vertical-align:middle;fill:currentColor;overflow:hidden"><path d="M288 576c0-17.664 14.336-32 32-32h145.005714l-39.533714-39.497143a33.28 33.28 0 0 1 46.994286-47.030857l94.061714 94.061714c9.691429 9.728 12.324571 24.466286 6.656 36.973715a32.731429 32.731429 0 0 1-7.570286 12.617142l-93.476571 93.476572a33.024 33.024 0 0 1-46.738286-46.738286l39.862857-39.862857H320a32 32 0 0 1-32-32z m448 256H288A64 64 0 0 1 224 768v-64a32 32 0 0 1 64 0v32c0 17.664 14.336 32 32 32h384a32 32 0 0 0 32-32V288A32 32 0 0 0 704 256H320a32 32 0 0 0-32 32v160a32 32 0 0 1-64 0V256a64 64 0 0 1 64-64h448A64 64 0 0 1 800 256v512a64 64 0 0 1-64 64z" fill="currentColor"/></svg>';
   const user = window.auth && window.auth.currentUser;
   if(!user){ area.textContent = "Vui lòng đăng nhập để xem các đơn Chung Sức đã đặt."; return; }
   area.textContent = "Đang tải đơn Chung Sức...";
@@ -5612,7 +5612,7 @@ window.loadCustomerChungSucOrders = async function(){
     let hideAll = false;
     try{ hideAll = localStorage.getItem(hideKey) === "1"; }catch(error){ console.warn("Không đọc được trạng thái ẩn đơn:",error); }
     area.style.display = hideAll ? "none" : "block";
-    if(toggleButton) toggleButton.textContent = "📃";
+    if(toggleButton) toggleButton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="19" height="19" aria-hidden="true" focusable="false" style="vertical-align:middle;fill:currentColor;overflow:hidden"><path d="M288 576c0-17.664 14.336-32 32-32h145.005714l-39.533714-39.497143a33.28 33.28 0 0 1 46.994286-47.030857l94.061714 94.061714c9.691429 9.728 12.324571 24.466286 6.656 36.973715a32.731429 32.731429 0 0 1-7.570286 12.617142l-93.476571 93.476572a33.024 33.024 0 0 1-46.738286-46.738286l39.862857-39.862857H320a32 32 0 0 1-32-32z m448 256H288A64 64 0 0 1 224 768v-64a32 32 0 0 1 64 0v32c0 17.664 14.336 32 32 32h384a32 32 0 0 0 32-32V288A32 32 0 0 0 704 256H320a32 32 0 0 0-32 32v160a32 32 0 0 1-64 0V256a64 64 0 0 1 64-64h448A64 64 0 0 1 800 256v512a64 64 0 0 1-64 64z" fill="currentColor"/></svg>';
   }catch(error){
     console.error("Lỗi tải đơn Chung Sức:",error);
     area.textContent="Không tải được đơn Chung Sức: "+(error.message||error);
@@ -5646,7 +5646,7 @@ window.toggleCustomerBuffLikeOrders = function(){
   const key = "vkl-hide-bufflike-orders:" + user.uid;
   const hidden = area.style.display !== "none";
   area.style.display = hidden ? "none" : "block";
-  button.textContent = "📃";
+  button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="19" height="19" aria-hidden="true" focusable="false" style="vertical-align:middle;fill:currentColor;overflow:hidden"><path d="M288 576c0-17.664 14.336-32 32-32h145.005714l-39.533714-39.497143a33.28 33.28 0 0 1 46.994286-47.030857l94.061714 94.061714c9.691429 9.728 12.324571 24.466286 6.656 36.973715a32.731429 32.731429 0 0 1-7.570286 12.617142l-93.476571 93.476572a33.024 33.024 0 0 1-46.738286-46.738286l39.862857-39.862857H320a32 32 0 0 1-32-32z m448 256H288A64 64 0 0 1 224 768v-64a32 32 0 0 1 64 0v32c0 17.664 14.336 32 32 32h384a32 32 0 0 0 32-32V288A32 32 0 0 0 704 256H320a32 32 0 0 0-32 32v160a32 32 0 0 1-64 0V256a64 64 0 0 1 64-64h448A64 64 0 0 1 800 256v512a64 64 0 0 1-64 64z" fill="currentColor"/></svg>';
   try{ localStorage.setItem(key, hidden ? "1" : "0"); }catch(error){ console.warn("Không lưu được trạng thái ẩn đơn Buff Like:",error); }
 };
 
@@ -5654,7 +5654,7 @@ window.loadCustomerBuffLikeOrders = async function(){
   const area = document.getElementById("vkl-bufflike-orders");
   if(!area) return;
   const toggleButton = document.getElementById("vkl-toggle-bufflike-orders");
-  if(toggleButton) toggleButton.textContent = "📃";
+  if(toggleButton) toggleButton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="19" height="19" aria-hidden="true" focusable="false" style="vertical-align:middle;fill:currentColor;overflow:hidden"><path d="M288 576c0-17.664 14.336-32 32-32h145.005714l-39.533714-39.497143a33.28 33.28 0 0 1 46.994286-47.030857l94.061714 94.061714c9.691429 9.728 12.324571 24.466286 6.656 36.973715a32.731429 32.731429 0 0 1-7.570286 12.617142l-93.476571 93.476572a33.024 33.024 0 0 1-46.738286-46.738286l39.862857-39.862857H320a32 32 0 0 1-32-32z m448 256H288A64 64 0 0 1 224 768v-64a32 32 0 0 1 64 0v32c0 17.664 14.336 32 32 32h384a32 32 0 0 0 32-32V288A32 32 0 0 0 704 256H320a32 32 0 0 0-32 32v160a32 32 0 0 1-64 0V256a64 64 0 0 1 64-64h448A64 64 0 0 1 800 256v512a64 64 0 0 1-64 64z" fill="currentColor"/></svg>';
   const user = window.auth && window.auth.currentUser;
   if(!user){ area.textContent = "Vui lòng đăng nhập để xem các đơn Buff Like đã đặt."; return; }
   area.textContent = "Đang tải đơn Buff Like...";
@@ -5706,7 +5706,7 @@ window.loadCustomerBuffLikeOrders = async function(){
     let hideAll=false;
     try{ hideAll=localStorage.getItem(hideKey)==="1"; }catch(error){ console.warn("Không đọc được trạng thái ẩn đơn Buff Like:",error); }
     area.style.display=hideAll?"none":"block";
-    if(toggleButton) toggleButton.textContent="📃";
+    if(toggleButton) toggleButton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="19" height="19" aria-hidden="true" focusable="false" style="vertical-align:middle;fill:currentColor;overflow:hidden"><path d="M288 576c0-17.664 14.336-32 32-32h145.005714l-39.533714-39.497143a33.28 33.28 0 0 1 46.994286-47.030857l94.061714 94.061714c9.691429 9.728 12.324571 24.466286 6.656 36.973715a32.731429 32.731429 0 0 1-7.570286 12.617142l-93.476571 93.476572a33.024 33.024 0 0 1-46.738286-46.738286l39.862857-39.862857H320a32 32 0 0 1-32-32z m448 256H288A64 64 0 0 1 224 768v-64a32 32 0 0 1 64 0v32c0 17.664 14.336 32 32 32h384a32 32 0 0 0 32-32V288A32 32 0 0 0 704 256H320a32 32 0 0 0-32 32v160a32 32 0 0 1-64 0V256a64 64 0 0 1 64-64h448A64 64 0 0 1 800 256v512a64 64 0 0 1-64 64z" fill="currentColor"/></svg>';
   }catch(error){
     console.error("Lỗi tải đơn Buff Like:",error);
     area.textContent="Không tải được đơn Buff Like: "+(error.message||error);
