@@ -5502,10 +5502,11 @@ window.loadCustomerOrderHistory = async function(){
       const legacyAccounts=Array.isArray(order.deliveredAccounts)?order.deliveredAccounts:[];
       const hasChunkedAccounts=isAccountOrder&&Number(order.deliveredAccountCount||0)>0;
       status.textContent=isAccountOrder?("Trạng thái: "+(order.deliveryStatus||(legacyAccounts.length||hasChunkedAccounts?"Đã giao tài khoản":"Chờ giao tài khoản"))):(order.deliveryStatus||"Đã tiếp nhận");
-      const viewLabel=isCard?"👁️ XEM THẺ":"👁️ XEM TÀI KHOẢN";
+      const viewLabel=isCard?"XEM THẺ":"XEM TÀI KHOẢN";
+      const viewEyeIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-4px;margin-right:7px"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
       item.append(title,detail,status);
       if(isAccountOrder&&(legacyAccounts.length||hasChunkedAccounts)){
-        const view=document.createElement("button"); view.type="button"; view.textContent=viewLabel;
+        const view=document.createElement("button"); view.type="button"; view.innerHTML=viewEyeIcon+viewLabel;
         view.style.cssText="width:100%;padding:11px;margin-top:8px;border:0;border-radius:9px;background:#16a36a;color:white;font-weight:bold";
         const credentials=document.createElement("pre"); credentials.className="vkl-delivered-credentials";
         credentials.style.cssText="display:none;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;margin-top:8px;border-radius:8px;font:14px/1.6 inherit;box-sizing:border-box;width:100%;";
@@ -5513,7 +5514,7 @@ window.loadCustomerOrderHistory = async function(){
         let loaded=legacyAccounts.length>0||!hasChunkedAccounts;
         view.onclick=async()=>{
           const opening=credentials.style.display==="none";
-          if(!opening){credentials.style.display="none";view.textContent=viewLabel;return;}
+          if(!opening){credentials.style.display="none";view.innerHTML=viewEyeIcon+viewLabel;return;}
           if(!loaded){
             view.disabled=true; view.textContent="ĐANG TẢI...";
             try{
