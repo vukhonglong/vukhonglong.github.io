@@ -1321,8 +1321,8 @@ body.dark .vkl-delivered-credentials {
 @keyframes vklSweepLR{0%{transform:translate3d(-100%,0,0)}60%,100%{transform:translate3d(260%,0,0)}}
 @keyframes vklSweepRL{0%,40%{transform:translate3d(100%,0,0)}100%{transform:translate3d(-260%,0,0)}}
 @keyframes vklGlowPulse{0%,100%{opacity:.25}50%{opacity:.95}}
-.vkl-glow{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;z-index:0;pointer-events:none;opacity:.28;
-  filter:blur(1px) saturate(1.15) brightness(1.06);transform:scale(1.01);animation:vklGlowPulse 2s ease-in-out infinite;will-change:opacity}
+.vkl-glow{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;z-index:0;pointer-events:none;opacity:.20;
+  filter:blur(1px) brightness(1.03);transform:scale(1.01);animation:vklGlowPulse 2s ease-in-out infinite;will-change:opacity}
 .vkl-logo-fx{position:relative;z-index:1}
 @keyframes vklCharMove{
   0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
@@ -1335,14 +1335,14 @@ body.dark .vkl-delivered-credentials {
   mask-image:radial-gradient(ellipse 16.5% 45% at 25.5% 50%,#000 94%,transparent 100%);
   transform-origin:25% 88%;animation:vklCharMove 3.4s ease-in-out infinite;will-change:transform}
 .vkl-logo-wrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 0 -14px -3px;line-height:0}
-.vkl-logo-fx{filter:contrast(1.08) saturate(1.04) drop-shadow(0 0 1px rgba(255,100,220,.18));animation:none;filter:contrast(1.08) saturate(1.05) drop-shadow(0 0 3px rgba(255,190,240,.58)) drop-shadow(0 0 8px rgba(220,120,255,.48)) drop-shadow(0 0 13px rgba(190,130,255,.24))}
+.vkl-logo-fx{filter:contrast(1.08) saturate(1.02) drop-shadow(0 0 2px rgba(210,240,255,.42)) drop-shadow(0 0 7px rgba(105,190,255,.34)) drop-shadow(0 0 12px rgba(90,150,255,.18));animation:none}
 
 /* lớp vệt sáng: chỉ hiện trong nét chữ (mặt nạ cố định), vệt di chuyển bằng transform */
 .vkl-shine{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;
   -webkit-mask-image:url("banners/logo-vukhonglong-3-shine.png?v=2");mask-image:url("banners/logo-vukhonglong-3-shine.png?v=2");
   -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .vkl-shine i{position:absolute;top:0;bottom:0;width:40%;will-change:transform;
-  background:linear-gradient(105deg,rgba(255,150,230,0) 0%,rgba(255,150,230,.25) 25%,rgba(255,225,248,.7) 50%,rgba(255,150,230,.25) 75%,rgba(255,150,230,0) 100%)}
+  background:linear-gradient(105deg,rgba(120,205,255,0) 0%,rgba(135,215,255,.22) 25%,rgba(235,250,255,.72) 50%,rgba(135,215,255,.22) 75%,rgba(120,205,255,0) 100%)}
 /* dòng tên VUKHONGLONG ở dưới: quét từ trái qua phải */
 .vkl-shine-lr{clip-path:inset(52% 0 20% 30%)}
 .vkl-shine-lr i{left:0;transform:translate3d(-100%,0,0);animation:vklSweepLR 3.6s linear infinite}
