@@ -9454,13 +9454,17 @@ window.vklSupportSend = async function() {
       };
       async function addSection(title, items, emptyText) {
         const sectionTitle=document.createElement("h3");
-        sectionTitle.textContent=title+" ("+items.length+")";
+        const cleanTitle=title.replace(/^🟠\\s*|^📁\\s*/,"");
+        const sectionIcon=title.includes("ĐANG CHỜ")
+          ? '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="vertical-align:-4px;margin-right:6px;fill:none;stroke:#f59e0b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+          : '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="vertical-align:-4px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M3 6h7l2 2h9v11H3z"/><path d="M3 9h18"/></svg>';
+        sectionTitle.innerHTML=sectionIcon+cleanTitle+" ("+items.length+")";
         sectionTitle.style.cssText="margin:18px 0 8px";
         if(!title.includes("LỊCH SỬ ĐÃ DUYỆT")) list.appendChild(sectionTitle);
         if(title.includes("LỊCH SỬ ĐÃ DUYỆT")){
           const hideHistoryButton=document.createElement("button");
           hideHistoryButton.type="button";
-          hideHistoryButton.textContent="🙈 ẨN TOÀN BỘ YÊU CẦU CŨ";
+          hideHistoryButton.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 8.5 4.5 9 7-.2 1-1 2.2-2.2 3.3M6.2 6.2C3.8 7.7 2.3 10 2 12c.5 2.5 4 7 10 7 1.1 0 2.1-.2 3-.5"/></svg>ẨN TOÀN BỘ YÊU CẦU CŨ';
           hideHistoryButton.style.cssText="width:100%;padding:10px;margin:4px 0 10px;border:0;border-radius:8px;background:#596579;color:white;font-weight:bold";
           hideHistoryButton.onclick=()=>{
             if(!allCompleted.length){alert("Không có yêu cầu cũ để ẩn.");return;}
@@ -9473,7 +9477,7 @@ window.vklSupportSend = async function() {
           list.appendChild(hideHistoryButton);
           const showHistoryButton=document.createElement("button");
           showHistoryButton.type="button";
-          showHistoryButton.textContent="↩️ HIỆN LẠI CÁC YÊU CẦU ĐÃ ẨN";
+          showHistoryButton.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>HIỆN LẠI CÁC YÊU CẦU ĐÃ ẨN';
           showHistoryButton.style.cssText="width:100%;padding:9px;margin:0 0 10px;border:1px solid #718096;border-radius:8px;background:transparent;color:inherit;font-weight:bold";
           showHistoryButton.onclick=()=>{
             localStorage.removeItem(hiddenKey);
