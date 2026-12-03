@@ -3063,7 +3063,7 @@ body.dark .vkl-account-tab.active {
 <div style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:0 0 10px;text-align:center;position:relative;left:12px">
   <p class="vkl-rainbow-name" id="vkl-account-display-name" style="margin:0">${username}</p>
   <button type="button" onclick="window.toggleDisplayNameEditor()" aria-label="Đổi tên hiển thị"
-    style="border:0;background:transparent;padding:4px;font-size:18px;line-height:1">✏️</button>
+    style="border:0;background:transparent;padding:4px;font-size:18px;line-height:1"></button>
 </div>
 <div id="vkl-display-name-editor" style="display:none;margin:10px 0 14px;padding:13px;background:rgba(102,80,237,.08);border-radius:12px;text-align:left">
   <label for="vkl-display-name-input" style="display:block;font-weight:800;margin-bottom:8px">Tên hiển thị mới</label>
@@ -3417,7 +3417,7 @@ if (isOwnerAccount) {
 body.insertAdjacentHTML("beforeend", `
   <button onclick="window.customerLogout()"
     style="width:100%;padding:13px;margin-top:20px;border:0;border-radius:10px;background:#e53935;color:white;font-weight:bold">
-    🚪 ĐĂNG XUẤT
+    ĐĂNG XUẤT
   </button>
 `);
     if (typeof window.loadCustomerWallet === "function") {
@@ -8741,14 +8741,13 @@ window.closeRankProgress = function() {
 </script>
 <!-- KHUNG HỖ TRỢ KHÁCH HÀNG -->
 <div id="vkl-chat-widget">
-  <button id="vkl-chat-toggle" aria-label="Mở hỗ trợ khách hàng">💬</button>
+  <button id="vkl-chat-toggle" aria-label="Mở hỗ trợ khách hàng"></button>
   <div id="vkl-chat-backdrop" onclick="vklToggleChat()" aria-hidden="true"></div>
   <div id="vkl-chat-panel" aria-label="Hỗ trợ khách hàng">
     <div id="vkl-chat-header">
       <div class="vkl-support-grip"></div>
       <div class="vkl-support-heading">
-        <div class="vkl-support-icon">▤<i></i></div>
-        <div><strong>Hỗ trợ khách hàng</strong><small>Chạy 24/7 · admin trả lời khi có mặt</small></div>
+          <div><strong>Hỗ trợ khách hàng</strong><small>Chạy 24/7 · admin trả lời khi có mặt</small></div>
       </div>
       <button class="vkl-support-close" onclick="vklToggleChat()" aria-label="Đóng">×</button>
     </div>
