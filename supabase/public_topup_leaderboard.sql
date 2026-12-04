@@ -42,6 +42,36 @@ $function$;
 REVOKE ALL ON FUNCTION vkl.set_topup_name_visibility(boolean) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION vkl.set_topup_name_visibility(boolean) TO authenticated;
 
+CREATE OR REPLACE FUNCTION vkl.get_topup_name_visibility()
+RETURNS boolean
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  v_uid text := vkl.uid();
+  v_show boolean;
+BEGIN
+  IF v_uid IS NULL OR v_uid = '' THEN
+    RETURN false;
+  END IF;
+
+  SELECT coalesce(w."showTopupName", false)
+  INTO v_show
+  FROM vkl.wallets AS w
+  WHERE w.id::text = v_uid
+     OR w."userId"::text = v_uid
+  ORDER BY (w.id::text = v_uid) DESC
+  LIMIT 1;
+
+  RETURN coalesce(v_show, false);
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION vkl.get_topup_name_visibility() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION vkl.get_topup_name_visibility() TO authenticated;
+
 CREATE OR REPLACE FUNCTION vkl.public_topup_leaderboard()
 RETURNS TABLE (
   member_name text,
