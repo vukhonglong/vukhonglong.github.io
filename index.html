@@ -3363,14 +3363,7 @@ body.dark .vkl-account-tab.active {
   </div>
   <div id="vkl-display-name-message" style="font-size:13px;margin-top:7px;text-align:center"></div>
 </div>
-<div id="vkl-topup-name-privacy" style="margin:12px 0 14px;padding:12px;border:1px solid rgba(102,80,237,.28);border-radius:12px;text-align:left">
-  <label for="vkl-show-topup-name" style="display:flex;align-items:center;gap:10px;margin:0;font-weight:800;cursor:pointer">
-    <input id="vkl-show-topup-name" type="checkbox" style="width:19px;height:19px;margin:0;accent-color:#16a36a" onchange="window.saveTopupNameVisibility(this.checked)">
-    <span>Hiện tên của tôi trên Top nạp</span>
-  </label>
-  <p style="margin:7px 0 0 29px;font-size:12px;line-height:1.45;color:#78829b">Tắt: tên sẽ được che. Bật: thành viên khác có thể thấy tên hiển thị của bạn.</p>
-  <div id="vkl-topup-name-privacy-message" style="font-size:12px;margin:7px 0 0 29px"></div>
-</div>
+
         <p style="font-size:15px;font-weight:bold;color:#64748b">
           ID tài khoản: <span class="rainbow-id">${userId}</span>
         </p>
@@ -4501,6 +4494,14 @@ XEM THÊM
    <button type="button" aria-label="Đóng" onclick="window.vklCloseTop10()">×</button>
   </div>
   <p class="vkl-top10-note">Xếp theo tổng nạp đã ghi nhận, không theo số dư ví. Tên hiển thị theo tên tài khoản của từng thành viên.</p>
+ <div id="vkl-topup-name-privacy" style="margin:12px 0 14px;padding:12px;border:1px solid rgba(102,80,237,.28);border-radius:12px;text-align:left">
+  <label for="vkl-show-topup-name" style="display:flex;align-items:center;gap:10px;margin:0;font-weight:800;cursor:pointer">
+    <input id="vkl-show-topup-name" type="checkbox" style="width:19px;height:19px;margin:0;accent-color:#16a36a" onchange="window.saveTopupNameVisibility(this.checked)">
+    <span>Hiện tên của tôi trên Top nạp</span>
+  </label>
+  <p style="margin:7px 0 0 29px;font-size:12px;line-height:1.45;color:#78829b">Tắt: tên sẽ được che. Bật: thành viên khác có thể thấy tên hiển thị của bạn.</p>
+  <div id="vkl-topup-name-privacy-message" style="font-size:12px;margin:7px 0 0 29px"></div>
+</div>
   <p class="vkl-top10-time" id="vklTop10Time"></p>
   <div class="vkl-top10-table" id="vklTop10List"><p class="vkl-top10-empty">Đang tải...</p></div>
   <button type="button" class="vkl-top10-refresh" onclick="window.vklLoadTop10()">Làm mới</button>
@@ -4532,7 +4533,13 @@ XEM THÊM
   function fmt(n){return Number(n||0).toLocaleString("vi-VN")}
   window.vklLoadTop10=function(){
     var list=document.getElementById("vklTop10List"), time=document.getElementById("vklTop10Time");
+    var privacyToggle=document.getElementById("vkl-show-topup-name");
     if(!list) return;
+    if(privacyToggle && window.vklDb){
+      window.vklDb.rpc("get_topup_name_visibility",{}).then(function(show){
+        privacyToggle.checked = show === true;
+      }).catch(function(){ privacyToggle.checked = false; });
+    }
     list.innerHTML='<p class="vkl-top10-empty">Đang tải...</p>';
     if(!window.vklDb){ list.innerHTML='<p class="vkl-top10-empty">Chưa kết nối được máy chủ. Vui lòng thử lại.</p>'; return; }
     window.vklDb.rpc("public_topup_leaderboard",{}).then(function(rows){
