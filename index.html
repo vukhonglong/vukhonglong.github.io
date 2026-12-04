@@ -1871,6 +1871,38 @@ vklInitFx(document.getElementById("vklLogoFx"));
 })();
 </script>
 
+<a class="wheel-bottom-bar" id="vklTopupRankBanner" href="#" onclick="event.preventDefault();window.openTopupLeaderboard()" aria-label="Xem Top 10 nạp tiền" style="margin-bottom:10px;border:1px solid rgba(245,190,75,.45);background:linear-gradient(110deg,#202941,#30234a)">
+  <span class="wheel-bottom-link"><span class="wheel-icon">🏆</span><span class="wheel-copy"><b>TOP 10 NẠP TIỀN</b><small>Vinh danh khách hàng nạp nhiều nhất</small></span></span>
+</a>
+<div id="vkl-topup-leaderboard" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(8,12,24,.96);color:#f5f7ff;padding:22px 14px;overflow-y:auto">
+ <div style="max-width:620px;margin:20px auto;background:#171e30;border:1px solid #39445d;border-radius:20px;padding:20px">
+  <button onclick="window.closeTopupLeaderboard()" style="float:right;border:0;background:transparent;color:inherit;font-size:25px">✕</button>
+  <h2 style="margin:4px 0 6px">🏆 Top 10 nạp tiền</h2>
+  <p style="color:#9aa8bf;margin:0 0 16px">Cảm ơn những thành viên đã đồng hành cùng shop.</p>
+  <button id="vkl-topup-rank-refresh" onclick="window.loadTopupLeaderboard()" style="background:linear-gradient(110deg,#7255e8,#8b3fe2);color:white;border:0;border-radius:12px;padding:12px 22px;font-weight:800">Làm mới</button>
+  <div style="margin-top:18px;padding:14px;background:#202638;border-radius:14px;color:#aab6ca;line-height:1.6">Xếp theo tổng tiền nạp đã ghi nhận, không tính Xu Ảo, thưởng sự kiện hoặc khoản Admin cộng ví. Tên tài khoản được che bớt.</div>
+  <div id="vkl-topup-rank-updated" style="color:#9aa8bf;margin:14px 0 8px;font-size:13px"></div>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left;min-width:340px">
+   <thead><tr style="color:#9aa8bf"><th style="padding:12px 6px">HẠNG</th><th style="padding:12px 6px">THÀNH VIÊN</th><th style="padding:12px 6px;text-align:right">TỔNG NẠP</th></tr></thead>
+   <tbody id="vkl-topup-rank-rows"><tr><td colspan="3" style="padding:18px 6px;text-align:center">Đang tải...</td></tr></tbody>
+  </table></div>
+ </div>
+</div>
+<script>
+window.openTopupLeaderboard=function(){const e=document.getElementById("vkl-topup-leaderboard");if(e)e.style.display="block";window.loadTopupLeaderboard();};
+window.closeTopupLeaderboard=function(){const e=document.getElementById("vkl-topup-leaderboard");if(e)e.style.display="none";};
+window.loadTopupLeaderboard=async function(){
+ const body=document.getElementById("vkl-topup-rank-rows"),btn=document.getElementById("vkl-topup-rank-refresh"),updated=document.getElementById("vkl-topup-rank-updated");
+ if(!body)return;body.innerHTML='<tr><td colspan="3" style="padding:18px 6px;text-align:center">Đang tải...</td></tr>';if(btn)btn.disabled=true;
+ try{
+  const rows=await vklDb.rpc("public_topup_leaderboard",{});
+  if(!Array.isArray(rows)||!rows.length){body.innerHTML='<tr><td colspan="3" style="padding:18px 6px;text-align:center">Chưa có dữ liệu nạp tiền.</td></tr>';}
+  else body.innerHTML=rows.slice(0,10).map((r,i)=>'<tr style="border-top:1px solid #394052"><td style="padding:18px 6px;font-weight:800">'+(i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1))+'</td><td style="padding:18px 6px">'+String(r.member_name||'Khách').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</td><td style="padding:18px 6px;text-align:right;white-space:nowrap">'+Number(r.total_amount||0).toLocaleString('vi-VN')+' đ</td></tr>').join('');
+  if(updated)updated.textContent='Cập nhật lúc '+new Date().toLocaleTimeString('vi-VN');
+ }catch(e){console.error(e);body.innerHTML='<tr><td colspan="3" style="padding:18px 6px;color:#ff8b9a">Không tải được bảng xếp hạng: '+String(e.message||e)+'</td></tr>';}
+ finally{if(btn)btn.disabled=false;}
+};
+</script>
 <a class="wheel-bottom-bar" id="homeWheelBanner" href="#" onclick="event.preventDefault();openMainTab('events')" aria-label="Mở mục Sự kiện">
   <span class="wheel-bottom-link">
     <span class="wheel-icon">🎉</span>
