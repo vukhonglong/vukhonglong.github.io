@@ -1643,8 +1643,8 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
 
 <script>
 /* HIỆU ỨNG LOGO: tia chớp, lấp lánh, vệt chém sáng (canvas nhẹ, không dùng shadowBlur) */
-(function(){
-  var cv=document.getElementById("vklLogoFx"); if(!cv) return;
+function vklInitFx(cv){
+  if(!cv) return;
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   var ctx=cv.getContext("2d"), W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),PX=0,PY=0;
   function size(){var r=cv.getBoundingClientRect();W=r.width-2*PX;H=r.height-2*PY;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,PX*dpr,PY*dpr)}
@@ -1724,7 +1724,8 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
     ctx.globalCompositeOperation="source-over";
   }
   requestAnimationFrame(frame);
-})();
+}
+vklInitFx(document.getElementById("vklLogoFx"));
 </script>
 
 
@@ -1763,7 +1764,7 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
 </script>
 
 <section class="vkl-welcome" id="vklWelcome" aria-label="Chào mừng">
-  <img class="vkl-welcome-logo" src="banners/logo-vukhonglong-3.png?v=1" alt="VUKHONGLONG" width="900" height="339">
+  <span class="vkl-logo-wrap vkl-wl-wrap"><img class="vkl-glow" src="banners/logo-vukhonglong-3.png?v=1" alt="" aria-hidden="true"><img class="vkl-logo-fx" src="banners/logo-vukhonglong-3.png?v=1" alt="VUKHONGLONG" width="900" height="339" style="display:block;width:100%;height:auto"><span class="vkl-shine vkl-shine-lr" aria-hidden="true"><i></i><canvas id="vklWelcomeFx" aria-hidden="true"></canvas></span><span class="vkl-shine vkl-shine-rl" aria-hidden="true"><i></i></span></span>
   <div class="vkl-welcome-badge"><i></i>VUKHONGLONG · đang hoạt động</div>
   <h2 class="vkl-welcome-title">Chào Bạn <span id="vklWelcomeName"></span>!</h2>
   <p class="vkl-welcome-note">• Những chính sách và quy định chung của Web bạn hãy xem qua và đồng ý với những quy định nhé !</p>
@@ -1780,7 +1781,8 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
 <style>
 .vkl-welcome{margin:14px 0 12px;padding:18px 16px 16px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#3b52e8,#6a4be0);box-shadow:0 8px 22px #4e54c740}
 .vkl-welcome:has(+ #homeWheelBanner.other-main-tab){display:none}
-.vkl-welcome-logo{display:block;width:100%;max-width:340px;height:auto;margin:-6px auto 6px;filter:drop-shadow(0 4px 10px rgba(20,10,60,.45))}
+.vkl-wl-wrap{width:100%;max-width:340px;margin:-6px auto 6px !important}
+#vklWelcomeFx{position:absolute;left:0;right:0;top:10px;bottom:10px;width:100%;height:calc(100% - 20px);z-index:2;pointer-events:none}
 .vkl-welcome-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:12px;font-weight:800;letter-spacing:.4px}
 .vkl-welcome-badge i{width:9px;height:9px;border-radius:50%;background:#5be07f;box-shadow:0 0 6px #5be07f}
 .vkl-welcome-title{margin:14px 0 6px;font-size:26px;line-height:1.2;font-weight:900;word-break:break-word}
@@ -1795,6 +1797,7 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
 </style>
 <script>
 (function(){
+  if(window.vklInitFx) vklInitFx(document.getElementById("vklWelcomeFx"));
   var src=document.getElementById("home-info-name"), out=document.getElementById("vklWelcomeName");
   if(!out) return;
   function sync(){
