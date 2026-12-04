@@ -6784,7 +6784,9 @@ window.renderOrderAdmin = async function() {
     });
 
     const hiddenIds = getHiddenOrderIds();
-    const visibleOrders = allOrders.filter(item => !hiddenIds.has(item.id));
+    const isDoneOrder = order => /^(hoàn thành|hoàn tất|đã hoàn thành|đã hoàn tất|đã giao tài khoản|đã gửi thẻ)$/i.test(String((order && order.deliveryStatus) || "").trim());
+    const doneHiddenCount = allOrders.filter(item => !hiddenIds.has(item.id) && isDoneOrder(item.order)).length;
+    const visibleOrders = allOrders.filter(item => !hiddenIds.has(item.id) && !isDoneOrder(item.order));
 
     let html = `
       <div class="admin-dark-panel" style="display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;">
@@ -6831,6 +6833,9 @@ window.renderOrderAdmin = async function() {
       html += "<p>Chưa có đơn hàng nào.</p>";
     } else if (!visibleOrders.length) {
       html += "<p style='text-align:center;'>Không còn đơn hàng đang hiển thị.</p>";
+    }
+    if (doneHiddenCount) {
+      html += "<p style='text-align:center;color:#aab8df;margin-top:12px;'>Đã tự ẩn " + doneHiddenCount + " đơn đã hoàn thành.</p>";
     }
 
     visibleOrders.forEach(({id, order}) => {
