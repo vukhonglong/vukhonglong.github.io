@@ -1879,6 +1879,15 @@ vklInitFx(document.getElementById("vklLogoFx"));
   <p style="color:#9aa8bf;margin:0 0 16px">Cảm ơn những thành viên đã đồng hành cùng shop.</p>
   <button id="vkl-topup-rank-refresh" onclick="window.loadTopupLeaderboard()" style="background:linear-gradient(110deg,#7255e8,#8b3fe2);color:white;border:0;border-radius:12px;padding:12px 22px;font-weight:800">Làm mới</button>
   <div style="margin-top:18px;padding:14px;background:#202638;border-radius:14px;color:#aab6ca;line-height:1.6">Xếp theo tổng tiền nạp đã ghi nhận, không tính Xu Ảo, thưởng sự kiện.</div>
+  <div id="vkl-topup-name-privacy" style="display:block;margin:12px 0 14px;padding:12px;border:1px solid rgba(102,80,237,.28);border-radius:12px;text-align:left">
+   <input id="vkl-show-topup-name" type="checkbox" style="display:none" aria-hidden="true">
+   <button id="vkl-topup-name-eye" type="button" aria-pressed="false" onclick="window.toggleTopupNameVisibility()" style="display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid #46516b;border-radius:11px;background:#202a42;color:#fff;font:inherit;font-weight:800;text-align:left;cursor:pointer">
+    <span id="vkl-topup-name-eye-icon" style="display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;flex:none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+    <span id="vkl-topup-name-eye-label">Đang ẩn tên trên Top nạp</span>
+   </button>
+   <p style="margin:7px 0 0 35px;font-size:12px;line-height:1.45;color:#aab4d4">Chạm biểu tượng con mắt để bật hoặc ẩn tên tài khoản của bạn trên bảng Top nạp.</p>
+   <div id="vkl-topup-name-privacy-message" style="font-size:12px;margin:7px 0 0 29px"></div>
+  </div>
   <div id="vkl-topup-rank-updated" style="color:#9aa8bf;margin:14px 0 8px;font-size:13px"></div>
   <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left;min-width:340px">
    <thead><tr style="color:#9aa8bf"><th style="padding:12px 6px">HẠNG</th><th style="padding:12px 6px">THÀNH VIÊN</th><th style="padding:12px 6px;text-align:right">TỔNG NẠP</th></tr></thead>
@@ -1893,6 +1902,14 @@ window.loadTopupLeaderboard=async function(){
  const body=document.getElementById("vkl-topup-rank-rows"),btn=document.getElementById("vkl-topup-rank-refresh"),updated=document.getElementById("vkl-topup-rank-updated");
  if(!body)return;body.innerHTML='<tr><td colspan="3" style="padding:18px 6px;text-align:center">Đang tải...</td></tr>';if(btn)btn.disabled=true;
  try{
+  const privacyToggle=document.getElementById("vkl-show-topup-name");
+  if(privacyToggle){
+   try{
+    const visibility=await vklDb.rpc("get_topup_name_visibility",{});
+    privacyToggle.checked=visibility===true;
+    if(window.renderTopupNameVisibility)window.renderTopupNameVisibility();
+   }catch(privacyError){console.warn("Không tải được cài đặt tên Top nạp:",privacyError);}
+  }
   const rows=await vklDb.rpc("public_topup_leaderboard",{});
   if(!Array.isArray(rows)||!rows.length){body.innerHTML='<tr><td colspan="3" style="padding:18px 6px;text-align:center">Chưa có dữ liệu nạp tiền.</td></tr>';}
   else body.innerHTML=rows.slice(0,10).map((r,i)=>'<tr style="border-top:1px solid #394052"><td style="padding:18px 6px;font-weight:800">'+(i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1))+'</td><td style="padding:18px 6px">'+String(r.member_name||'Khách').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</td><td style="padding:18px 6px;text-align:right;white-space:nowrap">'+Number(r.total_amount||0).toLocaleString('vi-VN')+' đ</td></tr>').join('');
@@ -4494,18 +4511,7 @@ XEM THÊM
    <button type="button" aria-label="Đóng" onclick="window.vklCloseTop10()">×</button>
   </div>
   <p class="vkl-top10-note">Xếp theo tổng nạp đã ghi nhận, không theo số dư ví. Tên hiển thị theo tên tài khoản của từng thành viên.</p>
- <div id="vkl-topup-name-privacy" style="display:block!important;visibility:visible!important;margin:12px 0 14px;padding:12px;border:1px solid rgba(102,80,237,.28);border-radius:12px;text-align:left">
-  <input id="vkl-show-topup-name" type="checkbox" style="display:none" aria-hidden="true">
-  <button id="vkl-topup-name-eye" type="button" aria-pressed="false" style="display:flex!important;visibility:visible!important;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid #46516b;border-radius:11px;background:#202a42;color:#fff;font:inherit;font-weight:800;text-align:left;cursor:pointer" onclick="window.toggleTopupNameVisibility()" style="display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid #46516b;border-radius:11px;background:#202a42;color:#fff;font:inherit;font-weight:800;text-align:left;cursor:pointer">
-    <span id="vkl-topup-name-eye-icon" style="display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;flex:none">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-    </span>
-    <span id="vkl-topup-name-eye-label">Đang ẩn tên trên Top nạp</span>
-  </button>
-  <p style="margin:7px 0 0 35px;font-size:12px;line-height:1.45;color:#aab4d4">Chạm biểu tượng con mắt để bật hoặc ẩn tên tài khoản của bạn trên bảng Top nạp.</p>
-  <div id="vkl-topup-name-privacy-message" style="font-size:12px;margin:7px 0 0 29px"></div>
-</div>
-  <p class="vkl-top10-time" id="vklTop10Time"></p>
+ <p class="vkl-top10-time" id="vklTop10Time"></p>
   <div class="vkl-top10-table" id="vklTop10List"><p class="vkl-top10-empty">Đang tải...</p></div>
   <button type="button" class="vkl-top10-refresh" onclick="window.vklLoadTop10()">Làm mới</button>
  </div>
