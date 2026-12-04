@@ -51,7 +51,6 @@ AS $function$
   FROM totals
   LEFT JOIN vkl.wallets AS w ON w."userId" = totals.uid
   WHERE totals.amount > 0
-    AND lower(coalesce(w.email, '')) <> 'haphamngu123@gmail.com'
   ORDER BY totals.amount DESC
   LIMIT 10;
 $function$;
