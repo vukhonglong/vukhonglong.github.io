@@ -1822,13 +1822,42 @@ vklInitFx(document.getElementById("vklLogoFx"));
   (function(){
     var p=document.getElementById("vklStatPending"), d=document.getElementById("vklStatDone");
     function fmt(n){return Number(n||0).toLocaleString("vi-VN")}
-    function load(tries){
-      if(!window.vklDb){ if(tries>0) setTimeout(function(){load(tries-1)},800); return; }
-      window.vklDb.rpc("public_order_stats").then(function(r){
-        if(r&&typeof r==="object"){ p.textContent=fmt(r.pending); d.textContent=fmt(r.done); }
-      }).catch(function(){});
+    function loadForUser(user){
+      if(!p||!d) return;
+      if(!user){p.textContent="0";d.textContent="0";return;}
+      if(!window.db){p.textContent="—";d.textContent="—";return;}
+      p.textContent="…";d.textContent="…";
+      window.db.collection("orders").where("userId","==",user.uid).limit(500).get()
+        .then(function(snapshot){
+          // Chỉ thống kê đơn của tài khoản đang đăng nhập, không dùng số liệu tổng toàn hệ thống.
+          var pending=0,done=0;
+          snapshot.forEach(function(doc){
+            var order=doc.data()||{};
+            var status=String(order.deliveryStatus||order.status||order.progressStatus||"").trim().toLowerCase();
+            var completed=/hoàn thành|hoàn tất|đã giao tài khoản|đã gửi thẻ|đã giao thẻ|đã hoàn tất/.test(status);
+            if(completed) done++; else pending++;
+          });
+          // Không ghi đè số liệu nếu người dùng đã chuyển tài khoản trong lúc tải.
+          if(window.auth&&window.auth.currentUser&&window.auth.currentUser.uid===user.uid){
+            p.textContent=fmt(pending);d.textContent=fmt(done);
+          }
+        }).catch(function(error){
+          console.error("Không tải được thống kê đơn của tài khoản:",error);
+          if(window.auth&&window.auth.currentUser&&window.auth.currentUser.uid===user.uid){
+            p.textContent="—";d.textContent="—";
+          }
+        });
     }
-    load(10);
+    if(window.auth&&typeof window.auth.onAuthStateChanged==="function"){
+      window.auth.onAuthStateChanged(loadForUser);
+    }else{
+      var tries=10;
+      (function waitAuth(){
+        if(window.auth&&typeof window.auth.onAuthStateChanged==="function"){
+          window.auth.onAuthStateChanged(loadForUser);
+        }else if(tries-->0){setTimeout(waitAuth,500);}
+      })();
+    }
   })();
   var src=document.getElementById("home-info-name"), out=document.getElementById("vklWelcomeName");
   if(!out) return;
