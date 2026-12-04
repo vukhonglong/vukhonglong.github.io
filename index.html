@@ -4527,14 +4527,14 @@ XEM THÊM
     if(!list) return;
     list.innerHTML='<p class="vkl-top10-empty">Đang tải...</p>';
     if(!window.vklDb){ list.innerHTML='<p class="vkl-top10-empty">Chưa kết nối được máy chủ. Vui lòng thử lại.</p>'; return; }
-    window.vklDb.rpc("top_topups").then(function(rows){
+    window.vklDb.rpc("public_topup_leaderboard",{}).then(function(rows){
       rows=Array.isArray(rows)?rows:[];
       if(!rows.length){ list.innerHTML='<p class="vkl-top10-empty">Chưa có dữ liệu nạp tiền.</p>'; }
       else{
         var html='<div class="vkl-top10-row vkl-top10-h"><span>HẠNG</span><span>THÀNH VIÊN</span><span>TỔNG NẠP</span></div>';
-        rows.forEach(function(r){
-          var rk=Number(r.rank), badge=rk<=3?'<span class="vkl-top10-medal m'+rk+'">'+rk+'</span>':'#'+rk;
-          html+='<div class="vkl-top10-row"><span class="vkl-top10-rank">'+badge+'</span><span>'+esc(r.name)+'</span><span class="vkl-top10-total">'+fmt(r.total)+' đ</span></div>';
+        rows.forEach(function(r,i){
+          var rk=i+1, badge=rk<=3?'<span class="vkl-top10-medal m'+rk+'">'+rk+'</span>':'#'+rk;
+          html+='<div class="vkl-top10-row"><span class="vkl-top10-rank">'+badge+'</span><span>'+esc(r.member_name||"Khách")+'</span><span class="vkl-top10-total">'+fmt(r.total_amount)+' đ</span></div>';
         });
         list.innerHTML=html;
       }
