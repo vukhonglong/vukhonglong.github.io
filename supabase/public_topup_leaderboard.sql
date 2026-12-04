@@ -1,3 +1,47 @@
+-- Tùy chọn cho phép khách tự quyết định có hiện tên trên Top nạp hay không.
+ALTER TABLE vkl.wallets
+  ADD COLUMN IF NOT EXISTS "showTopupName" boolean NOT NULL DEFAULT false;
+
+CREATE OR REPLACE FUNCTION vkl.set_topup_name_visibility(p_show boolean)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  v_uid text := vkl.uid();
+  v_wallet_id text;
+BEGIN
+  IF v_uid IS NULL OR v_uid = '' THEN
+    RAISE EXCEPTION 'Chưa đăng nhập';
+  END IF;
+
+  SELECT w.id::text
+  INTO v_wallet_id
+  FROM vkl.wallets AS w
+  WHERE w.id::text = v_uid
+     OR w."userId"::text = v_uid
+  ORDER BY (w.id::text = v_uid) DESC
+  LIMIT 1;
+
+  IF v_wallet_id IS NULL THEN
+    RAISE EXCEPTION 'Không tìm thấy ví của tài khoản hiện tại';
+  END IF;
+
+  UPDATE vkl.wallets
+  SET "showTopupName" = coalesce(p_show, false)
+  WHERE id::text = v_wallet_id;
+
+  RETURN jsonb_build_object(
+    'success', true,
+    'showTopupName', coalesce(p_show, false)
+  );
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION vkl.set_topup_name_visibility(boolean) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION vkl.set_topup_name_visibility(boolean) TO authenticated;
+
 CREATE OR REPLACE FUNCTION vkl.public_topup_leaderboard()
 RETURNS TABLE (
   member_name text,
@@ -56,10 +100,11 @@ AS $function$
       sum(totals.amount)::bigint AS amount,
       max(nullif(btrim(w."displayName"), '')) AS display_name,
       max(nullif(btrim(w.username), '')) AS wallet_username,
-      max(nullif(btrim(totals.username), '')) AS topup_username
+      max(nullif(btrim(totals.username), '')) AS topup_username,
+      bool_or(coalesce(w."showTopupName", false)) AS show_topup_name
     FROM totals
     LEFT JOIN LATERAL (
-      SELECT wallet.id, wallet."displayName", wallet.username
+      SELECT wallet.id, wallet."displayName", wallet.username, wallet."showTopupName"
       FROM vkl.wallets AS wallet
       WHERE wallet.id::text = totals.uid
          OR wallet."userId"::text = totals.uid
@@ -74,12 +119,14 @@ AS $function$
       account_uid,
       amount,
       coalesce(display_name, wallet_username, topup_username, 'Khách') AS account_name,
-      display_name IS NOT NULL AS has_display_name
+      display_name IS NOT NULL AS has_display_name,
+      coalesce(show_topup_name, false) AS show_topup_name
     FROM wallet_linked
   )
   SELECT
     CASE
-      WHEN has_display_name THEN account_name
+      WHEN show_topup_name AND has_display_name THEN account_name
+      WHEN show_topup_name AND account_name <> 'Khách' THEN account_name
       WHEN account_name = 'Khách' THEN 'Khách'
       WHEN length(account_name) <= 3 THEN left(account_name, 1) || '***'
       ELSE left(account_name, CASE WHEN length(account_name) >= 6 THEN 3 ELSE 2 END)
