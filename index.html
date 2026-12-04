@@ -6896,7 +6896,7 @@ window.completeAllChungSucOrders = async function(){
     alert("Bạn không có quyền thực hiện.");
     return;
   }
-  if(!confirm("Xác nhận đánh dấu HOÀN THÀNH tất cả đơn CHUNG SỨC?\\n\\nChỉ áp dụng cho 6 gói Chung Sức, không ảnh hưởng đơn ACC, thẻ hoặc Buff Like.")) return;
+  if(!confirm("Xác nhận đánh dấu HOÀN THÀNH tất cả đơn CHUNG SỨC?\n\nChỉ áp dụng cho 6 gói Chung Sức, không ảnh hưởng đơn ACC, thẻ hoặc Buff Like.")) return;
   try{
     const result=await vklDb.rpc("admin_complete_all_chung_suc",{});
     const count=Number(result)||0;
