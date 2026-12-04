@@ -9435,12 +9435,12 @@ if (window.auth && typeof window.auth.onAuthStateChanged === "function") {
   });
 } else {
   window.vklUpdateSupportGreeting(window.auth && window.auth.currentUser);
+  window.vklRestoreSupportMessages();
+}
 (function(){
   const src=document.getElementById("home-info-name");
   if(src) new MutationObserver(()=>window.vklUpdateSupportGreeting(window.auth && window.auth.currentUser)).observe(src,{childList:true,characterData:true,subtree:true});
 })();
-  window.vklRestoreSupportMessages();
-}
 window.vklUpdateSupportComposerAuth = function(user) {
   const input = document.getElementById("vkl-support-input");
   const sendButton = document.querySelector(".vkl-support-composer button");
