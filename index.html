@@ -3363,6 +3363,14 @@ body.dark .vkl-account-tab.active {
   </div>
   <div id="vkl-display-name-message" style="font-size:13px;margin-top:7px;text-align:center"></div>
 </div>
+<div id="vkl-topup-name-privacy" style="margin:12px 0 14px;padding:12px;border:1px solid rgba(102,80,237,.28);border-radius:12px;text-align:left">
+  <label for="vkl-show-topup-name" style="display:flex;align-items:center;gap:10px;margin:0;font-weight:800;cursor:pointer">
+    <input id="vkl-show-topup-name" type="checkbox" style="width:19px;height:19px;margin:0;accent-color:#16a36a" onchange="window.saveTopupNameVisibility(this.checked)">
+    <span>Hiện tên của tôi trên Top nạp</span>
+  </label>
+  <p style="margin:7px 0 0 29px;font-size:12px;line-height:1.45;color:#78829b">Tắt: tên sẽ được che. Bật: thành viên khác có thể thấy tên hiển thị của bạn.</p>
+  <div id="vkl-topup-name-privacy-message" style="font-size:12px;margin:7px 0 0 29px"></div>
+</div>
         <p style="font-size:15px;font-weight:bold;color:#64748b">
           ID tài khoản: <span class="rainbow-id">${userId}</span>
         </p>
@@ -5558,6 +5566,30 @@ window.saveCustomerDisplayName = async function() {
   }
 };
 
+// Tùy chọn riêng tư tên trên bảng Top nạp
+window.saveTopupNameVisibility = async function(show) {
+  const toggle = document.getElementById("vkl-show-topup-name");
+  const message = document.getElementById("vkl-topup-name-privacy-message");
+  if (!window.auth?.currentUser) {
+    if (message) message.textContent = "Vui lòng đăng nhập lại.";
+    if (toggle) toggle.checked = false;
+    return;
+  }
+  if (toggle) toggle.disabled = true;
+  try {
+    if (message) message.textContent = "Đang lưu...";
+    const result = await vklDb.rpc("set_topup_name_visibility", { p_show: !!show });
+    if (result?.error) throw result.error;
+    if (message) message.textContent = show ? "Đã bật hiển thị tên trên Top nạp." : "Đã ẩn tên trên Top nạp.";
+  } catch (error) {
+    console.error("Lỗi cài đặt riêng tư Top nạp:", error);
+    if (toggle) toggle.checked = !show;
+    if (message) message.textContent = "Lưu thất bại: " + (error.message || "Lỗi không xác định");
+  } finally {
+    if (toggle) toggle.disabled = false;
+  }
+};
+
 // Tự tải thông tin ví lên trang chủ sau khi đăng nhập
 window.auth.onAuthStateChanged(user => {
   const homeName = document.getElementById("home-info-name");
@@ -7434,6 +7466,8 @@ const homeName = document.getElementById("home-info-name");
 const accountName = document.getElementById("vkl-account-display-name");
 const accountNameInput = document.getElementById("vkl-display-name-input");
 const savedDisplayName = walletSnap.data().displayName || username || "Chưa có tên";
+const topupNameToggle = document.getElementById("vkl-show-topup-name");
+if (topupNameToggle) topupNameToggle.checked = walletSnap.data().showTopupName === true;
 const homeId = document.getElementById("home-info-id");
 const homeBalance = document.getElementById("home-info-balance");
 
