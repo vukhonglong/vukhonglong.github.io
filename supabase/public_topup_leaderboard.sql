@@ -50,20 +50,32 @@ AS $function$
     ) AS all_topups
     GROUP BY uid
   ),
+  wallet_linked AS (
+    SELECT
+      coalesce(w.id::text, totals.uid) AS account_uid,
+      sum(totals.amount)::bigint AS amount,
+      max(nullif(btrim(w."displayName"), '')) AS display_name,
+      max(nullif(btrim(w.username), '')) AS wallet_username,
+      max(nullif(btrim(totals.username), '')) AS topup_username
+    FROM totals
+    LEFT JOIN LATERAL (
+      SELECT wallet.id, wallet."displayName", wallet.username
+      FROM vkl.wallets AS wallet
+      WHERE wallet.id::text = totals.uid
+         OR wallet."userId"::text = totals.uid
+      ORDER BY (wallet.id::text = totals.uid) DESC
+      LIMIT 1
+    ) AS w ON true
+    WHERE totals.amount > 0
+    GROUP BY coalesce(w.id::text, totals.uid)
+  ),
   named_totals AS (
     SELECT
-      totals.uid,
-      totals.amount,
-      coalesce(
-        nullif(btrim(w."displayName"), ''),
-        nullif(btrim(w.username), ''),
-        nullif(btrim(totals.username), ''),
-        'Khách'
-      ) AS account_name,
-      nullif(btrim(w."displayName"), '') IS NOT NULL AS has_display_name
-    FROM totals
-    LEFT JOIN vkl.wallets AS w ON w.id::text = totals.uid
-    WHERE totals.amount > 0
+      account_uid,
+      amount,
+      coalesce(display_name, wallet_username, topup_username, 'Khách') AS account_name,
+      display_name IS NOT NULL AS has_display_name
+    FROM wallet_linked
   )
   SELECT
     CASE
@@ -75,7 +87,7 @@ AS $function$
     END AS member_name,
     amount AS total_amount
   FROM named_totals
-  ORDER BY amount DESC, uid
+  ORDER BY amount DESC, account_uid
   LIMIT 10;
 $function$;
 
