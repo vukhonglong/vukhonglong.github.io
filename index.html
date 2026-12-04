@@ -4466,6 +4466,7 @@ XEM THÊM
       <button type="button" onclick="openMainTab('transfer')">Chuyển khoản</button>
       <button type="button" onclick="openMainTab('history')">Lịch sử</button>
       <button type="button" onclick="openModal('progress')">Theo dõi tiến độ</button>
+      <button type="button" onclick="window.vklOpenTop10()">Top 10 nạp tiền</button>
       <div class="vkl-footer-quick-divider" aria-hidden="true"></div>
       <button type="button" onclick="showServiceCategory('clone')">Acc clone</button>
       <button type="button" onclick="showServiceCategory('event',false);window.scrollTo({top:document.getElementById('svcSection').getBoundingClientRect().top+window.scrollY-10,behavior:'auto'})">Chung Sức</button>
@@ -4484,6 +4485,66 @@ XEM THÊM
     <div class="vkl-footer-badge support"><span>💗</span><span>Hỗ trợ</span><b>VuCoLong</b></div>
   </div>
 </section>
+
+<div id="vkl-top10-modal" role="dialog" aria-modal="true" aria-label="Top 10 nạp tiền" onclick="if(event.target===this)window.vklCloseTop10()" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(5,8,18,.8);padding:16px;box-sizing:border-box;align-items:center;justify-content:center">
+ <div class="vkl-top10-card">
+  <div class="vkl-top10-head">
+   <h2><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4"/></svg> Top 10 nạp tiền</h2>
+   <button type="button" aria-label="Đóng" onclick="window.vklCloseTop10()">×</button>
+  </div>
+  <p class="vkl-top10-note">Xếp theo tổng nạp đã ghi nhận, không theo số dư ví. Tên hiển thị theo tên tài khoản của từng thành viên.</p>
+  <p class="vkl-top10-time" id="vklTop10Time"></p>
+  <div class="vkl-top10-table" id="vklTop10List"><p class="vkl-top10-empty">Đang tải...</p></div>
+  <button type="button" class="vkl-top10-refresh" onclick="window.vklLoadTop10()">Làm mới</button>
+ </div>
+</div>
+<style>
+.vkl-top10-card{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;box-sizing:border-box;padding:18px;border-radius:18px;background:#141a2b;color:#fff;border:1px solid #2c3552;box-shadow:0 14px 40px #0008}
+.vkl-top10-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vkl-top10-head h2{margin:0;font-size:21px;display:flex;align-items:center;gap:8px;color:#ffd35a}
+.vkl-top10-head button{flex:none;border:0;border-radius:50%;width:34px;height:34px;background:#2c3552;color:#fff;font-size:22px;cursor:pointer}
+.vkl-top10-note{margin:10px 0 4px;font-size:13.5px;line-height:1.5;color:#aab4d4}
+.vkl-top10-time{margin:0 0 10px;font-size:12.5px;color:#7d89ad}
+.vkl-top10-table{border:1px solid #2c3552;border-radius:12px;overflow:hidden}
+.vkl-top10-row{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:8px;padding:13px 14px;border-top:1px solid #2c3552;font-size:15.5px}
+.vkl-top10-row:first-child{border-top:0}
+.vkl-top10-row.vkl-top10-h{background:#0f1424;font-size:12px;font-weight:800;letter-spacing:.8px;color:#9aa6cc;padding:11px 14px}
+.vkl-top10-rank{font-weight:800;color:#c3cbe6}
+.vkl-top10-medal{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-weight:900;font-size:14px;color:#1b1400}
+.vkl-top10-medal.m1{background:linear-gradient(135deg,#ffe27a,#e0a800)}
+.vkl-top10-medal.m2{background:linear-gradient(135deg,#f1f3f8,#a9b0c0)}
+.vkl-top10-medal.m3{background:linear-gradient(135deg,#f0b27a,#b86a2e)}
+.vkl-top10-total{font-weight:800;color:#8ff0b5;white-space:nowrap}
+.vkl-top10-empty{padding:18px;margin:0;text-align:center;color:#aab4d4}
+.vkl-top10-refresh{display:block;margin:14px 0 0;padding:11px 22px;border:0;border-radius:12px;background:linear-gradient(135deg,#6a4be0,#3b52e8);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+</style>
+<script>
+(function(){
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function fmt(n){return Number(n||0).toLocaleString("vi-VN")}
+  window.vklLoadTop10=function(){
+    var list=document.getElementById("vklTop10List"), time=document.getElementById("vklTop10Time");
+    if(!list) return;
+    list.innerHTML='<p class="vkl-top10-empty">Đang tải...</p>';
+    if(!window.vklDb){ list.innerHTML='<p class="vkl-top10-empty">Chưa kết nối được máy chủ. Vui lòng thử lại.</p>'; return; }
+    window.vklDb.rpc("top_topups").then(function(rows){
+      rows=Array.isArray(rows)?rows:[];
+      if(!rows.length){ list.innerHTML='<p class="vkl-top10-empty">Chưa có dữ liệu nạp tiền.</p>'; }
+      else{
+        var html='<div class="vkl-top10-row vkl-top10-h"><span>HẠNG</span><span>THÀNH VIÊN</span><span>TỔNG NẠP</span></div>';
+        rows.forEach(function(r){
+          var rk=Number(r.rank), badge=rk<=3?'<span class="vkl-top10-medal m'+rk+'">'+rk+'</span>':'#'+rk;
+          html+='<div class="vkl-top10-row"><span class="vkl-top10-rank">'+badge+'</span><span>'+esc(r.name)+'</span><span class="vkl-top10-total">'+fmt(r.total)+' đ</span></div>';
+        });
+        list.innerHTML=html;
+      }
+      if(time) time.textContent="Cập nhật lúc "+new Date().toLocaleTimeString("vi-VN");
+    }).catch(function(){ list.innerHTML='<p class="vkl-top10-empty">Không tải được bảng xếp hạng. Vui lòng thử lại.</p>'; });
+  };
+  window.vklOpenTop10=function(){ document.getElementById("vkl-top10-modal").style.display="flex"; window.vklLoadTop10(); };
+  window.vklCloseTop10=function(){ document.getElementById("vkl-top10-modal").style.display="none"; };
+})();
+</script>
 
 <div id="vkl-faq-modal" role="dialog" aria-modal="true" aria-label="Câu hỏi thường gặp" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(10,15,30,.78);padding:16px;box-sizing:border-box;align-items:center;justify-content:center">
  <div style="width:100%;max-width:620px;max-height:88vh;overflow-y:auto;box-sizing:border-box;padding:20px;border-radius:16px;background:#cfd3dc;color:#222936;box-shadow:0 12px 40px #0006">
