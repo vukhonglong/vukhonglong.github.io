@@ -7467,7 +7467,15 @@ const accountName = document.getElementById("vkl-account-display-name");
 const accountNameInput = document.getElementById("vkl-display-name-input");
 const savedDisplayName = walletSnap.data().displayName || username || "Chưa có tên";
 const topupNameToggle = document.getElementById("vkl-show-topup-name");
-if (topupNameToggle) topupNameToggle.checked = walletSnap.data().showTopupName === true;
+if (topupNameToggle) {
+  try {
+    const visibility = await vklDb.rpc("get_topup_name_visibility", {});
+    topupNameToggle.checked = visibility === true;
+  } catch (privacyError) {
+    console.warn("Không tải được cài đặt tên Top nạp:", privacyError);
+    topupNameToggle.checked = false;
+  }
+}
 const homeId = document.getElementById("home-info-id");
 const homeBalance = document.getElementById("home-info-balance");
 
