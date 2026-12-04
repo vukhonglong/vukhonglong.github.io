@@ -5597,8 +5597,15 @@ window.renderTopupNameVisibility = function() {
     const button=document.getElementById(ids[0]), icon=document.getElementById(ids[1]);
     if(!button||!icon)return;
     button.setAttribute("aria-pressed",visible?"true":"false");
-    button.style.borderColor=visible?"#16a36a":"#46516b";
-    button.style.background=visible?"#123b35":"#202a42";
+    if(ids[0]==="vkl-top10-name-eye"){
+      button.style.setProperty("border","0","important");
+      button.style.setProperty("background","transparent","important");
+      button.style.setProperty("outline","none","important");
+      button.style.setProperty("box-shadow","none","important");
+    }else{
+      button.style.borderColor=visible?"#16a36a":"#46516b";
+      button.style.background=visible?"#123b35":"#202a42";
+    }
     icon.innerHTML=iconMarkup;
   });
 };
