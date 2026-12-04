@@ -29,12 +29,24 @@ AS $function$
       AND coalesce(t.uid, '') <> ''
     GROUP BY t.uid
   ),
+  admin_manual_topups AS (
+    SELECT
+      t.uid,
+      sum(greatest(coalesce(t.amount, 0), 0))::bigint AS amount
+    FROM vkl.coin_transactions AS t
+    WHERE lower(coalesce(t.type, '')) = 'add'
+      AND lower(coalesce(t.source, '')) = 'admin_wallet_adjustment'
+      AND coalesce(t.uid, '') <> ''
+    GROUP BY t.uid
+  ),
   totals AS (
     SELECT uid, max(username) AS username, sum(amount)::bigint AS amount
     FROM (
       SELECT uid, username, amount FROM manual_topups
       UNION ALL
       SELECT uid, NULL::text AS username, amount FROM sepay_topups
+      UNION ALL
+      SELECT uid, NULL::text AS username, amount FROM admin_manual_topups
     ) AS all_topups
     GROUP BY uid
   )
