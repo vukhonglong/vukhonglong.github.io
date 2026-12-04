@@ -6896,28 +6896,15 @@ window.completeAllChungSucOrders = async function(){
     alert("Bạn không có quyền thực hiện.");
     return;
   }
-  const services=["RƯƠNG SS","FULL SK","1.000 VÉ","5.000 VÉ","10.000 VÉ","20.000 VÉ"];
-  if(!confirm("Xác nhận đánh dấu HOÀN THÀNH tất cả đơn CHUNG SỨC?\\n\\nChỉ áp dụng cho các gói Chung Sức, không ảnh hưởng đơn ACC, thẻ hoặc Buff Like.")) return;
+  if(!confirm("Xác nhận đánh dấu HOÀN THÀNH tất cả đơn CHUNG SỨC?\\n\\nChỉ áp dụng cho 6 gói Chung Sức, không ảnh hưởng đơn ACC, thẻ hoặc Buff Like.")) return;
   try{
-    // Dùng các truy vấn service == riêng lẻ vì lớp Firestore hiện tại chưa hỗ trợ toán tử "in".
-    const snapshots=await Promise.all(services.map(service=>
-      db.collection("orders").where("service","==",service).get()
-    ));
-    const docs=snapshots.reduce((all,snapshot)=>all.concat(snapshot.docs),[]);
-    if(!docs.length){alert("Không tìm thấy đơn Chung Sức nào.");return;}
-    const pending=docs.filter(doc=>{
-      const status=String((doc.data()||{}).deliveryStatus||"").trim().toLowerCase();
-      return !/^(hoàn thành|hoàn tất|đã hoàn thành|đã hoàn tất)$/.test(status);
-    });
-    if(!pending.length){alert("Tất cả đơn Chung Sức đã ở trạng thái hoàn thành.");return;}
-    for(let i=0;i<pending.length;i+=450){
-      const batch=db.batch();
-      pending.slice(i,i+450).forEach(doc=>{
-        batch.update(doc.ref,{deliveryStatus:"Hoàn thành",completedAt:firebase.firestore.FieldValue.serverTimestamp()});
-      });
-      await batch.commit();
+    const result=await vklDb.rpc("admin_complete_all_chung_suc",{});
+    const count=Number(result)||0;
+    if(!count){
+      alert("Không có đơn Chung Sức nào cần cập nhật.");
+      return;
     }
-    alert("Đã đánh dấu hoàn thành "+pending.length+" đơn Chung Sức.");
+    alert("Đã đánh dấu hoàn thành "+count+" đơn Chung Sức.");
     await window.renderOrderAdmin();
   }catch(error){
     console.error("Lỗi hoàn thành tất cả đơn Chung Sức:",error);
