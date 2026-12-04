@@ -1825,9 +1825,9 @@ vklInitFx(document.getElementById("vklLogoFx"));
     function loadForUser(user){
       if(!p||!d) return;
       if(!user){p.textContent="0";d.textContent="0";return;}
-      if(!window.db){p.textContent="—";d.textContent="—";return;}
+      if(!window.firebase||!window.firebase.firestore){p.textContent="…";d.textContent="…";return;}
       p.textContent="…";d.textContent="…";
-      window.db.collection("orders").where("userId","==",user.uid).limit(500).get()
+      window.firebase.firestore().collection("orders").where("userId","==",user.uid).limit(500).get()
         .then(function(snapshot){
           // Chỉ thống kê đơn của tài khoản đang đăng nhập, không dùng số liệu tổng toàn hệ thống.
           var pending=0,done=0;
