@@ -3126,9 +3126,10 @@ let userId = window.auth.currentUser.email.toLowerCase() === "haphamngu123@gmail
     #ff1744,#ff9100,#ffee00,#00e676,
     #00b0ff,#7c4dff,#ff1744);
   background-size: 200% auto;
-  color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
   animation: vklRainbowMove 3s linear infinite;
 }
 .rainbow-id {
