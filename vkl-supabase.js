@@ -40,7 +40,7 @@
     reviews: 300000,
     orders: 5000
   };
-  const READ_ONLY_RPC = new Set(["track_order", "wheel_status"]);
+  const READ_ONLY_RPC = new Set(["track_order", "wheel_status", "public_order_stats"]);
 
   // ---------- Đăng nhập ----------
   let authReady = null;
