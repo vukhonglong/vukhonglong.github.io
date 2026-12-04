@@ -9101,7 +9101,7 @@ window.closeRankProgress = function() {
       </div>
       <div class="vkl-support-composer">
         <textarea id="vkl-support-input" rows="1" placeholder="Nhập tin nhắn..." maxlength="1000" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();vklSupportSend()}"></textarea>
-        <button onclick="vklSupportSend()" aria-label="Gửi tin nhắn">Gửi</button>
+        <button onclick="vklSupportSend()" aria-label="Gửi tin nhắn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-7.5L3 9.5 21 3Z"/></svg></button>
       </div>
       <div id="vkl-support-active" style="display:none;flex:none;margin:0;padding:7px 0 0;border:0;border-top:0;border-radius:0;background:transparent!important;box-shadow:none;text-align:center;">
         <button type="button" onclick="vklEndSupport()">Kết thúc hỗ trợ</button>
@@ -9260,7 +9260,7 @@ window.vklApplySupportLock = function(session) {
         }).catch(error => console.error("Không tải được ID tài khoản hỗ trợ:", error));
       }
     } else {
-      welcome.innerHTML = '<strong id="vkl-support-greeting">Xin Chào! 👋</strong><p>Chọn nhanh vấn đề hoặc gõ trực tiếp. Mô tả càng rõ, admin xử lý càng nhanh.</p>';
+      welcome.innerHTML = '<strong id="vkl-support-greeting">Xin Chào! <svg class="vkl-wave-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5"/><path d="M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14"/><path d="M8 12.5 6.4 11a1.5 1.5 0 0 0-2.2 2l3.6 5A6 6 0 0 0 12.6 21h.9A5.5 5.5 0 0 0 19 15.5V9.5"/></svg></strong><p>Chọn nhanh vấn đề hoặc gõ trực tiếp. Mô tả càng rõ, admin xử lý càng nhanh.</p>';
       window.vklUpdateSupportGreeting?.(window.auth?.currentUser);
     }
   }
@@ -9284,7 +9284,7 @@ window.vklEndSupport = function() {
   const messages = document.getElementById("vkl-chat-messages");
   if (messages) {
     // Dựng lại khung chat sạch hoàn toàn, không tái sử dụng bất kỳ nút/tin nhắn cũ nào.
-    messages.innerHTML = '<div class="vkl-support-welcome"><strong id="vkl-support-greeting">Xin Chào! 👋</strong><p>Chọn nhanh vấn đề hoặc gõ trực tiếp. Mô tả càng rõ, admin xử lý càng nhanh.</p></div><div class="vkl-support-topics"><button onclick="vklChatChoose(\'Nạp tiền\')" class="vkl-topic-deposit">💳 Nạp tiền chưa được cộng</button><button onclick="vklChatChoose(\'Nạp sai nội dung\')">✍️ Nạp sai nội dung</button><button onclick="vklChatChoose(\'Đơn chạy chậm\')">🐢 Đơn chạy chậm</button><button onclick="vklChatChoose(\'Đơn bị lỗi / sai mã\')">⚠️ Đơn bị lỗi / sai mã</button><button onclick="vklChatChoose(\'Muốn huỷ đơn\')">🚫 Muốn huỷ đơn</button><button onclick="vklChatChoose(\'Acc clone lỗi\')">🎮 Acc clone lỗi</button></div>';
+    messages.innerHTML = '<div class="vkl-support-welcome"><strong id="vkl-support-greeting">Xin Chào! <svg class="vkl-wave-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5"/><path d="M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14"/><path d="M8 12.5 6.4 11a1.5 1.5 0 0 0-2.2 2l3.6 5A6 6 0 0 0 12.6 21h.9A5.5 5.5 0 0 0 19 15.5V9.5"/></svg></strong><p>Chọn nhanh vấn đề hoặc gõ trực tiếp. Mô tả càng rõ, admin xử lý càng nhanh.</p></div><div class="vkl-support-topics"><button onclick="vklChatChoose(\'Nạp tiền\')" class="vkl-topic-deposit">💳 Nạp tiền chưa được cộng</button><button onclick="vklChatChoose(\'Nạp sai nội dung\')">✍️ Nạp sai nội dung</button><button onclick="vklChatChoose(\'Đơn chạy chậm\')">🐢 Đơn chạy chậm</button><button onclick="vklChatChoose(\'Đơn bị lỗi / sai mã\')">⚠️ Đơn bị lỗi / sai mã</button><button onclick="vklChatChoose(\'Muốn huỷ đơn\')">🚫 Muốn huỷ đơn</button><button onclick="vklChatChoose(\'Acc clone lỗi\')">🎮 Acc clone lỗi</button></div>';
     messages.scrollTop = 0;
   }
   window.vklApplySupportLock(null);
@@ -9419,8 +9419,12 @@ window.vklUpdateSupportGreeting = function(user) {
   const greeting = document.getElementById("vkl-support-greeting");
   if (!greeting) return;
   const email = user && user.email ? user.email : "";
-  const accountName = email.includes("@") ? email.split("@")[0] : "";
-  greeting.textContent = accountName ? "Xin Chào " + accountName + " 👋" : "Xin Chào! 👋";
+  // ưu tiên tên hiển thị của tài khoản (giống mục Thông tin của bạn), không có mới dùng tên đăng nhập
+  const shown = (document.getElementById("home-info-name")?.textContent || "").trim();
+  const shownOk = shown && !/^(Đang tải|Vui lòng|Chưa có tên)/i.test(shown);
+  const accountName = shownOk ? shown : (email.includes("@") ? email.split("@")[0] : "");
+  const safeName = accountName.replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  greeting.innerHTML = accountName ? "Xin Chào " + safeName + " " + `<svg class="vkl-wave-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5"/><path d="M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14"/><path d="M8 12.5 6.4 11a1.5 1.5 0 0 0-2.2 2l3.6 5A6 6 0 0 0 12.6 21h.9A5.5 5.5 0 0 0 19 15.5V9.5"/></svg>` : "Xin Chào! " + `<svg class="vkl-wave-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5"/><path d="M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14"/><path d="M8 12.5 6.4 11a1.5 1.5 0 0 0-2.2 2l3.6 5A6 6 0 0 0 12.6 21h.9A5.5 5.5 0 0 0 19 15.5V9.5"/></svg>`;
 };
 if (window.auth && typeof window.auth.onAuthStateChanged === "function") {
   window.auth.onAuthStateChanged(user => {
@@ -9431,6 +9435,10 @@ if (window.auth && typeof window.auth.onAuthStateChanged === "function") {
   });
 } else {
   window.vklUpdateSupportGreeting(window.auth && window.auth.currentUser);
+(function(){
+  const src=document.getElementById("home-info-name");
+  if(src) new MutationObserver(()=>window.vklUpdateSupportGreeting(window.auth && window.auth.currentUser)).observe(src,{childList:true,characterData:true,subtree:true});
+})();
   window.vklRestoreSupportMessages();
 }
 window.vklUpdateSupportComposerAuth = function(user) {
@@ -10785,6 +10793,8 @@ body.dark #vkl-policy-modal > div a ,
 body.dark #vkl-faq-modal > div a {
   color: #8db8ff !important;
 }
+/* icon SVG trong khung hỗ trợ */
+.vkl-wave-ic{width:1.1em;height:1.1em;vertical-align:-.16em;margin-left:4px;color:#ffc928}
 </style>
 
 </html>
