@@ -1772,10 +1772,10 @@ vklInitFx(document.getElementById("vklLogoFx"));
     <button type="button" onclick="document.getElementById('vkl-policy-modal').style.display='flex'">Chính Sách</button>
     <button type="button" onclick="document.getElementById('vkl-faq-modal').style.display='flex'">Câu Hỏi Thường Gặp</button>
   </div>
-  <button type="button" class="vkl-welcome-main" onclick="var e=document.getElementById('svcSection');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">🛍️ Tất cả sản phẩm</button>
+  <button type="button" class="vkl-welcome-main" onclick="var e=document.getElementById('svcSection');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})"><svg class="vkl-wl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg> Tất cả sản phẩm</button>
   <div class="vkl-welcome-row">
-    <button type="button" onclick="openMainTab('transfer')">💳 Nạp Xu</button>
-    <button type="button" onclick="toggleContactMenu()">☎️ Liên hệ</button>
+    <button type="button" onclick="openMainTab('transfer')"><svg class="vkl-wl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg> Nạp Xu</button>
+    <button type="button" onclick="toggleContactMenu()"><svg class="vkl-wl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg> Liên hệ</button>
   </div>
 </section>
 <style>
@@ -1794,6 +1794,8 @@ vklInitFx(document.getElementById("vklLogoFx"));
 .vkl-welcome-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .vkl-welcome-row button{padding:12px 6px;border-radius:15px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:800;font-size:15px}
 .vkl-welcome button:active{opacity:.8}
+.vkl-welcome button{display:flex;align-items:center;justify-content:center;gap:8px}
+.vkl-wl-ic{width:21px;height:21px;flex:none}
 </style>
 <script>
 (function(){
