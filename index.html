@@ -3966,7 +3966,6 @@ let transferContent = transferUser
    </div>
 <div id="vkl-card-topup-box" style="display:none;margin-top:20px;padding:16px;border-radius:14px;background:rgba(128,128,128,.12)">
   <h3 style="margin:0 0 6px;text-align:center"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-4px;margin-right:6px" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>Nạp bằng thẻ cào</h3>
-  <p class="muted" style="text-align:center;margin:0 0 12px;font-size:13px">Gửi thẻ, admin kiểm tra xong sẽ cộng Xu cho bạn. Nạp bằng thẻ cào phí 25%.</p>
   <label for="vkl-card-carrier" style="display:flex;align-items:center;gap:8px;font-weight:800;margin:6px 0 8px;font-size:15px"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>Loại thẻ</label>
   <select id="vkl-card-carrier" onchange="window.vklCardRate()" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;margin-bottom:10px;font-size:15px"><option value="">Chọn loại thẻ</option><option value="Viettel">Viettel - Phí 25%</option><option value="Vinaphone">Vinaphone - Phí 25%</option><option value="Mobifone">Mobifone - Phí 25%</option><option value="Zing Card">Zing Card - Phí 25%</option><option value="Garena">Garena - Phí 25%</option><option value="VCOIN">VCOIN - Phí 25%</option></select>
   <label for="vkl-card-face" style="display:flex;align-items:center;gap:8px;font-weight:800;margin:6px 0 8px;font-size:15px"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.9 7 7s2 3 5 3.7 5 1.5 5 3.8-2.2 3.5-5 3.5-5-1.1-5-3"/></svg>Mệnh giá</label>
@@ -3981,7 +3980,6 @@ let transferContent = transferUser
   </div>
   <button type="button" id="vkl-card-submit" onclick="window.vklSubmitCard()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:14px;font-weight:800;font-size:16px;background:linear-gradient(110deg,#2563eb,#4f46e5);color:#fff;cursor:pointer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.9 7 7s2 3 5 3.7 5 1.5 5 3.8-2.2 3.5-5 3.5-5-1.1-5-3"/></svg><span id="vkl-card-submit-text">Gửi thẻ</span></button>
   <p id="vkl-card-status" class="muted" style="text-align:center;margin:10px 0 0;font-size:13px"></p>
-  <div id="vkl-card-mine" style="margin-top:10px"></div>
   <div id="vkl-card-admin" style="display:none;margin-top:14px;border-top:1px solid #8884;padding-top:12px"></div>
 </div>
 <div id="vkl-transfer-history-box" style="
