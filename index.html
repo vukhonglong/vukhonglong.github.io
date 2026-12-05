@@ -5150,9 +5150,13 @@ list.textContent = "Đang tải thư...";
   "background:" + (document.body.classList.contains("dark") ? "#151c2e" : "#cfd3dc") + ";" +
 "color:" + (document.body.classList.contains("dark") ? "#ffffff" : "#222936") + ";";
       const title = document.createElement("b");
-      const mailIcon = document.createElement("span");
-      mailIcon.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-3px;margin-right:6px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>';
-      title.appendChild(mailIcon);
+      if (message.isRead === false) {
+        const mailIcon = document.createElement("span");
+        mailIcon.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#ff263f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-3px;margin-right:6px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/><path d="M19 3v4M17 5h4"/></svg>';
+        title.appendChild(mailIcon);
+      } else {
+        title.appendChild(document.createTextNode("✉️ "));
+      }
       title.appendChild(document.createTextNode(message.title || ""));
 
       const content = document.createElement("p");
@@ -5193,7 +5197,7 @@ list.textContent = "Đang tải thư...";
             await vklDb.rpc("mark_mail_read", { p_id: message.id });
 
             message.isRead = true;
-            title.textContent = "✉️ " + message.title;
+            title.textContent = "✉️ " + (message.title || "");
             status.textContent = "Đã đọc";
 
             window.vklMailboxUnread = messages.some(m => m.isRead === false);
