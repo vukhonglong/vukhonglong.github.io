@@ -7837,6 +7837,11 @@ window.loadTransferHistory = async function() {
     const items = snapshot.docs
       .map(doc => doc.data())
       .filter(item => item.type === "add")
+      // Chỉ hiện giao dịch trong 30 ngày gần nhất (dữ liệu gốc vẫn được giữ cho Top Nạp)
+      .filter(item => {
+        const t = item.createdAt?.toMillis?.() || 0;
+        return t && (Date.now() - t) <= 30 * 24 * 60 * 60 * 1000;
+      })
       .sort((a, b) =>
         (b.createdAt?.toMillis?.() || 0) -
         (a.createdAt?.toMillis?.() || 0)
