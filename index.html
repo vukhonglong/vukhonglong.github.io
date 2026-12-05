@@ -3704,6 +3704,17 @@ if (isOwnerAccount) {
           style="width:100%;padding:12px;border:0;border-radius:9px;background:#6650ed;color:white;font-weight:bold">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:7px"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>XEM DANH SÁCH TÀI KHOẢN
         </button>
+        <div style="margin-top:14px;padding:12px;border:1px solid #64748b;border-radius:10px">
+          <b style="display:block;margin-bottom:8px">KHÔI PHỤC TÀI KHOẢN BẰNG ID</b>
+          <input id="vkl-account-recovery-id" type="text" inputmode="numeric" maxlength="6"
+            placeholder="Nhập ID tài khoản (6 số)"
+            style="width:100%;box-sizing:border-box;padding:12px;margin:4px 0 8px;border-radius:8px">
+          <button onclick="window.searchAccountForRecovery()"
+            style="width:100%;padding:11px;border:0;border-radius:8px;background:linear-gradient(100deg,#087fbd,#08a879);color:white;font-weight:bold">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:6px"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>TÌM ID ĐỂ KHÔI PHỤC
+          </button>
+          <div id="vkl-account-recovery-result" style="margin-top:10px"></div>
+        </div>
         <div id="vkl-account-admin-list" style="margin-top:12px;padding:12px;background:#293650;border-radius:10px">
           Chưa tải danh sách tài khoản
         </div>
@@ -6884,6 +6895,85 @@ document.addEventListener("keydown", event => {
     window.loadAccountAdminList();
   }
 });
+
+// TÌM TÀI KHOẢN THEO ID ĐỂ KHÔI PHỤC KHỎI DANH SÁCH ĐÃ LOẠI
+window.searchAccountForRecovery = async function() {
+  if (!canManageAccounts()) {
+    alert("Bạn không có quyền thực hiện!");
+    return;
+  }
+
+  const input = document.getElementById("vkl-account-recovery-id");
+  const result = document.getElementById("vkl-account-recovery-result");
+  const id = (input?.value || "").trim();
+
+  if (!/^\\d{6}$/.test(id)) {
+    if (result) result.innerHTML = '<p style="color:#fca5a5">Vui lòng nhập ID gồm đúng 6 chữ số.</p>';
+    return;
+  }
+
+  if (result) result.textContent = "Đang tìm tài khoản...";
+  try {
+    const snapshot = await firebase.firestore().collection("wallets")
+      .where("userId", "==", id).limit(1).get();
+
+    if (snapshot.empty) {
+      result.innerHTML = '<p>Không tìm thấy tài khoản có ID này.</p>';
+      return;
+    }
+
+    const doc = snapshot.docs[0];
+    rememberAccounts([doc]);
+    const account = accountAdmin.cache.get(doc.id);
+    const hidden = readHiddenAccounts();
+    const removed = new Set(JSON.parse(localStorage.getItem("vklRemovedAccountUids") || "[]"));
+    const needsRestore = !!hidden[doc.id] || removed.has(doc.id);
+
+    result.innerHTML = `
+      <div style="padding:12px;border-radius:9px;background:rgba(15,23,42,.35)">
+        <b>${escapeOrderText(account.username || "Chưa có tên")}</b>
+        <p style="margin:6px 0">Name Tài Khoản: ${escapeOrderText(account.displayName || "Chưa đặt tên")}</p>
+        <p style="margin:6px 0">ID: ${escapeOrderText(account.userId || id)}</p>
+        <p style="margin:6px 0">Trạng thái: ${needsRestore ? "Đang bị ẩn / đã loại khỏi danh sách" : "Đang có trong hệ thống"}</p>
+        <button onclick="window.restoreAccountById('${doc.id}')"
+          style="width:100%;padding:11px;margin-top:8px;border:0;border-radius:8px;background:linear-gradient(100deg,#08a879,#087fbd);color:white;font-weight:bold">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:6px"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>KHÔI PHỤC VÀO DANH SÁCH
+        </button>
+      </div>`;
+  } catch (error) {
+    console.error(error);
+    result.textContent = "Lỗi tìm tài khoản: " + error.message;
+  }
+};
+
+window.restoreAccountById = function(uid) {
+  if (!canManageAccounts()) {
+    alert("Bạn không có quyền thực hiện!");
+    return;
+  }
+  if (!confirm("Khôi phục tài khoản này vào danh sách quản lý?")) return;
+
+  try {
+    const hidden = readHiddenAccounts();
+    delete hidden[uid];
+    localStorage.setItem("vklHiddenAccountUids", JSON.stringify(hidden));
+
+    const removed = new Set(JSON.parse(localStorage.getItem("vklRemovedAccountUids") || "[]"));
+    removed.delete(uid);
+    localStorage.setItem("vklRemovedAccountUids", JSON.stringify([...removed]));
+
+    if (!accountAdmin.pageIds.includes(uid)) accountAdmin.pageIds.unshift(uid);
+    accountAdmin.keyword = "";
+    const search = document.getElementById("vkl-account-search");
+    if (search) search.value = "";
+    window.renderAccountAdminList();
+
+    const result = document.getElementById("vkl-account-recovery-result");
+    if (result) result.innerHTML = '<p style="color:#86efac;font-weight:bold">Đã khôi phục tài khoản vào danh sách quản lý.</p>';
+  } catch (error) {
+    alert("Không thể khôi phục tài khoản: " + error.message);
+  }
+};
 
 // ẨN TÀI KHOẢN TRONG 3 NGÀY
 window.hideAccountFromAdminList = function(uid) {
