@@ -3958,6 +3958,18 @@ let transferContent = transferUser
    <p class="muted" style="text-align:center;margin-top:20px">
     Vui lòng chuyển khoản đúng thông tin và số tiền đơn hàng.
    </p>
+<div id="vkl-card-topup-box" style="margin-top:20px;padding:16px;border-radius:14px;background:rgba(128,128,128,.12)">
+  <h3 style="margin:0 0 6px;text-align:center"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-4px;margin-right:6px" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>Nạp bằng thẻ cào</h3>
+  <p class="muted" style="text-align:center;margin:0 0 12px;font-size:13px">Gửi thẻ, admin kiểm tra xong sẽ cộng Xu cho bạn.</p>
+  <select id="vkl-card-carrier" style="width:100%;padding:12px;border-radius:10px;margin-bottom:10px;font-size:15px"><option>Viettel</option><option>Vinaphone</option><option>Mobifone</option><option>Vietnamobile</option><option>Garena</option><option>Zing</option></select>
+  <select id="vkl-card-face" style="width:100%;padding:12px;border-radius:10px;margin-bottom:10px;font-size:15px"><option value="10000">10.000đ</option><option value="20000">20.000đ</option><option value="30000">30.000đ</option><option value="50000">50.000đ</option><option value="100000">100.000đ</option><option value="200000">200.000đ</option><option value="300000">300.000đ</option><option value="500000">500.000đ</option></select>
+  <input id="vkl-card-serial" type="text" inputmode="text" autocomplete="off" placeholder="Số seri" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;margin-bottom:10px;font-size:15px">
+  <input id="vkl-card-code" type="text" inputmode="text" autocomplete="off" placeholder="Mã thẻ" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;margin-bottom:10px;font-size:15px">
+  <button type="button" id="vkl-card-submit" onclick="window.vklSubmitCard()" style="width:100%;border:0;border-radius:10px;padding:13px;font-weight:800;font-size:15px;background:linear-gradient(110deg,#7255e8,#8b3fe2);color:#fff;cursor:pointer">Gửi thẻ</button>
+  <p id="vkl-card-status" class="muted" style="text-align:center;margin:10px 0 0;font-size:13px"></p>
+  <div id="vkl-card-mine" style="margin-top:10px"></div>
+  <div id="vkl-card-admin" style="display:none;margin-top:14px;border-top:1px solid #8884;padding-top:12px"></div>
+</div>
 <div id="vkl-transfer-history-box" style="
   margin-top:20px;
   padding:14px;
@@ -11267,6 +11279,75 @@ body.dark #vkl-site-footer .vkl-footer-quick-grid button{background:transparent;
     if(window.auth&&window.auth.onAuthStateChanged) window.auth.onAuthStateChanged(function(){apply();});
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
+})();
+</script>
+<script>
+/* NẠP THẺ CÀO - DUYỆT TAY */
+(function(){
+  function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function money(n){return Number(n||0).toLocaleString("vi-VN")}
+  var ST={pending:"Chờ duyệt",approved:"Đã cộng Xu",rejected:"Bị từ chối"};
+  function isAdmin(){var u=window.auth&&window.auth.currentUser;return !!(u&&u.email&&u.email.toLowerCase()==="haphamngu123@gmail.com")}
+  async function loadMine(){
+    var el=document.getElementById("vkl-card-mine"); if(!el||!window.auth||!window.auth.currentUser) return;
+    try{
+      var rows=await window.vklDb.rpc("my_card_topups",{});
+      if(!Array.isArray(rows)||!rows.length){el.innerHTML="";return;}
+      el.innerHTML=rows.map(function(r){
+        var col=r.status==="approved"?"#16a34a":(r.status==="rejected"?"#ef4444":"#f59e0b");
+        return '<div style="padding:8px 0;border-top:1px solid #8883;font-size:13px"><div style="display:flex;justify-content:space-between;gap:8px"><span>'+esc(r.carrier)+' '+money(r.face_value)+'đ</span><b style="color:'+col+'">'+ST[r.status]+(r.status==="approved"?" +"+money(r.xu_amount)+" Xu":"")+'</b></div>'+(r.note&&r.status==="rejected"?'<div style="color:#888">'+esc(r.note)+'</div>':'')+'</div>';
+      }).join("");
+    }catch(e){}
+  }
+  async function loadAdmin(){
+    var el=document.getElementById("vkl-card-admin"); if(!el) return;
+    if(!isAdmin()){el.style.display="none";return;}
+    el.style.display="block";
+    try{
+      var rows=await window.vklDb.rpc("admin_card_topups",{});
+      var pend=rows.filter(function(r){return r.status==="pending"});
+      var html='<b>Thẻ chờ duyệt ('+pend.length+')</b>';
+      if(!pend.length) html+='<p class="muted" style="font-size:13px">Không có thẻ nào đang chờ.</p>';
+      pend.forEach(function(r){
+        html+='<div style="padding:10px;margin:8px 0;border:1px solid #52617f;border-radius:10px;background:#202b40;color:#fff;font-size:13px;line-height:1.7;overflow-wrap:anywhere">'
+          +'<b>'+esc(r.username||"Khách")+'</b> (ID '+esc(r.userId||"?")+')<br>'+esc(r.carrier)+' • '+money(r.face_value)+'đ<br>Seri: <b>'+esc(r.serial)+'</b><br>Mã: <b>'+esc(r.code)+'</b>'
+          +'<div style="display:flex;gap:8px;margin-top:8px"><button type="button" onclick="window.vklReviewCard('+r.id+',true,'+r.face_value+')" style="flex:1;padding:10px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:800">DUYỆT</button>'
+          +'<button type="button" onclick="window.vklReviewCard('+r.id+',false,0)" style="flex:1;padding:10px;border:0;border-radius:8px;background:#ef4444;color:#fff;font-weight:800">TỪ CHỐI</button></div></div>';
+      });
+      var done=rows.filter(function(r){return r.status!=="pending"}).slice(0,10);
+      if(done.length){html+='<b style="display:block;margin-top:10px">Đã xử lý gần đây</b>'+done.map(function(r){return '<div style="font-size:12px;padding:5px 0;border-top:1px solid #8883">'+esc(r.username||"Khách")+' • '+esc(r.carrier)+' '+money(r.face_value)+'đ • '+ST[r.status]+(r.status==="approved"?' +'+money(r.xu_amount)+' Xu':'')+'</div>'}).join("");}
+      el.innerHTML=html;
+    }catch(e){el.innerHTML='<p class="muted" style="font-size:13px">Chưa tải được danh sách thẻ: '+esc(e&&e.message||e)+'</p>';}
+  }
+  window.vklSubmitCard=async function(){
+    var st=document.getElementById("vkl-card-status"), btn=document.getElementById("vkl-card-submit");
+    if(!window.auth||!window.auth.currentUser){st.textContent="Vui lòng đăng nhập!";return;}
+    var serial=document.getElementById("vkl-card-serial").value.trim(), code=document.getElementById("vkl-card-code").value.trim();
+    if(!serial||!code){st.textContent="Vui lòng nhập đủ số seri và mã thẻ.";return;}
+    btn.disabled=true; st.textContent="Đang gửi thẻ...";
+    try{
+      await window.vklDb.rpc("submit_card_topup",{p_carrier:document.getElementById("vkl-card-carrier").value,p_face:Number(document.getElementById("vkl-card-face").value),p_serial:serial,p_code:code});
+      document.getElementById("vkl-card-serial").value="";document.getElementById("vkl-card-code").value="";
+      st.textContent="Đã gửi thẻ! Vui lòng chờ admin kiểm tra và cộng Xu.";
+      loadMine(); loadAdmin();
+    }catch(e){st.textContent=(e&&e.message)||"Không gửi được thẻ.";}
+    finally{btn.disabled=false;}
+  };
+  window.vklReviewCard=async function(id,ok,face){
+    var xu=null,note=null;
+    if(ok){var v=prompt("Số Xu cộng cho khách (mặc định bằng mệnh giá):",String(face)); if(v===null)return; xu=Number(String(v).replace(/[^0-9]/g,"")); if(!xu){alert("Số Xu không hợp lệ.");return;}}
+    else{note=prompt("Lý do từ chối (khách sẽ thấy):","Thẻ sai hoặc đã sử dụng"); if(note===null)return;}
+    try{await window.vklDb.rpc("admin_review_card_topup",{p_id:id,p_approve:ok,p_xu:xu,p_note:note}); loadAdmin();}
+    catch(e){alert("Không xử lý được: "+(e&&e.message||e));}
+  };
+  window.vklLoadCardTopup=function(){loadMine();loadAdmin();};
+  // Tải khi mục Chuyển Khoản được mở
+  var tries=0, t=setInterval(function(){
+    var box=document.getElementById("vkl-card-topup-box");
+    if(box&&box.offsetParent!==null){ if(!box.dataset.loaded||box.dataset.loaded!=="1"){box.dataset.loaded="1";window.vklLoadCardTopup();} }
+    else if(box){box.dataset.loaded="0";}
+    if(++tries>100000)clearInterval(t);
+  },1500);
 })();
 </script>
 </body>
