@@ -6159,6 +6159,7 @@ window.loadCustomerOrderHistory = async function(){
       }
       area.appendChild(item);
     }
+    if(window.vklPaginate) window.vklPaginate(area,".history-item",5);
   }catch(error){console.error("Lỗi tải lịch sử đơn hàng:",error);area.textContent="Không tải được lịch sử đơn hàng: "+(error.message||error);}
 };
 
@@ -7895,6 +7896,7 @@ window.loadTransferHistory = async function() {
       </div>
     `;
     }).join("");
+    if (window.vklPaginate) window.vklPaginate(historyEl, ":scope > div", 5);
 
   } catch (error) {
     console.error("Lỗi tải lịch sử nạp Xu:", error);
@@ -11365,6 +11367,34 @@ window.vklPayTab=function(which){
   bank.style.display=isCard?"none":""; card.style.display=isCard?"block":"none";
   if(tb){tb.style.background=isCard?"transparent":"#7255e8";tb.style.color=isCard?"inherit":"#fff";}
   if(tc){tc.style.background=isCard?"#7255e8":"transparent";tc.style.color=isCard?"#fff":"inherit";}
+};
+</script>
+<script>
+/* PHÂN TRANG: mỗi trang tối đa N mục */
+window.vklPaginate=function(container,selector,perPage){
+  if(!container) return;
+  var old=container.querySelector(":scope > .vkl-pager"); if(old) old.remove();
+  var items=Array.prototype.slice.call(container.querySelectorAll(selector)).filter(function(e){return e.parentNode===container});
+  var pages=Math.ceil(items.length/perPage);
+  if(pages<=1) return;
+  var page=1;
+  var nav=document.createElement("div"); nav.className="vkl-pager";
+  nav.style.cssText="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px";
+  var prev=document.createElement("button"), next=document.createElement("button"), label=document.createElement("span");
+  var arrow=function(d){return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'};
+  prev.type=next.type="button"; prev.innerHTML=arrow("m15 18-6-6 6-6"); next.innerHTML=arrow("m9 18 6-6-6-6");
+  prev.setAttribute("aria-label","Trang trước"); next.setAttribute("aria-label","Trang sau");
+  var btn="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:#7255e8;color:#fff;cursor:pointer";
+  prev.style.cssText=btn; next.style.cssText=btn; label.style.cssText="font-weight:800;min-width:70px;text-align:center";
+  function show(){
+    items.forEach(function(it,i){ it.style.display=(i>=(page-1)*perPage&&i<page*perPage)?"":"none"; });
+    label.textContent=page+" / "+pages;
+    prev.disabled=page<=1; next.disabled=page>=pages;
+    prev.style.opacity=prev.disabled?".35":"1"; next.style.opacity=next.disabled?".35":"1";
+  }
+  prev.onclick=function(){ if(page>1){page--;show();} };
+  next.onclick=function(){ if(page<pages){page++;show();} };
+  nav.append(prev,label,next); container.appendChild(nav); show();
 };
 </script>
 </body>
