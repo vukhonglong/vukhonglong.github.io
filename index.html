@@ -5583,7 +5583,7 @@ window.saveCustomerDisplayName = async function() {
     window.toggleDisplayNameEditor(false);
   } catch (error) {
     console.error("Lỗi đổi tên hiển thị:", error);
-    if (message) message.textContent = "Lưu thất bại: " + (error.code || error.message || "Lỗi không xác định");
+    if (message) message.textContent = (error && error.message) ? String(error.message) : "Lưu thất bại: " + (error.code || "Lỗi không xác định");
   }
 };
 
