@@ -27,8 +27,14 @@ canvas{width:100%;height:auto;display:block;border-radius:50%}
 .admin{display:none;margin-top:18px}.admin textarea{width:100%;min-height:120px;background:#0e0916;color:white;border:1px solid #50356a;border-radius:12px;padding:12px;font:inherit;line-height:1.6}.admin button{margin-top:10px}.notice{color:#f5c4e9;font-size:12px;line-height:1.5;margin-top:12px}
 
 /* ===== DECOR CASINO VÀNG ===== */
+.pointer-cap{position:absolute;z-index:6;top:-32px;left:50%;width:34px;height:34px;transform:translateX(-50%);border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,var(--gold1),var(--gold2) 50%,var(--gold3));border:3px solid var(--gold4);
+ box-shadow:0 0 0 2px var(--gold1),0 4px 10px #000b,0 0 14px #f5c54299}
+.pointer-cap::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9aa4,#e3112b 55%,#7a0014);box-shadow:0 0 6px #ff3b57}
+.pointer-wing{position:absolute;z-index:5;top:-22px;left:50%;width:86px;height:18px;transform:translateX(-50%);border-radius:10px 10px 44px 44px/10px 10px 18px 18px;
+ background:linear-gradient(180deg,var(--gold1),var(--gold2) 40%,var(--gold3) 85%,var(--gold4));box-shadow:0 3px 7px #000a}
 .pointer.catch{animation:pointerCatch .75s cubic-bezier(.2,.8,.25,1)}
-@keyframes pointerCatch{0%{transform:translateX(-50%) rotate(0deg)}10%{transform:translateX(-50%) rotate(46deg)}38%{transform:translateX(-50%) rotate(40deg)}52%{transform:translateX(-50%) rotate(-14deg)}66%{transform:translateX(-50%) rotate(8deg)}80%{transform:translateX(-50%) rotate(-3deg)}100%{transform:translateX(-50%) rotate(0deg)}}
+@keyframes pointerCatch{0%{transform:translateX(-50%) rotate(0deg)}10%{transform:translateX(-50%) rotate(30deg)}36%{transform:translateX(-50%) rotate(27deg)}54%{transform:translateX(-50%) rotate(-9deg)}68%{transform:translateX(-50%) rotate(5deg)}82%{transform:translateX(-50%) rotate(-2deg)}100%{transform:translateX(-50%) rotate(0deg)}}
 
 :root{--gold1:#fff1a8;--gold2:#f5c542;--gold3:#b8860b;--gold4:#7a5200}
 body{background:radial-gradient(ellipse at 50% -5%,#4a2a6e 0,#1d0f33 38%,#09050f 100%)}
@@ -46,7 +52,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .panel{border:2px solid transparent;background:linear-gradient(145deg,#1f1230,#0f0a19) padding-box,linear-gradient(145deg,var(--gold1),var(--gold3) 40%,var(--gold2) 70%,var(--gold4)) border-box;box-shadow:0 15px 50px #000a,0 0 34px #f5c54233}
 .userline{color:#f1e3b8}.status{color:var(--gold2)}
 /* vòng vàng quanh bánh xe */
-.wheel-area{padding:0;margin:26px auto 22px;filter:drop-shadow(0 0 24px #f5c54255)}
+.wheel-area{padding:0;margin:40px auto 22px;filter:drop-shadow(0 0 24px #f5c54255)}
 .wheel-area::before{content:"";position:absolute;inset:-14px;border-radius:50%;z-index:0;
  background:conic-gradient(from 0deg,var(--gold1),var(--gold3),var(--gold1),var(--gold3),var(--gold1),var(--gold3),var(--gold1),var(--gold3),var(--gold1));
  box-shadow:0 0 0 3px var(--gold4),inset 0 0 0 3px var(--gold4),0 8px 22px #000b}
@@ -61,7 +67,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
  animation:vklBulb 1.1s steps(1) infinite}
 .bulbs.b2{background:repeating-conic-gradient(from 7.5deg,#fff6c4 0 1.4deg,transparent 1.4deg 15deg);animation-delay:.55s}
 @keyframes vklBulb{0%{opacity:1}50%{opacity:.25}}
-.pointer{z-index:5;top:-9px;width:26px;height:34px;background:linear-gradient(90deg,var(--gold3),var(--gold1) 45%,var(--gold2) 60%,var(--gold4));clip-path:polygon(6% 0,94% 0,100% 30%,50% 100%,0 30%);filter:drop-shadow(0 4px 5px #000b)}
+.pointer{z-index:5;top:-15px;width:28px;height:52px;background:linear-gradient(90deg,var(--gold3),var(--gold1) 45%,var(--gold2) 60%,var(--gold4));clip-path:polygon(6% 0,94% 0,100% 30%,50% 100%,0 30%);filter:drop-shadow(0 4px 5px #000b)}
 .pointer::before{content:"";position:absolute;left:18%;right:18%;top:12%;height:58%;background:radial-gradient(circle at 40% 25%,#ff9aa4,#e3112b 45%,#8a0016);clip-path:polygon(0 0,100% 0,100% 35%,50% 100%,0 35%)}
 .pointer::after{content:"";position:absolute;left:32%;top:17%;width:16%;height:16%;border-radius:50%;background:#fff;opacity:.75}
 .hub{z-index:4;width:11%!important;background:radial-gradient(circle at 35% 30%,var(--gold1),var(--gold2) 45%,var(--gold3) 80%)!important;border:3px solid var(--gold4)!important;box-shadow:0 0 0 2px var(--gold1),0 4px 12px #000a,0 0 16px #f5c54288!important}
@@ -79,7 +85,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
  <header class="hero"><div class="eyebrow">VÒNG QUAY MAY MẮN</div><h1>THỬ VẬN MAY CỦA BẠN</h1><p>Đăng nhập tài khoản để tham gia vòng quay</p></header>
  <section class="panel">
   <div class="userline"><span id="accountState">Đang kiểm tra đăng nhập...</span><span class="status" id="spinState">● Đang tải</span></div>
-  <div class="wheel-area"><div class="bulbs"></div><div class="bulbs b2"></div><div class="pointer"></div><canvas id="wheel" width="900" height="900"></canvas><div class="hub"></div></div>
+  <div class="wheel-area"><div class="bulbs"></div><div class="bulbs b2"></div><div class="pointer-wing"></div><div class="pointer-cap"></div><div class="pointer"></div><canvas id="wheel" width="900" height="900"></canvas><div class="hub"></div></div>
   <button class="spin" id="spinBtn" disabled>QUAY NGAY</button>
   <p class="hint" id="hint">Vui lòng đăng nhập trên website chính trước khi quay.</p>
   <div class="result" id="result">KẾT QUẢ CỦA BẠN<b id="prizeText"></b></div>
