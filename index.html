@@ -6421,6 +6421,7 @@ function showAdminWallet(walletDoc, id, result) {
   <b><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="vertical-align:-4px;margin-right:6px;fill:none;stroke:#34d399;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/><path d="m16 11 2 2 4-4"/></svg>TÌM THẤY TÀI KHOẢN</b>
   <p>Mã tài khoản: ${escapeOrderText(walletDoc.id.slice(0, 6))}</p>
   <p>Username: ${escapeOrderText(wallet.username)}</p>
+  <p>Name Tài Khoản: ${escapeOrderText(wallet.displayName || "Chưa đặt tên")}</p>
   <p>ID: ${id}</p>
   <p>Số dư: ${Number(wallet.coins || 0).toLocaleString("vi-VN")} Xu</p>
 
