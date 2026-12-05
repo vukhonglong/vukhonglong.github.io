@@ -7201,11 +7201,11 @@ window.renderOrderAdmin = async function() {
         
           <button type="button" onclick="window.completeAllChungSucOrders()"
             style="width:100%;box-sizing:border-box;padding:11px;border:0;border-radius:8px;background:#16a36a;color:white;font-weight:bold;">
-            ✓ HOÀN THÀNH TẤT CẢ ĐƠN CHUNG SỨC
+            ✓ HOÀN THÀNH TẤT CẢ ĐƠN CS
           </button>
           <button type="button" onclick="window.openBulkChungSucSchedule()"
             style="width:100%;box-sizing:border-box;padding:11px;border:0;border-radius:8px;background:#d97706;color:white;font-weight:bold;">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ĐẶT THỜI GIAN TẤT CẢ ĐƠN CHUNG SỨC
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ĐẶT THỜI GIAN TẤT CẢ ĐƠN CS
           </button>
         </div>
 
@@ -7550,7 +7550,7 @@ window.openBulkChungSucSchedule = function(){
   modal.style.cssText = "position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:15px;";
   modal.innerHTML = `
     <div class="admin-dark-panel" style="width:100%;max-width:430px;max-height:90vh;overflow:auto">
-      <h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:7px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ĐẶT THỜI GIAN TẤT CẢ ĐƠN CHUNG SỨC</h3>
+      <h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:7px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ĐẶT THỜI GIAN TẤT CẢ ĐƠN CS</h3>
       <p style="color:#aab8df">Thời gian áp dụng chung cho tất cả đơn thuộc 6 gói Chung Sức, không ảnh hưởng đơn ACC, thẻ hoặc Buff Like.</p>
       <label>Trạng thái đơn hàng</label>
       <input id="vkl-bulk-schedule-status" value="Đang xử lý" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px">
