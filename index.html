@@ -6812,6 +6812,7 @@ if (accounts.length) {
   html += accounts.map(account => `
     <div style="padding:12px 0;border-bottom:1px solid #52617f">
       <b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:5px"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>${escapeOrderText(account.username || "Chưa có tên")}</b>
+      <p style="margin:6px 0">Name Tài Khoản: ${escapeOrderText(account.displayName || "Chưa đặt tên")}</p>
       <p style="margin:6px 0">ID: ${escapeOrderText(account.userId || "Chưa có ID")}</p>
       <p style="margin:6px 0">SĐT liên kết: ${escapeOrderText(account.contactPhone || "Chưa liên kết")}</p>
       <p style="margin:6px 0">Email liên kết: ${escapeOrderText(account.contactEmail || "Chưa liên kết")}</p>
@@ -6852,6 +6853,7 @@ html += `
           ? hiddenAccounts.map(account => `
             <div style="padding:12px 0;border-top:1px solid #64748b">
               <b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:5px"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>${escapeOrderText(account.username || "Chưa có tên")}</b>
+      <p style="margin:6px 0">Name Tài Khoản: ${escapeOrderText(account.displayName || "Chưa đặt tên")}</p>
               <p style="margin:6px 0">ID: ${escapeOrderText(account.userId || "Chưa có ID")}</p>
               <p style="margin:6px 0">SĐT: ${escapeOrderText(account.contactPhone || "Chưa liên kết")}</p>
               <p style="margin:6px 0">Email: ${escapeOrderText(account.contactEmail || "Chưa liên kết")}</p>
