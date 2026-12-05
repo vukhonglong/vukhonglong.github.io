@@ -3966,9 +3966,10 @@ let transferContent = transferUser
    </div>
 <div id="vkl-card-topup-box" style="display:none;margin-top:20px;padding:16px;border-radius:14px;background:rgba(128,128,128,.12)">
   <h3 style="margin:0 0 6px;text-align:center"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-4px;margin-right:6px" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>Nạp bằng thẻ cào</h3>
-  <p class="muted" style="text-align:center;margin:0 0 12px;font-size:13px">Gửi thẻ, admin kiểm tra xong sẽ cộng Xu cho bạn.</p>
+  <p class="muted" style="text-align:center;margin:0 0 12px;font-size:13px">Gửi thẻ, admin kiểm tra xong sẽ cộng Xu cho bạn. Nạp bằng thẻ cào chiết khấu 20%.</p>
   <select id="vkl-card-carrier" style="width:100%;padding:12px;border-radius:10px;margin-bottom:10px;font-size:15px"><option>Viettel</option><option>Vinaphone</option><option>Mobifone</option><option>Vietnamobile</option><option>Garena</option><option>Zing</option></select>
-  <select id="vkl-card-face" style="width:100%;padding:12px;border-radius:10px;margin-bottom:10px;font-size:15px"><option value="10000">10.000đ</option><option value="20000">20.000đ</option><option value="30000">30.000đ</option><option value="50000">50.000đ</option><option value="100000">100.000đ</option><option value="200000">200.000đ</option><option value="300000">300.000đ</option><option value="500000">500.000đ</option></select>
+  <select id="vkl-card-face" onchange="window.vklCardRate()" style="width:100%;padding:12px;border-radius:10px;margin-bottom:10px;font-size:15px"><option value="10000">10.000đ</option><option value="20000">20.000đ</option><option value="30000">30.000đ</option><option value="50000">50.000đ</option><option value="100000">100.000đ</option><option value="200000">200.000đ</option><option value="300000">300.000đ</option><option value="500000">500.000đ</option></select>
+  <p id="vkl-card-rate" style="text-align:center;margin:-2px 0 10px;font-weight:800;color:#16a34a;font-size:14px"></p>
   <input id="vkl-card-serial" type="text" inputmode="text" autocomplete="off" placeholder="Số seri" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;margin-bottom:10px;font-size:15px">
   <input id="vkl-card-code" type="text" inputmode="text" autocomplete="off" placeholder="Mã thẻ" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;margin-bottom:10px;font-size:15px">
   <button type="button" id="vkl-card-submit" onclick="window.vklSubmitCard()" style="width:100%;border:0;border-radius:10px;padding:13px;font-weight:800;font-size:15px;background:linear-gradient(110deg,#7255e8,#8b3fe2);color:#fff;cursor:pointer">Gửi thẻ</button>
@@ -11343,12 +11344,16 @@ body.dark #vkl-site-footer .vkl-footer-quick-grid button{background:transparent;
   };
   window.vklReviewCard=async function(id,ok,face){
     var xu=null,note=null;
-    if(ok){var v=prompt("Số Xu cộng cho khách (mặc định bằng mệnh giá):",String(face)); if(v===null)return; xu=Number(String(v).replace(/[^0-9]/g,"")); if(!xu){alert("Số Xu không hợp lệ.");return;}}
+    if(ok){var v=prompt("Số Xu cộng cho khách (mặc định = mệnh giá trừ chiết khấu 20%):",String(Math.round(face*0.8))); if(v===null)return; xu=Number(String(v).replace(/[^0-9]/g,"")); if(!xu){alert("Số Xu không hợp lệ.");return;}}
     else{note=prompt("Lý do từ chối (khách sẽ thấy):","Thẻ sai hoặc đã sử dụng"); if(note===null)return;}
     try{await window.vklDb.rpc("admin_review_card_topup",{p_id:id,p_approve:ok,p_xu:xu,p_note:note}); loadAdmin();}
     catch(e){alert("Không xử lý được: "+(e&&e.message||e));}
   };
-  window.vklLoadCardTopup=function(){loadMine();loadAdmin();};
+  window.vklCardRate=function(){
+    var f=Number(document.getElementById("vkl-card-face").value), el=document.getElementById("vkl-card-rate");
+    if(el) el.textContent="Thẻ "+money(f)+"đ nhận "+money(Math.round(f*0.8))+" Xu (chiết khấu 20%)";
+  };
+  window.vklLoadCardTopup=function(){window.vklCardRate();loadMine();loadAdmin();};
   // Tải khi mục Chuyển Khoản được mở
   var tries=0, t=setInterval(function(){
     var box=document.getElementById("vkl-card-topup-box");
