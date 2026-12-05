@@ -6907,7 +6907,7 @@ window.searchAccountForRecovery = async function() {
   const result = document.getElementById("vkl-account-recovery-result");
   const id = (input?.value || "").trim();
 
-  if (!/^\\d{6}$/.test(id)) {
+  if (!/^\d{6}$/.test(id)) {
     if (result) result.innerHTML = '<p style="color:#fca5a5">Vui lòng nhập ID gồm đúng 6 chữ số.</p>';
     return;
   }
