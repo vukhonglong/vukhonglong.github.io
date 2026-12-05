@@ -7930,7 +7930,9 @@ await vklDb.rpc("submit_review", { p_rating: selectedRating, p_comment: comment 
         stars.forEach(star => star.classList.remove("selected"));
       } catch (error) {
         console.error("Lỗi gửi đánh giá:", error);
-        status.textContent = "Không gửi được: " + error.message;
+        status.textContent = error.message && error.message.includes("Mỗi tài khoản chỉ được đánh giá 1 lần")
+          ? error.message
+          : "Không gửi được: " + error.message;
       } finally {
         submit.disabled = false;
       }
