@@ -5636,6 +5636,13 @@ window.saveTopupNameVisibility = async function(show) {
     const result = await vklDb.rpc("set_topup_name_visibility", { p_show: !!show });
     if (result?.error) throw result.error;
     if (message) message.textContent = show ? "Đã bật hiển thị tên trên Top nạp." : "Đã ẩn tên trên Top nạp.";
+    // Tải lại bảng ngay để đổi tên hiện/ẩn mà không cần làm mới
+    try {
+      const lb = document.getElementById("vkl-topup-leaderboard");
+      if (lb && lb.style.display !== "none" && window.loadTopupLeaderboard) window.loadTopupLeaderboard();
+      const t10 = document.getElementById("vkl-top10-modal");
+      if (t10 && window.getComputedStyle(t10).display !== "none" && window.vklLoadTop10) window.vklLoadTop10();
+    } catch (_) {}
   } catch (error) {
     console.error("Lỗi cài đặt riêng tư Top nạp:", error);
     if (toggle) toggle.checked = !show;
