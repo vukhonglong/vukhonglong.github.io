@@ -9307,7 +9307,7 @@ window.submitReferralCode = async function () {
     await vklDb.rpc("redeem_referral", { p_code: code });
 
     input.value = "";
-    status.textContent = "Mã hợp lệ! Người giới thiệu đã được cộng 5 lượt quay Vòng quay may mắn.";
+    status.textContent = "Nhập mã thành công! Người giới thiệu đã nhận được 5 lượt quay sự kiện.";
     if (typeof window.loadReferralPanel === "function") {
       window.loadReferralPanel();
     }
@@ -11194,6 +11194,35 @@ else vklApplyLineIcons();
 #vkl-site-footer .vkl-footer-email:active{opacity:.65}
 body.dark #vkl-site-footer .vkl-footer-quick-grid button{background:transparent;border:0;color:#f5f7ff}
 </style>
+<script>
+/* Thông báo cho người giới thiệu khi nhận lượt quay thưởng */
+(function(){
+  function toast(msg){
+    var d=document.createElement("div");
+    d.textContent=msg;
+    d.style.cssText="position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483000;max-width:90vw;background:linear-gradient(110deg,#7255e8,#8b3fe2);color:#fff;font-weight:800;padding:14px 20px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;font-size:15px";
+    document.body.appendChild(d);
+    setTimeout(function(){d.style.transition="opacity .4s";d.style.opacity="0";setTimeout(function(){d.remove()},450)},5000);
+  }
+  async function check(){
+    try{
+      var u=window.auth&&window.auth.currentUser; if(!u||!window.vklDb) return;
+      var r=await window.vklDb.rpc("wheel_status",{});
+      var cur=Number(r&&r.bonusSpins)||0, key="vklBonusSeen_"+u.uid, last=null;
+      try{last=localStorage.getItem(key)}catch(_){}
+      if(last!==null && cur>Number(last)) toast("🎉 Bạn đã nhận được "+(cur-Number(last))+" lượt quay sự kiện");
+      try{localStorage.setItem(key,String(cur))}catch(_){}
+    }catch(_){}
+  }
+  window.vklCheckBonusSpins=check;
+  function start(){
+    if(window.auth&&window.auth.onAuthStateChanged) window.auth.onAuthStateChanged(function(u){ if(u) setTimeout(check,1500); });
+    setInterval(check,60000);
+    document.addEventListener("visibilitychange",function(){ if(!document.hidden) check(); });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
+})();
+</script>
 </body>
 
 <style id="vkl-policy-dark-theme">
