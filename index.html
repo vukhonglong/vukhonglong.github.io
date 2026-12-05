@@ -5150,8 +5150,10 @@ list.textContent = "Đang tải thư...";
   "background:" + (document.body.classList.contains("dark") ? "#151c2e" : "#cfd3dc") + ";" +
 "color:" + (document.body.classList.contains("dark") ? "#ffffff" : "#222936") + ";";
       const title = document.createElement("b");
-      title.textContent =
-        (message.isRead ? "✉️ " : "🔴 ") + message.title;
+      const mailIcon = document.createElement("span");
+      mailIcon.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-3px;margin-right:6px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>';
+      title.appendChild(mailIcon);
+      title.appendChild(document.createTextNode(message.title || ""));
 
       const content = document.createElement("p");
       content.textContent = message.body;
