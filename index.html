@@ -7184,6 +7184,10 @@ window.renderOrderAdmin = async function() {
             style="width:100%;box-sizing:border-box;padding:11px;border:0;border-radius:8px;background:#16a36a;color:white;font-weight:bold;">
             ✓ HOÀN THÀNH TẤT CẢ ĐƠN CHUNG SỨC
           </button>
+          <button type="button" onclick="window.openBulkChungSucSchedule()"
+            style="width:100%;box-sizing:border-box;padding:11px;border:0;border-radius:8px;background:#d97706;color:white;font-weight:bold;">
+            ⏱ ĐẶT THỜI GIAN TẤT CẢ ĐƠN CHUNG SỨC
+          </button>
         </div>
 
         <div style="display:block;width:calc(100% + 28px);max-width:none;min-width:0;margin-left:-14px;box-sizing:border-box;background:#293650;padding:14px;border-radius:12px;margin-top:12px;">
@@ -7507,6 +7511,83 @@ window.updateOrderProgress = async function(code) {
   `;
 
   document.body.appendChild(modal);
+};
+
+
+window.openBulkChungSucSchedule = function(){
+  if(!currentManager || currentManager.email !== managerEmail){
+    alert("Bạn không có quyền quản lý đơn hàng."); return;
+  }
+  const toLocalInput = date => {
+    const offset = date.getTimezoneOffset() * 60000;
+    return new Date(date.getTime() - offset).toISOString().slice(0,16);
+  };
+  const start = new Date();
+  const end = new Date(start.getTime() + 60*60*1000);
+  const old = document.getElementById("vkl-bulk-chungsuc-schedule");
+  if(old) old.remove();
+  const modal = document.createElement("div");
+  modal.id = "vkl-bulk-chungsuc-schedule";
+  modal.style.cssText = "position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:15px;";
+  modal.innerHTML = `
+    <div class="admin-dark-panel" style="width:100%;max-width:430px;max-height:90vh;overflow:auto">
+      <h3>⏱ ĐẶT THỜI GIAN TẤT CẢ ĐƠN CHUNG SỨC</h3>
+      <p style="color:#aab8df">Thời gian áp dụng chung cho tất cả đơn thuộc 6 gói Chung Sức, không ảnh hưởng đơn ACC, thẻ hoặc Buff Like.</p>
+      <label>Trạng thái đơn hàng</label>
+      <input id="vkl-bulk-schedule-status" value="Đang xử lý" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px">
+      <label>Thời gian bắt đầu</label>
+      <input id="vkl-bulk-schedule-start" type="datetime-local" value="${toLocalInput(start)}" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px">
+      <label>Thời gian hoàn thành dự kiến</label>
+      <input id="vkl-bulk-schedule-end" type="datetime-local" value="${toLocalInput(end)}" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px">
+      <label>Ghi chú cho khách hàng</label>
+      <textarea id="vkl-bulk-schedule-note" placeholder="Nhập ghi chú..." style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px"></textarea>
+      <button type="button" onclick="window.saveBulkChungSucSchedule()" style="width:100%;padding:13px;background:#16a36a;color:white;border:0;border-radius:9px;font-weight:bold">ÁP DỤNG CHO TẤT CẢ ĐƠN</button>
+      <button type="button" onclick="document.getElementById('vkl-bulk-chungsuc-schedule').remove()" style="width:100%;padding:12px;margin-top:8px">HỦY</button>
+    </div>`;
+  document.body.appendChild(modal);
+};
+
+window.saveBulkChungSucSchedule = async function(){
+  if(!currentManager || currentManager.email !== managerEmail){
+    alert("Bạn không có quyền quản lý đơn hàng."); return;
+  }
+  const status = document.getElementById("vkl-bulk-schedule-status").value.trim();
+  const startText = document.getElementById("vkl-bulk-schedule-start").value;
+  const endText = document.getElementById("vkl-bulk-schedule-end").value;
+  const note = document.getElementById("vkl-bulk-schedule-note").value.trim();
+  const startAt = new Date(startText).getTime(), endAt = new Date(endText).getTime();
+  if(!status || !startText || !endText || !Number.isFinite(startAt) || !Number.isFinite(endAt) || endAt <= startAt){
+    alert("Vui lòng chọn thời gian hợp lệ. Thời gian kết thúc phải sau thời gian bắt đầu."); return;
+  }
+  const services = new Set(["RƯƠNG SS","FULL SK","1.000 VÉ","5.000 VÉ","10.000 VÉ","20.000 VÉ"]);
+  try{
+    const snapshot = await db.collection("orders").get();
+    const orders = [];
+    snapshot.forEach(doc => {
+      const order = doc.data() || {};
+      if(services.has(String(order.service || "").trim())) orders.push(doc.id);
+    });
+    if(!orders.length){ alert("Không tìm thấy đơn Chung Sức nào."); return; }
+    if(!confirm("Sẽ áp dụng thời gian này cho "+orders.length+" đơn Chung Sức. Tiếp tục?")) return;
+    const modal = document.getElementById("vkl-bulk-chungsuc-schedule");
+    const saveButton = modal && modal.querySelector("button");
+    if(saveButton){ saveButton.disabled=true; saveButton.textContent="ĐANG CẬP NHẬT..."; }
+    let success=0, failed=0;
+    for(const id of orders){
+      try{
+        await vklDb.rpc("admin_set_tracking",{
+          p_order_id:id,p_status:status,p_start:startAt,p_end:endAt,p_note:note
+        });
+        success++;
+      }catch(error){ failed++; console.error("Không cập nhật được lịch đơn "+id,error); }
+    }
+    if(modal) modal.remove();
+    alert("Đã cập nhật lịch cho "+success+" đơn Chung Sức."+(failed ? "\\nKhông cập nhật được: "+failed+" đơn." : ""));
+    await window.renderOrderAdmin();
+  }catch(error){
+    console.error("Lỗi đặt thời gian hàng loạt Chung Sức:",error);
+    alert("Không thể cập nhật thời gian: "+(error && error.message || error));
+  }
 };
 
 window.saveBuffProgress = async function(id) {
