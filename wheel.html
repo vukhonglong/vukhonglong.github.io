@@ -163,5 +163,19 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
  let authResolved=false;let startedUser=null;window.addEventListener("error",e=>{console.error("Wheel page error:",e.error||e.message);$("accountState").textContent="Lỗi tải trang vòng quay";$("spinState").textContent="● Lỗi JavaScript";$("hint").style.display="block";$("hint").textContent="Lỗi trang: "+(e.message||"JavaScript error");});window.addEventListener("unhandledrejection",e=>{console.error("Wheel page promise error:",e.reason);$("spinState").textContent="● Lỗi kết nối";$("hint").style.display="block";$("hint").textContent="Lỗi kết nối: "+(e.reason&&e.reason.message?e.reason.message:String(e.reason));});function startAuthUser(u){if(startedUser===u&&authResolved)return;startedUser=u;user=u;authResolved=true;if(!u){$("accountState").textContent="Chưa đăng nhập";$("spinState").textContent="● Chưa thể quay";$("hint").style.display="block";$("hint").textContent="Không tìm thấy phiên đăng nhập trên trình duyệt này. Hãy đăng nhập lại ở trang chủ rồi mở vòng quay.";refresh();return;}$("accountState").textContent="Đã đăng nhập: "+niceName(u);$("adminBox").style.display=isAdmin()?"block":"none";$("spinState").textContent="● Đang tải cấu hình";updateFreeDailyUI();loadSettings().then(()=>{if(user===u)refresh();}).catch(e=>{console.error("Lỗi tải cấu hình vòng quay:",e);$("spinBtn").disabled=true;$("spinState").textContent="● Lỗi tải cấu hình";$("hint").style.display="block";$("hint").textContent="Không tải được cấu hình vòng quay: "+e.message;});}auth.onAuthStateChanged(u=>startAuthUser(u),e=>{$("accountState").textContent="Lỗi xác thực Firebase";$("spinState").textContent="● Lỗi";$("hint").style.display="block";$("hint").textContent="Firebase Auth: "+(e&&e.message?e.message:String(e));});try{draw();}catch(e){console.error("Wheel initial draw failed",e);$("hint").style.display="block";$("hint").textContent="Lỗi hiển thị vòng quay: "+e.message;}setTimeout(()=>{if(authResolved)return;const current=auth.currentUser;if(current){startAuthUser(current);}else{$("accountState").textContent="Không nhận được phiên đăng nhập";$("spinState").textContent="● Chưa xác định được tài khoản";$("hint").style.display="block";$("hint").textContent="Firebase không trả về phiên đăng nhập. Lỗi nằm ở kết nối Auth hoặc phiên đăng nhập của trình duyệt.";console.error("Firebase Auth state timeout",{currentUser:!!auth.currentUser,app:firebase.apps.length});}},10000);
 })();
 </script>
+<script>
+/* Ngôi sao tự đổi màu ngẫu nhiên */
+(function(){
+  var cap=document.querySelector(".pointer-cap"); if(!cap) return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  cap.style.transition="filter .9s ease";
+  var last=0;
+  function pick(){
+    var h; do{ h=Math.floor(Math.random()*360); }while(Math.abs(h-last)<60||Math.abs(h-last)>300);
+    last=h; cap.style.filter="hue-rotate("+h+"deg) saturate(1.15) drop-shadow(0 3px 3px #000b)";
+  }
+  setInterval(pick,2200); setTimeout(pick,600);
+})();
+</script>
 </body>
 </html>
