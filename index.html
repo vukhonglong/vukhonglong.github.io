@@ -3842,6 +3842,11 @@ let transferContent = transferUser
   body.innerHTML = `
    <h2 style="text-align:center"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-5px;margin-right:7px"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h3"/></svg>THÔNG TIN THANH TOÁN</h2>
    <div style="border-top:2px solid #48516b;margin:28px 0"></div>
+   <div id="vkl-pay-tabs" style="display:flex;gap:10px;margin:0 0 18px">
+    <button type="button" id="vkl-pay-tab-bank" onclick="window.vklPayTab('bank')" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 8px;border:2px solid #7255e8;border-radius:12px;background:#7255e8;color:#fff;font-weight:800;font-size:15px;cursor:pointer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Ngân hàng</button>
+    <button type="button" id="vkl-pay-tab-card" onclick="window.vklPayTab('card')" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 8px;border:2px solid #7255e8;border-radius:12px;background:transparent;color:inherit;font-weight:800;font-size:15px;cursor:pointer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>Thẻ cào</button>
+   </div>
+   <div id="vkl-pay-bank">
    <div class="payment-box" style="background:#eaf4ff;padding:20px;border-radius:16px;margin-top:18px;text-align:center">
     <h3 style="display:flex;align-items:center;justify-content:center;gap:9px"><span style="display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:8px;background:#1769aa;color:white;font-size:18px;font-weight:900">S</span>SACOMBANK</h3>
     <p class="muted">SỐ TÀI KHOẢN</p>
@@ -3958,7 +3963,8 @@ let transferContent = transferUser
    <p class="muted" style="text-align:center;margin-top:20px">
     Vui lòng chuyển khoản đúng thông tin và số tiền đơn hàng.
    </p>
-<div id="vkl-card-topup-box" style="margin-top:20px;padding:16px;border-radius:14px;background:rgba(128,128,128,.12)">
+   </div>
+<div id="vkl-card-topup-box" style="display:none;margin-top:20px;padding:16px;border-radius:14px;background:rgba(128,128,128,.12)">
   <h3 style="margin:0 0 6px;text-align:center"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-4px;margin-right:6px" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>Nạp bằng thẻ cào</h3>
   <p class="muted" style="text-align:center;margin:0 0 12px;font-size:13px">Gửi thẻ, admin kiểm tra xong sẽ cộng Xu cho bạn.</p>
   <select id="vkl-card-carrier" style="width:100%;padding:12px;border-radius:10px;margin-bottom:10px;font-size:15px"><option>Viettel</option><option>Vinaphone</option><option>Mobifone</option><option>Vietnamobile</option><option>Garena</option><option>Zing</option></select>
@@ -11349,6 +11355,17 @@ body.dark #vkl-site-footer .vkl-footer-quick-grid button{background:transparent;
     if(++tries>100000)clearInterval(t);
   },1500);
 })();
+</script>
+<script>
+window.vklPayTab=function(which){
+  var bank=document.getElementById("vkl-pay-bank"), card=document.getElementById("vkl-card-topup-box");
+  var tb=document.getElementById("vkl-pay-tab-bank"), tc=document.getElementById("vkl-pay-tab-card");
+  if(!bank||!card)return;
+  var isCard=which==="card";
+  bank.style.display=isCard?"none":""; card.style.display=isCard?"block":"none";
+  if(tb){tb.style.background=isCard?"transparent":"#7255e8";tb.style.color=isCard?"inherit":"#fff";}
+  if(tc){tc.style.background=isCard?"#7255e8":"transparent";tc.style.color=isCard?"#fff":"inherit";}
+};
 </script>
 </body>
 
