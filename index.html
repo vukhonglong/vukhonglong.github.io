@@ -5094,7 +5094,12 @@ list.textContent = "Đang tải thư...";
         "background:" + (document.body.classList.contains("dark") ? "#25243a" : "#fff0f3") + ";" +
         "color:" + (document.body.classList.contains("dark") ? "#ffffff" : "#222936") + ";";
       const title = document.createElement("b");
-      title.textContent = (message.isRead === false ? "🔴 " : "✉️ ") + "Hỗ trợ: " + (message.topic || "Hỗ trợ khác");
+      const setSupportMailTitle = () => {
+        const iconColor = message.isRead === false ? "#ff263f" : "#8b93a5";
+        title.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="' + iconColor + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-3px;margin-right:6px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>' + (message.isRead === false ? '<path d="M19 3v4M17 5h4"/>' : '') + '</svg>';
+        title.appendChild(document.createTextNode("Hỗ trợ: " + (message.topic || "Hỗ trợ khác")));
+      };
+      setSupportMailTitle();
       const sender = document.createElement("small");
       sender.style.cssText = "display:block;margin-top:7px;opacity:.8";
       sender.textContent = "Khách: " + (message.currentDisplayName || message.displayName || message.username || "Không rõ") +
@@ -5129,7 +5134,8 @@ list.textContent = "Đang tải thư...";
           try {
             await vklDb.rpc("admin_support_action", { p_id: message.id, p_action: "read" });
             message.isRead = true;
-            title.textContent = "✉️ Hỗ trợ: " + (message.topic || "Hỗ trợ khác");
+            title.replaceChildren();
+            setSupportMailTitle();
             status.textContent = "Đã đọc";
             window.vklSupportInboxUnreadCount = Math.max(0, (window.vklSupportInboxUnreadCount || 1) - 1);
             if (dot) dot.style.display = (window.vklMailboxUnread || (window.vklPendingTopupCount || 0) > 0 || window.vklSupportInboxUnreadCount > 0) ? "block" : "none";
