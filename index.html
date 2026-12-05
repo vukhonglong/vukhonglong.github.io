@@ -5216,6 +5216,25 @@ list.textContent = "Đang tải thư...";
 firebase.auth().onAuthStateChanged(user => {
   window.vklIsAdmin = !!(user && user.email?.toLowerCase() === "haphamngu123@gmail.com");
   window.vklStartOrderNotice();
+
+  // Theo dõi thư chưa đọc theo thời gian thực để chấm đỏ hiện ngay
+  // khi Admin gửi thông báo riêng hoặc thông báo cho tất cả người dùng.
+  if (window.vklMailboxUnreadUnsubscribe) {
+    window.vklMailboxUnreadUnsubscribe();
+    window.vklMailboxUnreadUnsubscribe = null;
+  }
+  window.vklMailboxUnread = false;
+  if (user) {
+    window.vklMailboxUnreadUnsubscribe = db.collection("mailboxMessages")
+      .where("recipientUid", "==", user.uid)
+      .where("isRead", "==", false)
+      .onSnapshot(snapshot => {
+        window.vklMailboxUnread = !snapshot.empty;
+        window.vklUpdateMailboxDot();
+      }, error => console.error("Lỗi theo dõi thư chưa đọc:", error));
+  }
+  window.vklUpdateMailboxDot();
+
   if (window.vklSupportInboxUnsubscribe) {
     window.vklSupportInboxUnsubscribe();
     window.vklSupportInboxUnsubscribe = null;
