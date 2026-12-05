@@ -4518,6 +4518,7 @@ XEM THÊM
    <button type="button" aria-label="Đóng" onclick="window.vklCloseTop10()">×</button>
   </div>
   <p class="vkl-top10-note">Cảm ơn các bạn đã tin tưởng và luôn đồng hành cùng chúng mình nhé !</p>
+ <p class="vkl-top10-my-rank" id="vklTop10MyRank">Thứ hạng của bạn: #</p>
  <p class="vkl-top10-time" id="vklTop10Time"></p>
   <div class="vkl-top10-table" id="vklTop10List"><p class="vkl-top10-empty">Đang tải...</p></div>
   <div class="vkl-top10-actions">
@@ -4534,6 +4535,7 @@ XEM THÊM
 .vkl-top10-head h2{margin:0;font-size:21px;display:flex;align-items:center;gap:8px;color:#ffd35a}
 .vkl-top10-head button{flex:none;border:0;border-radius:50%;width:34px;height:34px;background:#2c3552;color:#fff;font-size:22px;cursor:pointer}
 .vkl-top10-note{margin:10px 0 4px;font-size:13.5px;line-height:1.5;color:#aab4d4}
+.vkl-top10-my-rank{margin:0 0 8px;font-size:14px;font-weight:800;color:#ffd35a}
 .vkl-top10-time{margin:0 0 10px;font-size:12.5px;color:#7d89ad}
 .vkl-top10-table{border:1px solid #2c3552;border-radius:12px;overflow:hidden}
 .vkl-top10-row{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:8px;padding:13px 14px;border-top:1px solid #2c3552;font-size:15.5px}
@@ -4565,8 +4567,19 @@ XEM THÊM
     }
     list.innerHTML='<p class="vkl-top10-empty">Đang tải...</p>';
     if(!window.vklDb){ list.innerHTML='<p class="vkl-top10-empty">Chưa kết nối được máy chủ. Vui lòng thử lại.</p>'; return; }
-    window.vklDb.rpc("public_topup_leaderboard",{}).then(function(rows){
-      rows=Array.isArray(rows)?rows:[];
+    Promise.all([
+      window.vklDb.rpc("public_topup_leaderboard",{}),
+      window.vklDb.auth && window.vklDb.auth.getUser ? window.vklDb.auth.getUser().catch(function(){return {data:{user:null}};}) : Promise.resolve({data:{user:null}})
+    ]).then(function(results){
+      var rows=Array.isArray(results[0])?results[0]:[];
+      var currentUser=results[1] && results[1].data ? results[1].data.user : null;
+      var myRank=document.getElementById("vklTop10MyRank"), myIndex=-1;
+      if(currentUser && currentUser.id){
+        myIndex=rows.findIndex(function(r){
+          return String(r.user_id||r.userId||r.uid||r.auth_uid||"")===String(currentUser.id);
+        });
+      }
+      if(myRank) myRank.textContent="Thứ hạng của bạn: "+(myIndex>=0?"#"+(myIndex+1):"#");
       if(!rows.length){ list.innerHTML='<p class="vkl-top10-empty">Chưa có dữ liệu nạp tiền.</p>'; }
       else{
         var html='<div class="vkl-top10-row vkl-top10-h"><span>HẠNG</span><span>THÀNH VIÊN</span><span>TỔNG NẠP</span></div>';
@@ -4577,7 +4590,7 @@ XEM THÊM
         list.innerHTML=html;
       }
       if(time) time.textContent="Cập nhật lúc "+new Date().toLocaleTimeString("vi-VN");
-    }).catch(function(){ list.innerHTML='<p class="vkl-top10-empty">Không tải được bảng xếp hạng. Vui lòng thử lại.</p>'; });
+    }).catch(function(){ list.innerHTML='<p class="vkl-top10-empty">Không tải được bảng xếp hạng. Vui lòng thử lại.</p>'; var myRank=document.getElementById("vklTop10MyRank"); if(myRank) myRank.textContent="Thứ hạng của bạn: #"; });
   };
   window.vklOpenTop10=function(){ document.getElementById("vkl-top10-modal").style.display="flex"; window.vklLoadTop10(); };
   window.vklCloseTop10=function(){ document.getElementById("vkl-top10-modal").style.display="none"; };
