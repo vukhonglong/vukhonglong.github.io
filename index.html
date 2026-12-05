@@ -3862,6 +3862,10 @@ let transferContent = transferUser
     <img id="vkl-sacombank-qr" alt="QR chuyển khoản Sacombank" onclick="showQR(this.src)" style="display:none;width:100%;max-width:280px;margin:0 auto;border-radius:14px;cursor:zoom-in">
     <div style="height:1px;background:#cbd5e1;width:100%;max-width:340px;margin:22px auto 0"></div>
    </div>
+   <div id="vkl-ewallet-admin" style="text-align:center;margin-top:18px;${window.vklIsEwalletAdmin&&window.vklIsEwalletAdmin()?'':'display:none'}">
+    <button type="button" id="vkl-ewallet-toggle" onclick="window.vklToggleEwallet()" style="border:0;border-radius:10px;padding:10px 16px;font-weight:800;background:#7255e8;color:#fff;cursor:pointer">${window.vklEwalletVisible===false?'Hiện ZaloPay / MoMo':'Ẩn ZaloPay / MoMo'}</button>
+   </div>
+   <div id="vkl-ewallet-wrap" style="${window.vklEwalletVisible===false?'display:none':''}">
    <div class="payment-box" style="
     background:#f3f5ff;
     padding:20px;
@@ -3948,6 +3952,7 @@ let transferContent = transferUser
     <img src="qr-momo.jpeg"
      onclick="showQR('qr-momo.jpeg')"
      style="width:100%;max-width:280px;border-radius:14px;cursor:zoom-in">
+   </div>
    </div>
 
    <p class="muted" style="text-align:center;margin-top:20px">
@@ -11219,6 +11224,42 @@ body.dark #vkl-site-footer .vkl-footer-quick-grid button{background:transparent;
     if(window.auth&&window.auth.onAuthStateChanged) window.auth.onAuthStateChanged(function(u){ if(u) setTimeout(check,1500); });
     setInterval(check,60000);
     document.addEventListener("visibilitychange",function(){ if(!document.hidden) check(); });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
+})();
+</script>
+<script>
+/* Ẩn/hiện ZaloPay và MoMo trong mục Chuyển Khoản (Admin bật/tắt) */
+(function(){
+  try{ if(localStorage.getItem("vklEwalletVisible")==="0") window.vklEwalletVisible=false; }catch(_){}
+  window.vklIsEwalletAdmin=function(){ var u=window.auth&&window.auth.currentUser; return !!(u&&u.email&&u.email.toLowerCase()==="haphamngu123@gmail.com"); };
+  function apply(){
+    var vis=window.vklEwalletVisible!==false;
+    var w=document.getElementById("vkl-ewallet-wrap"); if(w) w.style.display=vis?"":"none";
+    var b=document.getElementById("vkl-ewallet-toggle"); if(b) b.textContent=vis?"Ẩn ZaloPay / MoMo":"Hiện ZaloPay / MoMo";
+    var a=document.getElementById("vkl-ewallet-admin"); if(a) a.style.display=window.vklIsEwalletAdmin()?"":"none";
+  }
+  async function load(){
+    try{
+      if(!window.vklDb) return;
+      var v=await window.vklDb.rpc("ewallet_visible",{});
+      window.vklEwalletVisible=(v!==false);
+      try{localStorage.setItem("vklEwalletVisible",window.vklEwalletVisible?"1":"0")}catch(_){}
+      apply();
+    }catch(e){console.warn("Không tải được cài đặt ZaloPay/MoMo",e)}
+  }
+  window.vklToggleEwallet=async function(){
+    var next=window.vklEwalletVisible===false;
+    try{
+      await window.vklDb.rpc("admin_set_ewallet_visible",{p_visible:next});
+      window.vklEwalletVisible=next;
+      try{localStorage.setItem("vklEwalletVisible",next?"1":"0")}catch(_){}
+      apply();
+    }catch(e){alert("Không lưu được: "+(e&&e.message||e))}
+  };
+  function start(){
+    load(); setInterval(load,60000);
+    if(window.auth&&window.auth.onAuthStateChanged) window.auth.onAuthStateChanged(function(){apply();});
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
 })();
