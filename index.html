@@ -4568,7 +4568,7 @@ XEM THÊM
     list.innerHTML='<p class="vkl-top10-empty">Đang tải...</p>';
     if(!window.vklDb){ list.innerHTML='<p class="vkl-top10-empty">Chưa kết nối được máy chủ. Vui lòng thử lại.</p>'; return; }
     Promise.all([
-      window.vklDb.rpc("public_topup_leaderboard",{}),
+      window.vklDb.rpc("public_topup_leaderboard_with_uid",{}),
       window.vklDb.auth && window.vklDb.auth.getUser ? window.vklDb.auth.getUser().catch(function(){return {data:{user:null}};}) : Promise.resolve({data:{user:null}})
     ]).then(function(results){
       var rows=Array.isArray(results[0])?results[0]:[];
