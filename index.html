@@ -11651,7 +11651,8 @@ body.dark #vklAcctCard{background:#1b2236;color:#f1f3fa}
     var n=((g("home-info-name")||{}).textContent||"").trim(), id=((g("home-info-id")||{}).textContent||"").trim(), b=((g("home-info-balance")||{}).textContent||"").trim();
     g("vklAdName").textContent=n&&!/^(Đang tải|Vui lòng)/i.test(n)?n:"Khách";
     g("vklAdAv").textContent=Array.from(g("vklAdName").textContent)[0].toUpperCase();
-    g("vklAdId").textContent="Thành viên"+(id&&!/^Đang tải/i.test(id)?" · ID "+id:"");
+    var em=""; try{em=((window.auth&&window.auth.currentUser&&window.auth.currentUser.email)||"").toLowerCase()}catch(e){}
+    g("vklAdId").textContent=(em==="haphamngu123@gmail.com"?"Admin":"Thành viên")+(id&&!/^Đang tải/i.test(id)?" · ID "+id:"");
     g("vklAdBal").textContent=/\d/.test(b)?b:"0 Xu";
   }
   window.vklAcctClose=function(){g("vklAcctCard").classList.remove("on");g("vklAcctBack").classList.remove("on")};
