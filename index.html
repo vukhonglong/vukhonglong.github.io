@@ -247,7 +247,7 @@ body.dark .vkl-home-info {
   border: 1px solid #303951 !important;
 }
 
-/* Số dư Xu Ảo: vàng, dễ đọc ở cả giao diện sáng và tối */
+/* Số dư Xu Giới Hạn: vàng, dễ đọc ở cả giao diện sáng và tối */
 body:not(.dark) #home-info-virtual-balance {
   color: #b77900 !important;
 }
@@ -1691,7 +1691,7 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
     <strong id="home-info-balance">Đang tải...</strong>
   </div>
   <div class="home-info-row">
-    <span>Xu Ảo :</span>
+    <span>Xu Giới Hạn :</span>
     <strong id="home-info-virtual-balance">Đang tải...</strong>
   </div>
 
@@ -1924,7 +1924,7 @@ vklInitFx(document.getElementById("vklLogoFx"));
   <h2 style="margin:4px 0 6px">🏆 Top Nạp</h2>
   <p style="color:#9aa8bf;margin:0 0 16px">Cảm ơn những thành viên đã đồng hành cùng shop.</p>
   <button id="vkl-topup-rank-refresh" onclick="window.loadTopupLeaderboard()" style="background:linear-gradient(110deg,#E99AB8,#F4BDD0);color:white;border:0;border-radius:12px;padding:12px 22px;font-weight:800">Làm mới</button>
-  <div style="margin-top:18px;padding:14px;background:#202638;border-radius:14px;color:#aab6ca;line-height:1.6">Xếp theo tổng tiền nạp đã ghi nhận, không tính Xu Ảo, thưởng sự kiện.</div>
+  <div style="margin-top:18px;padding:14px;background:#202638;border-radius:14px;color:#aab6ca;line-height:1.6">Xếp theo tổng tiền nạp đã ghi nhận, không tính Xu Giới Hạn, thưởng sự kiện.</div>
   <div id="vkl-topup-name-privacy" style="display:inline-flex;align-items:center;justify-content:flex-end;margin:10px 0 0;width:100%">
    <input id="vkl-show-topup-name" type="checkbox" style="display:none" aria-hidden="true">
    <button id="vkl-topup-name-eye" type="button" aria-label="Ẩn hoặc hiện tên trên Top nạp" title="Ẩn hoặc hiện tên trên Top nạp" aria-pressed="false" onclick="window.toggleTopupNameVisibility()" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:5px;border:0;border-radius:50%;background:transparent;color:#aab4d4;cursor:pointer">
@@ -2894,7 +2894,7 @@ function createOrder(){
    '<div style="margin-top:14px;padding:12px;border:1px solid #8792a5;border-radius:10px;text-align:left">' +
    '<b>Chọn ví thanh toán:</b>' +
    '<label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer"><input type="radio" name="vkl-payment-wallet" value="coins" checked onchange="if(pendingOrder)pendingOrder.paymentMethod=this.value"> Xu thường</label>' +
-   '<label style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer"><input type="radio" name="vkl-payment-wallet" value="virtual_coins" onchange="if(pendingOrder)pendingOrder.paymentMethod=this.value"> Xu Ảo</label>' +
+   '<label style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer"><input type="radio" name="vkl-payment-wallet" value="virtual_coins" onchange="if(pendingOrder)pendingOrder.paymentMethod=this.value"> Xu Giới Hạn</label>' +
    '</div>') +
   (cloneMode ? "" : '<br><br><b>Danh sách mã:</b><br>' +
    pendingOrder.codes.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>")) +
@@ -4149,7 +4149,7 @@ if (transferUser) {
      <div style="display:block!important;visibility:visible!important;opacity:1!important;color:#75400d!important;font-size:15px!important;font-weight:950!important;line-height:1.5;margin:0 0 3px">📌Nạp Thưởng X2</div>
      <div style="display:block!important;visibility:visible!important;opacity:1!important">• Mỗi tài khoản chỉ được nhận ưu đãi 1 lần và Xu trong sự kiện không được tính vào mốc lên hạng!</div>
      <div style="display:block!important;visibility:visible!important;opacity:1!important;color:#e02020!important;font-size:16px!important;font-weight:950!important;line-height:1.5;margin:8px 0 3px">⚠️ Lưu Ý</div>
-     <div style="display:block!important;visibility:visible!important;opacity:1!important">• Xu trong sự kiện sẽ được tính vào Xu Ảo ! Chỉ có thể dùng cho sự kiện Chung Sức</div>
+     <div style="display:block!important;visibility:visible!important;opacity:1!important">• Xu trong sự kiện sẽ được tính vào Xu Giới Hạn ! Chỉ có thể dùng cho sự kiện Chung Sức</div>
     </div>
     <button type="button" onclick='openModal("transfer")' style="width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:linear-gradient(100deg,#e17b17,#f4a72e);color:#fff;font-size:15px;font-weight:950;box-shadow:0 7px 17px #b45a1840">NẠP NGAY ➜</button>
     <button type="button" onclick='openModal("events")' style="width:100%;margin-top:9px;padding:12px;border:1px solid #d5a75d;border-radius:13px;background:transparent;color:inherit;font-weight:850">← QUAY LẠI SỰ KIỆN</button>
@@ -5662,7 +5662,7 @@ if (accountIdEl) {
     const coins = Number(walletSnap.data().coins || 0);
     const virtualCoins = Number(walletSnap.data().virtual_coins || 0);
     const virtualBalanceEl = document.getElementById("home-info-virtual-balance");
-    if (virtualBalanceEl) virtualBalanceEl.textContent = virtualCoins.toLocaleString("vi-VN") + " Xu Ảo";
+    if (virtualBalanceEl) virtualBalanceEl.textContent = virtualCoins.toLocaleString("vi-VN") + " Xu Giới Hạn";
     if (balanceEl) {
   balanceEl.textContent = coins.toLocaleString("vi-VN") + " Xu";
 }
@@ -7827,7 +7827,7 @@ if (accountIdEl) {
     const coins = Number(walletSnap.data().coins || 0);
     const virtualCoins = Number(walletSnap.data().virtual_coins || 0);
     const virtualBalanceEl = document.getElementById("home-info-virtual-balance");
-    if (virtualBalanceEl) virtualBalanceEl.textContent = virtualCoins.toLocaleString("vi-VN") + " Xu Ảo";
+    if (virtualBalanceEl) virtualBalanceEl.textContent = virtualCoins.toLocaleString("vi-VN") + " Xu Giới Hạn";
     if (balanceEl) {
   balanceEl.textContent = coins.toLocaleString("vi-VN") + " Xu";
 }
@@ -11100,8 +11100,8 @@ window.claimTopupMilestone = async function(amount, button) {
     const result = await vklDb.rpc("claim_topup", { p_amount: milestone });
     const newVirtualBalance = Number(result.virtualBalance ?? result.virtual_balance ?? 0);
     const virtualBalance = document.getElementById("home-info-virtual-balance");
-    if (virtualBalance) virtualBalance.textContent = newVirtualBalance.toLocaleString("vi-VN") + " Xu Ảo";
-    alert("Đã cộng +" + milestone.toLocaleString("vi-VN") + " Xu Ảo vào ví thành công!");
+    if (virtualBalance) virtualBalance.textContent = newVirtualBalance.toLocaleString("vi-VN") + " Xu Giới Hạn";
+    alert("Đã cộng +" + milestone.toLocaleString("vi-VN") + " Xu Giới Hạn vào ví thành công!");
     await window.loadTopupMilestones();
   } catch (error) {
     console.error("Lỗi nhận thưởng X2:", error);
@@ -11658,7 +11658,7 @@ body.dark #vklAcctCard{background:#1b2236;color:#f1f3fa}
     var em=""; try{em=((window.auth&&window.auth.currentUser&&window.auth.currentUser.email)||"").toLowerCase()}catch(e){}
     g("vklAdId").textContent=(em==="haphamngu123@gmail.com"?"Admin":"Thành viên")+(id&&!/^Đang tải/i.test(id)?" · ID "+id:"");
     g("vklAdBal").textContent=/\d/.test(b)?b:"0 Xu";
-    var vt=((g("home-info-virtual-balance")||{}).textContent||"").trim(); g("vklAdVirt").textContent=/\d/.test(vt)?vt:"0 Xu";
+    var vt=((g("home-info-virtual-balance")||{}).textContent||"").trim(); g("vklAdVirt").textContent=/\d/.test(vt)?vt.replace(/\s*Xu.*$/i,"").trim()+" Xu":"0 Xu";
   }
   window.vklAcctClose=function(){g("vklAcctCard").classList.remove("on");g("vklAcctBack").classList.remove("on")};
   window.vklAcctToggle=function(){
