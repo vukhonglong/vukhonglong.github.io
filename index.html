@@ -11678,6 +11678,29 @@ body.dark #vklAcctCard{background:#1b2236;color:#f1f3fa}
   document.addEventListener("keydown",function(e){if(e.key==="Escape")vklAcctClose()});
 })();
 </script>
+
+<div id="vklLogoutAsk" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px">
+  <div style="width:100%;max-width:320px;background:#1b2236;color:#f1f3fa;border-radius:20px;padding:22px 20px 18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5)">
+    <div style="font-size:17px;font-weight:900;line-height:1.4;margin-bottom:18px">Bạn muốn đăng xuất khỏi tài khoản?</div>
+    <div style="display:flex;gap:10px">
+      <button type="button" id="vklLogoutNo" style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;background:rgba(127,127,127,.25);color:inherit;cursor:pointer">Không</button>
+      <button type="button" id="vklLogoutYes" style="flex:1;border:0;border-radius:12px;padding:12px;font-weight:900;font-size:15px;background:linear-gradient(135deg,#ef4444,#be185d);color:#fff;cursor:pointer">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var real=window.customerLogout;
+  window.customerLogoutNow=real;
+  window.customerLogout=function(){
+    var m=document.getElementById("vklLogoutAsk"); m.style.display="flex";
+    document.getElementById("vklLogoutNo").onclick=function(){m.style.display="none"};
+    document.getElementById("vklLogoutYes").onclick=function(){m.style.display="none"; if(real) real()};
+  };
+  var old=window.vklAcctLogout;
+  window.vklAcctLogout=function(){ if(window.vklAcctClose) vklAcctClose(); window.customerLogout(); };
+})();
+</script>
 </body>
 
 <style id="vkl-policy-dark-theme">
