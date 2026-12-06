@@ -11662,8 +11662,9 @@ body.dark #vklAcctCard{background:#1b2236;color:#f1f3fa}
     if(vv&&vw<w+24) c.style.width=(vw-24)+"px", w=vw-24;
     c.style.left=Math.max(0,ox+(vw-w)/2)+"px";
   };
-  window.vklGoProducts=function(){ try{closeModal()}catch(e){} setTimeout(function(){var e=document.getElementById('svcSection');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},150) };
-  window.vklGoQuick=function(){ try{closeModal()}catch(e){} setTimeout(function(){var e=document.getElementById('quick');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},150) };
+  window.vklGoTo=function(id){ try{closeModal()}catch(e){} document.body.classList.remove('tabs-hidden'); setTimeout(function(){var e=document.getElementById(id);if(!e)return;var h=document.querySelector('header.header');var off=(h?h.getBoundingClientRect().height:0)+8;window.scrollTo({top:Math.max(0,e.getBoundingClientRect().top+window.pageYOffset-off),behavior:'smooth'})},350) };
+  window.vklGoProducts=function(){ vklGoTo('svcSection') };
+  window.vklGoQuick=function(){ vklGoTo('quick') };
   window.vklAcctSupport=function(){ if(window.vklToggleChat) window.vklToggleChat() };
   window.vklAcctLogout=async function(){
     try{ await window.auth.signOut(); }catch(e){}
