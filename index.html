@@ -3434,7 +3434,7 @@ body.dark .vkl-account-tab.active {
           ID tài khoản: <span class="rainbow-id">${userId}</span>
         </p>
         <p class="muted">Bạn đã đăng nhập thành công</p>
-        <div style="margin:18px 0;padding:16px;background:rgba(102,80,237,.10);border-radius:12px">
+        <div style="display:none;margin:18px 0;padding:16px;background:rgba(102,80,237,.10);border-radius:12px">
   <p style="margin:0;color:#64748b;font-weight:bold">SỐ DƯ</p>
   <strong id="vkl-coin-balance" style="font-size:26px">Đang tải...</strong>
 </div>
@@ -11548,6 +11548,7 @@ window.vklPaginate=function(container,selector,perPage){
 (function(){
   function money(n){return Number(n||0).toLocaleString("vi-VN")+" Xu"}
   var ICON={
+    wallet:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H19v3"/><path d="M4 7.5V17a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5Z"/><circle cx="16" cy="13.5" r="1.2"/></svg>',
     paid:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M12 13v4m-2-2 2 2 2-2"/></svg>',
     spent:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M12 17v-4m-2 2 2-2 2 2"/></svg>',
     cal:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>',
@@ -11569,12 +11570,21 @@ window.vklPaginate=function(container,selector,perPage){
       var r=await window.vklDb.rpc("my_wallet_stats",{});
       if(!r||!r.ok) return;
       box.innerHTML=
-        card("#22c55e",ICON.paid,"Số Tiền Đã Nạp",money(r.total_topup),true)
-       +card("#ef4b64",ICON.spent,"Số Tiền Đã Tiêu",money(r.total_spent),false)
+        card("#e0431f",ICON.wallet,"Số Xu Hiện Có",'<span id="vkl-coin-balance-card">'+money(r.coins)+'</span>',true)
+       +card("#22c55e",ICON.paid,"Số Xu Đã Nạp",money(r.total_topup),true)
+       +card("#ef4b64",ICON.spent,"Số Xu Đã Tiêu",money(r.total_spent),true)
        +card("#f0a331",ICON.cal,"Tổng Nạp Tháng "+r.month,money(r.month_topup),true);
+      attachSync();
     }catch(e){console.warn("Không tải được thống kê ví",e)}
   }
   window.vklLoadWalletStats=load;
+  // Đồng bộ số Xu hiện có khi nơi khác cập nhật số dư
+  function attachSync(){
+    var src=document.getElementById("vkl-coin-balance"); if(!src||src.dataset.synced) return;
+    src.dataset.synced="1";
+    function sync(){var d=document.getElementById("vkl-coin-balance-card"); var t=(src.textContent||"").trim(); if(d&&t&&t!=="Đang tải...") d.textContent=t;}
+    new MutationObserver(sync).observe(src,{childList:true,characterData:true,subtree:true});
+  }
   var t=setInterval(function(){
     var box=document.getElementById("vkl-wallet-stats");
     if(box&&box.offsetParent!==null&&!box.dataset.loaded){box.dataset.loaded="1";load();}
