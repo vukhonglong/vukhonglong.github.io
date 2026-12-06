@@ -6537,6 +6537,7 @@ function showAdminWallet(walletDoc, id, result) {
   <p>Name Tài Khoản: ${escapeOrderText(wallet.displayName || "Chưa đặt tên")}</p>
   <p>ID: ${id}</p>
   <p>Số dư: ${Number(wallet.coins || 0).toLocaleString("vi-VN")} Xu</p>
+  <p>Xu Giới Hạn: ${Number(wallet.virtual_coins || 0).toLocaleString("vi-VN")} Xu</p>
 
   <hr style="border-color:#52617f">
 
@@ -6558,6 +6559,19 @@ function showAdminWallet(walletDoc, id, result) {
   <button onclick="window.changeWalletCoins('subtract')"
     style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:9px;background:#e53935;color:white;font-weight:bold">
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M5 12h14"/></svg>TRỪ TIỀN
+  </button>
+
+  <hr style="border-color:#52617f;margin-top:16px">
+  <p style="margin:8px 0 0;font-size:13px;opacity:.85">Xu Giới Hạn dùng chung ô "Số Tiền" và "Lý do" ở trên.</p>
+
+  <button onclick="window.changeVirtualCoins('add')"
+    style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:9px;background:#2563eb;color:white;font-weight:bold">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M12 5v14M5 12h14"/></svg>CỘNG XU GIỚI HẠN
+  </button>
+
+  <button onclick="window.changeVirtualCoins('subtract')"
+    style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:9px;background:#7c3aed;color:white;font-weight:bold">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M5 12h14"/></svg>TRỪ XU GIỚI HẠN
   </button>
 `;
 }
@@ -6660,6 +6674,34 @@ window.changeWalletCoins = async function(type) {
   } catch (error) {
     console.error("Lỗi thay đổi Xu:", error);
     alert("Không thể thay đổi Xu: " + error.message);
+  }
+};
+// CỘNG / TRỪ XU GIỚI HẠN CHO KHÁCH HÀNG
+window.changeVirtualCoins = async function(type) {
+  if (!currentManager ||
+      currentManager.email.toLowerCase() !== managerEmail.toLowerCase()) {
+    alert("Bạn không có quyền quản lý!");
+    return;
+  }
+  const uid = window.currentWalletAdminUid;
+  const amount = Number(document.getElementById("vkl-wallet-amount").value);
+  const note = document.getElementById("vkl-wallet-note").value.trim();
+  if (!uid) { alert("Vui lòng tìm tài khoản trước!"); return; }
+  if (!Number.isSafeInteger(amount) || amount <= 0) {
+    alert("Vui lòng nhập số Xu nguyên lớn hơn 0!"); return;
+  }
+  if (!note) { alert("Vui lòng nhập lý do giao dịch!"); return; }
+  if (type !== "add" && type !== "subtract") return;
+  try {
+    await vklDb.rpc("admin_adjust_virtual", {
+      p_request_id: vklDb.randomId("XGH-"), p_uid: uid,
+      p_type: type, p_amount: amount, p_note: note
+    });
+    alert(type === "add" ? "Đã cộng Xu Giới Hạn thành công!" : "Đã trừ Xu Giới Hạn thành công!");
+    await window.findWalletById();
+  } catch (error) {
+    console.error("Lỗi Xu Giới Hạn:", error);
+    alert("Không thể thay đổi Xu Giới Hạn: " + error.message);
   }
 };
 // CHỨC NĂNG CHỈNH SỬA ID TÀI KHOẢN
