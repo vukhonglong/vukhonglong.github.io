@@ -3624,23 +3624,30 @@ ${isOwnerAccount ? `
 <div id="vkl-contact-link-box" style="margin-top:18px;text-align:left">
   <h3><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:6px"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"/></svg> LIÊN KẾT THÔNG TIN</h3>
 
-  <div class="vkl-contact-card" id="vkl-phone-card">
-    <h4>📱 LIÊN KẾT SỐ ĐIỆN THOẠI</h4>
-    <input id="vkl-contact-phone" type="tel"
-      placeholder="Nhập số điện thoại">
-    <button onclick="window.saveCustomerContact('phone')">
-      LƯU SỐ ĐIỆN THOẠI
+  <div class="vkl-contact-card" id="vkl-contact-merged">
+    <div id="vkl-orig-username-row" style="margin-bottom:12px">
+      <h4 style="margin:0 0 6px">Tên tài khoản ban đầu</h4>
+      <input id="vkl-orig-username" type="text" readonly disabled value="Đang tải..."
+        style="opacity:.9;cursor:not-allowed;-webkit-text-fill-color:currentColor;font-weight:800">
+      <p style="margin:4px 0 0;font-size:12px;opacity:.7">Dòng này không thể thay đổi.</p>
+    </div>
+
+    <div id="vkl-phone-card">
+      <h4>📱 LIÊN KẾT SỐ ĐIỆN THOẠI</h4>
+      <input id="vkl-contact-phone" type="tel"
+        placeholder="Nhập số điện thoại">
+    </div>
+
+    <div id="vkl-email-card" style="margin-top:10px">
+      <h4>📧 LIÊN KẾT EMAIL</h4>
+      <input id="vkl-contact-email" type="email"
+        placeholder="Nhập địa chỉ email">
+    </div>
+
+    <button type="button" onclick="window.vklSaveContactAll()" style="margin-top:12px">
+      LƯU THÔNG TIN LIÊN KẾT
     </button>
     <p id="vkl-phone-message"></p>
-  </div>
-
-  <div class="vkl-contact-card" id="vkl-email-card">
-    <h4>📧 LIÊN KẾT EMAIL</h4>
-    <input id="vkl-contact-email" type="email"
-      placeholder="Nhập địa chỉ email">
-    <button onclick="window.saveCustomerContact('email')">
-      LƯU EMAIL
-    </button>
     <p id="vkl-email-message"></p>
   </div>
 </div>
@@ -11778,6 +11785,26 @@ body.dark #vklAcctCard{background:#1b2236;color:#f1f3fa}
     }
     return orig.apply(this,arguments);
   };
+})();
+</script>
+
+<script>
+window.vklSaveContactAll=async function(){
+  var ph=(document.getElementById("vkl-contact-phone")||{}).value||"";
+  var em=(document.getElementById("vkl-contact-email")||{}).value||"";
+  var pm=document.getElementById("vkl-phone-message"), em_m=document.getElementById("vkl-email-message");
+  if(pm) pm.textContent=""; if(em_m) em_m.textContent="";
+  if(!ph.trim()&&!em.trim()){ if(pm) pm.textContent="Vui lòng nhập số điện thoại hoặc email!"; return; }
+  if(ph.trim()) await window.saveCustomerContact("phone");
+  if(em.trim()) await window.saveCustomerContact("email");
+};
+(function(){
+  function fill(){
+    var el=document.getElementById("vkl-orig-username");
+    var u=window.auth&&window.auth.currentUser;
+    if(el&&u&&u.email){ el.value=u.email.indexOf("@login.vukhonglong.github.io")>0?u.email.split("@")[0]:u.email; }
+  }
+  setInterval(fill,800);
 })();
 </script>
 </body>
