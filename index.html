@@ -659,6 +659,12 @@ body.dark .payment-box button {
 body.dark .logo-text {
     filter: drop-shadow(0 0 7px #00d9ff);
 }
+
+/* FIX DỨT ĐIỂM ICON TAB ĐƠN HÀNG: chỉ hiển thị SVG xe đẩy */
+#nav-orders-tab .nav-cart-wrap{display:flex!important;align-items:center!important;justify-content:center!important;width:100%;height:24px!important;margin:0 auto 4px!important;font-size:0!important;line-height:0!important}
+#nav-orders-tab #nav-orders-cart-icon{display:block!important;visibility:visible!important;opacity:1!important;width:24px!important;height:24px!important;min-width:24px!important;max-width:24px!important;flex:none!important}
+#nav-orders-tab .nav-cart-wrap::before,#nav-orders-tab .nav-cart-wrap::after{content:none!important;display:none!important}
+
 /* NỀN NÚT ĐANG ĐƯỢC CHỌN */
 .nav button.active {
     color: #4e49d9;
@@ -1989,8 +1995,8 @@ window.loadTopupLeaderboard=async function(){
    <i id="mail-unread-dot" style="display:none;position:absolute;left:calc(50% + 8px);top:3px;width:10px;height:10px;border-radius:50%;background:#ff263f;border:1.5px solid #fff"></i>
   </button>
 
-  <button onclick="openMainTab('history')">
-   <span class="nav-cart-wrap"><svg class="nav-cart-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h2l2.6 12.2a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 1.9-1.5L22 7H5"/><path d="M8 10h11M9 13h9"/><circle cx="9" cy="20" r="1.6" fill="currentColor" stroke="none"/><circle cx="18" cy="20" r="1.6" fill="currentColor" stroke="none"/></svg></span>Đơn hàng
+  <button id="nav-orders-tab" type="button" onclick="openMainTab('history')" aria-label="Đơn hàng">
+   <span class="nav-cart-wrap" aria-hidden="true"><svg id="nav-orders-cart-icon" class="nav-cart-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="19" cy="21" r="1.4"/><path d="M1.8 2.8h2.4l2.5 12.1a2 2 0 0 0 2 1.6h9.2a2 2 0 0 0 1.9-1.5L22 7H5.2"/><path d="M8 10h11"/></svg></span>Đơn hàng
   </button>
 
   <button onclick="openMainTab('account')">
