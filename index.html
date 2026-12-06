@@ -144,6 +144,8 @@ body:not(.dark) #codes::placeholder {
  font-size:11px;font-weight:750;padding:7px 0
 }
 .nav button span{display:block;font-size:22px;margin-bottom:4px}
+.nav button .nav-cart-wrap{display:flex;align-items:center;justify-content:center;height:24px;margin:0 auto 4px;font-size:0}
+.nav button .nav-cart-svg{display:block;width:24px;height:24px;min-width:24px;overflow:visible}
 
 .nav button.active{
  color:#4e49d9;
@@ -1988,7 +1990,7 @@ window.loadTopupLeaderboard=async function(){
   </button>
 
   <button onclick="openMainTab('history')">
-   <span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2 3h2.2l2.5 12.1a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 1.9-1.5L22 7H5.2"/><path d="M7 10h13M8 13.5h11"/></svg></span>Đơn hàng
+   <span class="nav-cart-wrap"><svg class="nav-cart-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h2l2.6 12.2a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 1.9-1.5L22 7H5"/><path d="M8 10h11M9 13h9"/><circle cx="9" cy="20" r="1.6" fill="currentColor" stroke="none"/><circle cx="18" cy="20" r="1.6" fill="currentColor" stroke="none"/></svg></span>Đơn hàng
   </button>
 
   <button onclick="openMainTab('account')">
