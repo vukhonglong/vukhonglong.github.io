@@ -1988,7 +1988,7 @@ window.loadTopupLeaderboard=async function(){
   </button>
 
   <button onclick="openMainTab('history')">
-   <span>📜</span>Lịch sử
+   <span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H5V3h2Z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg></span>Đơn hàng
   </button>
 
   <button onclick="openMainTab('account')">
@@ -3099,7 +3099,7 @@ function openModal(type){
     <p><b>Xác thực thanh toán:</b> Bạn vui lòng chuyển khoản đúng nội dung và số tiền theo hướng dẫn trên hệ thống để giao dịch được tự động xử lý nhanh chóng.</p>
     <p><b>Sai lệch giao dịch:</b> Mọi trường hợp chuyển sai cú pháp, sai số tiền hoặc lỗi từ phía ngân hàng, Bạn vui lòng liên hệ ngay với bộ phận hỗ trợ để được kiểm tra và xử lý thủ công.</p>
     <h3>2. Chính sách lưu trữ dữ liệu đơn hàng</h3>
-    <p><b>Thời gian lưu trữ:</b> Hệ thống chỉ lưu trữ lịch sử đơn hàng trong vòng 7 ngày kể từ thời điểm giao dịch thành công.</p>
+    <p><b>Thời gian lưu trữ:</b> Hệ thống chỉ lưu trữ đơn hàng trong vòng 7 ngày kể từ thời điểm giao dịch thành công.</p>
     <p><b>Trách nhiệm của khách hàng:</b> Bạn có trách nhiệm chủ động lưu trữ, sao lưu hoặc chụp màn hình thông tin đơn hàng để đối soát khi cần thiết. Quá thời hạn 7 ngày, dữ liệu sẽ tự động được xóa khỏi hệ thống.</p>
     <h3>3. Chính sách bảo hành và đổi trả</h3>
     <p><b>Điều kiện bảo hành:</b> Sản phẩm hoặc dịch vụ được bảo hành theo đúng mô tả cam kết tại thời điểm mua (nếu phát sinh lỗi kỹ thuật từ hệ thống).</p>
@@ -4156,7 +4156,7 @@ if (transferUser) {
 }
 }
  if(type === "history"){
-  body.innerHTML = "<h2>Đơn hàng</h2><div id='vkl-customer-order-history' class='muted'>Đang tải lịch sử đơn hàng...</div>";
+  body.innerHTML = "<h2>Đơn hàng</h2><div id='vkl-customer-order-history' class='muted'>Đang tải đơn hàng...</div>";
   if(window.loadCustomerOrderHistory) window.loadCustomerOrderHistory();
  }
 
@@ -4722,7 +4722,7 @@ XEM THÊM
   </div>
   <p>Tổng hợp các thắc mắc phổ biến và giải đáp chi tiết giúp Bạn sử dụng dịch vụ trên hệ thống một cách thuận lợi và nhanh chóng nhất.</p>
   <h3>1. Đơn hàng của tôi được lưu trữ trong bao lâu?</h3>
-  <p>Hệ thống chỉ lưu trữ dữ liệu lịch sử đơn hàng trong vòng 7 ngày kể từ thời điểm giao dịch thành công. Sau thời gian này, dữ liệu sẽ tự động được xoá. Bạn vui lòng chủ động lưu lại thông tin hoặc chụp màn hình để đối soát khi cần thiết.</p>
+  <p>Hệ thống chỉ lưu trữ dữ liệu đơn hàng trong vòng 7 ngày kể từ thời điểm giao dịch thành công. Sau thời gian này, dữ liệu sẽ tự động được xoá. Bạn vui lòng chủ động lưu lại thông tin hoặc chụp màn hình để đối soát khi cần thiết.</p>
   <h3>2. Tôi phải làm gì khi chuyển khoản sai cú pháp hoặc sai số tiền?</h3>
   <p>Nếu gặp sự cố trong quá trình thanh toán (chuyển sai nội dung, sai số tiền hoặc giao dịch bị treo), Bạn vui lòng gửi lại “nội dung và số tiền và thời gian đã chuyển” vào bộ phận hỗ trợ khách hàng hoặc Admin để được kiểm tra và cộng tiền thủ công.</p>
   <h3>3. Dịch vụ mua về có được bảo hành không?</h3>
@@ -4745,7 +4745,7 @@ XEM THÊM
   <p><b>Xác thực thanh toán:</b> Bạn vui lòng chuyển khoản đúng nội dung và số tiền theo hướng dẫn trên hệ thống để giao dịch được tự động xử lý nhanh chóng.</p>
   <p><b>Sai lệch giao dịch:</b> Mọi trường hợp chuyển sai cú pháp, sai số tiền hoặc lỗi từ phía ngân hàng, Bạn vui lòng liên hệ ngay với bộ phận hỗ trợ để được kiểm tra và xử lý thủ công.</p>
   <h3>2. Chính sách lưu trữ dữ liệu đơn hàng</h3>
-  <p><b>Thời gian lưu trữ:</b> Hệ thống chỉ lưu trữ lịch sử đơn hàng trong vòng 7 ngày kể từ thời điểm giao dịch thành công.</p>
+  <p><b>Thời gian lưu trữ:</b> Hệ thống chỉ lưu trữ đơn hàng trong vòng 7 ngày kể từ thời điểm giao dịch thành công.</p>
   <p><b>Trách nhiệm của khách hàng:</b> Bạn có trách nhiệm chủ động lưu trữ, sao lưu hoặc chụp màn hình thông tin đơn hàng để đối soát khi cần thiết. Quá thời hạn 7 ngày, dữ liệu sẽ tự động được xóa khỏi hệ thống.</p>
   <h3>3. Chính sách bảo hành và đổi trả</h3>
   <p><b>Điều kiện bảo hành:</b> Sản phẩm hoặc dịch vụ được bảo hành theo đúng mô tả cam kết tại thời điểm mua (nếu phát sinh lỗi kỹ thuật từ hệ thống).</p>
@@ -6192,8 +6192,8 @@ window.loadCustomerOrderHistory = async function(){
   const area = document.getElementById("vkl-customer-order-history");
   if(!area) return;
   const user = window.auth && window.auth.currentUser;
-  if(!user){ area.textContent = "Vui lòng đăng nhập để xem lịch sử đơn hàng."; return; }
-  area.textContent = "Đang tải lịch sử đơn hàng...";
+  if(!user){ area.textContent = "Vui lòng đăng nhập để xem đơn hàng."; return; }
+  area.textContent = "Đang tải đơn hàng...";
   try{
     const snapshot = await db.collection("orders").where("userId","==",user.uid).limit(100).get();
     const rows = snapshot.docs.map(doc=>({id:doc.id,...doc.data()})).sort((a,b)=>{
@@ -6250,7 +6250,7 @@ window.loadCustomerOrderHistory = async function(){
       area.appendChild(item);
     }
     if(window.vklPaginate) window.vklPaginate(area,".history-item",5);
-  }catch(error){console.error("Lỗi tải lịch sử đơn hàng:",error);area.textContent="Không tải được lịch sử đơn hàng: "+(error.message||error);}
+  }catch(error){console.error("Lỗi tải đơn hàng:",error);area.textContent="Không tải được đơn hàng: "+(error.message||error);}
 };
 
 window.toggleCustomerChungSucOrders = function(){
