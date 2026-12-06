@@ -3638,9 +3638,10 @@ body.dark #vkl-contact-merged #vkl-orig-username{border:1.5px solid #0ea5e9;back
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>
       Lưu Thông Tin Liên Kết
     </button>
-    <p id="vkl-name-message" style="margin:10px 0 0"></p>
-    <p id="vkl-phone-message" style="margin:4px 0 0"></p>
-    <p id="vkl-email-message" style="margin:4px 0 0"></p>
+    <p id="vkl-name-message" style="display:none"></p>
+    <p id="vkl-phone-message" style="display:none"></p>
+    <p id="vkl-email-message" style="display:none"></p>
+    <p id="vkl-contact-result" style="margin:12px 0 0;font-size:14px;line-height:1.5;text-align:center"></p>
   </div>
 </div>
 ${isOwnerAccount ? `
@@ -11816,7 +11817,7 @@ window.vklSaveContactAll=async function(){
   var nv=nameEl?nameEl.value.trim():"";
   if(nm) nm.textContent="";
   var nameChanged=nv&&nv!==cur;
-  if(!ph.trim()&&!em.trim()&&!nameChanged){ if(pm) pm.textContent="Vui lòng nhập thông tin cần lưu!"; return; }
+  if(!ph.trim()&&!em.trim()&&!nameChanged){ var rr=document.getElementById("vkl-contact-result"); if(rr) rr.textContent="Vui lòng nhập thông tin cần lưu!"; return; }
   if(nameChanged){
     if(nv.length<2||nv.length>24){ if(nm) nm.textContent="Tên phải từ 2 đến 24 ký tự."; }
     else { try{
@@ -11828,6 +11829,10 @@ window.vklSaveContactAll=async function(){
   }
   if(ph.trim()) await window.saveCustomerContact("phone");
   if(em.trim()) await window.saveCustomerContact("email");
+  var seen=[], out=[nm,pm,em_m];
+  out.forEach(function(x){ var t=x?x.textContent.trim():""; if(t&&seen.indexOf(t)<0) seen.push(t); });
+  var r=document.getElementById("vkl-contact-result");
+  if(r) r.textContent=seen.join(" • ");
 };
 (function(){
   function fill(){
