@@ -11617,7 +11617,7 @@ window.vklPaginate=function(container,selector,perPage){
 </div>
 <style>
 #vklAcctBack{display:none;position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.35)}
-#vklAcctCard{display:none;position:fixed;z-index:99991;right:12px;left:12px;max-width:380px;margin-left:auto;background:#fff;color:#1e293b;border-radius:20px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#vklAcctCard{display:none;position:fixed;z-index:99991;left:0;box-sizing:border-box;width:calc(100vw - 24px);max-width:380px;background:#fff;color:#1e293b;border-radius:20px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 #vklAcctCard.on,#vklAcctBack.on{display:block}
 body.dark #vklAcctCard{background:#1b2236;color:#f1f3fa}
 .vkl-ad-head{display:flex;align-items:center;gap:11px}
@@ -11658,6 +11658,9 @@ body.dark #vklAcctCard{background:#1b2236;color:#f1f3fa}
     var h=document.querySelector("header.header");
     c.style.top=(h?h.getBoundingClientRect().bottom+8:90)+"px";
     c.classList.add("on");g("vklAcctBack").classList.add("on");
+    var vv=window.visualViewport, vw=vv?vv.width:document.documentElement.clientWidth, ox=vv?vv.offsetLeft:0, w=c.getBoundingClientRect().width;
+    if(vv&&vw<w+24) c.style.width=(vw-24)+"px", w=vw-24;
+    c.style.left=Math.max(0,ox+(vw-w)/2)+"px";
   };
   window.vklGoProducts=function(){ try{closeModal()}catch(e){} setTimeout(function(){var e=document.getElementById('svcSection');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},150) };
   window.vklAcctSupport=function(){ if(window.vklToggleChat) window.vklToggleChat() };
