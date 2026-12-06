@@ -11555,18 +11555,18 @@ window.vklPaginate=function(container,selector,perPage){
 (function(){
   function money(n){return Number(n||0).toLocaleString("vi-VN")+" Xu"}
   var ICON={
-    wallet:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H19v3"/><path d="M4 7.5V17a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5Z"/><circle cx="16" cy="13.5" r="1.2"/></svg>',
-    paid:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M12 13v4m-2-2 2 2 2-2"/></svg>',
-    spent:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M12 17v-4m-2 2 2-2 2 2"/></svg>',
-    cal:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>',
-    plus:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>'
+    wallet:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H19v3"/><path d="M4 7.5V17a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5Z"/><circle cx="16" cy="13.5" r="1.2"/></svg>',
+    paid:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M12 13v4m-2-2 2 2 2-2"/></svg>',
+    spent:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M12 17v-4m-2 2 2-2 2 2"/></svg>',
+    cal:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>',
+    plus:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>'
   };
   function card(color,icon,label,value,btn){
-    return '<div style="position:relative;display:flex;flex-direction:column;gap:10px;margin:12px 0;padding:16px 16px 14px 20px;border-radius:16px;background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.25);text-align:left;overflow:hidden">'
-      +'<span style="position:absolute;left:0;top:0;bottom:0;width:5px;background:'+color+'"></span>'
-      +'<div style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:'+color+'33;color:'+color+'">'+icon+'</span>'
-      +'<div style="min-width:0"><div style="font-size:13px;font-weight:700;opacity:.75;letter-spacing:.4px">'+label+'</div><div style="font-size:24px;font-weight:900;overflow-wrap:anywhere">'+value+'</div></div></div>'
-      +(btn?'<button type="button" onclick="window.vklStatsTopup()" style="align-self:flex-end;display:inline-flex;align-items:center;gap:7px;border:0;border-radius:10px;padding:10px 16px;font-weight:800;color:#fff;background:'+color+';cursor:pointer">'+ICON.plus+'NẠP THÊM</button>':'')
+    return '<div style="position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:8px 0;padding:9px 10px 9px 15px;border-radius:14px;background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.25);text-align:left;overflow:hidden">'
+      +'<span style="position:absolute;left:0;top:0;bottom:0;width:4px;background:'+color+'"></span>'
+      +'<span style="flex:none;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:'+color+'33;color:'+color+'">'+icon+'</span>'
+      +'<div style="flex:1 1 0;min-width:0"><div style="font-size:11.5px;font-weight:700;opacity:.75;letter-spacing:.2px;white-space:nowrap">'+label+'</div><div style="font-size:17px;font-weight:900;white-space:nowrap;line-height:1.25">'+value+'</div></div>'
+      +(btn?'<button type="button" onclick="window.vklStatsTopup()" style="flex:none;display:inline-flex;align-items:center;gap:5px;border:0;border-radius:9px;padding:7px 9px;font-weight:800;font-size:12px;color:#fff;background:'+color+';cursor:pointer">'+ICON.plus+'NẠP THÊM</button>':'')
       +'</div>';
   }
   window.vklStatsTopup=function(){ try{ openMainTab("transfer"); }catch(e){} };
