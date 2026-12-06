@@ -2218,7 +2218,7 @@ window.loadTopupLeaderboard=async function(){
  <section class="section svc-hidden" id="productPage">
   <div class="product-bar">
    <button type="button" onclick="leaveProductPage()">← Quay lại</button>
-   <button type="button" onclick="openMainTab('history')">Lịch sử</button>
+   <button type="button" onclick="openMainTab('history')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><path d="M7 3h8l4 4v14H5V3h2Z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg>Đơn hàng</button>
   </div>
   <img id="productImage" alt="" width="1600" height="739">
   <h2 id="productName"></h2>
@@ -2322,8 +2322,8 @@ window.loadTopupLeaderboard=async function(){
 <div class="action-grid" style="margin-top:15px">
 
   <button class="action" onclick="openModal('history')">
-    <span class="emoji">📋</span>
-    <b>Lịch sử</b>
+    <span class="emoji"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v14h16V6a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 11h8M8 15h8"/></svg></span>
+    <b>Đơn hàng</b>
     <small>Xem đơn đã tạo</small>
   </button>
 
@@ -2745,7 +2745,7 @@ async function submitBuffOrder(){
   "\nDịch vụ: " + order.service +
   "\nSố lượng: " + numberFormat(amount) + " " + model.unit +
   "\nTổng tiền: " + money(total) +
-  "\nTrạng thái: Chờ buff\n\nBạn có thể xem tiến độ trong mục Lịch sử." + emailNote);
+  "\nTrạng thái: Chờ buff\n\nBạn có thể xem tiến độ trong mục Đơn hàng." + emailNote);
 }
 
 function hideProductPage(){
@@ -2901,7 +2901,7 @@ function createOrder(){
    '</div>') +
   (cloneMode ? "" : '<br><br><b>Danh sách mã:</b><br>' +
    pendingOrder.codes.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>")) +
-  (cardMode ? '<br><br>Admin sẽ gửi seri và mã thẻ vào mục Lịch sử.' : "") +
+  (cardMode ? '<br><br>Admin sẽ gửi seri và mã thẻ vào mục Đơn hàng.' : "") +
   '</div>';
 
  document.getElementById("confirmOrderModal").style.display =
@@ -2954,7 +2954,7 @@ async function submitConfirmedOrder(){
     "\nTrạng thái: Đã giao tài khoản" +
     "\n===================\n" +
     "Tổng tiền: " + orderPriceText(order.total) +
-    "\nTài khoản đã được giao trong mục Lịch sử.");
+    "\nTài khoản đã được giao trong mục Đơn hàng.");
    document.getElementById("codes").value = "";
    document.getElementById("cloneQuantity").value = "1";
    update();
@@ -3073,7 +3073,7 @@ async function submitCardOrder(order){
   "\nSố lượng thẻ: " + order.count +
   "\nTổng tiền: " + orderPriceText(order.total) +
   "\nTrạng thái: Chờ gửi thẻ" +
-  "\n\nSeri và mã thẻ sẽ hiện trong mục Lịch sử sau khi admin gửi." +
+  "\n\nSeri và mã thẻ sẽ hiện trong mục Đơn hàng sau khi admin gửi." +
   "\n" + emailNote);
 }
 
@@ -4156,7 +4156,7 @@ if (transferUser) {
 }
 }
  if(type === "history"){
-  body.innerHTML = "<h2>Lịch sử đơn hàng</h2><div id='vkl-customer-order-history' class='muted'>Đang tải lịch sử đơn hàng...</div>";
+  body.innerHTML = "<h2>Đơn hàng</h2><div id='vkl-customer-order-history' class='muted'>Đang tải lịch sử đơn hàng...</div>";
   if(window.loadCustomerOrderHistory) window.loadCustomerOrderHistory();
  }
 
@@ -4602,7 +4602,7 @@ XEM THÊM
       <button type="button" onclick="openMainTab('account')">Hồ sơ</button>
       <button type="button" onclick="openModal('mailbox')">Hộp thư</button>
       <button type="button" onclick="openMainTab('transfer')">Chuyển khoản</button>
-      <button type="button" onclick="openMainTab('history')">Lịch sử</button>
+      <button type="button" onclick="openMainTab('history')">Đơn hàng</button>
       <button type="button" onclick="openModal('progress')">Theo dõi tiến độ</button>
       <button type="button" onclick="window.vklOpenTop10()">Top Nạp</button>
       <div class="vkl-footer-quick-divider" aria-hidden="true"></div>
@@ -4721,7 +4721,7 @@ XEM THÊM
    <button type="button" aria-label="Đóng" onclick="document.getElementById('vkl-faq-modal').style.display='none'" style="flex:none;border:0;border-radius:50%;width:34px;height:34px;background:#929baa;color:#fff;font-size:22px">×</button>
   </div>
   <p>Tổng hợp các thắc mắc phổ biến và giải đáp chi tiết giúp Bạn sử dụng dịch vụ trên hệ thống một cách thuận lợi và nhanh chóng nhất.</p>
-  <h3>1. Lịch sử đơn hàng của tôi được lưu trữ trong bao lâu?</h3>
+  <h3>1. Đơn hàng của tôi được lưu trữ trong bao lâu?</h3>
   <p>Hệ thống chỉ lưu trữ dữ liệu lịch sử đơn hàng trong vòng 7 ngày kể từ thời điểm giao dịch thành công. Sau thời gian này, dữ liệu sẽ tự động được xoá. Bạn vui lòng chủ động lưu lại thông tin hoặc chụp màn hình để đối soát khi cần thiết.</p>
   <h3>2. Tôi phải làm gì khi chuyển khoản sai cú pháp hoặc sai số tiền?</h3>
   <p>Nếu gặp sự cố trong quá trình thanh toán (chuyển sai nội dung, sai số tiền hoặc giao dịch bị treo), Bạn vui lòng gửi lại “nội dung và số tiền và thời gian đã chuyển” vào bộ phận hỗ trợ khách hàng hoặc Admin để được kiểm tra và cộng tiền thủ công.</p>
@@ -7422,7 +7422,7 @@ window.deliverOrderCards = async function(orderId){
   if(!confirm("Gửi "+cards.length+" thẻ cho đơn "+orderId+"?\nNếu đơn đã có thẻ, thẻ cũ sẽ được thay bằng danh sách này."))return;
   try{
     await vklDb.rpc("admin_deliver_cards",{p_order_id:orderId,p_cards:cards});
-    alert("ĐÃ GỬI THẺ THÀNH CÔNG!\n\nMã đơn: "+orderId+"\nSố thẻ: "+cards.length+"\nKhách xem trong mục Lịch sử đơn hàng.");
+    alert("ĐÃ GỬI THẺ THÀNH CÔNG!\n\nMã đơn: "+orderId+"\nSố thẻ: "+cards.length+"\nKhách xem trong mục Đơn hàng.");
     await window.renderOrderAdmin();
   }catch(error){
     console.error("Lỗi gửi thẻ:",error);
@@ -7457,7 +7457,7 @@ window.deliverOrderAccounts = async function(orderId){
     const trackingSnap=await trackingRef.get();
     if(!trackingSnap.exists)throw new Error("Không tìm thấy dữ liệu tiến độ đơn hàng.");
     await vklDb.rpc("admin_deliver_accounts",{p_order_id:orderId,p_accounts:accounts});
-    alert("ĐÃ GỬI TÀI KHOẢN THÀNH CÔNG!\n\nMã đơn: "+orderId+"\nSố tài khoản: "+accounts.length+"\nKhách có thể vào Lịch sử đơn hàng để xem tài khoản.");
+    alert("ĐÃ GỬI TÀI KHOẢN THÀNH CÔNG!\n\nMã đơn: "+orderId+"\nSố tài khoản: "+accounts.length+"\nKhách có thể vào Đơn hàng để xem tài khoản.");
     await window.renderOrderAdmin();
   }catch(error){
     console.error("Lỗi gửi tài khoản:",error);
@@ -10006,11 +10006,11 @@ window.vklChatChoose = function(topic) {
   const replies = {
     "Nạp tiền": "💳 TRẢ LỜI TỰ ĐỘNG\n\nChào {username}, nạp Xu tự động thường được cộng sau khoảng 2–5 phút.\n\n1) Kiểm tra nội dung chuyển khoản đúng dạng:\nTên chuyentien {id}\n\n2) Số tiền tối thiểu mỗi lần nạp là 2.000 Xu.\n\nNếu quá 30 phút vẫn chưa được cộng Xu, hãy gửi ảnh biên lai và mã giao dịch để Admin kiểm tra, duyệt thủ công.",
     "Nạp sai nội dung": "✍️ NẠP TIỀN SAI NỘI DUNG\n\nĐừng chuyển thêm tiền ngay nhé. Hãy gửi cho Admin các thông tin sau:\n• Số tiền đã chuyển.\n• Thời gian chuyển khoản.\n• Nội dung bạn đã nhập thực tế.\n• Mã giao dịch hoặc ảnh biên lai (che thông tin nhạy cảm).\n\nAdmin sẽ đối chiếu giao dịch và hỗ trợ kiểm tra thủ công. Không gửi mật khẩu hoặc OTP.",
-    "Đơn chạy chậm": "🐢 ĐƠN HÀNG ĐANG XỬ LÝ CHẬM\n\nMột số đơn cần thời gian để hệ thống hoặc nhà cung cấp xử lý. Bạn hãy kiểm tra trạng thái trong mục Lịch sử đơn hàng.\n\nNếu đơn lâu hơn thời gian dự kiến, hãy gửi MÃ ĐƠN và thời điểm đặt hàng để Admin kiểm tra. Vui lòng không tạo đơn trùng khi đơn cũ vẫn đang xử lý.",
+    "Đơn chạy chậm": "🐢 ĐƠN HÀNG ĐANG XỬ LÝ CHẬM\n\nMột số đơn cần thời gian để hệ thống hoặc nhà cung cấp xử lý. Bạn hãy kiểm tra trạng thái trong mục Đơn hàng.\n\nNếu đơn lâu hơn thời gian dự kiến, hãy gửi MÃ ĐƠN và thời điểm đặt hàng để Admin kiểm tra. Vui lòng không tạo đơn trùng khi đơn cũ vẫn đang xử lý.",
     "Đơn bị lỗi / sai mã": "⚠️ ĐƠN HÀNG BỊ LỖI / SAI MÃ\n\nĐể Admin kiểm tra chính xác, vui lòng cung cấp:\n• Mã đơn hàng.\n• Mã hoặc thông tin bạn đã nhập (không gửi mật khẩu).\n• Mô tả lỗi đang hiển thị.\n• Ảnh chụp màn hình nếu có.\n\nKhông gửi lại yêu cầu nhiều lần trước khi đơn hiện tại được kiểm tra.",
     "Muốn huỷ đơn": "TIN NHẮN TỰ ĐỘNG\n\nChào {username}, phải có lý do thật chính đáng trước khi huỷ nhé.\n\nMình đã ghi nhận nội dung và sẽ duyệt trong 2–5 phút trước khi đơn chạy.",
     "Acc clone lỗi": "🎮 TÀI KHOẢN / ACC CLONE GẶP LỖI\n\nVui lòng gửi MÃ ĐƠN, thời điểm nhận tài khoản và mô tả lỗi cụ thể (không đăng nhập được, sai thông tin hay lỗi trong game).\n\nBạn có thể đính kèm ảnh chụp màn hình. Không gửi công khai mật khẩu, mã OTP hoặc thông tin bảo mật; Admin sẽ hướng dẫn cách cung cấp thông tin cần thiết an toàn.",
-    "Đơn hàng": "📦 KIỂM TRA ĐƠN HÀNG\n\nMở mục Lịch sử đơn hàng để xem trạng thái mới nhất. Nếu cần Admin kiểm tra, hãy gửi mã đơn và mô tả vấn đề đang gặp. Không gửi mật khẩu hoặc mã OTP."
+    "Đơn hàng": "📦 KIỂM TRA ĐƠN HÀNG\n\nMở mục Đơn hàng để xem trạng thái mới nhất. Nếu cần Admin kiểm tra, hãy gửi mã đơn và mô tả vấn đề đang gặp. Không gửi mật khẩu hoặc mã OTP."
   };
 
   if (!document.getElementById("vkl-typing-style")) {
