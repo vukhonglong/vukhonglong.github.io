@@ -3801,7 +3801,7 @@ body.insertAdjacentHTML("beforeend", `
         <p class="muted">Đăng nhập hoặc tạo tài khoản để sử dụng dịch vụ</p>
 
         <input id="vkl-auth-username" type="text"
-          placeholder="Tên tài khoản (4–20 chữ và số)"
+          placeholder="Tên tài khoản / Email / SĐT đã liên kết"
           style="width:100%;box-sizing:border-box;padding:14px;margin:9px 0;border:1px solid #ddd;border-radius:10px">
 
         <input id="vkl-auth-password" type="password"
@@ -11746,6 +11746,38 @@ body.dark #vklAcctCard{background:#1b2236;color:#f1f3fa}
   };
   var old=window.vklAcctLogout;
   window.vklAcctLogout=function(){ if(window.vklAcctClose) vklAcctClose(); window.customerLogout(); };
+})();
+</script>
+
+<script>
+// ĐĂNG NHẬP BẰNG EMAIL / SĐT ĐÃ LIÊN KẾT
+(function(){
+  var orig=window.customerLogin;
+  if(!orig) return;
+  window.customerLogin=async function(){
+    var inp=document.getElementById("vkl-auth-username"), msg=document.getElementById("vkl-auth-message");
+    var v=inp?inp.value.trim():"";
+    var admin=v.toLowerCase()==="haphamngu123@gmail.com";
+    var isEmail=v.indexOf("@")>0&&!admin;
+    var digits=v.replace(/\D/g,"");
+    var isPhone=!isEmail&&/^\+?[\d\s.\-]+$/.test(v)&&digits.length>=9;
+    if(isEmail||isPhone){
+      if(msg) msg.textContent="Đang tìm tài khoản...";
+      var r=null;
+      try{ r=await window.vklDb.rpc("find_login_name",{p_contact:v}); }catch(e){ if(msg) msg.textContent="Không kết nối được máy chủ, vui lòng thử lại."; return; }
+      if(r&&r.status==="ok"&&r.username){
+        inp.value=r.username;
+        if(msg) msg.textContent="Tên tài khoản của bạn là: "+r.username;
+      } else if(r&&r.status==="many"){
+        if(msg) msg.textContent="Email/SĐT này liên kết với nhiều tài khoản, vui lòng nhập tên tài khoản hoặc liên hệ hỗ trợ.";
+        return;
+      } else if(isEmail){
+        if(msg) msg.textContent="Không tìm thấy tài khoản nào liên kết với email này.";
+        return;
+      } else if(msg){ msg.textContent=""; } // số thuần có thể là tên tài khoản: thử đăng nhập bình thường
+    }
+    return orig.apply(this,arguments);
+  };
 })();
 </script>
 </body>
