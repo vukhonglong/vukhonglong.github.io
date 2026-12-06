@@ -11863,6 +11863,32 @@ window.vklSaveContactAll=async function(){
   setInterval(fill,800);
 })();
 </script>
+
+<script>
+/* ÉP TAB ĐƠN HÀNG LUÔN DÙNG SVG XE ĐẨY, KHÔNG ĐỂ SCRIPT CŨ GHI ĐÈ ICON */
+(function () {
+  function fixOrdersTabCart() {
+    var btn = document.getElementById("nav-orders-tab");
+    if (!btn) return;
+    var wrap = btn.querySelector(".nav-cart-wrap");
+    if (!wrap) {
+      wrap = document.createElement("span");
+      wrap.className = "nav-cart-wrap";
+      wrap.setAttribute("aria-hidden", "true");
+      btn.insertBefore(wrap, btn.firstChild);
+    }
+    if (wrap.querySelector("#nav-orders-cart-icon")) return;
+    wrap.innerHTML = '<svg id="nav-orders-cart-icon" class="nav-cart-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.4"/><circle cx="19" cy="21" r="1.4"/><path d="M1.8 2.8h2.4l2.5 12.1a2 2 0 0 0 2 1.6h9.2a2 2 0 0 0 1.9-1.5L22 7H5.2"/><path d="M8 10h11"/></svg>';
+    btn.setAttribute("aria-label", "Đơn hàng");
+  }
+  fixOrdersTabCart();
+  document.addEventListener("DOMContentLoaded", fixOrdersTabCart);
+  window.addEventListener("load", fixOrdersTabCart);
+  window.addEventListener("pageshow", fixOrdersTabCart);
+  var observer = new MutationObserver(fixOrdersTabCart);
+  observer.observe(document.documentElement, {childList:true,subtree:true});
+})();
+</script>
 </body>
 
 <style id="vkl-policy-dark-theme">
