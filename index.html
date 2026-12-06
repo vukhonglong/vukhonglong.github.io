@@ -3633,15 +3633,15 @@ body.dark #vkl-contact-merged #vkl-orig-username{border:1.5px solid #0ea5e9;back
       <div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0"><span style="opacity:.7">ID tài khoản:</span><b id="vkl-join-id" style="color:#f59e0b">...</b></div>
     </div>
 
+    <p id="vkl-contact-result" style="margin:16px 0 0;font-size:14px;line-height:1.55;text-align:center;white-space:pre-line"></p>
     <button type="button" onclick="window.vklSaveContactAll()"
-      style="display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:18px;padding:13px;border:0;border-radius:12px;background:#16a36a;color:#fff;font-size:15px;font-weight:900;cursor:pointer">
+      style="display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:#16a36a;color:#fff;font-size:15px;font-weight:900;cursor:pointer">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>
       Lưu Thông Tin Liên Kết
     </button>
     <p id="vkl-name-message" style="display:none"></p>
     <p id="vkl-phone-message" style="display:none"></p>
     <p id="vkl-email-message" style="display:none"></p>
-    <p id="vkl-contact-result" style="margin:12px 0 0;font-size:14px;line-height:1.5;text-align:center"></p>
   </div>
 </div>
 ${isOwnerAccount ? `
@@ -11832,7 +11832,7 @@ window.vklSaveContactAll=async function(){
   var seen=[], out=[nm,pm,em_m];
   out.forEach(function(x){ var t=x?x.textContent.trim():""; if(t&&seen.indexOf(t)<0) seen.push(t); });
   var r=document.getElementById("vkl-contact-result");
-  if(r) r.textContent=seen.join(" • ");
+  if(r) r.textContent=seen.join("\n");
 };
 (function(){
   function fill(){
