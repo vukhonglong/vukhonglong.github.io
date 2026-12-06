@@ -9610,10 +9610,13 @@ window.openRankProgress = function() {
   const needs = [20000, 70000, 200000, 500000, 700000, 3000000];
 
   const index = Math.min(Number(wallet.rankIndex || 0), 6);
+  const rankFiles = ["rank-dong.png","rank-bac.PNG","rank-vang.PNG","rank-bach-kim.PNG","rank-kim-cuong.PNG","rank-tinh-anh.PNG","rank-thach-dau.PNG"];
+  const rankImg = rankFiles[index];
   const progress = Math.max(0, Number(wallet.rankProgress || 0));
 
   if (index >= 6) {
     content.innerHTML = `
+      <div style="text-align:center"><img src="${rankImg}" alt="" style="width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))"></div>
       <h2 style="text-align:center;">Thách Đấu</h2>
       <p style="text-align:center;">Bạn đã đạt cấp bậc cao nhất!</p>
     `;
@@ -9624,6 +9627,7 @@ window.openRankProgress = function() {
 
     content.innerHTML = `
       <div style="text-align:center;margin-bottom:22px;">
+        <img src="${rankImg}" alt="" style="width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))">
         <div style="font-size:27px;font-weight:bold;">${names[index]}</div>
         <div style="opacity:.75;margin-top:6px;">Cấp bậc hiện tại</div>
       </div>
