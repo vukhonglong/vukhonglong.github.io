@@ -1631,7 +1631,7 @@ body.dark .wheel-bottom-link small { color:#f0eaff; }
   </div>
 
   <div style="display:flex;align-items:center;gap:9px">
-    <button type="button" id="vklBalanceChip" onclick="vklToggleInfoPanel()" aria-label="Thông tin của bạn">
+    <button type="button" id="vklBalanceChip" onclick="vklAcctToggle()" aria-label="Thông tin của bạn">
       <span class="vkl-chip-avatar" id="vklChipAvatar">?</span>
       <span class="vkl-chip-text" id="vklChipText">Đăng nhập</span>
     </button>
@@ -11597,6 +11597,74 @@ window.vklPaginate=function(container,selector,perPage){
     if(box&&box.offsetParent!==null&&!box.dataset.loaded){box.dataset.loaded="1";load();}
     else if(!box||box.offsetParent===null){ if(box) delete box.dataset.loaded; }
   },1500);
+})();
+</script>
+
+<div id="vklAcctBack" onclick="vklAcctClose()"></div>
+<div id="vklAcctCard" role="dialog" aria-label="Tài khoản">
+  <div class="vkl-ad-head">
+    <span class="vkl-ad-av" id="vklAdAv">?</span>
+    <div class="vkl-ad-who"><b id="vklAdName">Khách</b><small id="vklAdId">Thành viên</small></div>
+    <button type="button" class="vkl-ad-x" onclick="vklAcctClose()" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="vkl-ad-bal">
+    <div><small>Số dư</small><b><span id="vklAdBal">0</span></b></div>
+    <button type="button" onclick="vklAcctClose();openMainTab('transfer')">+ Nạp</button>
+  </div>
+  <div class="vkl-ad-grid"><button type="button" class="vkl-ad-tile" onclick="vklAcctClose();openMainTab('account')"><i style="background:#6366f11f;color:#6366f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></i><span>Hồ sơ</span></button><button type="button" class="vkl-ad-tile" onclick="vklAcctClose();openModal('mailbox')"><i style="background:#0ea5e91f;color:#0ea5e9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></i><span>Hộp thư</span></button><button type="button" class="vkl-ad-tile" onclick="vklAcctClose();openMainTab('events')"><i style="background:#f59e0b1f;color:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5Zm0 0h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5Z"/></svg></i><span>Sự kiện</span></button><button type="button" class="vkl-ad-tile" onclick="vklAcctClose();openMainTab('history')"><i style="background:#10b9811f;color:#10b981"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></i><span>Lịch sử</span></button><button type="button" class="vkl-ad-tile" onclick="vklAcctClose();openModal('progress')"><i style="background:#ec48991f;color:#ec4899"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></i><span>Tiến độ</span></button><button type="button" class="vkl-ad-tile" onclick="vklAcctClose();vklAcctSupport()"><i style="background:#14b8a61f;color:#14b8a6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4" height="6" rx="1.5"/><rect x="17.5" y="14" width="4" height="6" rx="1.5"/><path d="M20 20c0 1.2-1.5 2-4 2h-2"/></svg></i><span>Hỗ trợ</span></button></div>
+  <div class="vkl-ad-line"></div>
+  <button type="button" class="vkl-ad-out" onclick="vklAcctLogout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Đăng xuất</button>
+</div>
+<style>
+#vklAcctBack{display:none;position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.35)}
+#vklAcctCard{display:none;position:fixed;z-index:99991;right:12px;left:12px;max-width:380px;margin-left:auto;background:#fff;color:#1e293b;border-radius:20px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#vklAcctCard.on,#vklAcctBack.on{display:block}
+body.dark #vklAcctCard{background:#1b2236;color:#f1f3fa}
+.vkl-ad-head{display:flex;align-items:center;gap:11px}
+.vkl-ad-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;flex:none}
+.vkl-ad-who{flex:1;min-width:0}
+.vkl-ad-who b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vkl-ad-who small{font-size:12.5px;opacity:.6}
+.vkl-ad-x{width:34px;height:34px;border:0;border-radius:50%;background:rgba(127,127,127,.15);color:inherit;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.vkl-ad-x svg{width:17px;height:17px}
+.vkl-ad-bal{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff}
+.vkl-ad-bal small{display:block;font-size:12.5px;opacity:.8}
+.vkl-ad-bal b{font-size:22px;font-weight:900}
+.vkl-ad-bal button{border:0;border-radius:11px;padding:10px 16px;background:#fff;color:#1d4ed8;font-weight:900;font-size:14px;cursor:pointer}
+.vkl-ad-grid{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.vkl-ad-tile{border:0;border-radius:14px;padding:12px 4px 10px;background:rgba(127,127,127,.1);color:inherit;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;font-weight:800;cursor:pointer}
+.vkl-ad-tile i{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.vkl-ad-tile i svg{width:21px;height:21px}
+.vkl-ad-line{height:1px;background:rgba(127,127,127,.25);margin:14px 0 6px}
+.vkl-ad-out{width:100%;border:0;background:transparent;color:#ef4444;font-weight:900;font-size:15px;padding:10px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.vkl-ad-out svg{width:19px;height:19px}
+</style>
+<script>
+(function(){
+  function g(i){return document.getElementById(i)}
+  function loggedIn(){var b=g("home-info-balance");return b&&/\d/.test(b.textContent)}
+  function fill(){
+    var n=((g("home-info-name")||{}).textContent||"").trim(), id=((g("home-info-id")||{}).textContent||"").trim(), b=((g("home-info-balance")||{}).textContent||"").trim();
+    g("vklAdName").textContent=n&&!/^(Đang tải|Vui lòng)/i.test(n)?n:"Khách";
+    g("vklAdAv").textContent=Array.from(g("vklAdName").textContent)[0].toUpperCase();
+    g("vklAdId").textContent="Thành viên"+(id&&!/^Đang tải/i.test(id)?" · ID "+id:"");
+    g("vklAdBal").textContent=/\d/.test(b)?b:"0 Xu";
+  }
+  window.vklAcctClose=function(){g("vklAcctCard").classList.remove("on");g("vklAcctBack").classList.remove("on")};
+  window.vklAcctToggle=function(){
+    if(!loggedIn()){ if(window.openCustomerAuth) window.openCustomerAuth(); return; }
+    var c=g("vklAcctCard"); if(c.classList.contains("on")){vklAcctClose();return}
+    fill();
+    var h=document.querySelector("header.header");
+    c.style.top=(h?h.getBoundingClientRect().bottom+8:90)+"px";
+    c.classList.add("on");g("vklAcctBack").classList.add("on");
+  };
+  window.vklAcctSupport=function(){ if(window.vklToggleChat) window.vklToggleChat() };
+  window.vklAcctLogout=async function(){
+    try{ await window.auth.signOut(); }catch(e){}
+    location.reload();
+  };
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")vklAcctClose()});
 })();
 </script>
 </body>
