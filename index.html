@@ -3624,31 +3624,28 @@ ${isOwnerAccount ? `
 <div id="vkl-contact-link-box" style="margin-top:18px;text-align:left">
   <h3><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:6px"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"/></svg> LIÊN KẾT THÔNG TIN</h3>
 
-  <div class="vkl-contact-card" id="vkl-contact-merged">
-    <div id="vkl-orig-username-row" style="margin-bottom:12px">
-      <h4 style="margin:0 0 6px">Tên tài khoản ban đầu</h4>
-      <input id="vkl-orig-username" type="text" readonly disabled value="Đang tải..."
-        style="opacity:.9;cursor:not-allowed;-webkit-text-fill-color:currentColor;font-weight:800">
-      <p style="margin:4px 0 0;font-size:12px;opacity:.7">Dòng này không thể thay đổi.</p>
-    </div>
+  <div class="vkl-contact-card" id="vkl-contact-merged" style="padding:6px 4px 4px">
+    <label style="display:block;margin:20px 0 10px;font-size:16.5px;font-weight:800;margin-top:8px">Tên đăng nhập (Username — Không thể thay đổi)</label>
+    <input id="vkl-orig-username" type="text" readonly disabled value="Đang tải..."
+      style="width:100%;box-sizing:border-box;padding:16px 18px;margin:0;border-radius:14px;font-size:17px;border:1px solid #2b3347;background:#0d111b;color:#f1f3fa;border:1.5px solid #0ea5e9;background:#1a2030;font-weight:800;opacity:1;cursor:not-allowed;-webkit-text-fill-color:currentColor">
 
     <div id="vkl-phone-card">
-      <h4>📱 LIÊN KẾT SỐ ĐIỆN THOẠI</h4>
-      <input id="vkl-contact-phone" type="tel"
-        placeholder="Nhập số điện thoại">
+      <label style="display:block;margin:20px 0 10px;font-size:16.5px;font-weight:800">Số điện thoại / Zalo liên hệ</label>
+      <input id="vkl-contact-phone" type="tel" placeholder="Nhập số điện thoại..." style="width:100%;box-sizing:border-box;padding:16px 18px;margin:0;border-radius:14px;font-size:17px;border:1px solid #2b3347;background:#0d111b;color:#f1f3fa">
     </div>
 
-    <div id="vkl-email-card" style="margin-top:10px">
-      <h4>📧 LIÊN KẾT EMAIL</h4>
-      <input id="vkl-contact-email" type="email"
-        placeholder="Nhập địa chỉ email">
+    <div id="vkl-email-card">
+      <label style="display:block;margin:20px 0 10px;font-size:16.5px;font-weight:800">Địa chỉ Email</label>
+      <input id="vkl-contact-email" type="email" placeholder="Nhập địa chỉ email..." style="width:100%;box-sizing:border-box;padding:16px 18px;margin:0;border-radius:14px;font-size:17px;border:1px solid #2b3347;background:#0d111b;color:#f1f3fa">
     </div>
 
-    <button type="button" onclick="window.vklSaveContactAll()" style="margin-top:12px">
-      LƯU THÔNG TIN LIÊN KẾT
+    <button type="button" onclick="window.vklSaveContactAll()"
+      style="display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;background:#0284c7;color:#fff;font-size:17px;font-weight:900;cursor:pointer">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>
+      Lưu Thông Tin Liên Kết
     </button>
-    <p id="vkl-phone-message"></p>
-    <p id="vkl-email-message"></p>
+    <p id="vkl-phone-message" style="margin:10px 0 0"></p>
+    <p id="vkl-email-message" style="margin:4px 0 0"></p>
   </div>
 </div>
 </div>
