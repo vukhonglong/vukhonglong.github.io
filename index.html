@@ -3208,7 +3208,7 @@ let userId = window.auth.currentUser.email.toLowerCase() === "haphamngu123@gmail
     body.innerHTML = `
       <div style="max-width:420px;margin:4px auto 25px;text-align:center">
         <div style="font-size:55px;display:none;justify-content:center;align-items:center"><svg viewBox="0 0 24 24" width="55" height="55" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div>
-        <h2>HỒ SƠ CỦA BẠN</h2>
+        <h2 style="margin:0 0 10px;font-size:24px">HỒ SƠ CỦA BẠN</h2>
         <style>
 @keyframes vklRainbowMove {
   0% { background-position: 0% 50%; }
@@ -11566,10 +11566,10 @@ window.vklPaginate=function(container,selector,perPage){
     plus:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>'
   };
   function card(color,icon,label,value,btn){
-    return '<div style="position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px 11px;margin:7px 0;padding:10px 13px 10px 18px;border-radius:14px;background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.25);text-align:left;overflow:hidden">'
+    return '<div style="position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px 11px;margin:7px 0;padding:12px 13px 12px 18px;border-radius:14px;background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.25);text-align:left;overflow:hidden">'
       +'<span style="position:absolute;left:0;top:0;bottom:0;width:4px;background:'+color+'"></span>'
-      +'<span style="flex:none;width:47px;height:47px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:'+color+'33;color:'+color+'">'+icon+'</span>'
-      +'<div style="flex:1 1 0;min-width:0"><div style="font-size:13.5px;font-weight:700;opacity:.75;letter-spacing:.2px;white-space:nowrap">'+label+'</div><div style="font-size:21px;font-weight:900;white-space:nowrap;line-height:1.25">'+value+'</div></div>'
+      +'<span style="flex:none;width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:'+color+'33;color:'+color+'">'+icon+'</span>'
+      +'<div style="flex:1 1 0;min-width:0"><div style="font-size:14px;font-weight:700;opacity:.75;letter-spacing:.2px;white-space:nowrap">'+label+'</div><div style="font-size:22px;font-weight:900;white-space:nowrap;line-height:1.25">'+value+'</div></div>'
       +(btn?'<button type="button" onclick="window.vklStatsTopup()" style="flex:none;display:inline-flex;align-items:center;gap:5px;border:0;border-radius:9px;padding:10px 12px;font-weight:800;font-size:13.5px;color:#fff;background:'+color+';cursor:pointer">'+ICON.plus+'NẠP THÊM</button>':'')
       +'</div>';
   }
