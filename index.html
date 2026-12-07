@@ -11889,17 +11889,17 @@ window.vklOrderFilterSetup=function(area){
   var bar=document.getElementById("vkl-order-filter");
   if(!bar){
     bar=document.createElement("div"); bar.id="vkl-order-filter";
-    var I="width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid rgba(128,128,128,.4);background:rgba(128,128,128,.12);color:inherit;font-size:14px;min-width:0";
-    var B="padding:11px;border:0;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;color:#fff";
-    bar.innerHTML='<style>#vkl-order-filter input::placeholder{opacity:.65}#vkl-order-filter label{font-size:12px;font-weight:700;opacity:.75;display:block;margin:0 0 4px}</style>'
-     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
-     +'<div><label>Mã đơn hàng</label><input id="vklOfId" type="text" placeholder="Mã đơn hàng" style="'+I+'"></div>'
-     +'<div><label>Sản phẩm</label><input id="vklOfSvc" type="text" placeholder="Tên sản phẩm" style="'+I+'"></div>'
+    var I="width:100%;box-sizing:border-box;height:38px;padding:0 10px;border-radius:9px;border:1px solid rgba(128,128,128,.4);background:rgba(128,128,128,.12);color:inherit;font-size:13.5px;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;margin:0";
+    var B="height:38px;padding:0;border:0;border-radius:9px;font-weight:800;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff";
+    bar.innerHTML='<style>#vkl-order-filter input::placeholder{opacity:.65}#vkl-order-filter label{font-size:11px;font-weight:700;opacity:.7;display:block;margin:0 0 3px}</style>'
+     +'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">'
+     +'<div><input id="vklOfId" type="text" placeholder="Mã đơn hàng" style="'+I+'"></div>'
+     +'<div><input id="vklOfSvc" type="text" placeholder="Tên sản phẩm" style="'+I+'"></div>'
      +'<div><label>Từ ngày</label><input id="vklOfFrom" type="date" style="'+I+'"></div>'
      +'<div><label>Đến ngày</label><input id="vklOfTo" type="date" style="'+I+'"></div>'
-     +'<button type="button" id="vklOfGo" style="'+B+';background:linear-gradient(100deg,#08a879,#087fbd)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Tìm kiếm</button>'
-     +'<button type="button" id="vklOfClear" style="'+B+';background:#64748b"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Bỏ lọc</button>'
-     +'</div><p id="vklOfInfo" style="margin:10px 0 4px;font-size:13px;opacity:.75"></p>';
+     +'<button type="button" id="vklOfGo" style="'+B+';background:linear-gradient(100deg,#08a879,#087fbd)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Tìm kiếm</button>'
+     +'<button type="button" id="vklOfClear" style="'+B+';background:#64748b"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Bỏ lọc</button>'
+     +'</div><p id="vklOfInfo" style="margin:8px 0 2px;font-size:12.5px;opacity:.75"></p>';
     bar.style.cssText="margin:0 0 14px";
     area.parentNode.insertBefore(bar,area);
     var go=function(){window.vklOrderFilterApply(area)};
