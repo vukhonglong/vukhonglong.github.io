@@ -3942,7 +3942,7 @@ let transferContent = transferUser
     <br><br>
     <button type="button" onclick="copyPayment(document.getElementById('vkl-sacombank-content')?.textContent || '')" style="border:0;background:#d7eaff;color:#155b9a;padding:8px 9px;border-radius:7px;font-size:12px;font-weight:700"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-3px;margin-right:4px"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Sao chép nội dung</button>
     <label for="vkl-sacombank-amount" style="text-align:left;margin-top:20px">SỐ TIỀN MUỐN NẠP (VNĐ)</label>
-    <input id="vkl-sacombank-amount" type="number" inputmode="numeric" min="2000" step="1000" placeholder="Nhập số tiền muốn nạp" oninput="window.updateMB BankQR()" style="width:100%;padding:13px;border:1px solid #b9d3ed;border-radius:11px;background:#fff;color:#172033;font-size:17px;font-weight:800;text-align:center">
+    <input id="vkl-sacombank-amount" type="number" inputmode="numeric" min="2000" step="1000" placeholder="Nhập số tiền muốn nạp" oninput="window.updateSacombankQR()" style="width:100%;padding:13px;border:1px solid #b9d3ed;border-radius:11px;background:#fff;color:#172033;font-size:17px;font-weight:800;text-align:center">
     <p id="vkl-sacombank-hint" class="muted" style="margin:9px 0 0">Nhập số tiền từ 2.000đ để tạo mã QR chuyển khoản.</p>
    </div>
    <div style="text-align:center;margin-top:18px">
@@ -4089,7 +4089,7 @@ let transferContent = transferUser
     <img id="qrPreviewImg" style="width:100%;max-width:420px;border-radius:15px">
    </div>
   `;
-  window.updateMB BankQR = function() {
+  window.updateSacombankQR = function() {
     const amountInput = document.getElementById("vkl-sacombank-amount");
     const qr = document.getElementById("vkl-sacombank-qr");
     const hint = document.getElementById("vkl-sacombank-hint");
@@ -4130,7 +4130,7 @@ if (transferUser) {
 
       const sacombankContent = document.getElementById("vkl-sacombank-content");
       if (sacombankContent) sacombankContent.textContent = transferContent;
-      if (typeof window.updateMB BankQR === "function") window.updateMB BankQR();
+      if (typeof window.updateSacombankQR === "function") window.updateSacombankQR();
 
       document.querySelectorAll(".payment-box strong").forEach(el => {
         if (el.textContent === "Đang tải ID...") {
