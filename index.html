@@ -6262,8 +6262,11 @@ window.loadCustomerOrderHistory = async function(){
       const stColor=/hoàn thành|đã giao|đã tiếp nhận|thành công/i.test(stText)?"#16a34a":(/chờ|đang/i.test(stText)?"#f59e0b":(/hủy|lỗi|thất bại/i.test(stText)?"#ef4444":"#64748b"));
       const pname=title.textContent.replace(/ - [^ ]+$/,"");
       const mainRow=document.createElement("tr");
-      const cells=[String(order.id||""),pname,String(order.count||1),money(Number(order.total||0)),String(order.date||"")];
-      cells.forEach(t=>{const td=document.createElement("td"); td.textContent=t; mainRow.appendChild(td);});
+      const fullId=String(order.id||""), shortId=fullId.length>10?"…"+fullId.slice(-8):fullId;
+      const dm=String(order.date||"").match(/^(\d{1,2}):(\d{2}):\d{2}\s+(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      const shortDate=dm?(dm[1].padStart(2,"0")+":"+dm[2]+" "+dm[3]+"/"+dm[4]+"/"+dm[5].slice(2)):String(order.date||"");
+      const cells=[shortId,pname,String(order.count||1),money(Number(order.total||0)),shortDate];
+      cells.forEach((t,ci)=>{const td=document.createElement("td"); td.textContent=t; if(ci===0) td.title=fullId; mainRow.appendChild(td);});
       const stTd=document.createElement("td"); const badge=document.createElement("span");
       badge.textContent=stText; badge.style.cssText="display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;color:"+stColor+";background:"+stColor+"22";
       if(isAccountOrder){
@@ -11928,7 +11931,7 @@ window.vklOrderFilterSetup=function(area){
     bar=document.createElement("div"); bar.id="vkl-order-filter";
     var I="width:100%;box-sizing:border-box;height:38px;padding:0 10px;border-radius:9px;border:1px solid rgba(128,128,128,.4);background:rgba(128,128,128,.12);color:inherit;font-size:13.5px;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;margin:0";
     var B="height:38px;padding:0;border:0;border-radius:9px;font-weight:800;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff";
-    bar.innerHTML='<style>#vkl-order-filter input::placeholder{opacity:.65}.vkl-hist-table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}.vkl-hist-table th,.vkl-hist-table td{padding:12px 10px;border:1px solid rgba(128,128,128,.28);text-align:left;vertical-align:middle}.vkl-hist-table th{font-weight:900;white-space:nowrap;background:rgba(128,128,128,.12)}.vkl-hist-table td{white-space:nowrap}.vkl-ord-table tbody.vkl-ord-row:nth-of-type(even){background:rgba(128,128,128,.07)}#vkl-order-filter>div>div{min-width:0}#vkl-order-filter input[type=date]{display:block;width:100%;min-width:0;max-width:100%;text-align:left;padding:0 8px;font-size:13px;overflow:hidden}#vkl-order-filter input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}#vkl-order-filter label{font-size:11px;font-weight:700;opacity:.7;display:block;margin:0 0 3px}</style>'
+    bar.innerHTML='<style>#vkl-order-filter input::placeholder{opacity:.65}.vkl-hist-table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}.vkl-hist-table th,.vkl-hist-table td{padding:12px 10px;border:1px solid rgba(128,128,128,.28);text-align:left;vertical-align:middle}.vkl-hist-table th{font-weight:900;white-space:nowrap;background:rgba(128,128,128,.12)}.vkl-hist-table td{white-space:nowrap}.vkl-ord-table tbody.vkl-ord-row:nth-of-type(even){background:rgba(128,128,128,.07)}.vkl-ord-table{min-width:0 !important;font-size:12.5px}.vkl-ord-table th,.vkl-ord-table td{padding:10px 8px !important;white-space:nowrap}.vkl-ord-table th{font-size:12px}#vkl-order-filter>div>div{min-width:0}#vkl-order-filter input[type=date]{display:block;width:100%;min-width:0;max-width:100%;text-align:left;padding:0 8px;font-size:13px;overflow:hidden}#vkl-order-filter input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}#vkl-order-filter label{font-size:11px;font-weight:700;opacity:.7;display:block;margin:0 0 3px}</style>'
      +'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">'
      +'<div><input id="vklOfId" type="text" placeholder="Mã đơn hàng" style="'+I+'"></div>'
      +'<div><input id="vklOfSvc" type="text" placeholder="Tên sản phẩm" style="'+I+'"></div>'
