@@ -6258,7 +6258,9 @@ window.loadCustomerOrderHistory = async function(){
       }
       const rowBody=document.createElement("tbody"); rowBody.className="vkl-ord-row";
       rowBody.dataset.oid=item.dataset.oid; rowBody.dataset.svc=item.dataset.svc; rowBody.dataset.t=item.dataset.t;
-      const stText=status.textContent.replace(/^Trạng thái:\s*/,"");
+      const rawStText=status.textContent.replace(/^Trạng thái:\s*/,"");
+      const delivered=isAccountOrder&&(/hoàn thành|đã giao|thành công/i.test(rawStText)||legacyAccounts.length>0||hasChunkedAccounts);
+      const stText=delivered?"Hoàn thành":rawStText;
       const stColor=/hoàn thành|đã giao|đã tiếp nhận|thành công/i.test(stText)?"#16a34a":(/chờ|đang/i.test(stText)?"#f59e0b":(/hủy|lỗi|thất bại/i.test(stText)?"#ef4444":"#64748b"));
       const pname=title.textContent.replace(/ - [^ ]+$/,"");
       const mainRow=document.createElement("tr");
@@ -6270,10 +6272,10 @@ window.loadCustomerOrderHistory = async function(){
       const stTd=document.createElement("td"); const badge=document.createElement("span");
       badge.textContent=stText; badge.style.cssText="display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;color:"+stColor+";background:"+stColor+"22";
       if(isAccountOrder){
-        const infoBtn=document.createElement("button"); infoBtn.type="button";
-        infoBtn.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Xem Thông Tin';
-        infoBtn.style.cssText="border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;white-space:nowrap;cursor:pointer;color:#fff;background:linear-gradient(100deg,#08a879,#087fbd)";
-        stTd.appendChild(infoBtn); mainRow.appendChild(stTd); rowBody._infoBtn=infoBtn;
+        const infoBtn=document.createElement("button"); infoBtn.type="button"; infoBtn.setAttribute("aria-label","Xem thông tin đơn hàng"); infoBtn.title="Xem thông tin";
+        infoBtn.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+        infoBtn.style.cssText="display:inline-flex;align-items:center;justify-content:center;margin-left:7px;padding:2px;border:0;background:transparent;color:var(--text,#e5e7eb);cursor:pointer;vertical-align:middle";
+        stTd.style.whiteSpace="nowrap"; stTd.append(badge,infoBtn); mainRow.appendChild(stTd); rowBody._infoBtn=infoBtn;
       } else { stTd.appendChild(badge); mainRow.appendChild(stTd); }
       rowBody.appendChild(mainRow);
       const extra=Array.prototype.slice.call(item.children).slice(3);
