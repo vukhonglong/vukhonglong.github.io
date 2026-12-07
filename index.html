@@ -5679,7 +5679,7 @@ if (!walletSnap.exists || (isAdmin && walletSnap.data().userId !== "777777")) {
     }
 // CẬP NHẬT TÊN HIỂN THỊ VÀ ID TÀI KHOẢN TỪ FIRESTORE
 const walletData = walletSnap.data();
-const displayName = walletData.displayName || username;
+const displayName = walletData.displayName || walletData.display_name || window.auth.currentUser?.displayName || username;
 const displayNameEl = document.getElementById("vkl-account-display-name");
 const displayNameInput = document.getElementById("vkl-display-name-input");
 if (displayNameEl) displayNameEl.textContent = displayName;
@@ -5700,7 +5700,7 @@ const homeName = document.getElementById("home-info-name");
 const homeId = document.getElementById("home-info-id");
 const homeBalance = document.getElementById("home-info-balance");
 
-if (homeName) homeName.textContent = walletSnap.data().displayName || username;
+if (homeName) homeName.textContent = walletSnap.data().displayName || walletSnap.data().display_name || window.auth.currentUser?.displayName || username;
 if (homeId) homeId.textContent = walletSnap.data().userId || "Chưa có ID";
 if (homeBalance) {
   homeBalance.textContent = coins.toLocaleString("vi-VN") + " Xu";
@@ -5751,6 +5751,8 @@ window.saveCustomerDisplayName = async function() {
     const homeName = document.getElementById("home-info-name");
     if (title) title.textContent = name;
     if (homeName) homeName.textContent = name;
+    const contactName = document.getElementById("vkl-contact-name");
+    if (contactName) contactName.value = name;
     if (message) message.textContent = "Đã lưu tên hiển thị!";
     window.toggleDisplayNameEditor(false);
   } catch (error) {
@@ -11892,7 +11894,7 @@ window.vklSaveContactAll=async function(){
     else { try{
       await window.vklDb.rpc("set_display_name",{p_name:nv});
       var t=document.getElementById("vkl-account-display-name"), h=document.getElementById("home-info-name");
-      if(t) t.textContent=nv; if(h) h.textContent=nv;
+      if(t) t.textContent=nv; if(h) h.textContent=nv; if(nameEl) nameEl.value=nv;
       if(nm) nm.textContent="Đã lưu tên hiển thị!";
     }catch(e){ if(nm) nm.textContent=(e&&e.message)?String(e.message):"Lưu tên thất bại!"; } }
   }
@@ -11908,9 +11910,9 @@ window.vklSaveContactAll=async function(){
     var el=document.getElementById("vkl-orig-username");
     var u=window.auth&&window.auth.currentUser;
     var nameEl=document.getElementById("vkl-contact-name");
-    if(nameEl&&!nameEl.dataset.vklInit){
+    if(nameEl&&document.activeElement!==nameEl){
       var cn=((document.getElementById("vkl-account-display-name")||{}).textContent||"").trim();
-      if(cn){ nameEl.value=cn; nameEl.dataset.vklInit="1"; }
+      if(cn) nameEl.value=cn;
     }
     var jd=document.getElementById("vkl-join-date");
     if(jd&&u&&u.metadata&&u.metadata.creationTime){ jd.textContent=new Date(u.metadata.creationTime).toLocaleDateString("vi-VN"); }
