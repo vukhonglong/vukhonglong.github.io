@@ -8086,37 +8086,53 @@ window.loadTransferHistory = async function() {
         (a.createdAt?.toMillis?.() || 0)
       );
 
-    if (items.length === 0) {
+    if (items.length === 0 && !(await (async()=>{try{const c=await window.vklDb.rpc("my_card_topups",{});return Array.isArray(c)&&c.some(x=>x.status!=="approved")}catch(e){return false}})())) {
       historyEl.textContent = "Chưa có lịch sử nạp Tiền.";
       return;
     }
 
-    historyEl.innerHTML = items.map(item => {
+    const fmt = n => Number(n || 0).toLocaleString("vi-VN");
+    const fmtDate = d => d ? d.toLocaleString("vi-VN", {hour12:false}) : "—";
+    const badge = (text, color) => `<span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;color:${color};background:${color}22">${text}</span>`;
+    const rows = items.map(item => {
       const note = item.note || "Nạp Tiền";
-      const displayNote = note.startsWith("Nạp tự động qua Sacombank")
-        ? "Nạp thành công"
-        : note;
-      return `
-      <div style="padding:10px 0;border-bottom:1px solid #ddd">
-        <div style="display:flex;justify-content:space-between;gap:8px">
-          <span>${displayNote}</span>
-          <strong style="color:#16a34a;white-space:nowrap">
-            +${Number(item.amount || 0).toLocaleString("vi-VN")} Xu
-          </strong>
-        </div>
-                <small style="color:#888;display:block">
-          Số dư sau nạp: ${Number(item.balanceAfter || 0).toLocaleString("vi-VN")} Xu
-        </small>
-        <small style="color:#888;display:block;margin-top:5px">
-          <i class="fa fa-clock"></i>
-          ${item.createdAt?.toDate
-            ? item.createdAt.toDate().toLocaleString("vi-VN")
-            : "Chưa có thời gian"}
-        </small>
-      </div>
-    `;
-    }).join("");
-    if (window.vklPaginate) window.vklPaginate(historyEl, ":scope > div", 5);
+      const displayNote = note.startsWith("Nạp tự động qua Sacombank") ? "Nạp tiền qua ngân hàng" : note;
+      const amount = Number(item.amount || 0), after = Number(item.balanceAfter || 0);
+      return {t: item.createdAt?.toMillis?.() || 0, html: `<tr>
+        <td>${displayNote}</td>
+        <td>${fmt(after - amount)} Xu</td>
+        <td style="color:#16a34a;font-weight:800">+${fmt(amount)} Xu</td>
+        <td>${fmt(after)} Xu</td>
+        <td>${fmtDate(item.createdAt?.toDate?.())}</td>
+        <td>${badge("Nạp thành công", "#16a34a")}</td></tr>`};
+    });
+    // Thẻ cào chưa duyệt / bị từ chối (thẻ đã duyệt đã nằm trong giao dịch ở trên)
+    try {
+      const cards = await window.vklDb.rpc("my_card_topups", {});
+      (Array.isArray(cards) ? cards : []).forEach(c => {
+        if (c.status === "approved") return;
+        const d = c.createdAt ? new Date(c.createdAt) : null;
+        if (!d || (Date.now() - d.getTime()) > 30 * 24 * 60 * 60 * 1000) return;
+        const rejected = c.status === "rejected";
+        rows.push({t: d.getTime(), html: `<tr>
+          <td>Thẻ cào ${c.carrier || ""} ${fmt(c.face_value)}đ</td>
+          <td>—</td><td>—</td><td>—</td>
+          <td>${fmtDate(d)}</td>
+          <td>${rejected ? badge("Không thành công", "#ef4444") : badge("Đang chờ duyệt", "#f59e0b")}</td></tr>`});
+      });
+    } catch (e) { console.warn("Không tải được thẻ cào:", e); }
+    rows.sort((a, b) => b.t - a.t);
+    historyEl.innerHTML = `<style>
+      .vkl-hist-table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+      .vkl-hist-table th,.vkl-hist-table td{padding:12px 10px;border:1px solid rgba(128,128,128,.28);text-align:left;vertical-align:middle}
+      .vkl-hist-table th{font-weight:900;white-space:nowrap;background:rgba(128,128,128,.12)}
+      .vkl-hist-table td{white-space:nowrap}
+      .vkl-hist-table tbody tr:nth-child(even){background:rgba(128,128,128,.07)}
+    </style>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="vkl-hist-table"><thead><tr>
+      <th>Nội Dung</th><th>Trước GD</th><th>Số tiền</th><th>Sau GD</th><th>Ngày tạo</th><th>Trạng Thái</th>
+    </tr></thead><tbody>${rows.map(r => r.html).join("")}</tbody></table></div><div id="vkl-hist-pager"></div>`;
+    if (window.vklPaginate) window.vklPaginate(historyEl.querySelector("tbody"), "tr", 5, document.getElementById("vkl-hist-pager"));
 
   } catch (error) {
     console.error("Lỗi tải lịch sử nạp Xu:", error);
@@ -11601,10 +11617,11 @@ window.vklPayTab=function(which){
 </script>
 <script>
 /* PHÂN TRANG: mỗi trang tối đa N mục */
-window.vklPaginate=function(container,selector,perPage){
+window.vklPaginate=function(container,selector,perPage,pagerHost){
   if(!container) return;
-  var old=container.querySelector(":scope > .vkl-pager"); if(old) old.remove();
-  var items=Array.prototype.slice.call(container.querySelectorAll(selector)).filter(function(e){return e.parentNode===container});
+  var host=pagerHost||container;
+  var old=host.querySelector(":scope > .vkl-pager"); if(old) old.remove();
+  var items=Array.prototype.slice.call(container.querySelectorAll(selector)).filter(function(e){return pagerHost?true:e.parentNode===container});
   var pages=Math.ceil(items.length/perPage);
   if(pages<=1) return;
   var page=1;
@@ -11624,7 +11641,7 @@ window.vklPaginate=function(container,selector,perPage){
   }
   prev.onclick=function(){ if(page>1){page--;show();} };
   next.onclick=function(){ if(page<pages){page++;show();} };
-  nav.append(prev,label,next); container.appendChild(nav); show();
+  nav.append(prev,label,next); host.appendChild(nav); show();
 };
 </script>
 <script>
