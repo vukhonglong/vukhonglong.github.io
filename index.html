@@ -11891,7 +11891,7 @@ window.vklOrderFilterSetup=function(area){
     bar=document.createElement("div"); bar.id="vkl-order-filter";
     var I="width:100%;box-sizing:border-box;height:38px;padding:0 10px;border-radius:9px;border:1px solid rgba(128,128,128,.4);background:rgba(128,128,128,.12);color:inherit;font-size:13.5px;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;margin:0";
     var B="height:38px;padding:0;border:0;border-radius:9px;font-weight:800;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff";
-    bar.innerHTML='<style>#vkl-order-filter input::placeholder{opacity:.65}#vkl-order-filter label{font-size:11px;font-weight:700;opacity:.7;display:block;margin:0 0 3px}</style>'
+    bar.innerHTML='<style>#vkl-order-filter input::placeholder{opacity:.65}#vkl-order-filter>div>div{min-width:0}#vkl-order-filter input[type=date]{display:block;width:100%;min-width:0;max-width:100%;text-align:left;padding:0 8px;font-size:13px;overflow:hidden}#vkl-order-filter input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}#vkl-order-filter label{font-size:11px;font-weight:700;opacity:.7;display:block;margin:0 0 3px}</style>'
      +'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">'
      +'<div><input id="vklOfId" type="text" placeholder="Mã đơn hàng" style="'+I+'"></div>'
      +'<div><input id="vklOfSvc" type="text" placeholder="Tên sản phẩm" style="'+I+'"></div>'
@@ -11912,6 +11912,7 @@ window.vklOrderFilterSetup=function(area){
 window.vklOrderFilterApply=function(area){
   var q=function(id){return (document.getElementById(id)||{}).value||""};
   var id=q("vklOfId").trim().toLowerCase(), svc=q("vklOfSvc").trim().toLowerCase(), f=q("vklOfFrom"), t=q("vklOfTo");
+  if(f&&t&&f>t){var sw=f;f=t;t=sw;document.getElementById("vklOfFrom").value=f;document.getElementById("vklOfTo").value=t;}
   var from=f?new Date(f+"T00:00:00").getTime():0, to=t?new Date(t+"T23:59:59.999").getTime():Infinity;
   var all=area._all||[];
   var keep=all.filter(function(it){
