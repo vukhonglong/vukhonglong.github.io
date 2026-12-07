@@ -8096,7 +8096,8 @@ window.loadTransferHistory = async function() {
     const badge = (text, color) => `<span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;color:${color};background:${color}22">${text}</span>`;
     const rows = items.map(item => {
       const note = item.note || "Nạp Tiền";
-      const displayNote = note.startsWith("Nạp tự động qua Sacombank") ? "Ngân hàng" : note;
+      const isCard = String(item.id || "").startsWith("CARD-") || note.toLowerCase().includes("thẻ cào");
+      const displayNote = isCard ? "Nạp bằng thẻ cào" : (note.startsWith("Nạp tự động qua Sacombank") ? "Nạp bằng ngân hàng" : note);
       const amount = Number(item.amount || 0), after = Number(item.balanceAfter || 0);
       return {t: item.createdAt?.toMillis?.() || 0, html: `<tr>
         <td>${displayNote}</td>
@@ -8115,7 +8116,7 @@ window.loadTransferHistory = async function() {
         if (!d || (Date.now() - d.getTime()) > 30 * 24 * 60 * 60 * 1000) return;
         const rejected = c.status === "rejected";
         rows.push({t: d.getTime(), html: `<tr>
-          <td>Thẻ cào ${c.carrier || ""} ${fmt(c.face_value)}đ</td>
+          <td>Nạp bằng thẻ cào</td>
           <td>—</td><td>—</td><td>—</td>
           <td>${fmtDate(d)}</td>
           <td>${rejected ? badge("Không thành công", "#ef4444") : badge("Đang chờ duyệt", "#f59e0b")}</td></tr>`});
