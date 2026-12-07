@@ -6210,7 +6210,8 @@ window.loadCustomerOrderHistory = async function(){
     table.innerHTML="<thead><tr><th>Mã Đơn</th><th>Sản Phẩm</th><th>Số Lượng</th><th>Giá</th><th>Thời Gian</th><th>Trạng Thái</th></tr></thead>";
     wrap.appendChild(table);
     const pagerHost=document.createElement("div"); pagerHost.id="vkl-ord-pager";
-    area.append(wrap,pagerHost); area._table=table; area._pager=pagerHost;
+    const detailPanel=document.createElement("div"); detailPanel.id="vkl-ord-detail"; detailPanel.style.cssText="display:none;margin:12px 0 4px;padding:12px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.1)";
+    area.append(wrap,detailPanel,pagerHost); area._table=table; area._pager=pagerHost; area._panel=detailPanel;
     for(const order of rows){
       const item=document.createElement("div");
       item.dataset.oid=String(order.id||"").toLowerCase(); item.dataset.svc=String(order.service||"").toLowerCase();
@@ -6288,10 +6289,16 @@ window.loadCustomerOrderHistory = async function(){
           const viewBtn=extra.find(e=>e.tagName==="BUTTON");
           if(viewBtn) viewBtn.style.display="none";
           dr.style.display="none";
+          box.style.cssText="white-space:normal;position:static;width:100%";
           rowBody._infoBtn.onclick=function(){
-            const opening=dr.style.display==="none";
-            if(opening){ dr.style.display=""; if(viewBtn){ const cred=extra.find(e=>e.tagName==="PRE"); if(cred&&cred.style.display==="none") viewBtn.click(); } }
-            else { const cred=extra.find(e=>e.tagName==="PRE"); if(viewBtn&&cred&&cred.style.display!=="none") viewBtn.click(); dr.style.display="none"; }
+            const panel=area._panel;
+            if(panel._owner===rowBody&&panel.style.display!=="none"){ panel.style.display="none"; panel._owner=null; return; }
+            panel.innerHTML=""; panel._owner=rowBody;
+            const head=document.createElement("div"); head.style.cssText="font-weight:800;margin-bottom:8px;font-size:14px"; head.textContent="Thông tin đơn "+shortId+" · "+pname;
+            panel.append(head,box); panel.style.display="block";
+            const cred=extra.find(e=>e.tagName==="PRE");
+            if(viewBtn&&cred&&cred.style.display==="none") viewBtn.click();
+            panel.scrollIntoView({behavior:"smooth",block:"nearest"});
           };
         }
       }
@@ -11966,7 +11973,7 @@ window.vklOrderFilterApply=function(area){
     if((f||t)&&(!tm||tm<from||tm>to)) return false;
     return true;
   });
-  var table=area._table, host=area._pager;
+  var table=area._table, host=area._pager; if(area._panel){area._panel.style.display="none";area._panel._owner=null;}
   var old=host.querySelector(":scope > .vkl-pager"); if(old) old.remove();
   var nf=area.querySelector(":scope > .vkl-of-empty"); if(nf) nf.remove();
   all.forEach(function(it){ if(it.parentNode===table) table.removeChild(it); });
