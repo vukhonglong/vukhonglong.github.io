@@ -6666,6 +6666,12 @@ function showAdminWallet(walletDoc, id, result) {
     style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:9px;background:#7c3aed;color:white;font-weight:bold">
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M5 12h14"/></svg>TRỪ XU GIỚI HẠN
   </button>
+
+  <hr style="border-color:#52617f;margin-top:16px">
+  <button onclick="window.resetAllVirtualCoins()"
+    style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:9px;background:#dc2626;color:white;font-weight:bold">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>RESET XU GIỚI HẠN TẤT CẢ KHÁCH VỀ 0
+  </button>
 `;
 }
 window.findWalletById = async function() {
@@ -6795,6 +6801,24 @@ window.changeVirtualCoins = async function(type) {
   } catch (error) {
     console.error("Lỗi Xu Giới Hạn:", error);
     alert("Không thể thay đổi Xu Giới Hạn: " + error.message);
+  }
+};
+window.resetAllVirtualCoins = async function() {
+  if (!currentManager ||
+      currentManager.email.toLowerCase() !== managerEmail.toLowerCase()) {
+    alert("Bạn không có quyền quản lý!");
+    return;
+  }
+  if (!confirm("Reset Xu Giới Hạn của TẤT CẢ khách về 0?\nViệc này không hoàn tác được.")) return;
+  if (!confirm("Xác nhận lần cuối: đưa toàn bộ Xu Giới Hạn về 0?")) return;
+  try {
+    const r = await vklDb.rpc("admin_reset_all_virtual", { p_request_id: vklDb.randomId("RST-") });
+    const d = Array.isArray(r) ? r[0] : r;
+    alert("Đã reset Xu Giới Hạn về 0 cho " + Number((d && d.customers) || 0).toLocaleString("vi-VN") + " khách (tổng " + Number((d && d.total) || 0).toLocaleString("vi-VN") + " Xu).");
+    if (window.currentWalletAdminUid && window.findWalletById) await window.findWalletById();
+  } catch (error) {
+    console.error("Lỗi reset Xu Giới Hạn:", error);
+    alert("Không thể reset Xu Giới Hạn: " + error.message);
   }
 };
 // CHỨC NĂNG CHỈNH SỬA ID TÀI KHOẢN
