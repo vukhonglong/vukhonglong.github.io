@@ -8096,7 +8096,7 @@ window.loadTransferHistory = async function() {
     const badge = (text, color) => `<span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;color:${color};background:${color}22">${text}</span>`;
     const rows = items.map(item => {
       const note = item.note || "Nạp Tiền";
-      const displayNote = note.startsWith("Nạp tự động qua Sacombank") ? "Nạp tiền qua ngân hàng" : note;
+      const displayNote = note.startsWith("Nạp tự động qua Sacombank") ? "Ngân hàng" : note;
       const amount = Number(item.amount || 0), after = Number(item.balanceAfter || 0);
       return {t: item.createdAt?.toMillis?.() || 0, html: `<tr>
         <td>${displayNote}</td>
@@ -8130,7 +8130,7 @@ window.loadTransferHistory = async function() {
       .vkl-hist-table tbody tr:nth-child(even){background:rgba(128,128,128,.07)}
     </style>
     <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="vkl-hist-table"><thead><tr>
-      <th>Nội Dung</th><th>Trước GD</th><th>Số tiền</th><th>Sau GD</th><th>Ngày tạo</th><th>Trạng Thái</th>
+      <th>Nạp Bằng</th><th>Trước GD</th><th>Số tiền</th><th>Sau GD</th><th>Ngày tạo</th><th>Trạng Thái</th>
     </tr></thead><tbody>${rows.map(r => r.html).join("")}</tbody></table></div><div id="vkl-hist-pager"></div>`;
     if (window.vklPaginate) window.vklPaginate(historyEl.querySelector("tbody"), "tr", 5, document.getElementById("vkl-hist-pager"));
 
