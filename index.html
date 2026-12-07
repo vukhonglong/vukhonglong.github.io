@@ -6203,8 +6203,14 @@ window.loadCustomerOrderHistory = async function(){
     });
     area.innerHTML="";
     if(!rows.length){area.textContent="Bạn chưa có đơn hàng nào.";return;}
+    const wrap=document.createElement("div"); wrap.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch";
+    const table=document.createElement("table"); table.className="vkl-hist-table vkl-ord-table";
+    table.innerHTML="<thead><tr><th>Mã Đơn</th><th>Sản Phẩm</th><th>Số Lượng</th><th>Giá</th><th>Thời Gian</th><th>Trạng Thái</th></tr></thead>";
+    wrap.appendChild(table);
+    const pagerHost=document.createElement("div"); pagerHost.id="vkl-ord-pager";
+    area.append(wrap,pagerHost); area._table=table; area._pager=pagerHost;
     for(const order of rows){
-      const item=document.createElement("div"); item.className="history-item";
+      const item=document.createElement("div");
       item.dataset.oid=String(order.id||"").toLowerCase(); item.dataset.svc=String(order.service||"").toLowerCase();
       item.dataset.t=String((v=>v&&typeof v.toMillis==="function"?v.toMillis():(v?new Date(v).getTime():0))(order.createdAt||order.date)||0);
       const title=document.createElement("b"); title.textContent=((order.service==="ACC CLONE LV12"||order.service==="Acc clone rương CS")?"Acc clone rương CS":(order.service||"Đơn hàng"))+" - "+order.id;
@@ -6250,10 +6256,26 @@ window.loadCustomerOrderHistory = async function(){
       }else if(isAccountOrder){
         const pending=document.createElement("p"); pending.className="muted"; pending.textContent=(isCard?"Seri và mã thẻ":"Tài khoản")+" sẽ hiển thị tại đây sau khi admin gửi."; item.appendChild(pending);
       }
-      area.appendChild(item);
+      const rowBody=document.createElement("tbody"); rowBody.className="vkl-ord-row";
+      rowBody.dataset.oid=item.dataset.oid; rowBody.dataset.svc=item.dataset.svc; rowBody.dataset.t=item.dataset.t;
+      const stText=status.textContent.replace(/^Trạng thái:\s*/,"");
+      const stColor=/hoàn thành|đã giao|đã tiếp nhận|thành công/i.test(stText)?"#16a34a":(/chờ|đang/i.test(stText)?"#f59e0b":(/hủy|lỗi|thất bại/i.test(stText)?"#ef4444":"#64748b"));
+      const pname=title.textContent.replace(/ - [^ ]+$/,"");
+      const mainRow=document.createElement("tr");
+      const cells=[String(order.id||""),pname,String(order.count||1),money(Number(order.total||0)),String(order.date||"")];
+      cells.forEach(t=>{const td=document.createElement("td"); td.textContent=t; mainRow.appendChild(td);});
+      const stTd=document.createElement("td"); const badge=document.createElement("span");
+      badge.textContent=stText; badge.style.cssText="display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;color:"+stColor+";background:"+stColor+"22";
+      stTd.appendChild(badge); mainRow.appendChild(stTd);
+      rowBody.appendChild(mainRow);
+      const extra=Array.prototype.slice.call(item.children).slice(3);
+      if(extra.length){
+        const dr=document.createElement("tr"); const dt=document.createElement("td"); dt.colSpan=6; dt.style.cssText="white-space:normal";
+        const box=document.createElement("div"); box.style.cssText="position:sticky;left:0;width:min(360px,calc(100vw - 72px));white-space:normal"; extra.forEach(e=>box.appendChild(e)); dt.appendChild(box); dr.appendChild(dt); rowBody.appendChild(dr);
+      }
+      table.appendChild(rowBody);
     }
     if(window.vklOrderFilterSetup) window.vklOrderFilterSetup(area);
-    else if(window.vklPaginate) window.vklPaginate(area,".history-item",5);
   }catch(error){console.error("Lỗi tải đơn hàng:",error);area.textContent="Không tải được đơn hàng: "+(error.message||error);}
 };
 
@@ -11885,13 +11907,13 @@ window.vklSaveContactAll=async function(){
 <script>
 // BỘ LỌC TÌM LẠI ĐƠN HÀNG
 window.vklOrderFilterSetup=function(area){
-  area._all=Array.prototype.slice.call(area.querySelectorAll(":scope > .history-item"));
+  area._all=Array.prototype.slice.call(area.querySelectorAll("tbody.vkl-ord-row"));
   var bar=document.getElementById("vkl-order-filter");
   if(!bar){
     bar=document.createElement("div"); bar.id="vkl-order-filter";
     var I="width:100%;box-sizing:border-box;height:38px;padding:0 10px;border-radius:9px;border:1px solid rgba(128,128,128,.4);background:rgba(128,128,128,.12);color:inherit;font-size:13.5px;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;margin:0";
     var B="height:38px;padding:0;border:0;border-radius:9px;font-weight:800;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff";
-    bar.innerHTML='<style>#vkl-order-filter input::placeholder{opacity:.65}#vkl-order-filter>div>div{min-width:0}#vkl-order-filter input[type=date]{display:block;width:100%;min-width:0;max-width:100%;text-align:left;padding:0 8px;font-size:13px;overflow:hidden}#vkl-order-filter input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}#vkl-order-filter label{font-size:11px;font-weight:700;opacity:.7;display:block;margin:0 0 3px}</style>'
+    bar.innerHTML='<style>#vkl-order-filter input::placeholder{opacity:.65}.vkl-hist-table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}.vkl-hist-table th,.vkl-hist-table td{padding:12px 10px;border:1px solid rgba(128,128,128,.28);text-align:left;vertical-align:middle}.vkl-hist-table th{font-weight:900;white-space:nowrap;background:rgba(128,128,128,.12)}.vkl-hist-table td{white-space:nowrap}.vkl-ord-table tbody.vkl-ord-row:nth-of-type(even){background:rgba(128,128,128,.07)}#vkl-order-filter>div>div{min-width:0}#vkl-order-filter input[type=date]{display:block;width:100%;min-width:0;max-width:100%;text-align:left;padding:0 8px;font-size:13px;overflow:hidden}#vkl-order-filter input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}#vkl-order-filter label{font-size:11px;font-weight:700;opacity:.7;display:block;margin:0 0 3px}</style>'
      +'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">'
      +'<div><input id="vklOfId" type="text" placeholder="Mã đơn hàng" style="'+I+'"></div>'
      +'<div><input id="vklOfSvc" type="text" placeholder="Tên sản phẩm" style="'+I+'"></div>'
@@ -11922,15 +11944,16 @@ window.vklOrderFilterApply=function(area){
     if((f||t)&&(!tm||tm<from||tm>to)) return false;
     return true;
   });
-  var old=area.querySelector(":scope > .vkl-pager"); if(old) old.remove();
+  var table=area._table, host=area._pager;
+  var old=host.querySelector(":scope > .vkl-pager"); if(old) old.remove();
   var nf=area.querySelector(":scope > .vkl-of-empty"); if(nf) nf.remove();
-  all.forEach(function(it){ if(it.parentNode===area) area.removeChild(it); });
-  keep.forEach(function(it){ it.style.display=""; area.appendChild(it); });
+  all.forEach(function(it){ if(it.parentNode===table) table.removeChild(it); });
+  keep.forEach(function(it){ it.style.display=""; table.appendChild(it); });
   var info=document.getElementById("vklOfInfo");
   var filtering=id||svc||f||t;
   if(info) info.textContent=filtering?("Tìm thấy "+keep.length+" / "+all.length+" đơn hàng"):"";
   if(!keep.length){ var e=document.createElement("p"); e.className="vkl-of-empty muted"; e.textContent=filtering?"Không tìm thấy đơn hàng phù hợp.":"Bạn chưa có đơn hàng nào."; area.appendChild(e); return; }
-  if(window.vklPaginate) window.vklPaginate(area,".history-item",5);
+  if(window.vklPaginate) window.vklPaginate(table,"tbody.vkl-ord-row",5,host);
 };
 </script>
 </body>
