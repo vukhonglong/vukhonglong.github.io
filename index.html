@@ -6266,12 +6266,27 @@ window.loadCustomerOrderHistory = async function(){
       cells.forEach(t=>{const td=document.createElement("td"); td.textContent=t; mainRow.appendChild(td);});
       const stTd=document.createElement("td"); const badge=document.createElement("span");
       badge.textContent=stText; badge.style.cssText="display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;color:"+stColor+";background:"+stColor+"22";
-      stTd.appendChild(badge); mainRow.appendChild(stTd);
+      if(isAccountOrder){
+        const infoBtn=document.createElement("button"); infoBtn.type="button";
+        infoBtn.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Xem Thông Tin';
+        infoBtn.style.cssText="border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;white-space:nowrap;cursor:pointer;color:#fff;background:linear-gradient(100deg,#08a879,#087fbd)";
+        stTd.appendChild(infoBtn); mainRow.appendChild(stTd); rowBody._infoBtn=infoBtn;
+      } else { stTd.appendChild(badge); mainRow.appendChild(stTd); }
       rowBody.appendChild(mainRow);
       const extra=Array.prototype.slice.call(item.children).slice(3);
       if(extra.length){
         const dr=document.createElement("tr"); const dt=document.createElement("td"); dt.colSpan=6; dt.style.cssText="white-space:normal";
         const box=document.createElement("div"); box.style.cssText="position:sticky;left:0;width:min(360px,calc(100vw - 72px));white-space:normal"; extra.forEach(e=>box.appendChild(e)); dt.appendChild(box); dr.appendChild(dt); rowBody.appendChild(dr);
+        if(rowBody._infoBtn){
+          const viewBtn=extra.find(e=>e.tagName==="BUTTON");
+          if(viewBtn) viewBtn.style.display="none";
+          dr.style.display="none";
+          rowBody._infoBtn.onclick=function(){
+            const opening=dr.style.display==="none";
+            if(opening){ dr.style.display=""; if(viewBtn){ const cred=extra.find(e=>e.tagName==="PRE"); if(cred&&cred.style.display==="none") viewBtn.click(); } }
+            else { const cred=extra.find(e=>e.tagName==="PRE"); if(viewBtn&&cred&&cred.style.display!=="none") viewBtn.click(); dr.style.display="none"; }
+          };
+        }
       }
       table.appendChild(rowBody);
     }
