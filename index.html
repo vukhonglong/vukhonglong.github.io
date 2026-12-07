@@ -4164,24 +4164,33 @@ if (transferUser) {
  if(type === "topup-x2"){
   body.innerHTML = `
    <div style="max-width:560px;margin:0 auto;padding-bottom:24px">
-    <div style="position:relative;overflow:hidden;padding:22px 18px;border-radius:22px;background:radial-gradient(circle at 90% 0%,#ffdc7b88,transparent 38%),linear-gradient(125deg,#54230c,#a94b12 58%,#e28a22);color:#fff;box-shadow:0 10px 26px #a94b1233;text-align:center">
-     <div style="font-size:45px">🎁</div>
-     <div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#ffe6ad">ƯU ĐÃI ĐẶC BIỆT</div>
-     <h2 style="font-size:27px;margin:7px 0;font-weight:1000">NẠP THƯỞNG X2</h2>
-     <p style="font-size:13px;line-height:1.55;color:#fff0d2;margin:0">Đạt mốc nạp nào, nhận thưởng của tất cả mốc từ thấp đến mốc đó.</p>
-     <div style="display:inline-block;margin-top:14px;padding:8px 15px;border-radius:30px;background:#fff4d8;color:#9a410d;font-size:12px;font-weight:950">TỔNG THƯỞNG TỐI ĐA: +880.000 XU</div>
+    <style>
+     @keyframes vklX2Shine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
+     @keyframes vklX2Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+     #vkl-x2-hero:after{content:"";position:absolute;top:0;left:0;width:34%;height:100%;background:linear-gradient(100deg,transparent,#ffffff30,transparent);animation:vklX2Shine 4.5s ease-in-out infinite;pointer-events:none}
+    </style>
+    <div id="vkl-x2-hero" style="position:relative;overflow:hidden;padding:26px 18px 22px;border-radius:24px;background:radial-gradient(circle at 88% 6%,#ffe08a99,transparent 40%),radial-gradient(circle at 8% 100%,#ff8a3d66,transparent 45%),linear-gradient(125deg,#4a1d09,#a94b12 55%,#f0962a);border:1px solid #ffd99a;color:#fff;box-shadow:0 14px 32px #a94b1244;text-align:center">
+     <div style="width:76px;height:76px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;border-radius:24px;background:linear-gradient(145deg,#ffd166,#f08a17);border:1px solid #fff2c4;box-shadow:0 10px 24px #3f180866,inset 0 1px 0 #fff8;animation:vklX2Float 3s ease-in-out infinite"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div>
+     <div style="display:inline-block;padding:4px 12px;border-radius:20px;background:#ffffff22;border:1px solid #ffffff55;font-size:10.5px;font-weight:900;letter-spacing:1.6px;color:#ffe9b8">ƯU ĐÃI ĐẶC BIỆT</div>
+     <h2 style="font-size:30px;margin:10px 0 4px;font-weight:1000;letter-spacing:.5px;color:#fff;text-shadow:0 3px 12px #3f180888">NẠP THƯỞNG <span style="color:#ffe17a">X2</span></h2>
+     <p style="font-size:13px;line-height:1.55;color:#fff0d2;margin:0 auto;max-width:330px">Đạt mốc nạp nào, nhận thưởng của tất cả mốc từ thấp đến mốc đó.</p>
+     <div style="display:inline-flex;align-items:center;gap:7px;margin-top:15px;padding:9px 16px;border-radius:30px;background:linear-gradient(100deg,#fff4d8,#ffe2a0);color:#8a350a;font-size:12.5px;font-weight:950;box-shadow:0 6px 16px #3f180855"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v4a6 6 0 0 1-12 0V4Z"/><path d="M6 6H3v1a3 3 0 0 0 3 3M18 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M10 18h4"/></svg>TỔNG THƯỞNG TỐI ĐA: +880.000 XU</div>
     </div>
-    <div style="margin:17px 0 10px;font-weight:950;font-size:17px">🏆 CÁC MỐC NẠP VÀ THƯỞNG</div>
+    <div style="display:flex;align-items:center;gap:9px;margin:20px 0 11px;font-weight:950;font-size:16px"><span style="width:5px;height:20px;border-radius:4px;background:linear-gradient(#ffcf5a,#e17b17)"></span>CÁC MỐC NẠP VÀ THƯỞNG</div>
     <div id="vkl-topup-milestone-list" style="display:grid;grid-template-columns:1fr;gap:10px">
-     <div style="padding:15px;border-radius:13px;background:#fff4dc;color:#75400d;text-align:center">Đang kiểm tra các mốc nạp của bạn...</div>
+     <div style="padding:15px;border-radius:13px;background:#fff4dc;color:#75400d;text-align:center;grid-column:1">Đang kiểm tra các mốc nạp của bạn...</div>
     </div>
-    <div style="margin-top:13px;padding:14px;border-radius:14px;background:#fff4dc;border:1px solid #f2d39a;color:#75400d;font-size:12px;line-height:1.65;display:block;visibility:visible;opacity:1">
-     <div style="display:block!important;visibility:visible!important;opacity:1!important;color:#75400d!important;font-size:15px!important;font-weight:950!important;line-height:1.5;margin:0 0 3px">📌Nạp Thưởng X2</div>
-     <div style="display:block!important;visibility:visible!important;opacity:1!important">• Mỗi tài khoản chỉ được nhận ưu đãi 1 lần và Xu trong sự kiện không được tính vào mốc lên hạng!</div>
-     <div style="display:block!important;visibility:visible!important;opacity:1!important;color:#e02020!important;font-size:16px!important;font-weight:950!important;line-height:1.5;margin:8px 0 3px">⚠️ Lưu Ý</div>
-     <div style="display:block!important;visibility:visible!important;opacity:1!important">• Xu trong sự kiện sẽ được tính vào Xu Giới Hạn ! Chỉ có thể dùng cho sự kiện Chung Sức</div>
+    <div style="margin-top:16px;display:grid;gap:10px">
+     <div style="padding:13px 14px;border-radius:15px;background:linear-gradient(100deg,#fff6e2,#ffefcc);border:1px solid #f2d39a;color:#75400d!important;font-size:12.5px;line-height:1.6;display:block;visibility:visible;opacity:1">
+      <div style="display:flex!important;align-items:center;gap:7px;visibility:visible!important;opacity:1!important;color:#a34e12!important;font-size:15px!important;font-weight:950!important;margin:0 0 4px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Nạp Thưởng X2</div>
+      <div style="display:block!important;visibility:visible!important;opacity:1!important;color:#75400d!important">Mỗi tài khoản chỉ được nhận ưu đãi 1 lần và Xu trong sự kiện không được tính vào mốc lên hạng!</div>
+     </div>
+     <div style="padding:13px 14px;border-radius:15px;background:linear-gradient(100deg,#fff1f0,#ffe4e1);border:1px solid #f5b5b0;color:#75400d!important;font-size:12.5px;line-height:1.6;display:block;visibility:visible;opacity:1">
+      <div style="display:flex!important;align-items:center;gap:7px;visibility:visible!important;opacity:1!important;color:#d01f1f!important;font-size:15px!important;font-weight:950!important;margin:0 0 4px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>Lưu Ý</div>
+      <div style="display:block!important;visibility:visible!important;opacity:1!important;color:#75400d!important">Xu trong sự kiện sẽ được tính vào Xu Giới Hạn ! Chỉ có thể dùng cho sự kiện Chung Sức</div>
+     </div>
     </div>
-    <button type="button" onclick='openModal("transfer")' style="width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:linear-gradient(100deg,#e17b17,#f4a72e);color:#fff;font-size:15px;font-weight:950;box-shadow:0 7px 17px #b45a1840">NẠP NGAY ➜</button>
+    <button type="button" onclick='openModal("transfer")' style="width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:linear-gradient(100deg,#e17b17,#f6b038);color:#fff;font-size:15px;font-weight:950;letter-spacing:.5px;box-shadow:0 9px 20px #b45a1855">NẠP NGAY ➜</button>
     <button type="button" onclick='openModal("events")' style="width:100%;margin-top:9px;padding:12px;border:1px solid #d5a75d;border-radius:13px;background:transparent;color:inherit;font-weight:850">← QUAY LẠI SỰ KIỆN</button>
    </div>
   `;
@@ -11197,27 +11206,30 @@ window.loadTopupMilestones = async function() {
       const claimed = claimedIds.has("topup_x2_" + user.uid + "_" + amount);
       const unlocked = totalAdminAdded >= amount;
       const card = document.createElement("div");
-      card.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:1px solid " + (claimed ? "#86c9a6" : unlocked ? "#e8b85e" : "#d7dbe3") + ";border-radius:14px;background:" + (claimed ? "#e8f8ef" : unlocked ? "linear-gradient(100deg,#fff0c2,#ffe0a1)" : "#f1f3f7") + ";color:#54230c";
+      card.style.cssText = "position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid " + (claimed ? "#86c9a6" : unlocked ? "#e8b85e" : "#d7dbe3") + ";border-radius:16px;background:" + (claimed ? "linear-gradient(100deg,#effaf3,#dff4e8)" : unlocked ? "linear-gradient(100deg,#fff4cc,#ffe3a6)" : "linear-gradient(100deg,#f6f7fa,#eceff4)") + ";color:#54230c;box-shadow:" + (unlocked && !claimed ? "0 6px 16px #e8a43a44" : "0 2px 6px #0000000d");
+      const icon = document.createElement("div");
+      icon.style.cssText = "flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:" + (claimed ? "linear-gradient(145deg,#3fbf7f,#1f9a5d)" : unlocked ? "linear-gradient(145deg,#ffc547,#f08a17)" : "linear-gradient(145deg,#aab2c0,#8a93a3)") + ";box-shadow:0 4px 10px #0003";
+      icon.innerHTML = claimed ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>' : unlocked ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>' : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
       const info = document.createElement("div");
-      info.style.cssText = "min-width:0";
+      info.style.cssText = "min-width:0;flex:1";
       const title = document.createElement("b");
       title.style.cssText = "display:block;font-size:15px;color:#54230c!important;-webkit-text-fill-color:#54230c!important";
       title.textContent = "NẠP ĐỦ " + money(amount) + " Xu";
       const bonus = document.createElement("small");
-      bonus.style.cssText = "display:block;margin-top:5px;color:#a34e12;font-weight:800";
+      bonus.style.cssText = "display:inline-block;margin-top:5px;padding:3px 9px;border-radius:20px;background:" + (claimed ? "#c9ecd8" : unlocked ? "#ffffffaa" : "#e1e5ec") + ";color:" + (claimed ? "#16834c" : "#a34e12") + ";font-weight:900;font-size:12px";
       bonus.textContent = "Thưởng thêm +" + money(amount) + " Xu";
       const state = document.createElement("small");
-      state.style.cssText = "display:block;margin-top:4px;font-size:11px;color:" + (claimed ? "#16834c" : unlocked ? "#9a5a12" : "#667085");
-      state.textContent = claimed ? "✓ Đã nhận thưởng mốc này" : unlocked ? "✓ Admin đã cộng đủ Xu — có thể nhận ngay" : "🔒 Chờ admin cộng đủ Xu vào ví";
+      state.style.cssText = "display:block;margin-top:5px;font-size:11px;color:" + (claimed ? "#16834c" : unlocked ? "#9a5a12" : "#667085");
+      state.textContent = claimed ? "Đã nhận thưởng mốc này" : unlocked ? "Admin đã cộng đủ Xu — có thể nhận ngay" : "Chờ admin cộng đủ Xu vào ví";
       info.append(title, bonus, state);
 
       const button = document.createElement("button");
       button.type = "button";
-      button.style.cssText = "flex:none;min-width:108px;padding:10px 12px;border:0;border-radius:10px;font-size:11px;font-weight:950;color:#fff;background:" + (claimed ? "#9aa2af" : unlocked ? "linear-gradient(100deg,#e17b17,#f4a72e)" : "#9aa2af") + ";";
+      button.style.cssText = "flex:none;min-width:96px;padding:10px 11px;border:0;border-radius:11px;font-size:11px;font-weight:950;color:#fff;background:" + (claimed ? "#9aa2af" : unlocked ? "linear-gradient(100deg,#e17b17,#f6b038)" : "#9aa2af") + ";" + (unlocked && !claimed ? "box-shadow:0 5px 12px #e17b1755;" : "");
       button.disabled = !unlocked || claimed;
       button.textContent = claimed ? "ĐÃ NHẬN" : unlocked ? "NHẬN +" + money(amount) : "CHƯA MỞ";
       if (unlocked && !claimed) button.onclick = () => window.claimTopupMilestone(amount, button);
-      card.append(info, button);
+      card.append(icon, info, button);
       list.appendChild(card);
     });
   } catch (error) {
