@@ -6262,7 +6262,7 @@ window.loadCustomerOrderHistory = async function(){
       const stColor=/hoàn thành|đã giao|đã tiếp nhận|thành công/i.test(stText)?"#16a34a":(/chờ|đang/i.test(stText)?"#f59e0b":(/hủy|lỗi|thất bại/i.test(stText)?"#ef4444":"#64748b"));
       const pname=title.textContent.replace(/ - [^ ]+$/,"");
       const mainRow=document.createElement("tr");
-      const fullId=String(order.id||""), shortId=fullId;
+      const fullId=String(order.id||""), shortId=/^VKL-[A-Z0-9]{7}$/i.test(fullId)?fullId:(fullId.length>14?"…"+fullId.slice(-7):fullId);
       const dm=String(order.date||"").match(/^(\d{1,2}):(\d{2}):\d{2}\s+(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
       const shortDate=dm?(dm[1].padStart(2,"0")+":"+dm[2]+" "+dm[3]+"/"+dm[4]+"/"+dm[5].slice(2)):String(order.date||"");
       const cells=[shortId,pname,String(order.count||1),money(Number(order.total||0)),shortDate];
