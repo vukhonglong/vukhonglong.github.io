@@ -6276,8 +6276,8 @@ window.loadCustomerOrderHistory = async function(){
       badge.textContent=stText; badge.style.cssText="display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;color:"+stColor+";background:"+stColor+"22";
       if(isAccountOrder){
         const infoBtn=document.createElement("button"); infoBtn.type="button"; infoBtn.setAttribute("aria-label","Xem thông tin đơn hàng"); infoBtn.title="Xem thông tin";
-        infoBtn.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
-        infoBtn.style.cssText="display:inline-flex;align-items:center;justify-content:center;margin-left:7px;padding:2px;border:0;background:transparent;color:var(--text,#e5e7eb);cursor:pointer;vertical-align:middle";
+        infoBtn.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span style="font-size:13px;font-weight:800">Xem</span>';
+        infoBtn.style.cssText="display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-left:7px;padding:2px 4px;border:0;background:transparent;color:var(--text,#e5e7eb);cursor:pointer;vertical-align:middle";
         stTd.style.whiteSpace="nowrap"; stTd.append(badge,infoBtn); mainRow.appendChild(stTd); rowBody._infoBtn=infoBtn;
       } else { stTd.appendChild(badge); mainRow.appendChild(stTd); }
       rowBody.appendChild(mainRow);
