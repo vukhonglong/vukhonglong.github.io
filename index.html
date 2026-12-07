@@ -8097,7 +8097,7 @@ window.loadTransferHistory = async function() {
     const rows = items.map(item => {
       const note = item.note || "Nạp Tiền";
       const isCard = String(item.id || "").startsWith("CARD-") || note.toLowerCase().includes("thẻ cào");
-      const displayNote = isCard ? "Nạp bằng thẻ cào" : (note.startsWith("Nạp tự động qua Sacombank") ? "Nạp bằng ngân hàng" : note);
+      const displayNote = isCard ? "Thẻ cào" : "Ngân hàng";
       const amount = Number(item.amount || 0), after = Number(item.balanceAfter || 0);
       return {t: item.createdAt?.toMillis?.() || 0, html: `<tr>
         <td>${displayNote}</td>
@@ -8116,7 +8116,7 @@ window.loadTransferHistory = async function() {
         if (!d || (Date.now() - d.getTime()) > 30 * 24 * 60 * 60 * 1000) return;
         const rejected = c.status === "rejected";
         rows.push({t: d.getTime(), html: `<tr>
-          <td>Nạp bằng thẻ cào</td>
+          <td>Thẻ cào</td>
           <td>—</td><td>—</td><td>—</td>
           <td>${fmtDate(d)}</td>
           <td>${rejected ? badge("Không thành công", "#ef4444") : badge("Đang chờ duyệt", "#f59e0b")}</td></tr>`});
