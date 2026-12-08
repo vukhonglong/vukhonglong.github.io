@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Duyệt thẻ cào</title>
+<style>
+body{margin:0;padding:22px 16px;background:#0f172a;color:#fff;font-family:-apple-system,Arial,sans-serif}
+.box{max-width:420px;margin:0 auto;background:#1e293b;border:1px solid #334155;border-radius:18px;padding:22px}
+h1{font-size:20px;margin:0 0 14px}.row{padding:10px 0;border-bottom:1px solid #334155;font-size:16px}
+.row b{color:#94a3b8;font-weight:600;display:block;font-size:13px;margin-bottom:2px}
+.mono{font-family:monospace;font-size:19px;letter-spacing:1px;word-break:break-all}
+button{width:100%;padding:15px;border:0;border-radius:12px;font-size:16px;font-weight:800;color:#fff;margin-top:12px}
+.ok{background:#16a36a}.no{background:#dc2626}.msg{font-size:17px;line-height:1.6}button:disabled{opacity:.5}
+</style></head><body><div class="box" id="box"><p class="msg">Đang tải...</p></div>
+<script>
+(function(){
+var URL_="https://sbvldyaalgrplqbdijps.supabase.co", KEY="sb_publishable_goWz-w2FxSHGBTNUnCubyA_KhxqA044";
+var q=new URLSearchParams(location.search), id=Number(q.get("id")), t=q.get("t")||"";
+var box=document.getElementById("box");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return Number(n||0).toLocaleString("vi-VN")}
+function show(h){box.innerHTML=h}
+async function rpc(name,args){
+  var r=await fetch(URL_+"/rest/v1/rpc/"+name,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json","Content-Profile":"vkl"},body:JSON.stringify(args)});
+  var j=await r.json().catch(function(){return {}});
+  if(!r.ok) throw new Error(j.message||("Máy chủ báo lỗi "+r.status));
+  return j;
+}
+async function act(a,btn){
+  document.querySelectorAll("button").forEach(function(b){b.disabled=true});
+  try{
+    var r=await rpc("mail_review_card",{p_id:id,p_token:t,p_approve:a});
+    if(!r.ok) return show("<h1>Không thể xử lý</h1><p class='msg'>"+esc(r.message)+"</p>");
+    show(r.status==="approved"?"<h1>Đã duyệt</h1><p class='msg'>Đã cộng "+money(r.xu)+" Xu cho khách.</p>":"<h1>Đã từ chối</h1><p class='msg'>Thẻ đã bị từ chối.</p>");
+  }catch(e){show("<h1>Có lỗi</h1><p class='msg'>"+esc(e.message)+"</p>")}
+}
+(async function(){
+  if(!id||!t) return show("<h1>Không thể duyệt</h1><p class='msg'>Link không hợp lệ.</p>");
+  try{
+    var i=await rpc("mail_card_info",{p_id:id,p_token:t});
+    if(!i.ok) return show("<h1>Không thể duyệt</h1><p class='msg'>"+esc(i.message)+"</p>");
+    show("<h1>Duyệt thẻ cào</h1>"+
+     "<div class='row'><b>Khách</b>"+esc(i.username)+" (ID "+esc(i.userId)+")</div>"+
+     "<div class='row'><b>Loại thẻ</b>"+esc(i.carrier)+"</div>"+
+     "<div class='row'><b>Mệnh giá</b>"+money(i.face)+"đ</div>"+
+     "<div class='row'><b>Seri</b><span class='mono'>"+esc(i.serial)+"</span></div>"+
+     "<div class='row'><b>Mã thẻ</b><span class='mono'>"+esc(i.code)+"</span></div>"+
+     "<div class='row'><b>Xu sẽ cộng cho khách (đã trừ phí 25%)</b>"+money(i.xu)+" Xu</div>"+
+     "<button class='ok' id='yes'>DUYỆT: CỘNG "+money(i.xu)+" XU</button><button class='no' id='no'>TỪ CHỐI THẺ</button>");
+    document.getElementById("yes").onclick=function(){ if(confirm("Cộng "+money(i.xu)+" Xu cho khách?")) act(true); };
+    document.getElementById("no").onclick=function(){ if(confirm("Từ chối thẻ này?")) act(false); };
+  }catch(e){show("<h1>Có lỗi</h1><p class='msg'>"+esc(e.message)+"</p>")}
+})();
+})();
+</script></body></html>
