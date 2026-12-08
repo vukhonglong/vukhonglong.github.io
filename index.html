@@ -8723,17 +8723,6 @@ body.dark #vkl-account-admin-list button[onclick*="removeHiddenAccountNow"] {
 }
 </style>
 
-<script>
-document.addEventListener("pointerdown",function(e){
-  const heart=document.createElement("span");
-  heart.className="touch-heart";
-  heart.textContent=["❤️","💕","💖","💗"][Math.floor(Math.random()*4)];
-  heart.style.left=e.clientX+"px";
-  heart.style.top=e.clientY+"px";
-  document.body.appendChild(heart);
-  setTimeout(()=>heart.remove(),1000);
-});
-</script>
 
 <style>
 #vkl-notice-overlay {
