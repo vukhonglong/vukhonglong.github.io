@@ -1978,9 +1978,6 @@ window.loadTopupLeaderboard=async function(){
   <span class="vkl-ht-pill">Cách hoạt động</span>
   <h2>Mua hàng chỉ với 4 bước</h2>
   <div class="vkl-ht-grid"><div class="vkl-ht-card"><span class="vkl-ht-num">1</span><b>Nạp Xu</b><p>Chuyển khoản đúng nội dung chuyentien + ID hoặc nạp thẻ cào, Xu được cộng vào ví.</p></div><div class="vkl-ht-card"><span class="vkl-ht-num">2</span><b>Chọn sản phẩm</b><p>Chung Sức, acc clone, thẻ Garena hoặc buff like, chọn số lượng rồi thanh toán bằng Xu.</p></div><div class="vkl-ht-card"><span class="vkl-ht-num">3</span><b>Hệ thống xử lý</b><p>Đơn được ghi nhận ngay, tiến độ cập nhật theo từng bước.</p></div><div class="vkl-ht-card"><span class="vkl-ht-num">4</span><b>Nhận kết quả</b><p>Xem đơn và thông tin nhận hàng trong mục Đơn hàng bất cứ lúc nào.</p></div></div>
-  <span class="vkl-ht-pill" style="margin-top:26px">UY TÍN &amp; MINH BẠCH</span>
-  <h2>Vì sao khách tin chọn VKL</h2>
-  <div class="vkl-ht-grid"><div class="vkl-ht-card"><span class="vkl-ht-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Minh bạch đơn hàng</b><p>Mỗi đơn có mã, trạng thái và lịch sử để xem lại.</p></div><div class="vkl-ht-card"><span class="vkl-ht-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><b>Nạp tiền rõ ràng</b><p>Chuyển khoản đúng nội dung, hệ thống đối soát và cộng Xu tự động.</p></div><div class="vkl-ht-card"><span class="vkl-ht-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><b>Hỗ trợ khi cần</b><p>Nhắn qua nút chat góc phải màn hình, có người phản hồi.</p></div><div class="vkl-ht-card"><span class="vkl-ht-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Tài khoản an toàn</b><p>Đăng nhập bảo mật, ví Xu và lịch sử giao dịch chỉ bạn xem được.</p></div></div>
 </section>
 <style>
 #vklHowTrust{max-width:760px;margin:6px auto 18px;padding:0 2px}
@@ -1995,6 +1992,10 @@ window.loadTopupLeaderboard=async function(){
 body.dark .vkl-ht-pill{color:#b9c2ff;background:#7a86d52b;border-color:#7a86d566}
 body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
 #homeWheelBanner.other-main-tab + #vklHowTrust{display:none}
+#vklTrust{max-width:760px;margin:6px auto 22px;padding:0 12px;box-sizing:border-box;color:#fff}
+#vklTrust .vkl-ht-pill{display:inline-block!important;padding:8px 16px!important;border-radius:22px!important;font-size:14px!important;font-weight:800!important;letter-spacing:0!important;text-transform:none!important;color:#b9c2ff!important;background:#7a86d52b!important;border:1px solid #7a86d566!important}
+#vklTrust .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
+#vklTrust h2{color:#fff}
 </style>
 
 <nav class="nav home-tabs">
@@ -4636,6 +4637,11 @@ XEM THÊM
   <div class="vkl-footer-brand">
     <img src="banners/logo-vukhonglong-3.png?v=1" alt="Logo VUKHONGLONG">
     <strong>VUKHONGLONG</strong>
+  </div>
+  <div id="vklTrust">
+  <span class="vkl-ht-pill">UY TÍN &amp; MINH BẠCH</span>
+  <h2>Vì sao khách tin chọn chúng tôi</h2>
+  <div class="vkl-ht-grid"><div class="vkl-ht-card"><span class="vkl-ht-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Minh bạch đơn hàng</b><p>Mỗi đơn có mã, trạng thái và lịch sử để xem lại.</p></div><div class="vkl-ht-card"><span class="vkl-ht-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><b>Nạp &amp; thanh toán rõ ràng</b><p>Chuyển khoản đúng nội dung, hệ thống đối soát và cộng Xu tự động.</p></div><div class="vkl-ht-card"><span class="vkl-ht-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><b>Hỗ trợ khi cần</b><p>Gửi yêu cầu qua nút chat góc phải, admin phản hồi trực tiếp.</p></div><div class="vkl-ht-card"><span class="vkl-ht-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v5l3 2"/></svg></span><b>Chính sách hoàn tiền</b><p>Đơn không thực hiện được sẽ được hoàn Xu theo điều khoản.</p></div></div>
   </div>
   <div class="vkl-footer-quick">
     <h3>TRUY CẬP NHANH</h3>
