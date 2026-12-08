@@ -13,7 +13,7 @@ button{width:100%;padding:15px;border:0;border-radius:12px;font-size:16px;font-w
 <script>
 (function(){
 var URL_="https://sbvldyaalgrplqbdijps.supabase.co", KEY="sb_publishable_goWz-w2FxSHGBTNUnCubyA_KhxqA044";
-var q=new URLSearchParams(location.search), id=Number(q.get("id")), t=q.get("t")||"";
+var q=new URLSearchParams(location.search), id=Number(q.get("id")), t=q.get("t")||"", want=q.get("a")||"";
 var box=document.getElementById("box");
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function money(n){return Number(n||0).toLocaleString("vi-VN")}
@@ -44,9 +44,11 @@ async function act(a,btn){
      "<div class='row'><b>Seri</b><span class='mono'>"+esc(i.serial)+"</span></div>"+
      "<div class='row'><b>Mã thẻ</b><span class='mono'>"+esc(i.code)+"</span></div>"+
      "<div class='row'><b>Xu sẽ cộng cho khách (đã trừ phí 25%)</b>"+money(i.xu)+" Xu</div>"+
-     "<button class='ok' id='yes'>DUYỆT: CỘNG "+money(i.xu)+" XU</button><button class='no' id='no'>TỪ CHỐI THẺ</button>");
-    document.getElementById("yes").onclick=function(){ if(confirm("Cộng "+money(i.xu)+" Xu cho khách?")) act(true); };
-    document.getElementById("no").onclick=function(){ if(confirm("Từ chối thẻ này?")) act(false); };
+     (want!=="no"?"<button class='ok' id='yes'>XÁC NHẬN DUYỆT: CỘNG "+money(i.xu)+" XU</button>":"")+
+     (want!=="yes"?"<button class='no' id='no'>XÁC NHẬN TỪ CHỐI THẺ</button>":""));
+    var y=document.getElementById("yes"), n=document.getElementById("no");
+    if(y) y.onclick=function(){ act(true); };
+    if(n) n.onclick=function(){ act(false); };
   }catch(e){show("<h1>Có lỗi</h1><p class='msg'>"+esc(e.message)+"</p>")}
 })();
 })();
