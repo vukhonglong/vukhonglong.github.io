@@ -2722,7 +2722,7 @@ async function submitBuffOrder(){
    "\nTổng tiền: " + money(total))) return;
 
  const order = {
-  id: "VKL-" + Array.from(crypto.getRandomValues(new Uint8Array(7)), b => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[b % 36]).join(""),
+  id: "BL-" + Array.from(crypto.getRandomValues(new Uint8Array(7)), b => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[b % 36]).join(""),
   service: model.service, count: amount, total,
   date: new Date().toLocaleString("vi-VN")
  };
@@ -2901,7 +2901,7 @@ function createOrder(){
  }
  const pack = PACKAGES[selected];
  pendingOrder = {
-  id: "VKL-" + Array.from(crypto.getRandomValues(new Uint8Array(7)), b => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[b % 36]).join(""),
+  id: (cardMode ? "MT-" : cloneMode ? "AC-" : "CS-") + Array.from(crypto.getRandomValues(new Uint8Array(7)), b => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[b % 36]).join(""),
   service: pack.name,
   count: requestedCount,
   quantity: cloneMode ? requestedCount : requestedCount * pack.quantity,
@@ -4298,7 +4298,7 @@ if(type === "progress"){
       <input
         id="vkl-order-code"
         type="text"
-        placeholder="Ví dụ: VKL-A1B2C3D"
+        placeholder="Ví dụ: CS-A1B2C3D"
         style="
           width:100%;
           box-sizing:border-box;
@@ -4331,20 +4331,10 @@ if(type === "progress"){
       <div id="vkl-order-result" style="margin-top:15px"></div>
     </div>
 
-    <div class="progress-lookup-box" style="margin-top:14px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap">
-        <h3 style="display:flex;align-items:center;justify-content:center;gap:6px;margin:0;text-align:center;flex:1">ĐƠN CHUNG SỨC ĐÃ ĐẶT</h3>
-        <button id="vkl-toggle-chungsuc-orders" title="Ẩn/hiện tất cả đơn" aria-label="Ẩn/hiện tất cả đơn" onclick="toggleCustomerChungSucOrders()" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:0;border-radius:0;background:transparent!important;color:#f1f3fa;line-height:1;box-shadow:none;cursor:pointer"<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-      </div>
-      <div id="vkl-chungsuc-orders" aria-live="polite">Đang tải đơn hàng...</div>
-    </div>
-
-    <div class="progress-lookup-box" style="margin-top:14px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap">
-        <h3 style="display:flex;align-items:center;justify-content:center;gap:6px;margin:0;text-align:center;flex:1">ĐƠN BUFF LIKE ĐÃ ĐẶT</h3>
-        <button id="vkl-toggle-bufflike-orders" title="Ẩn/hiện tất cả đơn" aria-label="Ẩn/hiện tất cả đơn" onclick="toggleCustomerBuffLikeOrders()" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:0;border-radius:0;background:transparent!important;color:#f1f3fa;line-height:1;box-shadow:none;cursor:pointer"<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-      </div>
-      <div id="vkl-bufflike-orders" aria-live="polite">Đang tải đơn Buff Like...</div>
+    <div class="progress-lookup-box" id="vkl-order-code-help" style="margin-top:14px;text-align:left">
+      <h3 style="margin:0 0 10px;font-size:20px;text-align:left">Mã đơn ở đâu?</h3>
+      <p style="margin:0 0 12px;font-size:15px;line-height:1.65">Mã đơn hiện ngay sau khi bạn đặt và nằm trong mục <b>Đơn hàng</b>. Đơn Chung Sức có mã bắt đầu bằng <b>CS</b>, buff like bắt đầu bằng <b>BL</b>, acc clone bắt đầu bằng <b>AC</b>, còn mua thẻ bắt đầu bằng <b>MT</b>.</p>
+      <p style="margin:0;font-size:14px;line-height:1.65;color:#aab8df">Vì lý do riêng tư, trang này không hiện tên khách, số tiền, mã chung sức hay tài khoản game. Cần hỗ trợ thêm hãy nhắn qua nút chat ở góc phải màn hình.</p>
     </div>
 
     <div id="vkl-progress-admin" style="margin-top:18px"></div>
@@ -4356,12 +4346,6 @@ if(window.renderOrderAdmin){
 }
 if(window.renderEventProgress){
   window.renderEventProgress();
-}
-if(window.loadCustomerChungSucOrders){
-  window.loadCustomerChungSucOrders();
-}
-if(window.loadCustomerBuffLikeOrders){
-  window.loadCustomerBuffLikeOrders();
 }
 if(window.updateProgressAdminGear){
   window.updateProgressAdminGear();
@@ -6313,7 +6297,7 @@ window.loadCustomerOrderHistory = async function(){
       const stColor=/hoàn thành|đã giao|đã tiếp nhận|thành công/i.test(stText)?"#16a34a":(/chờ|đang/i.test(stText)?"#f59e0b":(/hủy|lỗi|thất bại/i.test(stText)?"#ef4444":"#64748b"));
       const pname=title.textContent.replace(/ - [^ ]+$/,"");
       const mainRow=document.createElement("tr");
-      const fullId=String(order.id||""), shortId=/^VKL-[A-Z0-9]{7}$/i.test(fullId)?fullId:(fullId.length>14?"…"+fullId.slice(-7):fullId);
+      const fullId=String(order.id||""), shortId=/^(?:VKL|CS|BL|AC|MT)-[A-Z0-9]{7}$/i.test(fullId)?fullId:(fullId.length>14?"…"+fullId.slice(-7):fullId);
       const dm=String(order.date||"").match(/^(\d{1,2}):(\d{2}):\d{2}\s+(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
       const shortDate=dm?(dm[1].padStart(2,"0")+":"+dm[2]+" "+dm[3]+"/"+dm[4]+"/"+dm[5].slice(2)):String(order.date||"");
       const cells=[shortId,pname,String(order.count||1),money(Number(order.total||0)),shortDate];
@@ -7389,7 +7373,7 @@ window.renderOrderAdmin = async function() {
 
     const allOrders = [];
     snapshot.forEach(doc => {
-      if (!/^VKL-(?:[A-Z0-9]{7}|[A-F0-9]{32})$/.test(doc.id)) return;
+      if (!/^(?:VKL|CS|BL|AC|MT)-(?:[A-Z0-9]{7}|[A-F0-9]{32})$/.test(doc.id)) return;
       allOrders.push({ id: doc.id, order: doc.data() });
     });
 
@@ -7427,7 +7411,7 @@ window.renderOrderAdmin = async function() {
           <input
             id="vkl-admin-order-code"
             type="text"
-            placeholder="Nhập mã đơn VKL-A1B2C3D"
+            placeholder="Nhập mã đơn CS-A1B2C3D"
             style="width:100%;box-sizing:border-box;padding:12px;margin-top:10px;border:1px solid #52617f;border-radius:8px;background:#293650;color:white;"
           >
           <button
@@ -7620,7 +7604,7 @@ window.hideAllOrderAdmin = async function() {
     try { ids = JSON.parse(localStorage.getItem(key) || "[]"); } catch (error) {}
     const hidden = new Set(ids);
     snapshot.forEach(doc => {
-      if (/^VKL-(?:[A-Z0-9]{7}|[A-F0-9]{32})$/.test(doc.id)) hidden.add(doc.id);
+      if (/^(?:VKL|CS|BL|AC|MT)-(?:[A-Z0-9]{7}|[A-F0-9]{32})$/.test(doc.id)) hidden.add(doc.id);
     });
     localStorage.setItem(key, JSON.stringify([...hidden]));
     window.renderOrderAdmin();
@@ -7648,7 +7632,7 @@ window.updateOrderProgressByCode = async function() {
   const input = document.getElementById("vkl-admin-order-code");
   const code = input ? input.value.trim().toUpperCase() : "";
 
-  if (!/^VKL-(?:[A-Z0-9]{7}|[A-F0-9]{32})$/.test(code)) {
+  if (!/^(?:VKL|CS|BL|AC|MT)-(?:[A-Z0-9]{7}|[A-F0-9]{32})$/.test(code)) {
     alert("Mã đơn không đúng định dạng.");
     return;
   }
