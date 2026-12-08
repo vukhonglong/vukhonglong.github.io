@@ -11491,7 +11491,8 @@ else vklApplyLineIcons();
   copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
   phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>',
-  trash:'<path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6m4 4v7m6-7v7"/>'
+  trash:'<path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6m4 4v7m6-7v7"/>',
+  tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/>'
  };
  function svg(k){if(k==='settings')return '<img class="vkl-line-icon" src="https://www.svgrepo.com/show/547161/settings.svg" alt="" width="24" height="24" style="width:24px;height:24px;object-fit:contain;display:block">';return '<svg class="vkl-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[k]||p.chart)+'</svg>'}
  function put(el,k){if(el&&!el.dataset.vklIcon){el.innerHTML=svg(k);el.dataset.vklIcon='1'}}
@@ -11503,7 +11504,7 @@ else vklApplyLineIcons();
   const sendHeading=[...document.querySelectorAll('#vkl-mailbox-admin h3')].find(el=>el.textContent.includes('GỬI THÔNG BÁO'));
   if(sendHeading&&!sendHeading.dataset.vklIcon){sendHeading.innerHTML=svg('mail')+' GỬI THÔNG BÁO';sendHeading.dataset.vklIcon='1'}
   document.querySelectorAll('#vkl-account-tabs .vkl-account-tab').forEach((b,i)=>put(b.querySelector('span'),['user','lock','gift','settings'][i]||'settings'));
-  document.querySelectorAll('#vkl-admin-menu .vkl-admin-menu-button').forEach((b,i)=>put(b.querySelector('span:not(.vkl-admin-menu-arrow)'),['download','coins','package','users','warehouse'][i]||'settings'));
+  document.querySelectorAll('#vkl-admin-menu .vkl-admin-menu-button').forEach((b,i)=>put(b.querySelector('span:not(.vkl-admin-menu-arrow)'),['download','coins','package','users','warehouse','tag'][i]||'settings'));
   const progress=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Xem tiến độ'));
   if(progress&&!progress.dataset.vklIcon){progress.innerHTML=svg('chart')+' Xem tiến độ';progress.dataset.vklIcon='1';progress.querySelector('svg').style.cssText='width:13px;height:13px;vertical-align:-2px;margin-right:3px'}
   const referral=document.querySelector('.vkl-referral-heading > div');
