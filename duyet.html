@@ -34,6 +34,7 @@ async function act(a,btn){
 }
 (async function(){
   if(!id||!t) return show("<h1>Không thể duyệt</h1><p class='msg'>Link không hợp lệ.</p>");
+  if((want==="yes"||want==="no")&&id&&t){ show("<p class='msg'>Đang xử lý...</p>"); return act(want==="yes"); }
   try{
     var i=await rpc("mail_card_info",{p_id:id,p_token:t});
     if(!i.ok) return show("<h1>Không thể duyệt</h1><p class='msg'>"+esc(i.message)+"</p>");
