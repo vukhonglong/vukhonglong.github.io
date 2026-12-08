@@ -3715,6 +3715,7 @@ if (isOwnerAccount) {
         <button type="button" class="vkl-admin-menu-button" onclick="window.showAdminSection('orders')"><span><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></span><b>QUẢN LÝ ĐƠN HÀNG</b><span class="vkl-admin-menu-arrow">›</span></button>
         <button type="button" class="vkl-admin-menu-button" onclick="window.showAdminSection('accounts')"><span><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A5.5 5.5 0 0 1 8 13h2a5.5 5.5 0 0 1 5.5 5.5V20"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14a5 5 0 0 1 3.5 4.8V20"/></svg></span><b>QUẢN LÝ TÀI KHOẢN</b><span class="vkl-admin-menu-arrow">›</span></button>
         <button type="button" class="vkl-admin-menu-button" onclick="window.showAdminSection('acc-inventory')"><span><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M4 7h16v13H4z"/><path d="M3 4h18v3H3z"/><path d="M9 11h6m-6 4h6"/></svg></span><b>KHO QUẢN LÝ ACC</b><span class="vkl-admin-menu-arrow">›</span></button>
+        <button type="button" class="vkl-admin-menu-button" onclick="window.showAdminSection('prices')"><span><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><b>CHỈNH GIÁ SẢN PHẨM</b><span class="vkl-admin-menu-arrow">›</span></button>
       </div>
 
       <section id="vkl-admin-panel-topup-requests" class="admin-dark-panel vkl-admin-subpanel" style="display:none">
@@ -3743,6 +3744,13 @@ if (isOwnerAccount) {
         <button type="button" class="vkl-admin-back" onclick="window.showAdminSection('')">← QUAY LẠI DANH MỤC</button>
         <h3><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg> QUẢN LÝ TIẾN ĐỘ ĐƠN HÀNG</h3>
         <div id="vkl-order-admin" style="margin-top:12px"></div>
+      </section>
+
+      <section id="vkl-admin-panel-prices" class="admin-dark-panel vkl-admin-subpanel" style="display:none;margin-top:0">
+        <button type="button" class="vkl-admin-back" onclick="window.showAdminSection('')">← QUAY LẠI DANH MỤC</button>
+        <h3>CHỈNH GIÁ SẢN PHẨM</h3>
+        <p style="font-size:13px;line-height:1.5;margin:6px 0 12px">Nhập giá mới rồi bấm Lưu ở từng sản phẩm. Khách thấy và bị trừ đúng giá mới ngay sau khi lưu. Ô "Giá gạch ngang" chỉ dùng khi muốn hiện giá cũ bị gạch (để trống nếu không cần).</p>
+        <div id="vkl-price-admin-list">Đang tải...</div>
       </section>
 
       <section id="vkl-admin-panel-acc-inventory" class="admin-dark-panel vkl-admin-subpanel" style="display:none;margin-top:0">
@@ -8549,7 +8557,8 @@ window.showAdminSection = function(section) {
     "wallet": "vkl-admin-panel-wallet",
     "orders": "vkl-order-admin-section",
     "accounts": "vkl-admin-panel-accounts",
-    "acc-inventory": "vkl-admin-panel-acc-inventory"
+    "acc-inventory": "vkl-admin-panel-acc-inventory",
+    "prices": "vkl-admin-panel-prices"
   };
   const menu = document.getElementById("vkl-admin-menu");
   Object.entries(panels).forEach(([key, id]) => {
@@ -8561,6 +8570,7 @@ window.showAdminSection = function(section) {
   if (section === "orders" && window.renderOrderAdmin) window.renderOrderAdmin();
   if (section === "accounts" && window.loadAccountAdminList) window.loadAccountAdminList();
   if (section === "acc-inventory" && window.loadAccInventory) window.loadAccInventory("LV12");
+  if (section === "prices" && window.vklRenderPriceAdmin) window.vklRenderPriceAdmin();
 };
 window.showAccountTab = function(tab) {
   const tabs = ["info", "security", "intro", "topup"];
@@ -12020,6 +12030,80 @@ window.vklOrderFilterApply=function(area){
   if(!keep.length){ var e=document.createElement("p"); e.className="vkl-of-empty muted"; e.textContent=filtering?"Không tìm thấy đơn hàng phù hợp.":"Bạn chưa có đơn hàng nào."; area.appendChild(e); return; }
   if(window.vklPaginate) window.vklPaginate(table,"tbody.vkl-ord-row",5,host);
 };
+</script>
+<script>
+/* ===== GIÁ SẢN PHẨM: đọc từ Supabase, admin tự chỉnh ===== */
+(function(){
+  var NAMES = {ss:"RƯƠNG SS",full:"FULL SK",ticket1000:"1.000 VÉ",ticket5000:"5.000 VÉ",ticket10000:"10.000 VÉ",ticket20000:"20.000 VÉ",cloneLv12:"Acc clone rương CS",cloneHelpCS:"Tài khoản clone giúp SK",garena5000:"Thẻ Garena 5.000",garena10000:"Thẻ Garena 10.000",garena20000:"Thẻ Garena 20.000",garena50000:"Thẻ Garena 50.000",buffLike1:"Buff like 1",buffLike2:"Buff like 2"};
+  var BUFF = {buffLike1:"profile",buffLike2:"moment"};
+  var prices = null;
+  function fmt(n){ return Number(n).toLocaleString("vi-VN"); }
+  function apply(){
+    if(!prices) return;
+    Object.keys(NAMES).forEach(function(key){
+      var row = prices[NAMES[key]]; if(!row) return;
+      var price = Number(row.price), old = row.oldPrice ? Number(row.oldPrice) : null;
+      if(BUFF[key]){ try{ BUFF_MODELS[BUFF[key]].price = price; }catch(e){} }
+      else { try{ PACKAGES[key].price = price; if(old) PACKAGES[key].oldPrice = old; else delete PACKAGES[key].oldPrice; }catch(e){} }
+      var card = document.getElementById(key), box = card && card.querySelector(".price");
+      if(box){
+        if(BUFF[key]) box.textContent = fmt(price) + " Xu / 1 like";
+        else if(old) box.innerHTML = "<s>" + fmt(old) + " Xu</s> <strong>" + fmt(price) + " Xu</strong>";
+        else box.textContent = fmt(price) + " Xu";
+      }
+    });
+    try{ if(typeof update==="function") update(); }catch(e){}
+    try{ var bb=document.getElementById("buffBox"); if(bb && !bb.classList.contains("svc-hidden")){ renderBuffForm(); updateBuffSummary(); } }catch(e){}
+  }
+  window.vklLoadPrices = async function(){
+    try{
+      if(!window.vklDb) return;
+      var r = await window.vklDb.rpc("get_prices", {});
+      if(r && typeof r==="object"){ prices = r; apply(); }
+    }catch(e){ console.warn("Chưa tải được bảng giá:", e); }
+  };
+  window.vklPrices = function(){ return prices; };
+  document.addEventListener("DOMContentLoaded", function(){ setTimeout(window.vklLoadPrices, 300); });
+  if(document.readyState !== "loading") setTimeout(window.vklLoadPrices, 300);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) window.vklLoadPrices(); });
+  var oldOpen = window.openProductPage;
+  if(typeof oldOpen === "function") window.openProductPage = function(t){ window.vklLoadPrices(); return oldOpen.apply(this, arguments); };
+
+  /* ----- Khung admin ----- */
+  window.vklRenderPriceAdmin = async function(){
+    var host = document.getElementById("vkl-price-admin-list"); if(!host) return;
+    await window.vklLoadPrices();
+    if(!prices){ host.textContent = "Không tải được bảng giá. Hãy chạy file SQL chỉnh giá trước."; return; }
+    host.innerHTML = "";
+    Object.keys(NAMES).forEach(function(key){
+      var name = NAMES[key], row = prices[name]; if(!row) return;
+      var card = document.createElement("div");
+      card.style.cssText = "padding:12px;margin-bottom:10px;border-radius:12px;background:#293650";
+      var title = document.createElement("b"); title.style.cssText = "display:block;margin-bottom:8px"; title.textContent = name + (BUFF[key] ? " (Xu / 1 like)" : "");
+      var l1 = document.createElement("label"); l1.textContent = "Giá bán (Xu)"; l1.style.cssText = "font-size:12.5px";
+      var i1 = document.createElement("input"); i1.type = "number"; i1.inputMode = "numeric"; i1.min = "1"; i1.value = row.price;
+      var l2 = document.createElement("label"); l2.textContent = "Giá gạch ngang (để trống nếu không dùng)"; l2.style.cssText = "font-size:12.5px;display:block;margin-top:6px";
+      var i2 = document.createElement("input"); i2.type = "number"; i2.inputMode = "numeric"; i2.min = "1"; i2.value = row.oldPrice || "";
+      [i1,i2].forEach(function(i){ i.style.cssText = "width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:0;border-radius:8px"; });
+      var b = document.createElement("button"); b.type = "button"; b.textContent = "LƯU GIÁ";
+      b.style.cssText = "width:100%;padding:11px;margin-top:6px;border:0;border-radius:9px;background:#16a36a;color:#fff;font-weight:bold";
+      b.onclick = async function(){
+        var price = Number(i1.value), old = i2.value.trim() === "" ? null : Number(i2.value);
+        if(!Number.isInteger(price) || price < 1){ alert("Giá bán phải là số nguyên lớn hơn 0."); return; }
+        if(old !== null && (!Number.isInteger(old) || old <= price)){ alert("Giá gạch ngang phải lớn hơn giá bán, hoặc để trống."); return; }
+        b.disabled = true;
+        try{
+          await window.vklDb.rpc("admin_set_price", {p_service: name, p_price: price, p_old_price: old});
+          await window.vklLoadPrices();
+          alert("Đã lưu giá " + name + ": " + fmt(price) + " Xu.");
+        }catch(e){ alert("Không lưu được giá: " + (e.message||e)); }
+        b.disabled = false;
+      };
+      card.append(title, l1, i1, l2, i2, b);
+      host.appendChild(card);
+    });
+  };
+})();
 </script>
 </body>
 
