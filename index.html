@@ -12127,6 +12127,14 @@ window.vklOrderFilterApply=function(area){
 #vklSpaceBg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 85% 8%,#5b3cc433,transparent 70%),radial-gradient(55% 40% at 8% 70%,#1f7bd82b,transparent 70%)}
 #vklSpaceFx{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#vklSpaceBg,#vklSpaceFx{display:none}}
+/* nền vũ trụ cho các tab (Chuyển khoản, Đơn hàng, Tài khoản...) */
+body.dark .modal.page-mode{background:transparent !important}
+body.dark:has(#modal.page-mode) > header.header,
+body.dark:has(#modal.page-mode) > main.container,
+body.dark:has(#modal.page-mode) > #vkl-reviews,
+body.dark:has(#modal.page-mode) > #vkl-site-footer{visibility:hidden !important}
+body.dark #modal.page-mode .modal-content,
+body.dark .modal.page-mode .modal-content{background:transparent !important;box-shadow:none !important}
 </style>
 <script>
 /* ===== HIỆU ỨNG VŨ TRỤ: sao lấp lánh, sao băng, tàu vũ trụ bay ngang màn hình ===== */
