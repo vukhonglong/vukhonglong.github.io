@@ -4983,6 +4983,8 @@ select {
     if(!firebase.apps.length){
       firebase.initializeApp(firebaseConfig);
     }
+    /* Giữ đăng nhập lâu dài trên thiết bị này (không bắt đăng nhập lại mỗi lần vào web) */
+    try{ firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){}); }catch(e){}
 
     const db = firebase.firestore();
     // THEO DÕI ĐƠN HÀNG MỚI DÀNH RIÊNG CHO ADMIN
