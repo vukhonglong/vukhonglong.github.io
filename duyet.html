@@ -8,7 +8,7 @@ h1{font-size:20px;margin:0 0 14px}.row{padding:10px 0;border-bottom:1px solid #3
 .row b{color:#94a3b8;font-weight:600;display:block;font-size:13px;margin-bottom:2px}
 .mono{font-family:monospace;font-size:19px;letter-spacing:1px;word-break:break-all}
 button{width:100%;padding:15px;border:0;border-radius:12px;font-size:16px;font-weight:800;color:#fff;margin-top:12px}
-.ok{background:#16a36a}.no{background:#dc2626}.msg{font-size:17px;line-height:1.6}button:disabled{opacity:.5}
+.big{text-align:center;padding:40px 10px}.big .t{font-size:34px;font-weight:800;margin:0 0 8px}.big .s{color:#94a3b8;font-size:15px}.ok{background:#16a36a}.no{background:#dc2626}.msg{font-size:17px;line-height:1.6}button:disabled{opacity:.5}
 </style></head><body><div class="box" id="box"><p class="msg">Đang tải...</p></div>
 <script>
 (function(){
@@ -29,7 +29,9 @@ async function act(a,btn){
   try{
     var r=await rpc("mail_review_card",{p_id:id,p_token:t,p_approve:a});
     if(!r.ok) return show("<h1>Không thể xử lý</h1><p class='msg'>"+esc(r.message)+"</p>");
-    show(r.status==="approved"?"<h1>Đã duyệt</h1><p class='msg'>Đã cộng "+money(r.xu)+" Xu cho khách.</p>":"<h1>Đã từ chối</h1><p class='msg'>Thẻ đã bị từ chối.</p>");
+    var okk=r.status==="approved";
+    show("<div class='big'><p class='t' style='color:"+(okk?"#34d399":"#f87171")+"'>"+(okk?"Đã duyệt":"Đã từ chối")+"</p><p class='s'>"+(okk?"Đã cộng "+money(r.xu)+" Xu. ":"")+"Bạn có thể đóng trang này.</p></div>");
+    setTimeout(function(){try{window.close()}catch(e){}},1000);
   }catch(e){show("<h1>Có lỗi</h1><p class='msg'>"+esc(e.message)+"</p>")}
 }
 (async function(){
