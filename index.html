@@ -1830,7 +1830,7 @@ vklInitFx(document.getElementById("vklLogoFx"));
   <h2 class="vkl-welcome-title">Chào Bạn <span id="vklWelcomeName"></span>!</h2>
   <p class="vkl-welcome-note">• Những chính sách và quy định chung của Web bạn hãy xem qua và đồng ý với những quy định nhé !</p>
   <div class="vkl-welcome-links">
-    <button type="button" onclick="var e=document.getElementById('vklHowTrust');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">Hướng Dẫn Bạn Mới</button>
+    <button type="button" onclick="var e=document.getElementById('vklHowTrust'),h=document.querySelector('.header');if(e){var offset=h?h.getBoundingClientRect().height:0;window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top-offset-45,behavior:'smooth'})}">Hướng Dẫn Bạn Mới</button>
     <button type="button" onclick="document.getElementById('vkl-policy-modal').style.display='flex'">Chính Sách</button>
     <button type="button" onclick="document.getElementById('vkl-faq-modal').style.display='flex'">Câu Hỏi Thường Gặp</button>
   </div>
