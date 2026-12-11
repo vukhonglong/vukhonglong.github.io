@@ -12287,17 +12287,26 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 #vklChest .vc-title{margin:20px 2px 10px;text-align:center;color:#d9e4f7;font-size:13.5px;font-weight:700}
 #vklChest .vc-stage{display:flex;justify-content:center;gap:10px;margin:0 0 14px}
 #vklChest .vc-box{position:relative;flex:1;max-width:158px;padding:14px 4px 10px;border:1px solid #ffffff1f;border-radius:20px;background:radial-gradient(90% 70% at 50% 85%,#ffb02e1f,transparent 70%),linear-gradient(180deg,#14283a,#0d1826);cursor:pointer;text-align:center;overflow:visible;transition:transform .18s,border-color .2s,box-shadow .2s}
-#vklChest .vc-box svg.cs{width:96px;height:96px;display:block;margin:0 auto;overflow:visible}
+#vklChest .pk{position:relative;display:block;margin:0 auto;width:80px;height:107px}
+#vklChest .pk img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 8px #0008)}
+#vklChest .pk .pk-b{clip-path:polygon(0 100%,0.0% 22.2%,6.25% 25.2%,12.5% 22.2%,18.75% 25.2%,25.0% 22.2%,31.25% 25.2%,37.5% 22.2%,43.75% 25.2%,50.0% 22.2%,56.25% 25.2%,62.5% 22.2%,68.75% 25.2%,75.0% 22.2%,81.25% 25.2%,87.5% 22.2%,93.75% 25.2%,100.0% 22.2%,100% 100%)}
+#vklChest .pk .pk-l{clip-path:polygon(0 0,100% 0,100.0% 22.2%,93.75% 25.2%,87.5% 22.2%,81.25% 25.2%,75.0% 22.2%,68.75% 25.2%,62.5% 22.2%,56.25% 25.2%,50.0% 22.2%,43.75% 25.2%,37.5% 22.2%,31.25% 25.2%,25.0% 22.2%,18.75% 25.2%,12.5% 22.2%,6.25% 25.2%,0.0% 22.2%);transform-origin:100% 23%}
+#vklChest .pk .beam{position:absolute;left:-10%;right:-10%;bottom:72%;height:90%;background:linear-gradient(0deg,#9fd6ffee,#9fd6ff00);clip-path:polygon(24% 100%,76% 100%,100% 0,0 0);opacity:0;pointer-events:none}
+#vklChest .pk.nobeam .beam{display:none}
+#vklChest .vc-hero .vc-ico .pk{width:78px;height:104px}
+#vklChest .vc-hero .vc-ico{width:78px;height:104px}
 #vklChest .vc-box small{display:block;margin-top:2px;color:#a9bbd8;font-size:11px;font-weight:800;letter-spacing:.5px}
 #vklChest .vc-stage.idle .vc-box:hover{border-color:#ffd66b88;box-shadow:0 0 22px #ffb02e33}
 #vklChest .vc-stage.idle .vc-box:active{transform:scale(.95)}
-#vklChest .vc-stage.idle .vc-box svg.cs{animation:vcWob 2.8s ease-in-out infinite;transform-origin:50% 90%}
-#vklChest .vc-stage.idle .vc-box:nth-child(2) svg.cs{animation-delay:.4s}
-#vklChest .vc-stage.idle .vc-box:nth-child(3) svg.cs{animation-delay:.8s}
+#vklChest .vc-stage.idle .vc-box div.cs{animation:vcWob 2.8s ease-in-out infinite;transform-origin:50% 90%}
+#vklChest .vc-stage.idle .vc-box:nth-child(2) div.cs{animation-delay:.4s}
+#vklChest .vc-stage.idle .vc-box:nth-child(3) div.cs{animation-delay:.8s}
 @keyframes vcWob{0%,84%,100%{transform:rotate(0) translateY(0)}88%{transform:rotate(-7deg) translateY(-3px)}92%{transform:rotate(7deg) translateY(-3px)}96%{transform:rotate(-3deg)}}
-#vklChest .vc-box .lid{transform-origin:76px 31px;transform-box:view-box}
-@keyframes vcRip{0%{transform:rotate(0)}30%{transform:rotate(-6deg)}55%{transform:rotate(26deg) translate(2px,-3px);opacity:1}100%{transform:rotate(58deg) translate(18px,-34px);opacity:0}}
-#vklChest .vc-box.open .lid{animation:vcRip .85s cubic-bezier(.5,0,.8,.6) forwards}
+@keyframes vcPack{0%,100%{transform:none}20%{transform:translateX(-3px) rotate(-3deg)}45%{transform:translateX(3px) rotate(3deg)}70%{transform:translateX(-2px) rotate(-2deg)}}
+@keyframes vcRip{0%{transform:none;opacity:1}30%{transform:rotate(-5deg)}55%{transform:rotate(24deg) translate(3px,-6px);opacity:1}100%{transform:rotate(55deg) translate(20px,-60px);opacity:0}}
+#vklChest .vc-box.open .pk{animation:vcPack .5s ease-out}
+#vklChest .vc-box.open .lid{animation:vcRip .8s cubic-bezier(.5,0,.8,.6) .3s both}
+#vklChest .vc-box.open .pk .beam{opacity:1;transition:opacity .4s .3s}
 #vklChest .vc-box .beam{opacity:0;transition:opacity .5s}
 #vklChest .vc-box.open .beam{opacity:1}
 #vklChest .vc-box.open{border-color:#ffd66b;box-shadow:0 0 30px #ffc23d66,inset 0 0 22px #ffc23d22;animation:vcJolt .4s}
@@ -12354,18 +12363,10 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
    +'</defs></svg>';
 
   /* Túi: thân gỗ, đai sắt có đinh, ổ khoá vàng, nắp vòm */
-  function chestSvg(cls){return '<svg class="'+(cls||'cs')+'" viewBox="0 0 96 96" aria-hidden="true">'
-    +'<ellipse cx="48" cy="92" rx="30" ry="3.5" fill="#000" opacity=".35"/>'
-    +'<polygon class="beam" points="26,33 70,33 90,0 6,0" fill="url(#vcBeam)"/>'
-    +'<path d="M20 31 L24 34 L28 31 L32 34 L36 31 L40 34 L44 31 L48 34 L52 31 L56 34 L60 31 L64 34 L68 31 L72 34 L76 31 L76 85 L72 85 L68 88 L64 85 L60 88 L56 85 L52 88 L48 85 L44 88 L40 85 L36 88 L32 85 L28 88 L24 85 L20 88 Z" fill="url(#vcBag)"/>'
-    +'<path d="M20 34L20 85L30 85L44 34Z" fill="#ffffff26"/>'
-    +'<rect x="20" y="58" width="56" height="4" fill="#ffd45a" opacity=".85"/><rect x="20" y="66" width="56" height="1.6" fill="#ffd45a" opacity=".55"/>'
-    +'<circle cx="48" cy="52" r="13" fill="url(#vcGold)" stroke="#8a560f" stroke-width="1.6"/>'
-    +'<path d="M42.8 47.8a5.4 5.4 0 1 1 7.9 4.7c-1.7 1-2.6 1.8-2.6 3.4" fill="none" stroke="#5a3508" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="60.4" r="1.8" fill="#5a3508"/>'
-    +'<g class="lid"><path d="M20 14 L24 17 L28 14 L32 17 L36 14 L40 17 L44 14 L48 17 L52 14 L56 17 L60 14 L64 17 L68 14 L72 17 L76 14 L76 31 L72 34 L68 31 L64 34 L60 31 L56 34 L52 31 L48 34 L44 31 L40 34 L36 31 L32 34 L28 31 L24 34 L20 31 Z" fill="url(#vcBagLid)"/>'
-    +'<path d="M24 14v17M32 14v17M40 14v17M48 14v17M56 14v17M64 14v17M72 14v17" stroke="#00000022" stroke-width="1.4"/>'
-    +'<path d="M20 31 L24 34 L28 31 L32 34 L36 31 L40 34 L44 31 L48 34 L52 31 L56 34 L60 31 L64 34 L68 31 L72 34 L76 31" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8"/></g>'
-    +'</svg>'};
+  var PK_SRC='banners/tui-mu-vkl.webp?v=1';
+  function chestSvg(cls){return '<div class="'+(cls||'cs')+' pk" aria-hidden="true"><i class="beam"></i>'
+    +'<img class="pk-b" src="'+PK_SRC+'" alt="" draggable="false" decoding="async">'
+    +'<img class="pk-l lid" src="'+PK_SRC+'" alt="" draggable="false" decoding="async"></div>'};
 
   var BIGCHEST=chestSvg('cs');
   function ico(kind){
@@ -12374,7 +12375,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
     if(kind==='wheel') return '<svg viewBox="0 0 48 48" class="ri pi" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#7c5cff" stroke="#d9ceff" stroke-width="2"/><path d="M24 24L24 5A19 19 0 0 1 40.5 14.5Z M24 24L40.5 33.5A19 19 0 0 1 24 43Z M24 24L7.5 33.5A19 19 0 0 1 7.5 14.5Z" fill="#a994ff"/><circle cx="24" cy="24" r="4.5" fill="#fff" stroke="#5b3fd0" stroke-width="2"/></svg>';
     return '<svg viewBox="0 0 48 48" class="ri pi" aria-hidden="true"><path d="M10 38h28M14 38l3-16h14l3 16" fill="none" stroke="#7d8aa5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 18c0-4 3-7 6-7s6 3 6 7" fill="none" stroke="#7d8aa5" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="9" r="1.4" fill="#7d8aa5"/><circle cx="32" cy="12" r="1.2" fill="#7d8aa5"/></svg>';
   }
-  var ICON_SM='<svg viewBox="0 0 96 96" width="46" height="46" aria-hidden="true"><path d="M20 31 L24 34 L28 31 L32 34 L36 31 L40 34 L44 31 L48 34 L52 31 L56 34 L60 31 L64 34 L68 31 L72 34 L76 31 L76 85 L72 85 L68 88 L64 85 L60 88 L56 85 L52 88 L48 85 L44 88 L40 85 L36 88 L32 85 L28 88 L24 85 L20 88 Z" fill="#7c3aed"/><path d="M20 14 L24 17 L28 14 L32 17 L36 14 L40 17 L44 14 L48 17 L52 14 L56 17 L60 14 L64 17 L68 14 L72 17 L76 14 L76 31 L72 34 L68 31 L64 34 L60 31 L56 34 L52 31 L48 34 L44 31 L40 34 L36 31 L32 34 L28 31 L24 34 L20 31 Z" fill="#a78bfa"/><rect x="20" y="58" width="56" height="4" fill="#ffd45a"/><circle cx="48" cy="52" r="12" fill="#ffd45a"/></svg>';
+  var ICON_SM='<img src="'+PK_SRC+'" alt="" width="38" height="51" style="display:block;filter:drop-shadow(0 3px 5px #0006)">';
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function leftToMidnight(){
@@ -12418,7 +12419,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
     var sp='';
     [[12,18,0],[84,14,.8],[22,70,1.5],[78,66,.4],[50,8,1.1],[92,48,1.9],[6,46,2.2]].forEach(function(p){
       sp+='<i class="vc-sp" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+p[2]+'s"></i>'});
-    return '<div class="vc-hero">'+sp+'<div class="vc-ico">'+chestSvg('cs').replace('<polygon class="beam"','<polygon class="beam" style="display:none"')+'</div>'
+    return '<div class="vc-hero">'+sp+'<div class="vc-ico">'+chestSvg('cs nobeam')+'</div>'
       +'<h2>TÚI MÙ KHO BÁU</h2><p>Mở túi, rinh quà may mắn</p>'
       +'<span class="vc-chip"><i></i>2.000 XU · 1 LƯỢT MỞ TÚI</span></div>';
   }
