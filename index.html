@@ -12252,7 +12252,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 #vklChest .vc-box.open .beam{opacity:1}
 #vklChest .vc-box.open{border-color:#ffd66b;box-shadow:0 0 30px #ffc23d66,inset 0 0 22px #ffc23d22;animation:vcJolt .4s}
 @keyframes vcJolt{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
-#vklChest .vc-box.dim{opacity:.32;filter:grayscale(.5);pointer-events:none}
+#vklChest .vc-box.dim{opacity:.32;filter:grayscale(.5)}
 /* Kết quả */
 #vklChest .vc-result{display:none;position:relative;overflow:hidden;margin:2px 0 14px;padding:20px 16px;border-radius:22px;text-align:center;border:1px solid #ffd66baa;background:radial-gradient(90% 120% at 50% 0,#ffc23d33,transparent 70%),linear-gradient(180deg,#1b2a3a,#101a28);box-shadow:0 10px 26px #00000044}
 #vklChest .vc-result.show{display:block;animation:vcPop .5s cubic-bezier(.2,1.4,.4,1)}
@@ -12283,6 +12283,12 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 #vklChest .vc-tag.c{background:#37e2c61f;color:#7ef0dc;border:1px solid #37e2c655}
 #vklChest .vc-tag.n{background:#ffffff12;color:#aebbd4;border:1px solid #ffffff22}
 #vklChest .vc-note{margin:12px 4px 0;color:#8ea0c2;font-size:11.5px;line-height:1.6;text-align:center}
+#vklChest .vc-bal{display:flex;align-items:center;justify-content:space-between;margin:16px 0 0;padding:11px 16px;border-radius:16px;border:1px solid #ffffff1f;background:#ffffff0c;font-size:13px;color:#b9c8e2}
+#vklChest .vc-bal b{font-size:16px;font-weight:950;color:#ffe08a}
+#vklChest .vc-box.sel{border-color:#ffd66b;box-shadow:0 0 24px #ffc23d55,inset 0 0 16px #ffc23d1f;transform:translateY(-3px)}
+#vklChest .vc-btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;filter:grayscale(.4)}
+#vklChest .vc-btn{margin:0 0 12px}
+#vklChest .vc-msg a{color:#ffe08a;font-weight:800;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){#vklChest *{animation:none!important}}
 </style>
 <script>
@@ -12342,7 +12348,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
       +'<span style="min-width:0;display:block;flex:1">'
       +'<span style="display:inline-block;padding:4px 9px;margin-bottom:7px;border-radius:20px;background:#ffffff22;border:1px solid #ffffff55;color:#d6fffa;font-size:9px;font-weight:900;letter-spacing:1px">EVENT 03 · KHO BÁU</span>'
       +'<b style="display:block;font-size:17px;line-height:1.25;font-weight:950;letter-spacing:.25px;color:#fff">RƯƠNG KHO BÁU</b>'
-      +'<small style="display:block;margin-top:6px;color:#d6fffa;font-size:12px;line-height:1.4">Mỗi ngày mở 1 rương miễn phí · Nhận Xu và lượt quay</small>'
+      +'<small style="display:block;margin-top:6px;color:#d6fffa;font-size:12px;line-height:1.4">Dùng Xu mở rương · Nhận Xu và lượt quay</small>'
       +'<small style="display:block;margin-top:5px;color:#b9f3ec;font-size:11px;font-weight:800">Đến hết 31/12/2026</small>'
       +'<span style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:20px;background:#e8fffb;color:#075560;font-size:10px;font-weight:950">MỞ RƯƠNG NGAY <span aria-hidden="true">➜</span></span>'
       +'</span>';
@@ -12358,15 +12364,15 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
     +prizeRow('coin','Xu thường','200, 500 hoặc 1.000 Xu','THƯỜNG','c')
     +prizeRow('wheel','Lượt quay may mắn','1 hoặc 2 lượt vòng quay','THƯỜNG','c')
     +prizeRow('dust','Rương trống','Chúc bạn may mắn lần sau','TRỐNG','n')
-    +'</div><p class="vc-note">Mỗi tài khoản mở 1 rương mỗi ngày, làm mới lúc 00:00 giờ Việt Nam. Phần thưởng do hệ thống bốc ngẫu nhiên khi bạn mở. Xu Giới Hạn dùng để mua các gói thuộc sự kiện Chung Sức.</p>';
+    +'</div><p class="vc-note">Mỗi lượt mở rương dùng 2.000 Xu thường trong ví, mở không giới hạn số lần trong ngày. Phần thưởng do hệ thống bốc ngẫu nhiên khi bạn mở. Xu Giới Hạn dùng để mua các gói thuộc sự kiện Chung Sức.</p>';
 
   function hero(){
     var sp='';
     [[12,18,0],[84,14,.8],[22,70,1.5],[78,66,.4],[50,8,1.1],[92,48,1.9],[6,46,2.2]].forEach(function(p){
       sp+='<i class="vc-sp" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+p[2]+'s"></i>'});
     return '<div class="vc-hero">'+sp+'<div class="vc-ico">'+chestSvg('cs').replace('<polygon class="beam"','<polygon class="beam" style="display:none"')+'</div>'
-      +'<h2>RƯƠNG KHO BÁU</h2><p>Mở rương mỗi ngày, rinh quà may mắn</p>'
-      +'<span class="vc-chip"><i></i>MIỄN PHÍ · 1 RƯƠNG MỖI NGÀY</span></div>';
+      +'<h2>RƯƠNG KHO BÁU</h2><p>Mở rương, rinh quà may mắn</p>'
+      +'<span class="vc-chip"><i></i>2.000 XU · 1 LƯỢT MỞ RƯƠNG</span></div>';
   }
   function shell(inner){ return DEFS+hero()+inner+PRIZES; }
 
@@ -12426,35 +12432,59 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
     catch(e){ box.innerHTML=shell('<p class="vc-title">Không tải được sự kiện: '+esc(e&&e.message||'lỗi kết nối')+'</p>'); return; }
     if(st&&st.ended){ box.innerHTML=shell('<p class="vc-title">Sự kiện Rương Kho Báu đã kết thúc.</p>'); return; }
 
-    if(st&&st.opened){
-      box.innerHTML=shell('<p class="vc-title">Hôm nay bạn đã mở rương. Rương mới sau '+leftToMidnight()+'.</p>'+stage(false)+'<div class="vc-result"></div>');
-      var bs=box.querySelectorAll('.vc-box'); for(var k=0;k<bs.length;k++) bs[k].classList.add('dim');
-      showResult(box,st); return;
-    }
+    var cost=Number(st&&st.cost)||2000, coins=Number(st&&st.coins)||0, sel=-1, busy=false, hasResult=false;
+    function n(x){return Number(x).toLocaleString('vi-VN')}
+    box.innerHTML=shell('<div class="vc-bal"><span>Xu của bạn</span><b id="vcBal"></b></div><p class="vc-title" id="vcTitle"></p>'
+      +stage(true)+'<button type="button" class="vc-btn" id="vcGo" disabled></button><div class="vc-result"></div><p class="vc-msg" id="vcMsg"></p>');
+    var go=box.querySelector('#vcGo'), msg=box.querySelector('#vcMsg'), ttl=box.querySelector('#vcTitle'), bal=box.querySelector('#vcBal');
+    var boxes=box.querySelectorAll('.vc-box'), stg=box.querySelector('.vc-stage'), res=box.querySelector('.vc-result');
 
-    box.innerHTML=shell('<p class="vc-title">Chạm vào 1 trong 3 rương để mở</p>'+stage(true)+'<div class="vc-result"></div>');
-    var busy=false;
-    Array.prototype.forEach.call(box.querySelectorAll('.vc-box'),function(el){
-      el.addEventListener('click',async function(){
-        if(busy) return; busy=true;
-        var all=box.querySelectorAll('.vc-box'), stg=box.querySelector('.vc-stage');
-        stg.classList.remove('idle');
-        try{
-          var r=await window.vklDb.rpc('open_chest',{p_request_id:'chest-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)});
-          Array.prototype.forEach.call(all,function(x){ if(x!==el) x.classList.add('dim') });
-          el.classList.add('open');
-          burst(box,el,r.reward_type!=='empty');
-          setTimeout(function(){
-            showResult(box,r);
-            var t=box.querySelector('.vc-title'); if(t) t.textContent='Rương mới sau '+leftToMidnight()+'.';
-            var res=box.querySelector('.vc-result'); if(res&&res.scrollIntoView) res.scrollIntoView({behavior:'smooth',block:'nearest'});
-          },650);
-        }catch(e){
-          busy=false; stg.classList.add('idle');
-          var t=box.querySelector('.vc-title'); if(t) t.textContent=(e&&e.message)||'Không mở được rương, thử lại nhé.';
-        }
+    function paint(){
+      bal.textContent=n(coins)+' Xu';
+      if(coins<cost){
+        ttl.textContent='Mỗi lượt mở rương cần '+n(cost)+' Xu';
+        go.disabled=true; go.textContent='KHÔNG ĐỦ XU';
+        msg.innerHTML='Bạn cần thêm '+n(cost-coins)+' Xu. <a href="#" onclick="event.preventDefault();openModal(\'transfer\')">Nạp Xu ngay</a>';
+      }else if(sel<0){
+        ttl.textContent='Chạm vào 1 trong 3 rương, mỗi lượt '+n(cost)+' Xu';
+        go.disabled=true; go.textContent='CHỌN 1 RƯƠNG'; msg.textContent='';
+      }else{
+        ttl.textContent='Rương '+(sel+1)+' đã chọn';
+        go.disabled=false; go.textContent='MỞ RƯƠNG · '+n(cost)+' XU'; msg.textContent='';
+      }
+    }
+    function resetBoxes(){
+      Array.prototype.forEach.call(boxes,function(x){ x.classList.remove('open','dim','sel') });
+      res.className='vc-result'; res.innerHTML=''; hasResult=false; stg.classList.add('idle');
+    }
+    Array.prototype.forEach.call(boxes,function(el,idx){
+      el.addEventListener('click',function(){
+        if(busy||coins<cost) return;
+        if(hasResult) resetBoxes();
+        Array.prototype.forEach.call(boxes,function(x){ x.classList.remove('sel') });
+        sel=idx; el.classList.add('sel'); paint();
       });
     });
+    go.addEventListener('click',async function(){
+      if(busy||sel<0||coins<cost) return; busy=true; go.disabled=true;
+      var el=boxes[sel]; stg.classList.remove('idle'); msg.textContent='';
+      try{
+        var r=await window.vklDb.rpc('open_chest',{p_request_id:'chest-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)});
+        coins=Number(r.coins); if(isNaN(coins)) coins=0;
+        Array.prototype.forEach.call(boxes,function(x){ x.classList.remove('sel'); if(x!==el) x.classList.add('dim') });
+        el.classList.add('open'); hasResult=true; burst(box,el,r.reward_type!=='empty');
+        setTimeout(function(){
+          showResult(box,r);
+          if(res.scrollIntoView) res.scrollIntoView({behavior:'smooth',block:'nearest'});
+        },650);
+        sel=-1; busy=false; paint();
+        if(coins>=cost){ ttl.textContent='Chạm vào rương khác để mở tiếp'; }
+      }catch(e){
+        busy=false; stg.classList.add('idle'); paint();
+        msg.textContent=(e&&e.message)||'Không mở được rương, thử lại nhé.';
+      }
+    });
+    paint();
   };
 
   var _open=window.openModal;
