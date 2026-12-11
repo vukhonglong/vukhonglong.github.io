@@ -12246,8 +12246,8 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 #vklChest .vc-stage.idle .vc-box:nth-child(2) svg.cs{animation-delay:.4s}
 #vklChest .vc-stage.idle .vc-box:nth-child(3) svg.cs{animation-delay:.8s}
 @keyframes vcWob{0%,84%,100%{transform:rotate(0) translateY(0)}88%{transform:rotate(-7deg) translateY(-3px)}92%{transform:rotate(7deg) translateY(-3px)}96%{transform:rotate(-3deg)}}
-#vklChest .vc-box .lid{transform-origin:16px 50px;transition:transform .55s cubic-bezier(.25,1.5,.5,1)}
-#vklChest .vc-box.open .lid{transform:rotate(-42deg) translate(-3px,-6px)}
+#vklChest .vc-box .lid{transform-origin:14px 50px;transition:transform .55s cubic-bezier(.25,1.5,.5,1)}
+#vklChest .vc-box.open .lid{transform:rotate(-38deg) translate(-2px,-4px)}
 #vklChest .vc-box .beam{opacity:0;transition:opacity .5s}
 #vklChest .vc-box.open .beam{opacity:1}
 #vklChest .vc-box.open{border-color:#ffd66b;box-shadow:0 0 30px #ffc23d66,inset 0 0 22px #ffc23d22;animation:vcJolt .4s}
@@ -12304,10 +12304,11 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
     +'<rect x="14" y="48" width="68" height="7" fill="#ffffff22"/>'
     +'<rect x="20" y="48" width="9" height="38" fill="url(#vcIron)"/><rect x="67" y="48" width="9" height="38" fill="url(#vcIron)"/>'
     +'<circle cx="24.5" cy="55" r="1.6" fill="#aeb9cb"/><circle cx="24.5" cy="80" r="1.6" fill="#aeb9cb"/><circle cx="71.5" cy="55" r="1.6" fill="#aeb9cb"/><circle cx="71.5" cy="80" r="1.6" fill="#aeb9cb"/>'
-    +'<g class="lid"><path d="M14 50V40a34 24 0 0 1 68 0v10z" fill="url(#vcLid)"/>'
-    +'<path d="M20 42a28 18 0 0 1 22-14" fill="none" stroke="#ffffff55" stroke-width="3" stroke-linecap="round"/>'
-    +'<rect x="20" y="30" width="9" height="20" fill="url(#vcIron)"/><rect x="67" y="30" width="9" height="20" fill="url(#vcIron)"/>'
-    +'<path d="M14 50V40a34 24 0 0 1 68 0v10z" fill="none" stroke="#f6c460" stroke-width="2.2"/></g>'
+    +'<g class="lid"><path d="M14 50V34a7 7 0 0 1 7-7h54a7 7 0 0 1 7 7v16z" fill="url(#vcLid)"/>'
+    +'<rect x="19" y="30" width="58" height="4" rx="2" fill="#ffffff40"/>'
+    +'<rect x="20" y="27" width="9" height="23" fill="url(#vcIron)"/><rect x="67" y="27" width="9" height="23" fill="url(#vcIron)"/>'
+    +'<circle cx="24.5" cy="33" r="1.6" fill="#aeb9cb"/><circle cx="71.5" cy="33" r="1.6" fill="#aeb9cb"/>'
+    +'<path d="M14 50V34a7 7 0 0 1 7-7h54a7 7 0 0 1 7 7v16z" fill="none" stroke="#f6c460" stroke-width="2.2"/></g>'
     +'<rect x="40" y="46" width="16" height="19" rx="4" fill="url(#vcGold)" stroke="#8a560f" stroke-width="1.5"/>'
     +'<circle cx="48" cy="54" r="2.6" fill="#5a3508"/><rect x="47" y="55" width="2" height="6" rx="1" fill="#5a3508"/>'
     +'</svg>'};
@@ -12319,7 +12320,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
     if(kind==='wheel') return '<svg viewBox="0 0 48 48" class="ri pi" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#7c5cff" stroke="#d9ceff" stroke-width="2"/><path d="M24 24L24 5A19 19 0 0 1 40.5 14.5Z M24 24L40.5 33.5A19 19 0 0 1 24 43Z M24 24L7.5 33.5A19 19 0 0 1 7.5 14.5Z" fill="#a994ff"/><circle cx="24" cy="24" r="4.5" fill="#fff" stroke="#5b3fd0" stroke-width="2"/></svg>';
     return '<svg viewBox="0 0 48 48" class="ri pi" aria-hidden="true"><path d="M10 38h28M14 38l3-16h14l3 16" fill="none" stroke="#7d8aa5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 18c0-4 3-7 6-7s6 3 6 7" fill="none" stroke="#7d8aa5" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="9" r="1.4" fill="#7d8aa5"/><circle cx="32" cy="12" r="1.2" fill="#7d8aa5"/></svg>';
   }
-  var ICON_SM='<svg viewBox="0 0 96 96" width="46" height="46" aria-hidden="true"><rect x="14" y="48" width="68" height="38" rx="6" fill="#8a4f1a"/><rect x="20" y="48" width="9" height="38" fill="#3a4454"/><rect x="67" y="48" width="9" height="38" fill="#3a4454"/><path d="M14 50V40a34 24 0 0 1 68 0v10z" fill="#c9812f"/><rect x="40" y="46" width="16" height="19" rx="4" fill="#ffd45a" stroke="#8a560f" stroke-width="1.5"/></svg>';
+  var ICON_SM='<svg viewBox="0 0 96 96" width="46" height="46" aria-hidden="true"><rect x="14" y="48" width="68" height="38" rx="6" fill="#8a4f1a"/><rect x="20" y="48" width="9" height="38" fill="#3a4454"/><rect x="67" y="48" width="9" height="38" fill="#3a4454"/><path d="M14 50V34a7 7 0 0 1 7-7h54a7 7 0 0 1 7 7v16z" fill="#c9812f"/><rect x="40" y="46" width="16" height="19" rx="4" fill="#ffd45a" stroke="#8a560f" stroke-width="1.5"/></svg>';
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function leftToMidnight(){
