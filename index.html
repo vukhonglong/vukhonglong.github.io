@@ -12697,7 +12697,7 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
       +'<circle cx="26" cy="-44" r="11" fill="#d32f2f"/><circle cx="30" cy="-58" r="6.5" fill="#ffd9b3"/><path d="M24 -56q6 10 12 0q-2 6-6 6t-6-6z" fill="#fff"/><path d="M23 -60L36 -60L28 -76z" fill="#d32f2f"/><circle cx="28" cy="-76" r="3" fill="#fff"/><rect x="22" y="-62" width="15" height="3.5" fill="#fff"/>'
       +'<g fill="#fff" opacity=".7"><circle cx="-50" cy="-12" r="2.4"/><circle cx="-66" cy="-6" r="2"/><circle cx="-84" cy="-14" r="1.7"/><circle cx="-100" cy="-8" r="1.4"/></g>'
       +'</g></g></g>';
-    return o+sl+'</svg>';
+    return o+'</svg>';
   }
   function bgSvg(){
     var dk=isDark(), o='';
@@ -12840,6 +12840,7 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
     c.clearRect(0,0,W,H);
     drawParts(dt);
     if(cur==='spring') drawFlies(dt);
+    if(cur==='noel') drawSanta(dt,tAll);
     
   }
   function resize(){
