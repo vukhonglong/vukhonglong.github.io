@@ -11844,8 +11844,17 @@ window.vklPaginate=function(container,selector,perPage,pagerHost){
   }
   var _o=window.openModal;
   window.openModal=function(type){
+    var m=g('modal'), isOpen=!!(m&&m.classList.contains('show'));
+    if(!isOpen) window.__vklProfBack=false;
+    else if(g('vklProfPage')&&!(type==='account'&&!window.__vklOldAcct)) window.__vklProfBack=true;
     if(type==='account'&&!window.__vklOldAcct&&logged()){ _o('events'); render(); return; }
     return _o.apply(this,arguments);
+  };
+  var _close=window.closeModal;
+  window.closeModal=function(){
+    if(window.__vklProfBack&&logged()){ window.__vklProfBack=false; window.openModal('account'); try{window.scrollTo(0,0)}catch(e){} return; }
+    window.__vklProfBack=false;
+    return _close.apply(this,arguments);
   };
 })();
 </script>
