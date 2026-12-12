@@ -12298,7 +12298,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 #vklChest .pk img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 8px #0008)}
 #vklChest .pk .pk-b{clip-path:polygon(0 100%,0.0% 22.2%,6.25% 25.2%,12.5% 22.2%,18.75% 25.2%,25.0% 22.2%,31.25% 25.2%,37.5% 22.2%,43.75% 25.2%,50.0% 22.2%,56.25% 25.2%,62.5% 22.2%,68.75% 25.2%,75.0% 22.2%,81.25% 25.2%,87.5% 22.2%,93.75% 25.2%,100.0% 22.2%,100% 100%)}
 #vklChest .pk .pk-l{clip-path:polygon(0 0,100% 0,100.0% 22.2%,93.75% 25.2%,87.5% 22.2%,81.25% 25.2%,75.0% 22.2%,68.75% 25.2%,62.5% 22.2%,56.25% 25.2%,50.0% 22.2%,43.75% 25.2%,37.5% 22.2%,31.25% 25.2%,25.0% 22.2%,18.75% 25.2%,12.5% 22.2%,6.25% 25.2%,0.0% 22.2%);transform-origin:100% 23%}
-#vklChest .pk.v1{--ac:#ffb02e88}#vklChest .pk.v2{--ac:#35e0ff88}
+#vklChest .pk.v1{--ac:#ffb02e88}#vklChest .pk.v2{--ac:#3dff8a88}
 #vklChest .pk svg.pk-b,#vklChest .pk svg.pk-l{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 6px 8px #0008)}
 #vklChest .pk .aura{position:absolute;left:-26%;right:-26%;top:-10%;bottom:-8%;border-radius:50%;background:radial-gradient(closest-side,var(--ac),transparent 74%);animation:vcAura 2.6s ease-in-out infinite;pointer-events:none}
 @keyframes vcAura{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
@@ -12430,8 +12430,8 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
     return o;
   }
   function chestSvg(cls,v){v=v||0;return '<div class="'+(cls||'cs')+' pk'+(v?' v'+v:'')+'" aria-hidden="true">'+(v?'<i class="aura"></i><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i>':'')+'<i class="beam"></i>'
-    +(v?'<svg class="pk-b" viewBox="0 0 160 214" preserveAspectRatio="none">'+pkArt(v)+'</svg><svg class="pk-l lid" viewBox="0 0 160 214" preserveAspectRatio="none">'+pkArt(v)+'</svg>'
-    :'<img class="pk-b" src="'+PK_SRC+'" alt="" draggable="false" decoding="async"><img class="pk-l lid" src="'+PK_SRC+'" alt="" draggable="false" decoding="async">')+'</div>'};
+    +(function(src){return '<img class="pk-b" src="'+src+'" alt="" draggable="false" decoding="async"><img class="pk-l lid" src="'+src+'" alt="" draggable="false" decoding="async">'})(v===1?'banners/tui-mu-g.webp?v=1':v===2?'banners/tui-mu-e.webp?v=1':PK_SRC)
+    +'</div>'};
 
   var BIGCHEST=chestSvg('cs');
   function ico(kind){
