@@ -12309,11 +12309,12 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 @keyframes vcPack{0%,100%{transform:none}20%{transform:translateX(-3px) rotate(-3deg)}45%{transform:translateX(3px) rotate(3deg)}70%{transform:translateX(-2px) rotate(-2deg)}}
 @keyframes vcRip{0%{transform:none;opacity:1}30%{transform:rotate(-5deg)}55%{transform:rotate(24deg) translate(3px,-6px);opacity:1}100%{transform:rotate(55deg) translate(20px,-60px);opacity:0}}
 #vklChest .vc-box.open .pk{animation:vcPack .5s ease-out}
-#vklChest .vc-box.open .lid{animation:vcRip .8s cubic-bezier(.5,0,.8,.6) .3s both}
-#vklChest .vc-box.open .pk .beam{opacity:1;transition:opacity .4s .3s}
+#vklChest .vc-box.open .lid{animation:vcRip .9s cubic-bezier(.5,0,.8,.6) .45s both}
+#vklChest .vc-box.open .pk .beam{opacity:0}
+#vklChest .vc-box.open.lit .pk .beam{opacity:1;transition:opacity .8s ease-out}
 #vklChest .vc-box .beam{opacity:0;transition:opacity .5s}
 #vklChest .vc-box.open .beam{opacity:1}
-#vklChest .vc-box.open{border-color:#ffd66b;box-shadow:0 0 30px #ffc23d66,inset 0 0 22px #ffc23d22;animation:vcJolt .4s}
+#vklChest .vc-box.open.lit{border-color:#ffd66b;box-shadow:0 0 30px #ffc23d66,inset 0 0 22px #ffc23d22;animation:vcJolt .4s}
 @keyframes vcJolt{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
 #vklChest .vc-box.dim{opacity:.32;filter:grayscale(.5)}
 /* Kết quả */
@@ -12507,7 +12508,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
       }
     }
     function resetBoxes(){
-      Array.prototype.forEach.call(boxes,function(x){ x.classList.remove('open','dim','sel') });
+      Array.prototype.forEach.call(boxes,function(x){ x.classList.remove('open','lit','dim','sel') });
       res.className='vc-result'; res.innerHTML=''; hasResult=false; stg.classList.add('idle');
     }
     Array.prototype.forEach.call(boxes,function(el,idx){
@@ -12525,11 +12526,12 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
         var r=await window.vklDb.rpc('open_chest',{p_request_id:'chest-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)});
         coins=Number(r.coins); if(isNaN(coins)) coins=0;
         Array.prototype.forEach.call(boxes,function(x){ x.classList.remove('sel'); if(x!==el) x.classList.add('dim') });
-        el.classList.add('open'); hasResult=true; burst(box,el,r.reward_type!=='empty');
+        el.classList.add('open'); hasResult=true;
+        setTimeout(function(){ if(el.classList.contains('open')){ el.classList.add('lit'); burst(box,el,r.reward_type!=='empty'); } },1350);
         setTimeout(function(){
           showResult(box,r);
           if(res.scrollIntoView) res.scrollIntoView({behavior:'smooth',block:'nearest'});
-        },650);
+        },2150);
         sel=-1; busy=false; paint();
         if(coins>=cost){ ttl.textContent='Chạm vào túi khác để mở tiếp'; }
       }catch(e){
