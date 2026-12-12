@@ -12298,6 +12298,16 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 #vklChest .pk img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 8px #0008)}
 #vklChest .pk .pk-b{clip-path:polygon(0 100%,0.0% 22.2%,6.25% 25.2%,12.5% 22.2%,18.75% 25.2%,25.0% 22.2%,31.25% 25.2%,37.5% 22.2%,43.75% 25.2%,50.0% 22.2%,56.25% 25.2%,62.5% 22.2%,68.75% 25.2%,75.0% 22.2%,81.25% 25.2%,87.5% 22.2%,93.75% 25.2%,100.0% 22.2%,100% 100%)}
 #vklChest .pk .pk-l{clip-path:polygon(0 0,100% 0,100.0% 22.2%,93.75% 25.2%,87.5% 22.2%,81.25% 25.2%,75.0% 22.2%,68.75% 25.2%,62.5% 22.2%,56.25% 25.2%,50.0% 22.2%,43.75% 25.2%,37.5% 22.2%,31.25% 25.2%,25.0% 22.2%,18.75% 25.2%,12.5% 22.2%,6.25% 25.2%,0.0% 22.2%);transform-origin:100% 23%}
+#vklChest .pk.v1{--ac:#ffb02e88}#vklChest .pk.v2{--ac:#2fe0a088}
+#vklChest .pk.v1 img{filter:sepia(.85) saturate(3) hue-rotate(-12deg) brightness(1.15) contrast(1.05) drop-shadow(0 6px 8px #0008)}
+#vklChest .pk.v2 img{filter:hue-rotate(-100deg) saturate(1.15) drop-shadow(0 6px 8px #0008)}
+#vklChest .pk .aura{position:absolute;left:-26%;right:-26%;top:-10%;bottom:-8%;border-radius:50%;background:radial-gradient(closest-side,var(--ac),transparent 74%);animation:vcAura 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes vcAura{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
+#vklChest .pk .spk{position:absolute;width:13px;height:13px;background:#fff2a8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:vcTwk 1.8s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 0 4px #ffe27a)}
+#vklChest .pk .s1{left:-14%;top:12%}#vklChest .pk .s2{right:-16%;top:38%;width:10px;height:10px;animation-delay:.6s}#vklChest .pk .s3{left:-8%;bottom:12%;width:9px;height:9px;animation-delay:1.1s}
+@keyframes vcTwk{0%,100%{opacity:.2;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
+#vklChest .vc-box:nth-child(2){background:radial-gradient(90% 70% at 50% 85%,#ff9a1f33,transparent 70%),linear-gradient(180deg,#2a1d12,#1b1410);border-color:#ffb02e55}
+#vklChest .vc-box:nth-child(3){background:radial-gradient(90% 70% at 50% 85%,#1fd9a033,transparent 70%),linear-gradient(180deg,#10281f,#0e1a17);border-color:#2fe0a055}
 #vklChest .pk .beam{position:absolute;left:-10%;right:-10%;bottom:72%;height:90%;background:linear-gradient(0deg,var(--gb,#9fd6ff),transparent);clip-path:polygon(24% 100%,76% 100%,100% 0,0 0);opacity:0;pointer-events:none}
 #vklChest .pk.nobeam .beam{display:none}
 #vklChest .vc-hero .vc-ico .pk{width:78px;height:104px}
@@ -12377,7 +12387,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 
   /* Túi: thân gỗ, đai sắt có đinh, ổ khoá vàng, nắp vòm */
   var PK_SRC='banners/tui-mu-vkl.webp?v=1';
-  function chestSvg(cls){return '<div class="'+(cls||'cs')+' pk" aria-hidden="true"><i class="beam"></i>'
+  function chestSvg(cls,v){v=v||0;return '<div class="'+(cls||'cs')+' pk'+(v?' v'+v:'')+'" aria-hidden="true">'+(v?'<i class="aura"></i><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i>':'')+'<i class="beam"></i>'
     +'<img class="pk-b" src="'+PK_SRC+'" alt="" draggable="false" decoding="async">'
     +'<img class="pk-l lid" src="'+PK_SRC+'" alt="" draggable="false" decoding="async"></div>'};
 
@@ -12446,7 +12456,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
   }
   function stage(clickable){
     var h='<div class="vc-stage'+(clickable?' idle':'')+'">';
-    for(var i=0;i<3;i++) h+='<div class="vc-box" data-i="'+i+'">'+BIGCHEST+'<small>TÚI '+(i+1)+'</small></div>';
+    for(var i=0;i<3;i++) h+='<div class="vc-box" data-i="'+i+'">'+chestSvg('cs',i)+'<small>TÚI '+(i+1)+'</small></div>';
     return h+'</div>';
   }
 
