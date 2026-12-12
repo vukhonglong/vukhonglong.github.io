@@ -12592,6 +12592,12 @@ html[data-vkl-theme="noel"] body.dark #vklThemeBg{background:radial-gradient(70%
 html[data-vkl-theme="spring"] #vklThemeBg{background:radial-gradient(60% 40% at 90% 6%,#ff7eb333,transparent 70%),radial-gradient(60% 40% at 8% 78%,#ffd23f26,transparent 70%)}
 html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(70% 45% at 92% 4%,#ff7eb340,transparent 70%),radial-gradient(70% 45% at 6% 80%,#ffd23f2b,transparent 72%),radial-gradient(90% 30% at 50% 110%,#7bdc8f2e,transparent 72%),linear-gradient(180deg,#10242c 0%,#143a38 55%,#1b3b27 100%)}
 .vt-scene{position:fixed;bottom:calc(64px + env(safe-area-inset-bottom,0px));width:min(46vw,200px);height:auto;filter:drop-shadow(0 3px 4px #0004);pointer-events:none}
+@keyframes vtFly{from{transform:translateX(-300px)}to{transform:translateX(560px)}}
+@keyframes vtBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.vt-fly{animation:vtFly 42s linear infinite}
+.vt-bob{animation:vtBob 3.4s ease-in-out infinite}
+.vt-float{animation:vtBob 4.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.vt-fly,.vt-bob,.vt-float{animation:none}.vt-fly{transform:translateX(120px)}}
 @keyframes vtTw{0%,100%{opacity:1}50%{opacity:.3}}
 .vt-bulb{animation:vtTw 1.7s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.vt-bulb{animation:none}#vklThemeFx{display:none!important}}
@@ -12673,10 +12679,31 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
     var R='<svg viewBox="0 0 180 112" class="vt-scene" style="right:0">'+snow+pine(150,104,80,true)+snowman(34,104)+santaStand(88,104)+gift(108,94,14,10,'#8e24aa','#ffd23f')+'</svg>';
     return L+R;
   }
+  function skySvg(){
+    var dk=isDark(),o='<svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMin slice" style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden">';
+    var seed=7;function r(){seed=(seed*9301+49297)%233280;return seed/233280}
+    var sc=dk?'#fff6c9':'#f2b01e';
+    for(var i=0;i<46;i++){var x=r()*400,y=14+r()*330,k=.5+r()*1.4;
+      if(i%3===0) o+='<path class="vt-bulb" style="animation-delay:'+(r()*2).toFixed(2)+'s" d="M'+x.toFixed(1)+' '+(y-4*k).toFixed(1)+'l'+(1.3*k).toFixed(1)+' '+(2.7*k).toFixed(1)+' '+(2.7*k).toFixed(1)+' '+(1.3*k).toFixed(1)+' '+(-2.7*k).toFixed(1)+' '+(1.3*k).toFixed(1)+' '+(-1.3*k).toFixed(1)+' '+(2.7*k).toFixed(1)+' '+(-1.3*k).toFixed(1)+' '+(-2.7*k).toFixed(1)+' '+(-2.7*k).toFixed(1)+' '+(-1.3*k).toFixed(1)+' '+(2.7*k).toFixed(1)+' '+(-1.3*k).toFixed(1)+'z" fill="'+sc+'"/>';
+      else o+='<circle class="vt-bulb" style="animation-delay:'+(r()*2).toFixed(2)+'s" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(k*.9).toFixed(1)+'" fill="'+sc+'"/>';}
+    var gs=[[40,230,'#e53935','#ffd23f',0],[352,200,'#1e88e5','#fff',1.1],[200,330,'#43a047','#ffd23f',.6],[110,120,'#8e24aa','#ffd23f',1.7],[300,300,'#ffb300','#e53935',.3]];
+    gs.forEach(function(g){o+='<g class="vt-float" style="animation-delay:'+g[4]+'s"><g transform="translate('+g[0]+' '+g[1]+') scale(.8) rotate('+(g[4]*9-6)+')">'+gift(-10,-8,20,16,g[2],g[3])+'</g></g>';});
+    /* xe tuần lộc + ông già Noel bay ngang */
+    var sl='<g class="vt-fly"><g class="vt-bob"><g transform="translate(0 150) scale(.9)">'
+      +'<path d="M30 -20L170 -20" stroke="#ffe08a" stroke-width="1.6" fill="none"/>'
+      +rdeer(150,0)+rdeer(100,2)
+      +'<path d="M-26 -36V-14Q-26 -2 -14 -2H34Q52 -2 58 -26L60 -36Q46 -30 32 -34z" fill="#c62828"/><path d="M-26 -14H48" stroke="#ffd66b" stroke-width="2.4"/><path d="M-32 6H46Q66 6 68 -12" stroke="#e8c25a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-10 -2V6M38 -2V6" stroke="#e8c25a" stroke-width="3"/>'
+      +'<circle cx="-8" cy="-42" r="12" fill="#7b4f2a"/><rect x="-12" y="-56" width="8" height="4" fill="#ffd66b"/>'
+      +'<circle cx="26" cy="-44" r="11" fill="#d32f2f"/><circle cx="30" cy="-58" r="6.5" fill="#ffd9b3"/><path d="M24 -56q6 10 12 0q-2 6-6 6t-6-6z" fill="#fff"/><path d="M23 -60L36 -60L28 -76z" fill="#d32f2f"/><circle cx="28" cy="-76" r="3" fill="#fff"/><rect x="22" y="-62" width="15" height="3.5" fill="#fff"/>'
+      +'<g fill="#fff" opacity=".7"><circle cx="-50" cy="-12" r="2.4"/><circle cx="-66" cy="-6" r="2"/><circle cx="-84" cy="-14" r="1.7"/><circle cx="-100" cy="-8" r="1.4"/></g>'
+      +'</g></g></g>';
+    return o+sl+'</svg>';
+  }
   function bgSvg(){
     var dk=isDark(), o='';
     function trees(xs,base,h,col){var t='';xs.forEach(function(x){t+='<path d="M'+(x-h*.28)+' '+base+'L'+x+' '+(base-h)+'L'+(x+h*.28)+' '+base+'Z" fill="'+col+'"/><path d="M'+(x-h*.22)+' '+(base-h*.3)+'L'+x+' '+(base-h*1.1)+'L'+(x+h*.22)+' '+(base-h*.3)+'Z" fill="'+col+'" transform="translate(0 '+(h*.08)+')"/>';});return t;}
     if(cur==='noel'){
+      o+=skySvg();
       var hill=dk?'#dbe8f5':'#ffffff', hill2=dk?'#b9cde2':'#e3eef9', tr=dk?'#0b3a28':'#2b8a5a', tr2=dk?'#0f4d35':'#3aa56e';
       o+='<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" style="position:absolute;left:0;bottom:58px;width:100%;height:auto;max-height:75%;overflow:visible">';
       if(dk) o+='<circle cx="318" cy="64" r="26" fill="#fff6c9"/><circle cx="328" cy="58" r="23" fill="#0f1c33"/><path d="M0 120Q100 80 200 118T400 100V150H0z" fill="#3ddc84" opacity=".08"/>';
@@ -12813,7 +12840,7 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
     c.clearRect(0,0,W,H);
     drawParts(dt);
     if(cur==='spring') drawFlies(dt);
-    if(cur==='noel') drawSanta(dt,tAll);
+    
   }
   function resize(){
     dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;
@@ -12826,6 +12853,7 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
     if(cur==='night'||reduced()) { if(cur!=='night') buildDeco(); return; }
     last=0;tAll=0;resize();raf=requestAnimationFrame(frame);
   }
+  try{new MutationObserver(function(){if(cur!=='night'){var b=document.getElementById('vklThemeBg');if(b)b.innerHTML=bgSvg()}}).observe(document.body,{attributes:true,attributeFilter:['class']})}catch(e){}
   var rt=0,lw=window.innerWidth,lh=window.innerHeight;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var w=window.innerWidth,h=window.innerHeight;if(w===lw&&Math.abs(h-lh)<160){return}lw=w;lh=h;if(cur!=='night'){resize()}},200)});
 
   function apply(t,keep){
