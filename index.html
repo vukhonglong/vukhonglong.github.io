@@ -12298,9 +12298,8 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 #vklChest .pk img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 8px #0008)}
 #vklChest .pk .pk-b{clip-path:polygon(0 100%,0.0% 22.2%,6.25% 25.2%,12.5% 22.2%,18.75% 25.2%,25.0% 22.2%,31.25% 25.2%,37.5% 22.2%,43.75% 25.2%,50.0% 22.2%,56.25% 25.2%,62.5% 22.2%,68.75% 25.2%,75.0% 22.2%,81.25% 25.2%,87.5% 22.2%,93.75% 25.2%,100.0% 22.2%,100% 100%)}
 #vklChest .pk .pk-l{clip-path:polygon(0 0,100% 0,100.0% 22.2%,93.75% 25.2%,87.5% 22.2%,81.25% 25.2%,75.0% 22.2%,68.75% 25.2%,62.5% 22.2%,56.25% 25.2%,50.0% 22.2%,43.75% 25.2%,37.5% 22.2%,31.25% 25.2%,25.0% 22.2%,18.75% 25.2%,12.5% 22.2%,6.25% 25.2%,0.0% 22.2%);transform-origin:100% 23%}
-#vklChest .pk.v1{--ac:#ffb02e88}#vklChest .pk.v2{--ac:#2fe0a088}
-#vklChest .pk.v1 img{filter:sepia(.85) saturate(3) hue-rotate(-12deg) brightness(1.15) contrast(1.05) drop-shadow(0 6px 8px #0008)}
-#vklChest .pk.v2 img{filter:hue-rotate(-100deg) saturate(1.15) drop-shadow(0 6px 8px #0008)}
+#vklChest .pk.v1{--ac:#ffb02e88}#vklChest .pk.v2{--ac:#35e0ff88}
+#vklChest .pk svg.pk-b,#vklChest .pk svg.pk-l{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 6px 8px #0008)}
 #vklChest .pk .aura{position:absolute;left:-26%;right:-26%;top:-10%;bottom:-8%;border-radius:50%;background:radial-gradient(closest-side,var(--ac),transparent 74%);animation:vcAura 2.6s ease-in-out infinite;pointer-events:none}
 @keyframes vcAura{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
 #vklChest .pk .spk{position:absolute;width:13px;height:13px;background:#fff2a8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:vcTwk 1.8s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 0 4px #ffe27a)}
@@ -12387,9 +12386,52 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 
   /* Túi: thân gỗ, đai sắt có đinh, ổ khoá vàng, nắp vòm */
   var PK_SRC='banners/tui-mu-vkl.webp?v=1';
+  /* Túi 2, 3: thiết kế riêng, vẫn giữ tên VU KHONG LONG + logo VKL */
+  var PKF="font-family=\"'Arial Black',Impact,Helvetica,Arial,sans-serif\" font-weight=\"900\" font-style=\"italic\"";
+  function crownSvg(cx,cy,k,fill,stroke){return '<g transform="translate('+cx+' '+cy+') scale('+k+')"><path d="M-14 8L-17 -8L-8 -1L0 -12L8 -1L17 -8L14 8z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.2" stroke-linejoin="round"/><rect x="-14" y="8" width="28" height="4" rx="1.5" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1"/><circle cx="-17" cy="-9" r="2" fill="'+fill+'"/><circle cx="0" cy="-13" r="2.2" fill="'+fill+'"/><circle cx="17" cy="-9" r="2" fill="'+fill+'"/></g>';}
+  function pkArt(v){
+    var o='';
+    if(v===1){ /* Hoàng Kim: đỏ lì xì + vàng */
+      o+='<defs><linearGradient id="vb2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset=".5" stop-color="#d62828"/><stop offset="1" stop-color="#7d0c0c"/></linearGradient>'
+        +'<linearGradient id="vb2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#e09a00"/></linearGradient>'
+        +'<pattern id="vb2p" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="5.2" fill="none" stroke="#ffd23f" stroke-width="1" opacity=".28"/><circle cx="8" cy="8" r="2" fill="#ffd23f" opacity=".22"/><circle cx="0" cy="0" r="5.2" fill="none" stroke="#ffd23f" stroke-width="1" opacity=".28"/><circle cx="16" cy="16" r="5.2" fill="none" stroke="#ffd23f" stroke-width="1" opacity=".28"/></pattern>'
+        +'<pattern id="vb2c" width="6" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L3 8L6 0" fill="none" stroke="#ffd23f" stroke-width="1" opacity=".7"/></pattern></defs>';
+      o+='<path d="M5 3H155V211H5z" fill="url(#vb2a)"/><path d="M5 3H155V211H5z" fill="url(#vb2p)"/>';
+      o+='<rect x="5" y="3" width="150" height="43" fill="#9e1414"/><rect x="5" y="3" width="150" height="43" fill="url(#vb2p)" opacity=".6"/>';
+      o+='<rect x="5" y="3" width="150" height="8" fill="url(#vb2c)"/><rect x="5" y="203" width="150" height="8" fill="url(#vb2c)"/>';
+      o+='<path d="M5 47H155" stroke="#ffd23f" stroke-width="2.2"/><path d="M5 52H155" stroke="#ffd23f" stroke-width=".8" stroke-dasharray="3 3"/>';
+      o+='<text x="80" y="25" text-anchor="middle" font-size="6.6" fill="#ffe9a0" '+PKF+' textLength="84" lengthAdjust="spacingAndGlyphs">LIÊN QUÂN MOBILE</text>';
+      o+='<text x="80" y="40" text-anchor="middle" font-size="12" fill="url(#vb2g)" stroke="#5c0a0a" stroke-width=".9" paint-order="stroke" '+PKF+' textLength="112" lengthAdjust="spacingAndGlyphs">VUKHONGLONG</text>';
+      o+='<g transform="translate(80 118)" opacity=".3">';for(var i=0;i<16;i++){var a=i*Math.PI/8;o+='<path d="M0 0L'+(Math.cos(a-.09)*70).toFixed(1)+' '+(Math.sin(a-.09)*70).toFixed(1)+'L'+(Math.cos(a+.09)*70).toFixed(1)+' '+(Math.sin(a+.09)*70).toFixed(1)+'z" fill="#ffd23f"/>';}o+='</g>';
+      o+='<rect x="12" y="58" width="136" height="140" rx="10" fill="none" stroke="url(#vb2g)" stroke-width="2"/><rect x="16" y="62" width="128" height="132" rx="7" fill="none" stroke="#ffd23f" stroke-width=".7" opacity=".7"/>';
+      o+=crownSvg(80,80,1.05,'url(#vb2g)','#5c0a0a');
+      o+='<text x="80" y="108" text-anchor="middle" font-size="11" fill="#fff3b0" stroke="#5c0a0a" stroke-width="1.2" paint-order="stroke" '+PKF+' textLength="112" lengthAdjust="spacingAndGlyphs">VU KHONG LONG</text>';
+      o+='<text x="80" y="160" text-anchor="middle" font-size="58" fill="url(#vb2g)" stroke="#5c0a0a" stroke-width="3" paint-order="stroke" '+PKF+' textLength="118" lengthAdjust="spacingAndGlyphs">VKL</text>';
+      [[28,176],[132,176],[28,78],[132,78]].forEach(function(q){o+='<g transform="translate('+q[0]+' '+q[1]+')"><circle r="7" fill="url(#vb2g)" stroke="#5c0a0a" stroke-width="1"/><rect x="-2.4" y="-2.4" width="4.8" height="4.8" fill="#9e1414"/></g>';});
+      o+='<path d="M52 186Q80 196 108 186" stroke="#ffd23f" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="80" cy="190" r="3.2" fill="#ffd23f"/>';
+    } else { /* Kim Cương: đen xanh neon + tinh thể */
+      o+='<defs><linearGradient id="vb3a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1f2e"/><stop offset=".55" stop-color="#0a3a4a"/><stop offset="1" stop-color="#06131c"/></linearGradient>'
+        +'<linearGradient id="vb3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ff7ff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#ff9ae8"/></linearGradient>'
+        +'<linearGradient id="vb3h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#ff4ddb"/></linearGradient>'
+        +'<pattern id="vb3p" width="18" height="15.6" patternUnits="userSpaceOnUse"><path d="M9 0L18 5.2V15.6M9 0L0 5.2V15.6M9 10.4L18 5.2M9 10.4L0 5.2M9 10.4V20" fill="none" stroke="#35e0ff" stroke-width=".7" opacity=".3"/></pattern></defs>';
+      o+='<path d="M5 3H155V211H5z" fill="url(#vb3a)"/><path d="M5 3H155V211H5z" fill="url(#vb3p)"/>';
+      o+='<path d="M5 120L100 3H132L5 160z" fill="#00e5ff" opacity=".12"/><path d="M155 90L50 211H18L155 52z" fill="#ff4ddb" opacity=".13"/>';
+      o+='<rect x="5" y="3" width="150" height="43" fill="#071822"/><rect x="5" y="3" width="150" height="43" fill="url(#vb3p)" opacity=".8"/>';
+      o+='<rect x="5" y="3" width="150" height="5" fill="url(#vb3h)"/><rect x="5" y="206" width="150" height="5" fill="url(#vb3h)"/>';
+      o+='<path d="M5 47H155" stroke="url(#vb3h)" stroke-width="2.2"/><path d="M5 52H155" stroke="#9ff7ff" stroke-width=".8" stroke-dasharray="3 3"/>';
+      o+='<text x="80" y="25" text-anchor="middle" font-size="6.6" fill="#9ff7ff" '+PKF+' textLength="84" lengthAdjust="spacingAndGlyphs">LIÊN QUÂN MOBILE</text>';
+      o+='<text x="80" y="40" text-anchor="middle" font-size="12" fill="url(#vb3g)" stroke="#06131c" stroke-width=".9" paint-order="stroke" '+PKF+' textLength="112" lengthAdjust="spacingAndGlyphs">VUKHONGLONG</text>';
+      o+='<path d="M80 62L132 118L80 196L28 118z" fill="#00e5ff" opacity=".1" stroke="url(#vb3h)" stroke-width="1.6"/><path d="M80 62L132 118H28zM80 196L56 118M80 196L104 118M80 62L56 118M80 62L104 118" fill="none" stroke="#9ff7ff" stroke-width=".7" opacity=".55"/>';
+      o+=crownSvg(80,80,1.05,'url(#vb3g)','#06131c');
+      o+='<text x="80" y="108" text-anchor="middle" font-size="11" fill="#ffffff" stroke="#06131c" stroke-width="1.2" paint-order="stroke" '+PKF+' textLength="112" lengthAdjust="spacingAndGlyphs">VU KHONG LONG</text>';
+      o+='<text x="80" y="160" text-anchor="middle" font-size="58" fill="url(#vb3h)" stroke="#ffffff" stroke-width="2.6" paint-order="stroke" '+PKF+' textLength="118" lengthAdjust="spacingAndGlyphs">VKL</text>';
+      [[22,86],[138,150],[30,190],[130,74]].forEach(function(q){o+='<path d="M'+q[0]+' '+(q[1]-7)+'L'+(q[0]+2)+' '+(q[1]-2)+'L'+(q[0]+7)+' '+q[1]+'L'+(q[0]+2)+' '+(q[1]+2)+'L'+q[0]+' '+(q[1]+7)+'L'+(q[0]-2)+' '+(q[1]+2)+'L'+(q[0]-7)+' '+q[1]+'L'+(q[0]-2)+' '+(q[1]-2)+'z" fill="#fff"/>';});
+    }
+    return o;
+  }
   function chestSvg(cls,v){v=v||0;return '<div class="'+(cls||'cs')+' pk'+(v?' v'+v:'')+'" aria-hidden="true">'+(v?'<i class="aura"></i><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i>':'')+'<i class="beam"></i>'
-    +'<img class="pk-b" src="'+PK_SRC+'" alt="" draggable="false" decoding="async">'
-    +'<img class="pk-l lid" src="'+PK_SRC+'" alt="" draggable="false" decoding="async"></div>'};
+    +(v?'<svg class="pk-b" viewBox="0 0 160 214" preserveAspectRatio="none">'+pkArt(v)+'</svg><svg class="pk-l lid" viewBox="0 0 160 214" preserveAspectRatio="none">'+pkArt(v)+'</svg>'
+    :'<img class="pk-b" src="'+PK_SRC+'" alt="" draggable="false" decoding="async"><img class="pk-l lid" src="'+PK_SRC+'" alt="" draggable="false" decoding="async">')+'</div>'};
 
   var BIGCHEST=chestSvg('cs');
   function ico(kind){
