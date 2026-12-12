@@ -2095,9 +2095,14 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
     <span class="svc-cta">XEM TẤT CẢ</span>
    </button>
    <button type="button" class="svc-cat vkl-cat-bag" data-cat="chest" onclick="window.openModal('chest')">
-    <img src="banners/cat-tuimu.jpg?v=1" alt="" width="1100" height="400" loading="lazy">
+    <img src="banners/cat-tuimu.jpg?v=2" alt="" width="693" height="404" loading="lazy">
     <b>TÚI MÙ KHO BÁU</b>
-    <span class="svc-cta">MỞ TÚI NGAY</span>
+    <span class="svc-cta">MỞ TÚI</span>
+   </button>
+   <button type="button" class="svc-cat" data-cat="flash" onclick="showServiceCategory('flash')">
+    <img src="banners/cat-flash.jpg?v=1" alt="" width="693" height="404" loading="lazy">
+    <b>FLASH SALE</b>
+    <span class="svc-cta">XEM TẤT CẢ</span>
    </button>
   </div>
 
@@ -2574,12 +2579,14 @@ const CATEGORY_TITLES = {
  clone: "ACC CLONE",
  event: "SỰ KIỆN CHUNG SỨC",
  garena: "MUA THẺ GARENA",
- like: "BUFF LIKE LQ"
+ like: "BUFF LIKE LQ",
+ flash: "FLASH SALE"
 };
 
 function serviceCategory(key){
  if (key.startsWith("clone")) return "clone";
  if (key.startsWith("buffLike")) return "like";
+ if (key.startsWith("flash")) return "flash";
  return key.startsWith("garena") ? "garena" : "event";
 }
 
@@ -11341,7 +11348,6 @@ body.product-open main.container{padding-bottom:110px}
 #productImage{display:block;width:100%;height:auto;border-radius:14px}
 #productPage h2{margin-top:14px}
 #svcSection .svc-cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#svcSection .svc-cat.vkl-cat-bag{grid-column:1/-1}
 #svcSection .svc-cat{display:flex;flex-direction:column;align-items:center;padding:0 0 12px;overflow:hidden;border:2px solid #929baa;border-radius:18px;background:transparent;color:inherit;font-family:inherit}
 #svcSection .svc-cat img{display:block;width:100%;height:auto}
 #svcSection .svc-cat b{display:flex;flex:1;align-items:center;padding:9px 6px 0;font-size:13px;font-weight:900}
