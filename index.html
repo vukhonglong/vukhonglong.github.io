@@ -12295,7 +12295,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 #vklChest .pk img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 8px #0008)}
 #vklChest .pk .pk-b{clip-path:polygon(0 100%,0.0% 22.2%,6.25% 25.2%,12.5% 22.2%,18.75% 25.2%,25.0% 22.2%,31.25% 25.2%,37.5% 22.2%,43.75% 25.2%,50.0% 22.2%,56.25% 25.2%,62.5% 22.2%,68.75% 25.2%,75.0% 22.2%,81.25% 25.2%,87.5% 22.2%,93.75% 25.2%,100.0% 22.2%,100% 100%)}
 #vklChest .pk .pk-l{clip-path:polygon(0 0,100% 0,100.0% 22.2%,93.75% 25.2%,87.5% 22.2%,81.25% 25.2%,75.0% 22.2%,68.75% 25.2%,62.5% 22.2%,56.25% 25.2%,50.0% 22.2%,43.75% 25.2%,37.5% 22.2%,31.25% 25.2%,25.0% 22.2%,18.75% 25.2%,12.5% 22.2%,6.25% 25.2%,0.0% 22.2%);transform-origin:100% 23%}
-#vklChest .pk .beam{position:absolute;left:-10%;right:-10%;bottom:72%;height:90%;background:linear-gradient(0deg,#9fd6ffee,#9fd6ff00);clip-path:polygon(24% 100%,76% 100%,100% 0,0 0);opacity:0;pointer-events:none}
+#vklChest .pk .beam{position:absolute;left:-10%;right:-10%;bottom:72%;height:90%;background:linear-gradient(0deg,var(--gb,#9fd6ff),transparent);clip-path:polygon(24% 100%,76% 100%,100% 0,0 0);opacity:0;pointer-events:none}
 #vklChest .pk.nobeam .beam{display:none}
 #vklChest .vc-hero .vc-ico .pk{width:78px;height:104px}
 #vklChest .vc-hero .vc-ico{width:78px;height:104px}
@@ -12311,15 +12311,20 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 #vklChest .vc-box.open .pk{animation:vcPack .5s ease-out}
 #vklChest .vc-box.open .lid{animation:vcRip .9s cubic-bezier(.5,0,.8,.6) .45s both}
 #vklChest .vc-box.open .pk .beam{opacity:0}
-#vklChest .vc-box.open.lit .pk .beam{opacity:1;transition:opacity .8s ease-out}
+#vklChest .vc-box.open.lit .pk .beam{opacity:var(--bo,1);transition:opacity .8s ease-out}
 #vklChest .vc-box .beam{opacity:0;transition:opacity .5s}
 #vklChest .vc-box.open .beam{opacity:1}
-#vklChest .vc-box.open.lit{border-color:#ffd66b;box-shadow:0 0 30px #ffc23d66,inset 0 0 22px #ffc23d22;animation:vcJolt .4s}
+#vklChest .vc-box.open.lit{border-color:var(--g,#ffd66b);box-shadow:0 0 30px var(--g66,#ffc23d66),inset 0 0 22px var(--g22,#ffc23d22);animation:vcJolt .4s}
 @keyframes vcJolt{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
 #vklChest .vc-box.dim{opacity:.32;filter:grayscale(.5)}
 /* Kết quả */
 #vklChest .vc-result{display:none;position:relative;overflow:hidden;margin:2px 0 14px;padding:20px 16px;border-radius:22px;text-align:center;border:1px solid #ffd66baa;background:radial-gradient(90% 120% at 50% 0,#ffc23d33,transparent 70%),linear-gradient(180deg,#1b2a3a,#101a28);box-shadow:0 10px 26px #00000044}
 #vklChest .vc-result.show{display:block;animation:vcPop .5s cubic-bezier(.2,1.4,.4,1)}
+#vklChest .vc-result.tier-l{border-color:#ffd66bcc}
+#vklChest .vc-result.tier-r{border-color:#a48bffcc;background:radial-gradient(90% 120% at 50% 0,#7c5cff33,transparent 70%),linear-gradient(180deg,#1a1830,#101822)}
+#vklChest .vc-result.tier-r small{color:#c9bbff}
+#vklChest .vc-result.tier-c{border-color:#37e2c6aa;background:radial-gradient(90% 120% at 50% 0,#37e2c61f,transparent 70%),linear-gradient(180deg,#14282c,#101822)}
+#vklChest .vc-result.tier-c small{color:#7ef0dc}
 #vklChest .vc-result.empty{border-color:#ffffff30;background:linear-gradient(180deg,#18222f,#101822)}
 #vklChest .vc-result .ri{width:58px;height:58px;margin:0 auto 6px;filter:drop-shadow(0 6px 10px #0006)}
 #vklChest .vc-result small{display:block;color:#ffd66b;font-size:11px;font-weight:900;letter-spacing:1.6px}
@@ -12464,13 +12469,25 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
     }
   }
 
+  var TIERS={
+    l:{g:'#ffc23d',gb:'#ffe08a'},   /* Huyền thoại: Xu Mặc Định */
+    r:{g:'#8b6cff',gb:'#b9a6ff'},   /* Hiếm: Xu Giới Hạn X2 */
+    c:{g:'#37e2c6',gb:'#8ff3e6'},   /* Thường: Xu Giới Hạn, lượt quay */
+    n:{g:'#8a97b0',gb:'#aebbd4'}    /* Trống */
+  };
+  function tierOf(r){
+    if(r.reward_type==='empty') return 'n';
+    if(r.reward_type==='coins') return 'l';
+    if(r.reward_type==='virtual'&&Number(r.amount)>=20000) return 'r';
+    return 'c';
+  }
   function showResult(box,r){
     var res=box.querySelector('.vc-result'); if(!res) return;
     var empty=r.reward_type==='empty';
     var kind=r.reward_type==='virtual'?'gem':r.reward_type==='coins'?'coin':r.reward_type==='spins'?'wheel':'dust';
-    res.className='vc-result show'+(empty?' empty':'');
+    res.className='vc-result show'+(empty?' empty':'')+' tier-'+tierOf(r);
     res.innerHTML=ico(kind)+'<small>'+(empty?'RẤT TIẾC':'CHÚC MỪNG BẠN NHẬN ĐƯỢC')+'</small><b>'+esc(empty?'Túi trống':r.label)+'</b>'
-      +'<span class="d">'+(empty?'Chúc bạn may mắn lần sau. Quay lại vào ngày mai nhé!'
+      +'<span class="d">'+(empty?'Chúc bạn may mắn lần sau.'
         :'Đã cộng vào tài khoản của bạn.'+(r.reward_type==='spins'?' Lượt quay dùng khi hết lượt miễn phí trong ngày.':''))+'</span>';
   }
 
@@ -12527,6 +12544,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
         coins=Number(r.coins); if(isNaN(coins)) coins=0;
         Array.prototype.forEach.call(boxes,function(x){ x.classList.remove('sel'); if(x!==el) x.classList.add('dim') });
         el.classList.add('open'); hasResult=true;
+        var tc=TIERS[tierOf(r)]; el.style.setProperty('--g',tc.g); el.style.setProperty('--g66',tc.g+'66'); el.style.setProperty('--g22',tc.g+'22'); el.style.setProperty('--gb',tc.gb); el.style.setProperty('--bo',tierOf(r)==='n'?'.4':'1');
         setTimeout(function(){ if(el.classList.contains('open')){ el.classList.add('lit'); burst(box,el,r.reward_type!=='empty'); } },1350);
         setTimeout(function(){
           showResult(box,r);
