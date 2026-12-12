@@ -12754,10 +12754,18 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
     }
     function banhTet(x,y,w,h,rot){return '<g transform="translate('+x+' '+y+') rotate('+(rot||0)+')"><rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(h/2)+'" fill="#2e8b57"/><path d="M'+(-w*.22)+' '+(-h/2)+'v'+h+'M'+(w*.02)+' '+(-h/2)+'v'+h+'M'+(w*.26)+' '+(-h/2)+'v'+h+'" stroke="#d9c27a" stroke-width="1.5"/><rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+(h*.35)+'" rx="'+(h/2)+'" fill="#fff" opacity=".12"/></g>';}
     o+='<ellipse cx="200" cy="281" rx="100" ry="11" fill="#b71c1c"/><ellipse cx="200" cy="281" rx="100" ry="11" fill="none" stroke="#ffd23f" stroke-width="1.4" stroke-dasharray="5 4"/>';
-    o+=person(142,272,1,'#1e88e5','#f0f0f0',{beard:1})+person(172,272,1.05,'#43a047','#2b2b2b')+person(200,272,.72,'#ffb300','#2b2b2b')+person(228,272,1,'#e91e63','#2b2b2b',{bun:1})+person(258,272,.98,'#8e24aa','#eeeeee',{bun:1});
+    function legs(x,b,sc,pants){var k=sc;return '<ellipse cx="'+(x-9*k)+'" cy="'+(b-1.5*k)+'" rx="'+(11*k)+'" ry="'+(4.6*k)+'" fill="'+pants+'" transform="rotate(-8 '+(x-9*k)+' '+(b-1.5*k)+')"/><ellipse cx="'+(x+9*k)+'" cy="'+(b-1.5*k)+'" rx="'+(11*k)+'" ry="'+(4.6*k)+'" fill="'+pants+'" transform="rotate(8 '+(x+9*k)+' '+(b-1.5*k)+')"/><ellipse cx="'+(x-18*k)+'" cy="'+(b+.5*k)+'" rx="'+(4.4*k)+'" ry="'+(2.8*k)+'" fill="#ffd9b3"/><ellipse cx="'+(x+18*k)+'" cy="'+(b+.5*k)+'" rx="'+(4.4*k)+'" ry="'+(2.8*k)+'" fill="#ffd9b3"/>';}
+    function arm(x,b,sc,shirt,side,tx,ty){var sx=x+side*9*sc,sy=b-21*sc;return '<path d="M'+sx+' '+sy+'Q'+((sx+tx)/2+side*3*sc)+' '+((sy+ty)/2+6*sc)+' '+tx+' '+ty+'" stroke="'+shirt+'" stroke-width="'+(4.6*sc)+'" fill="none" stroke-linecap="round"/><circle cx="'+tx+'" cy="'+ty+'" r="'+(2.6*sc)+'" fill="#ffd9b3"/>';}
+    /* hai người ngồi bên cạnh mâm: thấy cả chân tay */
+    o+=person(124,279,1.05,'#1e88e5','#f0f0f0',{beard:1,pants:'#37474f'});
+    o+=legs(124,279,1.05,'#37474f')+arm(124,279,1.05,'#1e88e5',1,148,272)+arm(124,279,1.05,'#1e88e5',-1,111,274);
+    o+=person(276,279,1,'#8e24aa','#eeeeee',{bun:1});
+    o+=legs(276,279,1,'#4a148c')+arm(276,279,1,'#8e24aa',-1,252,272)+arm(276,279,1,'#8e24aa',1,289,275);
+    o+=person(172,272,1.05,'#43a047','#2b2b2b')+person(200,272,.72,'#ffb300','#2b2b2b')+person(228,272,1,'#e91e63','#2b2b2b',{bun:1});
     o+='<rect x="146" y="266" width="108" height="11" rx="3" fill="#8a4f1d"/><ellipse cx="200" cy="266" rx="56" ry="9.5" fill="#e0a95e"/><ellipse cx="200" cy="266" rx="56" ry="9.5" fill="none" stroke="#b5732a" stroke-width="1.2"/>';
     o+=banhTet(180,262,26,8,-8)+'<g transform="translate(212 262)"><path d="M-9 0L0 -9L9 0L0 6z" fill="#2e8b57"/><path d="M-4.5 -4.5H4.5M-7 -1H7M0 -9V6" stroke="#d9c27a" stroke-width="1.2"/></g>';
     o+='<ellipse cx="196" cy="268" rx="7" ry="2.6" fill="#fff"/><path d="M189 268q7 -9 14 0z" fill="#fff" stroke="#cfd8dc" stroke-width=".6"/><ellipse cx="165" cy="267" rx="6" ry="2.2" fill="#fff"/><path d="M159 267q6 -6 12 0z" fill="#ffecb3"/><ellipse cx="236" cy="267" rx="6" ry="2.2" fill="#fff"/><path d="M230 267q6 -6 12 0z" fill="#ffccbc"/><ellipse cx="222" cy="269.5" rx="5" ry="1.8" fill="#e53935"/>';
+    o+=arm(172,272,1.05,'#43a047',-1,160,265)+arm(172,272,1.05,'#43a047',1,185,266)+arm(200,272,.72,'#ffb300',-1,193,266)+arm(200,272,.72,'#ffb300',1,208,266)+arm(228,272,1,'#e91e63',-1,217,266)+arm(228,272,1,'#e91e63',1,242,265);
     /* chồng bánh tét bên phải */
     o+=banhTet(318,276,34,10,0)+banhTet(318,266,34,10,0)+banhTet(318,256,34,10,0)+'<path d="M300 276q-2-4 0-8M336 276q2-4 0-8" stroke="#d9c27a" stroke-width="1" fill="none"/>';
     return o;
