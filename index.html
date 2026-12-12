@@ -12583,9 +12583,9 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 body:has(#modal.page-mode) #vklThemeDeco{display:none}
 #vklThemeDeco{position:fixed;top:0;left:0;right:0;height:0;z-index:60;pointer-events:none;overflow:visible}
 html[data-vkl-theme="noel"] #vklSpaceBg,html[data-vkl-theme="noel"] #vklSpaceFx,
-html[data-vkl-theme="spring"] #vklSpaceBg,html[data-vkl-theme="spring"] #vklSpaceFx{display:none!important}
-html[data-vkl-theme="noel"] #vklThemeBg,html[data-vkl-theme="spring"] #vklThemeBg,
-html[data-vkl-theme="noel"] #vklThemeFx,html[data-vkl-theme="spring"] #vklThemeFx{display:block}
+html[data-vkl-theme="spring"] #vklSpaceBg,html[data-vkl-theme="spring"] #vklSpaceFx,html[data-vkl-theme="summer"] #vklSpaceBg,html[data-vkl-theme="summer"] #vklSpaceFx,html[data-vkl-theme="autumn"] #vklSpaceBg,html[data-vkl-theme="autumn"] #vklSpaceFx{display:none!important}
+html[data-vkl-theme="noel"] #vklThemeBg,html[data-vkl-theme="spring"] #vklThemeBg,html[data-vkl-theme="summer"] #vklThemeBg,html[data-vkl-theme="autumn"] #vklThemeBg,
+html[data-vkl-theme="noel"] #vklThemeFx,html[data-vkl-theme="spring"] #vklThemeFx,html[data-vkl-theme="summer"] #vklThemeFx,html[data-vkl-theme="autumn"] #vklThemeFx{display:block}
 /* Noel */
 html[data-vkl-theme="noel"] #vklThemeBg{background:radial-gradient(60% 40% at 12% 6%,#e5393533,transparent 70%),radial-gradient(60% 40% at 92% 80%,#1fa65a2e,transparent 70%)}
 body.dark #vklThemeBg{background-color:transparent}
@@ -12611,6 +12611,13 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
 @keyframes vtBurst{0%{transform:scale(.05);opacity:0}6%{opacity:1}34%{transform:scale(1);opacity:.95}48%{transform:scale(1.12);opacity:0}100%{transform:scale(1.12);opacity:0}}
 .vt-burst{animation:vtBurst 6s ease-out infinite;opacity:0}
 @media (prefers-reduced-motion:reduce){.vt-burst{animation:none;opacity:.8;transform:scale(.9)}}
+html[data-vkl-theme="summer"] #vklThemeBg{background:radial-gradient(60% 40% at 88% 6%,#ffd23f44,transparent 70%),linear-gradient(180deg,#9fdcff 0%,#dff4ff 50%,transparent 85%),radial-gradient(70% 40% at 10% 88%,#19b5c633,transparent 70%)}
+html[data-vkl-theme="summer"] body.dark #vklThemeBg{background:radial-gradient(70% 40% at 88% 4%,#ffd23f30,transparent 70%),radial-gradient(80% 40% at 12% 92%,#19b5c640,transparent 72%),linear-gradient(180deg,#071a2b 0%,#0d3346 52%,#12505a 100%)}
+html[data-vkl-theme="autumn"] #vklThemeBg{background:radial-gradient(60% 40% at 10% 6%,#ff8f3a3a,transparent 70%),linear-gradient(180deg,#ffd8a8 0%,#fff0dc 50%,transparent 85%),radial-gradient(60% 40% at 92% 80%,#c0562f2e,transparent 70%)}
+html[data-vkl-theme="autumn"] body.dark #vklThemeBg{background:radial-gradient(70% 45% at 12% 4%,#ff8f3a40,transparent 70%),radial-gradient(70% 45% at 94% 80%,#c0562f3a,transparent 72%),linear-gradient(180deg,#1b110d 0%,#2b1a12 52%,#3a2314 100%)}
+@keyframes vtSpin{to{transform:rotate(360deg)}}
+.vt-spin{animation:vtSpin 60s linear infinite}
+@media (prefers-reduced-motion:reduce){.vt-spin{animation:none}}
 @keyframes vtTw{0%,100%{opacity:1}50%{opacity:.3}}
 .vt-bulb{animation:vtTw 1.7s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.vt-bulb{animation:none}#vklThemeFx{display:none!important}}
@@ -12628,7 +12635,9 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
   var THEMES={
     night:{name:'Bầu trời đêm',desc:'Sao lấp lánh, sao băng và tàu vũ trụ bay ngang màn hình.',sw:'linear-gradient(160deg,#101421,#2b1d5c)'},
     noel:{name:'Noel',desc:'Tuyết rơi, dây đèn nhấp nháy, ông già Noel và tuần lộc bay ngang.',sw:'linear-gradient(160deg,#0a1830,#1b6a45 60%,#c62828)'},
-    spring:{name:'Mùa xuân',desc:'Cánh hoa đào, hoa mai rơi, bướm bay và cành hoa trên góc trang.',sw:'linear-gradient(160deg,#143a38,#2a6a4a 55%,#ff9ec7)'}
+    spring:{name:'Mùa xuân',desc:'Hoa anh đào và bao lì xì rơi, đèn lồng, pháo hoa, mâm ngũ quả và bánh chưng, bánh tét.',sw:'linear-gradient(160deg,#143a38,#2a6a4a 55%,#ff9ec7)'},
+    summer:{name:'Mùa hè',desc:'Bãi biển nắng vàng, cọ, dù, thuyền buồm, bong bóng bay và dây cờ nhiều màu.',sw:'linear-gradient(160deg,#19b5c6,#2fd0d8 50%,#ffd23f)'},
+    autumn:{name:'Mùa thu',desc:'Lá phong vàng đỏ rơi, trăng thu, cây phong, bí ngô và đàn chim bay.',sw:'linear-gradient(160deg,#3a2314,#c0562f 55%,#ffb347)'}
   };
   var cur='night', fx=document.getElementById('vklThemeFx'), deco=document.getElementById('vklThemeDeco');
   if(!fx||!deco||!fx.getContext) return;
@@ -12759,6 +12768,118 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
       o+='<svg width="44" height="'+(L+66)+'" viewBox="0 0 44 '+(L+66)+'" class="vt-sway" style="position:absolute;top:0;left:'+(x-22)+'px;animation-delay:'+(i*.7)+'s;transform-origin:22px 0"><path d="M22 0V'+L+'" stroke="#8a5a34" stroke-width="1.6"/><rect x="12" y="'+L+'" width="20" height="5" rx="2" fill="#ffd23f"/><ellipse cx="22" cy="'+(L+24)+'" rx="17" ry="20" fill="#e53935"/><ellipse cx="22" cy="'+(L+24)+'" rx="8" ry="20" fill="#ff5a4f"/><path d="M5 '+(L+24)+'h34" stroke="#c62828" stroke-width="1.2"/><rect x="12" y="'+(L+43)+'" width="20" height="5" rx="2" fill="#ffd23f"/><path d="M22 '+(L+48)+'v14M17 '+(L+48)+'v10M27 '+(L+48)+'v10" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"/><text x="22" y="'+(L+30)+'" text-anchor="middle" font-size="15" font-weight="900" fill="#ffd23f" font-family="serif">福</text></svg>';});
     return o;
   }
+  function skyOpen(){return '<svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMin slice" style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden">';}
+  function cloudsAndBirds(cc,co,bc,tint){
+    var o='';
+    [[60,'0s',50,1],[150,'-20s',64,.8],[230,'-38s',46,1.2],[300,'-10s',74,.7]].forEach(function(c,i){
+      o+='<g class="vt-cloud" style="animation-duration:'+(70+i*13)+'s;animation-delay:'+c[1]+'"><g transform="translate(0 '+c[0]+') scale('+c[3]+')" fill="'+cc+'" opacity="'+co+'"><ellipse cx="0" cy="0" rx="30" ry="10"/><ellipse cx="-14" cy="-7" rx="16" ry="10"/><ellipse cx="10" cy="-10" rx="18" ry="12"/></g></g>';});
+    [[110,'-3s',24],[190,'-14s',30],[70,'-22s',36]].forEach(function(b){
+      o+='<g class="vt-bird" style="animation-duration:'+b[2]+'s;animation-delay:'+b[1]+'"><g transform="translate(0 '+b[0]+')"><path class="vt-wing" d="M-7 0Q-3.5 -6 0 0Q3.5 -6 7 0" fill="none" stroke="'+bc+'" stroke-width="1.8" stroke-linecap="round"/></g></g>';});
+    return o;
+  }
+  function summerSky(){
+    var dk=isDark(),o=skyOpen();
+    if(dk){var seed=11;function r(){seed=(seed*9301+49297)%233280;return seed/233280}
+      for(var i=0;i<30;i++)o+='<circle class="vt-bulb" style="animation-delay:'+(r()*2).toFixed(2)+'s" cx="'+(r()*400).toFixed(1)+'" cy="'+(10+r()*230).toFixed(1)+'" r="'+(.5+r()*1.2).toFixed(1)+'" fill="#fff6c9"/>';
+      o+='<circle cx="320" cy="70" r="22" fill="#fff6c9"/><circle cx="330" cy="64" r="19" fill="#0d2a3e"/>';
+    } else {
+      o+='<g transform="translate(320 70)"><g class="vt-spin">';
+      for(var k=0;k<12;k++){var a=k*Math.PI/6;o+='<line x1="'+(Math.cos(a)*34).toFixed(1)+'" y1="'+(Math.sin(a)*34).toFixed(1)+'" x2="'+(Math.cos(a)*48).toFixed(1)+'" y2="'+(Math.sin(a)*48).toFixed(1)+'" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/>';}
+      o+='</g><circle r="27" fill="#ffd23f"/><circle r="27" fill="none" stroke="#ffb300" stroke-width="2"/></g>';
+    }
+    o+=cloudsAndBirds(dk?'#cfe3ff':'#ffffff',dk?.14:.9,dk?'#e8f2ff':'#2f4858');
+    /* khinh khí cầu */
+    o+='<g class="vt-float"><g transform="translate(70 150) scale(.9)"><ellipse cx="0" cy="0" rx="22" ry="26" fill="#ff5a5f"/><path d="M-22 0Q-12 -26 0 -26Q-12 -10 -10 26Q-22 18 -22 0z" fill="#ffd23f"/><path d="M22 0Q12 -26 0 -26Q12 -10 10 26Q22 18 22 0z" fill="#2fb5d0"/><path d="M-10 26L-6 40M10 26L6 40" stroke="#6b4423" stroke-width="1.3"/><rect x="-8" y="40" width="16" height="10" rx="2" fill="#a6692f"/></g></g>';
+    return o+'</svg>';
+  }
+  function palm(x,base,h,flip){
+    var d=flip?-1:1,o='<g transform="translate('+x+' '+base+') scale('+d+' 1)"><path d="M0 0Q'+(h*.18)+' '+(-h*.5)+' '+(h*.1)+' '+(-h)+'" stroke="#8d5a2b" stroke-width="'+(h*.09)+'" fill="none" stroke-linecap="round"/>';
+    for(var i=1;i<6;i++)o+='<path d="M'+(h*.1)+' '+(-h)+'q'+(h*.03)+' '+(h*.02)+' '+(h*.11)+' '+(-h*.04)+'" stroke="#6e4620" stroke-width="'+(h*.1)+'" fill="none" opacity=".35" transform="translate(0 '+(i*h*.15)+')" stroke-linecap="round" style="display:none"/>';
+    var tx=h*.1,ty=-h;
+    [-70,-30,10,50,90,130,170,-110].forEach(function(a,i){o+='<g transform="translate('+tx+' '+ty+') rotate('+a+')"><path d="M0 0Q'+(h*.3)+' '+(-h*.22)+' '+(h*.52)+' '+(h*.1)+'Q'+(h*.3)+' '+(-h*.07)+' 0 0z" fill="'+(i%2?'#2fa55a':'#25914c')+'"/></g>';});
+    o+='<circle cx="'+(tx-3)+'" cy="'+(ty+4)+'" r="'+(h*.05)+'" fill="#7b4a22"/><circle cx="'+(tx+4)+'" cy="'+(ty+5)+'" r="'+(h*.05)+'" fill="#6b3f1c"/></g>';
+    return o;
+  }
+  function summerGround(){
+    var dk=isDark(),o='';
+    var sea=dk?'#14536b':'#2fc6d8', sea2=dk?'#0f4559':'#1fb0c8', sand=dk?'#b29a6a':'#f6dca0', sand2=dk?'#9a845a':'#efcb82';
+    o+='<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" style="position:absolute;left:0;bottom:58px;width:100%;height:auto;max-height:75%;overflow:visible">';
+    o+='<path d="M0 176H400V300H0z" fill="'+sea+'"/><path d="M0 190Q50 182 100 190T200 190T300 190T400 190V300H0z" fill="'+sea2+'" opacity=".7"/>';
+    o+='<g stroke="#fff" stroke-width="1.6" fill="none" opacity=".75" stroke-linecap="round"><path d="M20 186q6 -4 12 0t12 0M150 182q6 -4 12 0t12 0M310 187q6 -4 12 0t12 0"/></g>';
+    o+='<g class="vt-float"><g transform="translate(240 168)"><path d="M-18 2H18L12 12H-12z" fill="#fff"/><path d="M-2 2V-34L16 0z" fill="#ff5a5f"/><path d="M-4 2V-26L-18 0z" fill="#ffd23f"/><path d="M-2 -34V2" stroke="#8d5a2b" stroke-width="1.5"/></g></g>';
+    o+='<path d="M0 232Q70 208 150 226T300 222T400 232V300H0z" fill="'+sand2+'"/><path d="M0 252Q90 232 200 250T400 246V300H0z" fill="'+sand+'"/>';
+    o+='<path d="M0 224Q70 212 150 224T300 220T400 228" stroke="#fff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/>';
+    o+=palm(38,262,92,false)+palm(366,262,80,true);
+    /* dù + khăn */
+    o+='<clipPath id="vtUmb"><path d="M-30 0Q-30 -26 0 -26T30 0z"/></clipPath><g transform="translate(120 268)"><rect x="-26" y="2" width="52" height="8" rx="2" fill="#ff7aa8" transform="skewX(-20)"/><path d="M0 0V-30" stroke="#8d5a2b" stroke-width="2.2" transform="translate(0 4) rotate(8)"/><g transform="translate(0 -26) rotate(8)"><g clip-path="url(#vtUmb)"><path d="M-30 0Q-30 -26 0 -26T30 0z" fill="#fff"/>';
+    for(var i=0;i<6;i+=2)o+='<rect x="'+(-30+i*10)+'" y="-26" width="10" height="26" fill="#ff5a5f"/>';
+    o+='</g></g></g>';
+    /* bóng, lâu đài cát, kem */
+    o+='<g transform="translate(176 276)"><circle r="9" fill="#fff"/><path d="M0 -9A9 9 0 0 1 9 0H0z" fill="#ff5a5f"/><path d="M0 9A9 9 0 0 1 -9 0H0z" fill="#2fb5d0"/><path d="M0 -9A9 9 0 0 0 -9 0H0z" fill="#ffd23f"/><circle r="2" fill="#fff"/></g>';
+    o+='<g transform="translate(236 280)"><path d="M-22 0V-10H-14V-14H-8V-10H-2V-18H6V-10H12V-14H18V-10H24V0z" fill="'+(dk?'#c9ae79':'#f1c76f')+'"/><path d="M-6 0V-6H4V0z" fill="'+sand2+'"/><path d="M6 -18V-28" stroke="#8d5a2b" stroke-width="1.4"/><path d="M6 -28L16 -25L6 -22z" fill="#ff5a5f"/></g>';
+    o+='<g transform="translate(290 276)"><path d="M-6 -14L6 -14L0 4z" fill="#e0a95e"/><circle cx="0" cy="-17" r="7" fill="#ff9ec7"/><circle cx="-4" cy="-22" r="5" fill="#fff6c9"/></g>';
+    o+='<g transform="translate(318 282)" fill="#ff7a59"><path d="M0 -7l2 5 5 .2-4 3.2 1.4 5L0 1.5l-4.4 2.9 1.4-5-4-3.2 5-.2z"/></g>';
+    o+='<rect x="0" y="298" width="400" height="120" fill="'+sand+'"/></svg>';
+    return o;
+  }
+  function autumnSky(){
+    var dk=isDark(),o=skyOpen();
+    if(dk){o+='<circle cx="310" cy="80" r="40" fill="#ffb347" opacity=".25"/><circle cx="310" cy="80" r="30" fill="#ffd27a"/><circle cx="300" cy="72" r="5" fill="#f0b85a" opacity=".7"/><circle cx="318" cy="90" r="7" fill="#f0b85a" opacity=".6"/>';
+      var seed=5;function r(){seed=(seed*9301+49297)%233280;return seed/233280}
+      for(var i=0;i<22;i++)o+='<circle class="vt-bulb" style="animation-delay:'+(r()*2).toFixed(2)+'s" cx="'+(r()*400).toFixed(1)+'" cy="'+(10+r()*200).toFixed(1)+'" r="'+(.5+r()).toFixed(1)+'" fill="#ffe9bd"/>';
+    } else o+='<circle cx="318" cy="84" r="34" fill="#ffb347" opacity=".35"/><circle cx="318" cy="84" r="24" fill="#ff9a3c"/>';
+    o+=cloudsAndBirds(dk?'#ffcf99':'#fff1de',dk?.1:.85,dk?'#ffe9bd':'#6b3b1d');
+    /* đàn chim bay chữ V */
+    o+='<g class="vt-bird" style="animation-duration:34s;animation-delay:-9s"><g transform="translate(0 120)" stroke="'+(dk?'#ffe9bd':'#5a2f15')+'" stroke-width="1.8" fill="none" stroke-linecap="round">';
+    [[0,0],[-12,7],[-24,14],[-36,21],[-12,-7],[-24,-14],[-36,-21]].forEach(function(q){o+='<path class="vt-wing" d="M'+(q[0]-6)+' '+q[1]+'Q'+(q[0]-3)+' '+(q[1]-5)+' '+q[0]+' '+q[1]+'Q'+(q[0]+3)+' '+(q[1]-5)+' '+(q[0]+6)+' '+q[1]+'"/>';});
+    o+='</g></g>';
+    return o+'</svg>';
+  }
+  function mapleTree(cx,base,k,c1,c2,c3){
+    var o='<path d="M'+cx+' '+base+'q-3 -24 2 -44M'+cx+' '+(base-26)+'q-14 -8 -22 -24M'+(cx+1)+' '+(base-32)+'q14 -6 22 -22" stroke="#5a3418" stroke-width="'+(5*k)+'" fill="none" stroke-linecap="round"/>';
+    [[0,-66,22,c1],[-22,-56,16,c2],[22,-54,16,c3],[-10,-80,14,c3],[12,-78,14,c2],[-30,-44,11,c1],[30,-42,11,c2],[0,-48,14,c2]].forEach(function(q){o+='<circle cx="'+(cx+q[0]*k)+'" cy="'+(base+q[1]*k)+'" r="'+(q[2]*k)+'" fill="'+q[3]+'"/>';});
+    return o;
+  }
+  function pumpkin(x,y,k,col){
+    return '<g transform="translate('+x+' '+y+') scale('+k+')"><ellipse cx="-9" cy="-9" rx="10" ry="12" fill="'+col+'"/><ellipse cx="9" cy="-9" rx="10" ry="12" fill="'+col+'"/><ellipse cx="0" cy="-9" rx="9" ry="13" fill="'+col+'"/><path d="M0 -21V-1M-9 -20Q-14 -9 -9 0M9 -20Q14 -9 9 0" stroke="#00000030" stroke-width="1.2" fill="none"/><path d="M-1 -22Q-1 -30 4 -31" stroke="#4e7d2b" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+  }
+  function autumnGround(){
+    var dk=isDark(),o='';
+    var h1=dk?'#4a2f1a':'#d98a3d', h2=dk?'#3d2616':'#c1692b', h3=dk?'#33200f':'#a4501f';
+    o+='<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" style="position:absolute;left:0;bottom:58px;width:100%;height:auto;max-height:75%;overflow:visible">';
+    o+='<path d="M0 190Q90 150 180 186T400 168V300H0z" fill="'+h1+'"/>';
+    o+=mapleTree(50,168,.9,'#e0562a','#f0932b','#c0392b')+mapleTree(352,166,.85,'#f0932b','#e0562a','#ffc048');
+    o+='<path d="M0 226Q100 192 200 222T400 206V300H0z" fill="'+h2+'"/><path d="M0 264Q110 238 220 260T400 250V300H0z" fill="'+h3+'"/>';
+    o+=mapleTree(300,232,.6,'#ffb347','#e0562a','#c0392b')+mapleTree(96,236,.55,'#c0392b','#f0932b','#ffc048');
+    /* hàng rào */
+    o+='<g stroke="#6b4423" stroke-width="3" stroke-linecap="round"><path d="M240 276V256M258 276V256M276 276V256"/><path d="M236 262H280M236 270H280" stroke-width="2.4"/></g>';
+    /* bí ngô, rơm, nấm, quả sồi */
+    o+=pumpkin(150,282,1.1,'#f57c00')+pumpkin(184,284,.8,'#ff9800')+pumpkin(120,284,.7,'#ef6c00');
+    o+='<g transform="translate(214 282)"><ellipse rx="17" ry="11" cy="-11" fill="#e6c06a"/><path d="M-12 -18Q0 -22 12 -18M-14 -12Q0 -16 14 -12M-12 -6Q0 -9 12 -6" stroke="#b8923a" stroke-width="1.3" fill="none"/></g>';
+    o+='<g transform="translate(318 282)"><path d="M-8 0V-6H8V0z" fill="#f3e5c8"/><path d="M-12 -6Q-12 -18 0 -18T12 -6z" fill="#d84315"/><circle cx="-4" cy="-12" r="1.8" fill="#fff"/><circle cx="4" cy="-11" r="1.4" fill="#fff"/></g>';
+    o+='<g transform="translate(336 284)"><path d="M-5 0V-5H5V0z" fill="#f3e5c8"/><path d="M-8 -5Q-8 -13 0 -13T8 -5z" fill="#bf360c"/></g>';
+    o+='<g fill="#8d5a2b"><ellipse cx="260" cy="287" rx="4" ry="5"/><ellipse cx="270" cy="289" rx="3.4" ry="4.4"/></g>';
+    /* lá rụng dưới đất */
+    [[30,282,'#e0562a'],[70,290,'#ffb347'],[100,276,'#c0392b'],[160,292,'#f0932b'],[290,290,'#e0562a'],[380,284,'#ffb347'],[200,294,'#c0392b']].forEach(function(l,i){o+='<ellipse cx="'+l[0]+'" cy="'+l[1]+'" rx="6" ry="3" fill="'+l[2]+'" transform="rotate('+(i*37)+' '+l[0]+' '+l[1]+')"/>';});
+    o+='<rect x="0" y="298" width="400" height="120" fill="'+h3+'"/></svg>';
+    return o;
+  }
+  function buntingSvg(){
+    var seg=Math.max(80,Math.round(W/5)),n=Math.ceil(W/seg),cols=['#ff5a5f','#ffd23f','#2fb5d0','#7bd957','#ff9ec7','#ff9a3c'],s='<svg width="'+W+'" height="60" style="position:absolute;top:0;left:0">',bi=0;
+    for(var i=0;i<n;i++){var x0=i*seg,x1=x0+seg,sag=16;
+      s+='<path d="M'+x0+' 2Q'+((x0+x1)/2)+' '+(2+sag*2)+' '+x1+' 2" fill="none" stroke="#6b4423" stroke-width="1.6"/>';
+      for(var k=1;k<=4;k++){var t=k/5,x=(1-t)*(1-t)*x0+2*(1-t)*t*((x0+x1)/2)+t*t*x1,y=(1-t)*(1-t)*2+2*(1-t)*t*(2+sag*2)+t*t*2;
+        s+='<path class="vt-bulb" style="animation-delay:'+((bi%6)*.25).toFixed(2)+'s;animation-duration:2.4s" d="M'+(x-9).toFixed(1)+' '+(y-1).toFixed(1)+'L'+(x+9).toFixed(1)+' '+(y-1).toFixed(1)+'L'+x.toFixed(1)+' '+(y+20).toFixed(1)+'z" fill="'+cols[bi%cols.length]+'" stroke="#00000022"/>';bi++;}}
+    return s+'</svg>';
+  }
+  function garlandSvg(){
+    var seg=Math.max(80,Math.round(W/5)),n=Math.ceil(W/seg),cols=['#e0562a','#f0932b','#ffc048','#c0392b','#a0522d'],s='<svg width="'+W+'" height="54" style="position:absolute;top:0;left:0">',bi=0;
+    for(var i=0;i<n;i++){var x0=i*seg,x1=x0+seg,sag=12;
+      s+='<path d="M'+x0+' 2Q'+((x0+x1)/2)+' '+(2+sag*2)+' '+x1+' 2" fill="none" stroke="#6b4423" stroke-width="1.8"/>';
+      for(var k=1;k<=4;k++){var t=k/5,x=(1-t)*(1-t)*x0+2*(1-t)*t*((x0+x1)/2)+t*t*x1,y=(1-t)*(1-t)*2+2*(1-t)*t*(2+sag*2)+t*t*2;
+        s+='<g transform="translate('+x.toFixed(1)+' '+(y+2).toFixed(1)+') rotate('+((bi%3-1)*14)+')"><path d="M0 0Q8 6 5 14Q3 20 0 23Q-3 20 -5 14Q-8 6 0 0z" fill="'+cols[bi%cols.length]+'" stroke="#00000030" stroke-width=".8"/><path d="M0 2V21" stroke="#5a2f15" stroke-width=".9" opacity=".6"/></g>';bi++;}}
+    return s+'</svg>';
+  }
   function bgSvg(){
     var dk=isDark(), o='';
     function trees(xs,base,h,col){var t='';xs.forEach(function(x){t+='<path d="M'+(x-h*.28)+' '+base+'L'+x+' '+(base-h)+'L'+(x+h*.28)+' '+base+'Z" fill="'+col+'"/><path d="M'+(x-h*.22)+' '+(base-h*.3)+'L'+x+' '+(base-h*1.1)+'L'+(x+h*.22)+' '+(base-h*.3)+'Z" fill="'+col+'" transform="translate(0 '+(h*.08)+')"/>';});return t;}
@@ -12776,6 +12897,10 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
       var Rg=pine(150,104,80,true)+snowman(34,104)+santaStand(88,104)+gift(108,94,14,10,'#8e24aa','#ffd23f');
       o+='<g transform="translate(4 138)">'+Lg+'</g><g transform="translate(216 138)">'+Rg+'</g>';
       o+='<rect x="0" y="298" width="400" height="120" fill="'+hill+'"/></svg>';
+    } else if(cur==='summer'){
+      o+=summerSky()+summerGround();
+    } else if(cur==='autumn'){
+      o+=autumnSky()+autumnGround();
     } else if(cur==='spring'){
       o+=springSky();
       var g1=dk?'#1f5a3a':'#8fd694', g2=dk?'#2a7048':'#6cc47a', g3=dk?'#318454':'#4fb064';
@@ -12798,6 +12923,8 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
     deco.innerHTML='';
     if(cur==='noel') deco.innerHTML=lightsSvg();
     else if(cur==='spring') deco.innerHTML=branchSvg(false)+branchSvg(true)+lanternsSvg();
+    else if(cur==='summer') deco.innerHTML=buntingSvg();
+    else if(cur==='autumn') deco.innerHTML=garlandSvg();
   }
 
   /* ---------- Hạt rơi ---------- */
@@ -12807,19 +12934,32 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
     for(var i=0;i<n;i++) parts.push(newPart(true));
   }
   function newPart(init){
+    if(cur==='summer'){return {x:rnd(0,W),y:init?rnd(0,H):H+rnd(5,25),r:rnd(3,9),vy:-rnd(18,46),sw:rnd(0,6.28),sa:rnd(6,18),ss:rnd(.6,1.4),rot:0,vr:0,a:rnd(.45,.85),col:'255,255,255',bub:1};}
+    if(cur==='autumn'){return {x:rnd(0,W),y:init?rnd(0,H):rnd(-20,-5),r:rnd(6,10.5),vy:rnd(28,58),sw:rnd(0,6.28),sa:rnd(14,40),ss:rnd(.5,1.4),rot:rnd(0,6.28),vr:rnd(-1.8,1.8),a:rnd(.75,1),col:['214,82,34','240,140,40','255,190,60','180,60,30','150,98,48','226,120,34'][Math.floor(Math.random()*6)],leaf:1};}
     var snow=cur==='noel';
-    return {x:rnd(0,W),y:init?rnd(0,H):rnd(-20,-5),r:snow?rnd(1.2,3.8):rnd(4,7.5),vy:snow?rnd(22,60):rnd(26,55),sw:rnd(0,6.28),sa:rnd(10,32),ss:rnd(.6,1.6),rot:rnd(0,6.28),vr:rnd(-2,2),a:rnd(.55,1),env:(!snow&&Math.random()<.2),col:snow?'255,255,255':['255,183,213','255,143,191','255,240,246','255,210,63'][Math.floor(Math.random()*4)]};
+    return {x:rnd(0,W),y:init?rnd(0,H):rnd(-20,-5),r:snow?rnd(1.2,3.8):rnd(4,7.5),vy:snow?rnd(22,60):rnd(26,55),sw:rnd(0,6.28),sa:rnd(10,32),ss:rnd(.6,1.6),rot:rnd(0,6.28),vr:rnd(-2,2),a:rnd(.55,1),env:(!snow&&cur==='spring'&&Math.random()<.2),col:snow?'255,255,255':['255,183,213','255,143,191','255,240,246','255,210,63'][Math.floor(Math.random()*4)]};
   }
   function drawParts(dt){
     var dark=isDark();
     parts.forEach(function(p){
       p.y+=p.vy*dt; p.sw+=p.ss*dt; p.rot+=p.vr*dt;
       var x=p.x+Math.sin(p.sw)*p.sa;
-      if(p.y>H+10){var q=newPart(false);for(var k in q)p[k]=q[k];}
+      if(p.y>H+30||p.y<-30){var q=newPart(false);for(var k in q)p[k]=q[k];}
       c.globalAlpha=p.a;
       if(cur==='noel'){
         c.fillStyle='rgb('+p.col+')'; if(!dark){c.strokeStyle='rgba(110,140,190,.55)';c.lineWidth=.8;}
         c.beginPath();c.arc(x,p.y,p.r,0,6.283);c.fill(); if(!dark&&p.r>2) c.stroke();
+      } else if(p.bub){
+        c.strokeStyle='rgba(255,255,255,'+(dark?.55:.9)+')';c.lineWidth=1.3;c.fillStyle='rgba(180,235,255,'+(dark?.12:.28)+')';
+        c.beginPath();c.arc(x,p.y,p.r,0,6.283);c.fill();c.stroke();
+        c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.arc(x-p.r*.35,p.y-p.r*.35,p.r*.24,0,6.283);c.fill();
+      } else if(p.leaf){
+        c.save();c.translate(x,p.y);c.rotate(p.rot);c.scale(.55+.45*Math.abs(Math.sin(p.sw)),1);
+        var r=p.r;c.fillStyle='rgb('+p.col+')';c.beginPath();c.moveTo(0,-r*1.2);
+        c.quadraticCurveTo(r*.9,-r*.3,r*.55,r*.25);c.quadraticCurveTo(r*.6,r*.9,0,r*1.1);
+        c.quadraticCurveTo(-r*.6,r*.9,-r*.55,r*.25);c.quadraticCurveTo(-r*.9,-r*.3,0,-r*1.2);c.fill();
+        c.strokeStyle='rgba(90,40,10,.55)';c.lineWidth=1;c.beginPath();c.moveTo(0,-r*1.0);c.lineTo(0,r*1.35);c.moveTo(0,-r*.1);c.lineTo(r*.38,-r*.5);c.moveTo(0,-r*.1);c.lineTo(-r*.38,-r*.5);c.stroke();
+        c.restore();
       } else {
         c.save();c.translate(x,p.y);
         if(p.env){
