@@ -12591,6 +12591,7 @@ html[data-vkl-theme="noel"] body.dark #vklThemeBg{background:radial-gradient(70%
 /* Mùa xuân */
 html[data-vkl-theme="spring"] #vklThemeBg{background:radial-gradient(60% 40% at 90% 6%,#ff7eb333,transparent 70%),radial-gradient(60% 40% at 8% 78%,#ffd23f26,transparent 70%)}
 html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(70% 45% at 92% 4%,#ff7eb340,transparent 70%),radial-gradient(70% 45% at 6% 80%,#ffd23f2b,transparent 72%),radial-gradient(90% 30% at 50% 110%,#7bdc8f2e,transparent 72%),linear-gradient(180deg,#10242c 0%,#143a38 55%,#1b3b27 100%)}
+.vt-scene{position:fixed;bottom:calc(64px + env(safe-area-inset-bottom,0px));width:min(46vw,200px);height:auto;filter:drop-shadow(0 3px 4px #0004);pointer-events:none}
 @keyframes vtTw{0%,100%{opacity:1}50%{opacity:.3}}
 .vt-bulb{animation:vtTw 1.7s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.vt-bulb{animation:none}#vklThemeFx{display:none!important}}
@@ -12644,9 +12645,37 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
     }
     return s+'</svg>';
   }
+  function pine(cx,base,h,bulbs){
+    var w=h*.62,o='<rect x="'+(cx-h*.05)+'" y="'+(base-h*.12)+'" width="'+(h*.1)+'" height="'+(h*.12)+'" fill="#6b4423"/>';
+    var gs=['#157a3e','#1b8f4a','#23a85a'];
+    for(var i=0;i<3;i++){var tw=w*(1-i*.27),ty=base-h*.1-i*h*.27,th=h*.4;o+='<path d="M'+(cx-tw/2)+' '+ty+'L'+cx+' '+(ty-th)+'L'+(cx+tw/2)+' '+ty+'Z" fill="'+gs[i]+'"/><path d="M'+(cx-tw/2)+' '+ty+'Q'+cx+' '+(ty-th*.18)+' '+(cx+tw/2)+' '+ty+'" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/>';}
+    var topy=base-h*.1-2*h*.27-h*.4;
+    o+='<path d="M'+cx+' '+(topy-7)+'l2.4 4.8 5.2.7-3.8 3.6.9 5.2-4.7-2.5-4.7 2.5.9-5.2-3.8-3.6 5.2-.7z" fill="#ffd23f" stroke="#e0a800" stroke-width=".6"/>';
+    if(bulbs){var cs=['#ff4d4d','#ffd23f','#4db6ff','#ff7ad9'],pt=[[-.16,.30],[.14,.34],[0,.52],[-.2,.62],[.2,.64],[0,.8]];
+      pt.forEach(function(q,k){o+='<circle class="vt-bulb" style="animation-delay:'+(k*.3).toFixed(1)+'s" cx="'+(cx+q[0]*h).toFixed(1)+'" cy="'+(base-q[1]*h*.9).toFixed(1)+'" r="3" fill="'+cs[k%4]+'"/>';});}
+    return o;
+  }
+  function gift(x,y,w,h,col,rib){
+    return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+col+'"/><rect x="'+(x+w/2-2)+'" y="'+y+'" width="4" height="'+h+'" fill="'+rib+'"/><rect x="'+x+'" y="'+(y+h*.3)+'" width="'+w+'" height="3.5" fill="'+rib+'"/><path d="M'+(x+w/2)+' '+y+'q-9-9-9-3 0 5 9 3q9 2 9-3 0-6-9 3z" fill="'+rib+'"/>';
+  }
+  function rdeer(x,b){
+    return '<g transform="translate('+x+','+b+')"><g stroke="#6b4423" stroke-width="3" stroke-linecap="round"><path d="M-11 -14v14M-5 -14v14M6 -14v14M12 -14v14"/></g><ellipse cx="0" cy="-20" rx="18" ry="9" fill="#9a6a3a"/><path d="M12 -23L21 -35" stroke="#9a6a3a" stroke-width="6" stroke-linecap="round"/><ellipse cx="24" cy="-36" rx="7" ry="5.5" fill="#a8763f"/><path d="M22 -41q-5-9 1-13M21 -47l-7-2M26 -41q5-9-1-14M25 -48l7-2" stroke="#5d3a1a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="30" cy="-36" r="3" fill="#ff3b3b"/><circle cx="26" cy="-38" r="1.1" fill="#222"/><circle cx="-18" cy="-22" r="3.2" fill="#fff"/><path d="M9 -29q5 5 0 8" stroke="#c62828" stroke-width="3" fill="none"/></g>';
+  }
+  function snowman(x,b){
+    return '<g transform="translate('+x+','+b+')"><circle cy="-13" r="15" fill="#fff" stroke="#cfe0f0"/><circle cy="-35" r="11.5" fill="#fff" stroke="#cfe0f0"/><circle cy="-54" r="8.5" fill="#fff" stroke="#cfe0f0"/><rect x="-9" y="-70" width="18" height="11" rx="1.5" fill="#222"/><rect x="-13" y="-61" width="26" height="3.5" rx="1.5" fill="#222"/><rect x="-9" y="-63" width="18" height="2.5" fill="#d32f2f"/><circle cx="-3" cy="-56" r="1.2" fill="#222"/><circle cx="3" cy="-56" r="1.2" fill="#222"/><path d="M0 -53l10 2-10 2z" fill="#ff8a00"/><path d="M-9 -45q9 5 18 0v5q-9 5-18 0z" fill="#d32f2f"/><circle cy="-34" r="1.6" fill="#222"/><circle cy="-27" r="1.6" fill="#222"/><path d="M-11 -36l-14-8M11 -36l14-8" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round"/></g>';
+  }
+  function santaStand(x,b){
+    return '<g transform="translate('+x+','+b+')"><rect x="-11" y="-9" width="9" height="9" rx="2" fill="#222"/><rect x="2" y="-9" width="9" height="9" rx="2" fill="#222"/><path d="M-15 -14q0-30 15-30t15 30q-15 6-30 0z" fill="#d32f2f"/><rect x="-15" y="-27" width="30" height="5" fill="#222"/><rect x="-3" y="-28" width="6" height="7" rx="1" fill="#ffd23f"/><path d="M-15 -14q15 6 30 0v4q-15 6-30 0z" fill="#fff"/><path d="M15 -34q10 -4 12 -14" stroke="#d32f2f" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="27" cy="-49" r="3.5" fill="#fff"/><path d="M-15 -34q-9 2 -11 10" stroke="#d32f2f" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="-26" cy="-24" r="3.5" fill="#fff"/><circle cy="-54" r="9" fill="#ffd9b3"/><path d="M-9 -54q0 12 9 13q9-1 9-13q-4 6-9 6t-9-6z" fill="#fff"/><circle cx="-3" cy="-56" r="1.1" fill="#222"/><circle cx="3" cy="-56" r="1.1" fill="#222"/><circle cy="-52" r="1.8" fill="#f2a58a"/><path d="M-10 -58q10-4 20 0l-3-14q-7-6-14 0z" fill="#d32f2f"/><rect x="-10.5" y="-61" width="21" height="4.5" rx="2" fill="#fff"/><circle cx="-6" cy="-73" r="3.4" fill="#fff"/></g>';
+  }
+  function sceneSvg(){
+    var snow='<ellipse cx="90" cy="108" rx="96" ry="13" fill="#fff"/><ellipse cx="90" cy="110" rx="96" ry="9" fill="#e6f0fb"/>';
+    var L='<svg viewBox="0 0 180 112" class="vt-scene" style="left:0">'+snow+pine(38,104,96,true)+gift(70,88,20,16,'#e53935','#ffd23f')+gift(94,92,16,12,'#1e88e5','#fff')+gift(60,96,12,8,'#43a047','#ffd23f')+rdeer(142,104)+'</svg>';
+    var R='<svg viewBox="0 0 180 112" class="vt-scene" style="right:0">'+snow+pine(150,104,80,true)+snowman(34,104)+santaStand(88,104)+gift(108,94,14,10,'#8e24aa','#ffd23f')+'</svg>';
+    return L+R;
+  }
   function buildDeco(){
     deco.innerHTML='';
-    if(cur==='noel') deco.innerHTML=lightsSvg();
+    if(cur==='noel') deco.innerHTML=lightsSvg()+sceneSvg();
     else if(cur==='spring') deco.innerHTML=branchSvg(false)+branchSvg(true);
   }
 
