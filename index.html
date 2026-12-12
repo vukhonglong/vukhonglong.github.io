@@ -12337,21 +12337,6 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 #vklChest .vc-btn{display:block;width:100%;padding:13px;border:0;border-radius:15px;background:linear-gradient(135deg,#ffe08a,#f0a62c);color:#4a2a05;font-size:14px;font-weight:950;letter-spacing:.6px;cursor:pointer;box-shadow:0 8px 20px #f0a62c44}
 /* Hạt bay */
 #vklChest .vc-fly{position:absolute;left:0;top:0;pointer-events:none;z-index:5;will-change:transform,opacity}
-/* Danh sách thưởng */
-#vklChest .vc-prizes{margin-top:18px;border:1px solid #ffffff1c;border-radius:20px;background:#ffffff08;overflow:hidden}
-#vklChest .vc-prizes h3{margin:0;padding:13px 16px;font-size:12.5px;letter-spacing:1.2px;color:#ffe08a;background:#ffffff0a;border-bottom:1px solid #ffffff12}
-#vklChest .vc-pz{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid #ffffff10}
-#vklChest .vc-pz:first-of-type{border-top:0}
-#vklChest .vc-pz .pi{width:34px;height:34px;flex:none}
-#vklChest .vc-pz div{min-width:0;flex:1}
-#vklChest .vc-pz b{display:block;color:#fff;font-size:13px;font-weight:850}
-#vklChest .vc-pz small{display:block;margin-top:2px;color:#9fb0cf;font-size:11.5px}
-#vklChest .vc-tag{flex:none;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:900;letter-spacing:.6px}
-#vklChest .vc-tag.l{background:#ffc23d26;color:#ffd66b;border:1px solid #ffc23d66}
-#vklChest .vc-tag.r{background:#7c5cff26;color:#c9bbff;border:1px solid #7c5cff66}
-#vklChest .vc-tag.c{background:#37e2c61f;color:#7ef0dc;border:1px solid #37e2c655}
-#vklChest .vc-tag.n{background:#ffffff12;color:#aebbd4;border:1px solid #ffffff22}
-#vklChest .vc-note{margin:12px 4px 0;color:#8ea0c2;font-size:11.5px;line-height:1.6;text-align:center}
 #vklChest .vc-bal{display:flex;align-items:center;justify-content:space-between;margin:16px 0 0;padding:11px 16px;border-radius:16px;border:1px solid #ffffff1f;background:#ffffff0c;font-size:13px;color:#b9c8e2}
 #vklChest .vc-bal b{font-size:16px;font-weight:950;color:#ffe08a}
 #vklChest .vc-box.sel{border-color:#ffd66b;box-shadow:0 0 24px #ffc23d55,inset 0 0 16px #ffc23d1f;transform:translateY(-3px)}
@@ -12436,22 +12421,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
   function shell(inner){ return DEFS+hero()+inner; }
 
   function mount(){
-    var body=document.getElementById('modalBody'); if(!body) return null;
-    Array.prototype.slice.call(body.children).forEach(function(c,i){ if(i>0) body.removeChild(c) });
-    var box=document.createElement('div'); box.id='vklChest'; body.appendChild(box);
-    return box;
-  }
-  function stage(clickable){
-    var h='<div class="vc-stage'+(clickable?' idle':'')+'">';
-    for(var i=0;i<3;i++) h+='<div class="vc-box" data-i="'+i+'">'+BIGCHEST+'<small>TÚI '+(i+1)+'</small></div>';
-    return h+'</div>';
-  }
-
-  /* Hạt vàng + sao bắn ra từ túi */
-  function burst(box,el,win){
-    if(!win) return;
-    var r=el.getBoundingClientRect(), b=box.getBoundingClientRect();
-    var cx=r.left-b.left+r.width/2, cy=r.top-b.top+r.height*0.42;
+    var body=document.getElemp-b.top+r.height*0.42;
     var COIN='<svg width="16" height="16" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="url(#vcGold)" stroke="#9a620f" stroke-width="3"/></svg>';
     var STAR='<svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z" fill="#fff0a8"/></svg>';
     for(var i=0;i<22;i++){
