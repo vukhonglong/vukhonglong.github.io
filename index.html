@@ -12824,7 +12824,7 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
     c.restore();c.restore();
   }
   function drawSanta(dt,ms){
-    if(!santa){ if(ms>=nextSanta){santa={x:-260,y:rnd(H*.1,H*.24),s:W<500?.55:.8,t:0};} return; }
+    if(!santa){ if(ms>=nextSanta){santa={x:-260,y:rnd(H*.24,H*.38),s:W<500?.55:.8,t:0};} return; }
     santa.t+=dt; santa.x+=Math.max(70,W/11)*dt; var yy=santa.y+Math.sin(santa.t*1.6)*6;
     /* vệt sáng */
     for(var i=0;i<14;i++){c.globalAlpha=(1-i/14)*.55;c.fillStyle=i%2?'#ffe08a':'#fff';c.beginPath();c.arc(santa.x-40*santa.s-i*9*santa.s,yy-14*santa.s+Math.sin(i+santa.t*6)*3,2.4-i*.12,0,6.283);c.fill();}
