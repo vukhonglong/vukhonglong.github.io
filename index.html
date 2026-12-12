@@ -12417,7 +12417,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
   function prizeRow(kind,name,sub,tag,cls){
     return '<div class="vc-pz">'+ico(kind).replace('class="ri pi"','class="pi"')+'<div><b>'+name+'</b><small>'+sub+'</small></div><span class="vc-tag '+cls+'">'+tag+'</span></div>';
   }
-  var PRIZES='<div class="vc-prizes"><h3>PHẦN THƯỞNG TRONG TÚI</h3>'
+  var PRIZES_UNUSED='<div class="vc-prizes"><h3>PHẦN THƯỞNG TRONG TÚI</h3>'
     +prizeRow('coin','Xu Mặc Định','200, 500 hoặc 1.000 Xu','HUYỀN THOẠI','l')
     +prizeRow('gem','Xu Giới Hạn X2','20.000 hoặc 50.000 Xu','HIẾM','r')
     +prizeRow('gem','Xu Giới Hạn','1.000 hoặc 5.000 Xu','THƯỜNG','c')
@@ -12433,7 +12433,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
       +'<h2>TÚI MÙ KHO BÁU</h2><p>Mở túi, rinh quà may mắn</p>'
       +'<span class="vc-chip"><i></i>2.000 XU · 1 LƯỢT MỞ TÚI</span></div>';
   }
-  function shell(inner){ return DEFS+hero()+inner+PRIZES; }
+  function shell(inner){ return DEFS+hero()+inner; }
 
   function mount(){
     var body=document.getElementById('modalBody'); if(!body) return null;
