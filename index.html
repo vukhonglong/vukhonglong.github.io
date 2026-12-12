@@ -12318,30 +12318,23 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 @keyframes vcJolt{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
 #vklChest .vc-box.dim{opacity:.32;filter:grayscale(.5)}
 /* Kết quả */
-#vklChest .vc-result,#vcPop .vc-result{display:none;position:relative;overflow:hidden;margin:2px 0 14px;padding:20px 16px;border-radius:22px;text-align:center;border:1px solid #ffd66baa;background:radial-gradient(90% 120% at 50% 0,#ffc23d33,transparent 70%),linear-gradient(180deg,#1b2a3a,#101a28);box-shadow:0 10px 26px #00000044}
-#vklChest .vc-result.show,#vcPop .vc-result.show{display:block;animation:vcPop .5s cubic-bezier(.2,1.4,.4,1)}
-#vklChest .vc-result.tier-l,#vcPop .vc-result.tier-l{border-color:#ffd66bcc}
-#vklChest .vc-result.tier-r,#vcPop .vc-result.tier-r{border-color:#a48bffcc;background:radial-gradient(90% 120% at 50% 0,#7c5cff33,transparent 70%),linear-gradient(180deg,#1a1830,#101822)}
-#vklChest .vc-result.tier-r small,#vcPop .vc-result.tier-r small{color:#c9bbff}
-#vklChest .vc-result.tier-c,#vcPop .vc-result.tier-c{border-color:#37e2c6aa;background:radial-gradient(90% 120% at 50% 0,#37e2c61f,transparent 70%),linear-gradient(180deg,#14282c,#101822)}
-#vklChest .vc-result.tier-c small,#vcPop .vc-result.tier-c small{color:#7ef0dc}
-#vklChest .vc-result.empty,#vcPop .vc-result.empty{border-color:#ffffff30;background:linear-gradient(180deg,#18222f,#101822)}
-#vklChest .vc-result .ri,#vcPop .vc-result .ri{width:58px;height:58px;margin:0 auto 6px;filter:drop-shadow(0 6px 10px #0006)}
-#vklChest .vc-result small,#vcPop .vc-result small{display:block;color:#ffd66b;font-size:11px;font-weight:900;letter-spacing:1.6px}
-#vklChest .vc-result.empty small,#vcPop .vc-result.empty small{color:#9fb0cf}
-#vklChest .vc-result b,#vcPop .vc-result b{display:block;margin-top:4px;font-size:25px;font-weight:950;background:linear-gradient(100deg,#fff2c2,#ffc23d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-#vklChest .vc-result.empty b,#vcPop .vc-result.empty b{background:none;-webkit-text-fill-color:#dfe7f7;color:#dfe7f7;font-size:21px}
-#vklChest .vc-result span.d,#vcPop .vc-result span.d{display:block;margin-top:6px;color:#b9c8e2;font-size:12.5px;line-height:1.5}
+#vklChest .vc-result{display:none;position:relative;overflow:hidden;margin:2px 0 14px;padding:20px 16px;border-radius:22px;text-align:center;border:1px solid #ffd66baa;background:radial-gradient(90% 120% at 50% 0,#ffc23d33,transparent 70%),linear-gradient(180deg,#1b2a3a,#101a28);box-shadow:0 10px 26px #00000044}
+#vklChest .vc-result.show{display:block;animation:vcPop .5s cubic-bezier(.2,1.4,.4,1)}
+#vklChest .vc-result.tier-l{border-color:#ffd66bcc}
+#vklChest .vc-result.tier-r{border-color:#a48bffcc;background:radial-gradient(90% 120% at 50% 0,#7c5cff33,transparent 70%),linear-gradient(180deg,#1a1830,#101822)}
+#vklChest .vc-result.tier-r small{color:#c9bbff}
+#vklChest .vc-result.tier-c{border-color:#37e2c6aa;background:radial-gradient(90% 120% at 50% 0,#37e2c61f,transparent 70%),linear-gradient(180deg,#14282c,#101822)}
+#vklChest .vc-result.tier-c small{color:#7ef0dc}
+#vklChest .vc-result.empty{border-color:#ffffff30;background:linear-gradient(180deg,#18222f,#101822)}
+#vklChest .vc-result .ri{width:58px;height:58px;margin:0 auto 6px;filter:drop-shadow(0 6px 10px #0006)}
+#vklChest .vc-result small{display:block;color:#ffd66b;font-size:11px;font-weight:900;letter-spacing:1.6px}
+#vklChest .vc-result.empty small{color:#9fb0cf}
+#vklChest .vc-result b{display:block;margin-top:4px;font-size:25px;font-weight:950;background:linear-gradient(100deg,#fff2c2,#ffc23d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+#vklChest .vc-result.empty b{background:none;-webkit-text-fill-color:#dfe7f7;color:#dfe7f7;font-size:21px}
+#vklChest .vc-result span.d{display:block;margin-top:6px;color:#b9c8e2;font-size:12.5px;line-height:1.5}
 @keyframes vcPop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
 #vklChest .vc-msg{margin:4px 0 14px;text-align:center;color:#c3d0ea;font-size:13px;line-height:1.5}
 #vklChest .vc-btn{display:block;width:100%;padding:13px;border:0;border-radius:15px;background:linear-gradient(135deg,#ffe08a,#f0a62c);color:#4a2a05;font-size:14px;font-weight:950;letter-spacing:.6px;cursor:pointer;box-shadow:0 8px 20px #f0a62c44}
-#vcPop{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(4,8,18,.74);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:vcFade .25s ease-out;font-family:inherit}
-@keyframes vcFade{from{opacity:0}to{opacity:1}}
-#vcPop .vcp-card{width:min(360px,100%)}
-#vcPop .vc-result{margin:0;padding:26px 18px 20px}
-#vcPop .vc-result .ri{width:84px;height:84px}
-#vcPop .vc-result b{font-size:24px}
-#vcPop .vcp-ok{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:15px;background:linear-gradient(135deg,#ffe08a,#f0a62c);color:#4a2a05;font-size:14px;font-weight:950;letter-spacing:.6px;cursor:pointer}
 /* Hạt bay */
 #vklChest .vc-fly{position:absolute;left:0;top:0;pointer-events:none;z-index:5;will-change:transform,opacity}
 /* Danh sách thưởng */
@@ -12488,23 +12481,17 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
     if(r.reward_type==='virtual'&&Number(r.amount)>=20000) return 'r';
     return 'c';
   }
-  function closePop(){ var p=document.getElementById('vcPop'); if(p) p.remove(); }
   function showResult(box,r){
-    closePop();
+    var res=box.querySelector('.vc-result'); if(!res) return;
     var empty=r.reward_type==='empty';
     var kind=r.reward_type==='virtual'?'gem':r.reward_type==='coins'?'coin':r.reward_type==='spins'?'wheel':'dust';
-    var h='<div class="vcp-card"><div class="vc-result show'+(empty?' empty':'')+' tier-'+tierOf(r)+'">'
-      +ico(kind)+'<small>'+(empty?'RẤT TIẾC':'CHÚC MỪNG BẠN NHẬN ĐƯỢC')+'</small><b>'+esc(empty?'Túi trống':r.label)+'</b>'
+    res.className='vc-result show'+(empty?' empty':'')+' tier-'+tierOf(r);
+    res.innerHTML=ico(kind)+'<small>'+(empty?'RẤT TIẾC':'CHÚC MỪNG BẠN NHẬN ĐƯỢC')+'</small><b>'+esc(empty?'Túi trống':r.label)+'</b>'
       +'<span class="d">'+(empty?'Chúc bạn may mắn lần sau.'
-        :'Đã cộng vào tài khoản của bạn.'+(r.reward_type==='spins'?' Lượt quay dùng khi hết lượt miễn phí trong ngày.':''))+'</span></div>'
-      +'<button type="button" class="vcp-ok">TIẾP TỤC</button></div>';
-    var p=document.createElement('div'); p.id='vcPop'; p.innerHTML=h;
-    p.addEventListener('click',function(e){ if(e.target===p||(e.target.className||'')==='vcp-ok') closePop(); });
-    document.body.appendChild(p);
+        :'Đã cộng vào tài khoản của bạn.'+(r.reward_type==='spins'?' Lượt quay dùng khi hết lượt miễn phí trong ngày.':''))+'</span>';
   }
 
   window.vklRenderChest=async function(){
-    closePop();
     var box=mount(); if(!box) return;
     if(!loggedIn()){
       box.innerHTML=shell('<p class="vc-title">Bạn cần đăng nhập để mở túi.</p><button type="button" class="vc-btn" onclick="openModal(\'account\')">ĐĂNG NHẬP</button>');
@@ -12561,6 +12548,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
         setTimeout(function(){ if(el.classList.contains('open')){ el.classList.add('lit'); burst(box,el,r.reward_type!=='empty'); } },1350);
         setTimeout(function(){
           showResult(box,r);
+          if(res.scrollIntoView) res.scrollIntoView({behavior:'smooth',block:'nearest'});
         },2150);
         sel=-1; busy=false; paint();
         if(coins>=cost){ ttl.textContent='Chạm vào túi khác để mở tiếp'; }
