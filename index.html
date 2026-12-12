@@ -12258,6 +12258,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
   function frame(t){
     requestAnimationFrame(frame);
     if(document.hidden){last=t;return;}
+    var _th=document.documentElement.getAttribute("data-vkl-theme"); if(_th&&_th!=="night"){last=t;return;}
     var dt=Math.min(.05,(t-last)/1000||0);last=t;
     drawStars(t);
     fc.clearRect(0,0,W,H);
@@ -12566,6 +12567,276 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
     var out=_open.apply(this,arguments);
     if(type==='events') addCard();
     return out;
+  };
+})();
+</script>
+
+<!-- ===== GIAO DIỆN THEO MÙA (admin chọn trong Quản lý) ===== -->
+<div id="vklThemeBg" aria-hidden="true"></div>
+<canvas id="vklThemeFx" aria-hidden="true"></canvas>
+<div id="vklThemeDeco" aria-hidden="true"></div>
+<style>
+#vklThemeBg{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none}
+#vklThemeFx{position:fixed;inset:0;width:100%;height:100%;z-index:49;pointer-events:none;display:none}
+body:has(#modal.page-mode) #vklThemeDeco{display:none}
+#vklThemeDeco{position:absolute;top:0;left:0;right:0;height:0;z-index:60;pointer-events:none;overflow:visible}
+html[data-vkl-theme="noel"] #vklSpaceBg,html[data-vkl-theme="noel"] #vklSpaceFx,
+html[data-vkl-theme="spring"] #vklSpaceBg,html[data-vkl-theme="spring"] #vklSpaceFx{display:none!important}
+html[data-vkl-theme="noel"] #vklThemeBg,html[data-vkl-theme="spring"] #vklThemeBg,
+html[data-vkl-theme="noel"] #vklThemeFx,html[data-vkl-theme="spring"] #vklThemeFx{display:block}
+/* Noel */
+html[data-vkl-theme="noel"] #vklThemeBg{background:radial-gradient(60% 40% at 12% 6%,#e5393533,transparent 70%),radial-gradient(60% 40% at 92% 80%,#1fa65a2e,transparent 70%)}
+body.dark #vklThemeBg{background-color:transparent}
+html[data-vkl-theme="noel"] body.dark #vklThemeBg{background:radial-gradient(70% 45% at 10% 4%,#d32f2f40,transparent 70%),radial-gradient(70% 45% at 95% 78%,#1b9a5a38,transparent 72%),radial-gradient(120% 22% at 50% 108%,#ffffff26,transparent 72%),linear-gradient(180deg,#0a1830 0%,#101a2c 52%,#0d2218 100%)}
+/* Mùa xuân */
+html[data-vkl-theme="spring"] #vklThemeBg{background:radial-gradient(60% 40% at 90% 6%,#ff7eb333,transparent 70%),radial-gradient(60% 40% at 8% 78%,#ffd23f26,transparent 70%)}
+html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(70% 45% at 92% 4%,#ff7eb340,transparent 70%),radial-gradient(70% 45% at 6% 80%,#ffd23f2b,transparent 72%),radial-gradient(90% 30% at 50% 110%,#7bdc8f2e,transparent 72%),linear-gradient(180deg,#10242c 0%,#143a38 55%,#1b3b27 100%)}
+@keyframes vtTw{0%,100%{opacity:1}50%{opacity:.3}}
+.vt-bulb{animation:vtTw 1.7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.vt-bulb{animation:none}#vklThemeFx{display:none!important}}
+/* Khung chọn giao diện (admin) */
+.vt-card{display:flex;align-items:center;gap:13px;width:100%;margin:0 0 10px;padding:12px;border:2px solid #40516b;border-radius:14px;background:#293650;color:#fff;text-align:left;cursor:pointer;font:inherit}
+.vt-card.on{border-color:#ffd66b;box-shadow:0 0 0 2px #ffd66b33}
+.vt-sw{flex:none;width:62px;height:62px;border-radius:12px;position:relative;overflow:hidden;border:1px solid #ffffff30}
+.vt-card b{display:block;font-size:15px}
+.vt-card small{display:block;margin-top:3px;color:#b8c4dc;font-size:12.5px;line-height:1.4}
+.vt-badge{margin-left:auto;flex:none;padding:3px 9px;border-radius:20px;background:#ffd66b;color:#4a2a05;font-size:10.5px;font-weight:900;letter-spacing:.5px}
+#vklThemeMsg{margin:8px 0 0;font-size:13px;line-height:1.5}
+</style>
+<script>
+(function(){
+  var THEMES={
+    night:{name:'Bầu trời đêm',desc:'Sao lấp lánh, sao băng và tàu vũ trụ bay ngang màn hình.',sw:'linear-gradient(160deg,#101421,#2b1d5c)'},
+    noel:{name:'Noel',desc:'Tuyết rơi, dây đèn nhấp nháy, ông già Noel và tuần lộc bay ngang.',sw:'linear-gradient(160deg,#0a1830,#1b6a45 60%,#c62828)'},
+    spring:{name:'Mùa xuân',desc:'Cánh hoa đào, hoa mai rơi, bướm bay và cành hoa trên góc trang.',sw:'linear-gradient(160deg,#143a38,#2a6a4a 55%,#ff9ec7)'}
+  };
+  var cur='night', fx=document.getElementById('vklThemeFx'), deco=document.getElementById('vklThemeDeco');
+  if(!fx||!deco||!fx.getContext) return;
+  var c=fx.getContext('2d'), W=0,H=0,dpr=1, parts=[], flies=[], santa=null, nextSanta=0, last=0, raf=0, tAll=0;
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function isDark(){return document.body.classList.contains('dark')}
+  function reduced(){try{return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+
+  /* ---------- Trang trí cố định ---------- */
+  function flower(cx,cy,r,col,ctr){
+    var s='';
+    for(var i=0;i<5;i++){var a=i*72*Math.PI/180-1.57;s+='<circle cx="'+(cx+Math.cos(a)*r*.58).toFixed(1)+'" cy="'+(cy+Math.sin(a)*r*.58).toFixed(1)+'" r="'+(r*.56).toFixed(1)+'" fill="'+col+'"/>';}
+    return s+'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.28).toFixed(1)+'" fill="'+(ctr||'#ffd23f')+'"/>';
+  }
+  function branchSvg(flip){
+    var br='<g fill="none" stroke="#6b3e26" stroke-linecap="round"><path stroke-width="5" d="M220 6C172 18 122 38 72 76C56 88 44 96 28 102"/><path stroke-width="3" d="M150 28C142 52 132 68 118 82"/><path stroke-width="3" d="M108 50C100 38 96 26 98 12"/><path stroke-width="2.6" d="M182 16C178 38 172 50 162 64"/><path stroke-width="2.4" d="M72 76C70 96 62 108 52 116"/></g>';
+    var P='#ffa6cb',P2='#ff7fb3',Y='#ffd23f',pts=[[62,82,11,P],[96,58,9,P2],[122,42,12,P],[150,28,10,Y,'#e08a00'],[118,82,10,P2],[98,14,9,P],[176,16,8,P2],[162,64,10,Y,'#e08a00'],[194,12,7,P],[40,98,9,P],[134,68,8,Y,'#e08a00'],[54,116,8,P2],[82,66,7,P2],[206,8,6,P]];
+    var f='';pts.forEach(function(p){f+=flower(p[0],p[1],p[2],p[3],p[4])});
+    return '<svg viewBox="0 0 220 124" width="'+Math.min(120,Math.round(W*.3))+'" style="position:absolute;top:0;'+(flip?'left:0;transform:scaleX(-1)':'right:0')+';opacity:.96;filter:drop-shadow(0 3px 4px #0005)">'+br+f+'</svg>';
+  }
+  function lightsSvg(){
+    var seg=Math.max(70,Math.round(W/6)), n=Math.ceil(W/seg), cols=['#ff4d4d','#ffd23f','#3ddc84','#4db6ff','#ff7ad9'];
+    var s='<svg width="'+W+'" height="46" style="position:absolute;top:0;left:0">', bi=0;
+    for(var i=0;i<n;i++){
+      var x0=i*seg,x1=x0+seg,sag=14;
+      s+='<path d="M'+x0+' 2Q'+((x0+x1)/2)+' '+(2+sag*2)+' '+x1+' 2" fill="none" stroke="#2c2c2c" stroke-width="2"/>';
+      for(var k=1;k<=3;k++){
+        var t=k/4, x=(1-t)*(1-t)*x0+2*(1-t)*t*((x0+x1)/2)+t*t*x1, y=(1-t)*(1-t)*2+2*(1-t)*t*(2+sag*2)+t*t*2;
+        var col=cols[bi%cols.length];
+        s+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+(y+5).toFixed(1)+'" stroke="#2c2c2c" stroke-width="2"/><ellipse class="vt-bulb" style="animation-delay:'+((bi%5)*.33).toFixed(2)+'s" cx="'+x.toFixed(1)+'" cy="'+(y+10).toFixed(1)+'" rx="4.2" ry="6" fill="'+col+'" stroke="#00000033"/>';
+        bi++;
+      }
+    }
+    return s+'</svg>';
+  }
+  function buildDeco(){
+    deco.innerHTML='';
+    if(cur==='noel') deco.innerHTML=lightsSvg();
+    else if(cur==='spring') deco.innerHTML=branchSvg(false)+branchSvg(true);
+  }
+
+  /* ---------- Hạt rơi ---------- */
+  function initParts(){
+    parts=[];flies=[];santa=null;nextSanta=4000;
+    var n=Math.round(Math.min(cur==='noel'?80:46,W*H/(cur==='noel'?10000:15000)));
+    for(var i=0;i<n;i++) parts.push(newPart(true));
+    if(cur==='spring') for(var j=0;j<4;j++) flies.push({x:rnd(0,W),y:rnd(H*.15,H*.8),vx:rnd(20,40)*(Math.random()<.5?-1:1),ph:rnd(0,6.28),s:rnd(.8,1.3),col:['#ff8fcf','#ffd23f','#7fe0ff','#c9a6ff'][j%4],fl:rnd(0,6)});
+  }
+  function newPart(init){
+    var snow=cur==='noel';
+    return {x:rnd(0,W),y:init?rnd(0,H):rnd(-20,-5),r:snow?rnd(1.2,3.8):rnd(4,7.5),vy:snow?rnd(22,60):rnd(26,55),sw:rnd(0,6.28),sa:rnd(10,32),ss:rnd(.6,1.6),rot:rnd(0,6.28),vr:rnd(-2,2),a:rnd(.55,1),col:snow?'255,255,255':['255,183,213','255,143,191','255,240,246','255,210,63'][Math.floor(Math.random()*4)]};
+  }
+  function drawParts(dt){
+    var dark=isDark();
+    parts.forEach(function(p){
+      p.y+=p.vy*dt; p.sw+=p.ss*dt; p.rot+=p.vr*dt;
+      var x=p.x+Math.sin(p.sw)*p.sa;
+      if(p.y>H+10){var q=newPart(false);for(var k in q)p[k]=q[k];}
+      c.globalAlpha=p.a;
+      if(cur==='noel'){
+        c.fillStyle='rgb('+p.col+')'; if(!dark){c.strokeStyle='rgba(110,140,190,.55)';c.lineWidth=.8;}
+        c.beginPath();c.arc(x,p.y,p.r,0,6.283);c.fill(); if(!dark&&p.r>2) c.stroke();
+      } else {
+        c.save();c.translate(x,p.y);c.rotate(p.rot);c.scale(1,.55+.45*Math.abs(Math.sin(p.sw)));
+        c.fillStyle='rgb('+p.col+')';c.beginPath();c.ellipse(0,0,p.r,p.r*.58,0,0,6.283);c.fill();c.restore();
+      }
+    });
+    c.globalAlpha=1;
+  }
+
+  /* ---------- Bướm (xuân) ---------- */
+  function drawFlies(dt){
+    flies.forEach(function(b){
+      b.ph+=dt*1.3; b.fl+=dt*9;
+      b.x+=b.vx*dt; b.y+=Math.sin(b.ph)*26*dt+Math.cos(b.ph*.6)*8*dt;
+      if(b.x>W+30){b.x=-30;} if(b.x<-30){b.x=W+30;}
+      if(b.y<H*.1)b.y=H*.1; if(b.y>H*.9)b.y=H*.9;
+      var dir=b.vx>0?1:-1, f=.35+.65*Math.abs(Math.sin(b.fl));
+      c.save();c.translate(b.x,b.y);c.scale(b.s*dir,b.s);c.rotate(Math.sin(b.ph)*.25);
+      c.fillStyle=b.col;c.globalAlpha=.92;
+      [[-1,0],[1,0]].forEach(function(sd){
+        c.save();c.scale(f*sd[0],1);
+        c.beginPath();c.ellipse(9,-5,10,6.5,-.5,0,6.283);c.fill();
+        c.beginPath();c.ellipse(7,5,7,5,.6,0,6.283);c.fill();
+        c.restore();
+      });
+      c.globalAlpha=1;c.strokeStyle='#2a1a3a';c.lineWidth=2;c.beginPath();c.moveTo(0,-7);c.lineTo(0,8);c.stroke();
+      c.lineWidth=1;c.beginPath();c.moveTo(0,-7);c.lineTo(-4,-13);c.moveTo(0,-7);c.lineTo(4,-13);c.stroke();
+      c.restore();
+    });
+  }
+
+  /* ---------- Ông già Noel + tuần lộc ---------- */
+  function deer(x,y,t,lead){
+    c.save();c.translate(x,y);
+    var sw=Math.sin(t*9)*7;
+    c.strokeStyle='#6b4423';c.lineWidth=3;c.lineCap='round';
+    [[-9,sw],[-3,-sw],[5,sw],[11,-sw]].forEach(function(l){c.beginPath();c.moveTo(l[0],-12);c.lineTo(l[0]+l[1]*.6,0);c.stroke();});
+    c.fillStyle='#9a6a3a';c.beginPath();c.ellipse(0,-18,17,8,0,0,6.283);c.fill();
+    c.strokeStyle='#9a6a3a';c.lineWidth=5;c.beginPath();c.moveTo(11,-21);c.lineTo(19,-31);c.stroke();
+    c.fillStyle='#a8763f';c.beginPath();c.ellipse(22,-32,6.5,5,-.3,0,6.283);c.fill();
+    c.strokeStyle='#5d3a1a';c.lineWidth=1.8;c.beginPath();c.moveTo(21,-37);c.quadraticCurveTo(17,-46,22,-50);c.moveTo(20,-43);c.lineTo(14,-45);c.moveTo(24,-37);c.quadraticCurveTo(28,-46,24,-52);c.moveTo(25,-44);c.lineTo(31,-46);c.stroke();
+    c.fillStyle='#fff';c.beginPath();c.arc(-17,-20,3,0,6.283);c.fill();
+    if(lead){c.fillStyle='#ff3b3b';c.shadowColor='#ff3b3b';c.shadowBlur=8;c.beginPath();c.arc(28,-32,3,0,6.283);c.fill();c.shadowBlur=0;}
+    c.restore();
+  }
+  function sleigh(x,y,s,t){
+    c.save();c.translate(x,y);c.scale(s,s);
+    c.strokeStyle='rgba(255,230,150,.9)';c.lineWidth=1.4;c.beginPath();c.moveTo(-30,-20);c.lineTo(-92,-20);c.stroke();
+    deer(-16,0+Math.sin(t*9)*1.2,t,true); deer(-64,0+Math.sin(t*9+1)*1.2,t+.7,false);
+    /* xe trượt */
+    c.save();c.translate(0,0);
+    c.fillStyle='#c62828';c.beginPath();c.moveTo(-26,-36);c.lineTo(-26,-14);c.quadraticCurveTo(-26,-2,-14,-2);c.lineTo(34,-2);c.quadraticCurveTo(52,-2,58,-26);c.lineTo(60,-36);c.quadraticCurveTo(46,-30,32,-34);c.closePath();c.fill();
+    c.strokeStyle='#ffd66b';c.lineWidth=2.4;c.beginPath();c.moveTo(-26,-14);c.lineTo(48,-14);c.stroke();
+    c.strokeStyle='#e8c25a';c.lineWidth=3;c.beginPath();c.moveTo(-32,6);c.lineTo(46,6);c.quadraticCurveTo(66,6,68,-12);c.stroke();
+    c.beginPath();c.moveTo(-10,-2);c.lineTo(-10,6);c.moveTo(38,-2);c.lineTo(38,6);c.stroke();
+    /* bao quà */
+    c.fillStyle='#7b4f2a';c.beginPath();c.arc(-8,-42,12,0,6.283);c.fill();c.fillStyle='#ffd66b';c.fillRect(-12,-56,8,4);
+    /* Noel */
+    c.fillStyle='#d32f2f';c.beginPath();c.arc(26,-44,11,0,6.283);c.fill();
+    c.fillStyle='#ffd9b3';c.beginPath();c.arc(30,-58,6.5,0,6.283);c.fill();
+    c.fillStyle='#fff';c.beginPath();c.arc(31,-53,5.5,0.2,2.9);c.fill();
+    c.fillStyle='#d32f2f';c.beginPath();c.moveTo(23,-60);c.lineTo(36,-60);c.lineTo(28,-76);c.closePath();c.fill();
+    c.fillStyle='#fff';c.beginPath();c.arc(28,-76,3,0,6.283);c.fill();c.fillRect(22,-62,15,3.5);
+    c.restore();c.restore();
+  }
+  function drawSanta(dt,ms){
+    if(!santa){ if(ms>=nextSanta){santa={x:-260,y:rnd(H*.1,H*.24),s:W<500?.55:.8,t:0};} return; }
+    santa.t+=dt; santa.x+=Math.max(70,W/11)*dt; var yy=santa.y+Math.sin(santa.t*1.6)*6;
+    /* vệt sáng */
+    for(var i=0;i<14;i++){c.globalAlpha=(1-i/14)*.55;c.fillStyle=i%2?'#ffe08a':'#fff';c.beginPath();c.arc(santa.x-110*santa.s-i*9*santa.s,yy-14*santa.s+Math.sin(i+santa.t*6)*3,2.4-i*.12,0,6.283);c.fill();}
+    c.globalAlpha=1; sleigh(santa.x,yy,santa.s,santa.t);
+    if(santa.x>W+320){santa=null;nextSanta=ms+rnd(30000,50000);}
+  }
+
+  /* ---------- Vòng lặp ---------- */
+  function frame(t){
+    raf=requestAnimationFrame(frame);
+    if(document.hidden){last=t;return;}
+    var dt=Math.min(.05,(t-(last||t))/1000); last=t; tAll+=dt*1000;
+    c.clearRect(0,0,W,H);
+    drawParts(dt);
+    if(cur==='spring') drawFlies(dt);
+    if(cur==='noel') drawSanta(dt,tAll);
+  }
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;
+    fx.width=Math.round(W*dpr);fx.height=Math.round(H*dpr);c.setTransform(dpr,0,0,dpr,0,0);
+    buildDeco(); if(cur!=='night') initParts();
+  }
+  function start(){
+    if(raf){cancelAnimationFrame(raf);raf=0;}
+    c.clearRect(0,0,fx.width,fx.height); deco.innerHTML='';
+    if(cur==='night'||reduced()) { if(cur!=='night') buildDeco(); return; }
+    last=0;tAll=0;resize();raf=requestAnimationFrame(frame);
+  }
+  var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(cur!=='night'){resize()}},200)});
+
+  function apply(t,keep){
+    if(!THEMES[t]) t='night';
+    cur=t; document.documentElement.setAttribute('data-vkl-theme',t);
+    if(!keep){try{localStorage.setItem('vklTheme',t)}catch(e){}}
+    start(); renderAdmin();
+  }
+  window.vklApplyTheme=apply;
+  window.vklTheme=function(){return cur};
+
+  /* ---------- Đồng bộ với server ---------- */
+  var tries=0;
+  function fetchTheme(){
+    if(!window.vklDb){ if(tries++<40) setTimeout(fetchTheme,300); return; }
+    window.vklDb.rpc('get_site_theme',{}).then(function(r){
+      var t=r&&r.theme; if(THEMES[t]&&t!==cur) apply(t);
+    }).catch(function(){});
+  }
+  try{ var saved=localStorage.getItem('vklTheme'); if(THEMES[saved]) apply(saved,true); }catch(e){}
+  setTimeout(fetchTheme,350);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){tries=0;fetchTheme();} });
+
+  /* ---------- Khung quản lý (chỉ admin) ---------- */
+  var ICO='<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  function ensureAdmin(){
+    var menu=document.getElementById('vkl-admin-menu'); if(!menu) return;
+    if(!document.getElementById('vklThemeBtn')){
+      var b=document.createElement('button'); b.type='button'; b.id='vklThemeBtn'; b.className='vkl-admin-menu-button';
+      b.innerHTML='<span>'+ICO+'</span><b>GIAO DIỆN WEB</b><span class="vkl-admin-menu-arrow">›</span>';
+      b.onclick=function(){window.showAdminSection('theme')}; menu.appendChild(b);
+    }
+    if(!document.getElementById('vkl-admin-panel-theme')){
+      var s=document.createElement('section'); s.id='vkl-admin-panel-theme'; s.className='admin-dark-panel vkl-admin-subpanel'; s.style.cssText='display:none;margin-top:0';
+      s.innerHTML='<button type="button" class="vkl-admin-back" onclick="window.showAdminSection(\'\')">← QUAY LẠI DANH MỤC</button><h3>GIAO DIỆN WEB</h3><p style="font-size:13px;line-height:1.5;margin:6px 0 12px">Chọn giao diện cho cả web. Khách sẽ thấy giao diện mới khi mở hoặc tải lại trang.</p><div id="vklThemeList"></div><p id="vklThemeMsg"></p>';
+      menu.parentNode.insertBefore(s,menu.nextSibling);
+    }
+    renderAdmin();
+  }
+  function renderAdmin(){
+    var host=document.getElementById('vklThemeList'); if(!host) return;
+    host.innerHTML='';
+    Object.keys(THEMES).forEach(function(k){
+      var th=THEMES[k], el=document.createElement('button'); el.type='button'; el.className='vt-card'+(k===cur?' on':'');
+      el.innerHTML='<span class="vt-sw" style="background:'+th.sw+'"></span><span><b>'+th.name+'</b><small>'+th.desc+'</small></span>'+(k===cur?'<span class="vt-badge">ĐANG DÙNG</span>':'');
+      el.onclick=function(){ choose(k) };
+      host.appendChild(el);
+    });
+  }
+  async function choose(k){
+    var msg=document.getElementById('vklThemeMsg'); if(k===cur) return;
+    if(msg){msg.style.color='#b8c4dc';msg.textContent='Đang lưu...';}
+    try{
+      var r=await window.vklDb.rpc('admin_set_site_theme',{p_theme:k});
+      apply((r&&r.theme)||k);
+      var m2=document.getElementById('vklThemeMsg'); if(m2){m2.style.color='#7ef0a8';m2.textContent='Đã đổi sang giao diện "'+THEMES[k].name+'".';}
+    }catch(e){
+      var m3=document.getElementById('vklThemeMsg'); if(m3){m3.style.color='#ff8a80';m3.textContent=(e&&e.message)||'Không đổi được giao diện. Bạn đã chạy file SQL 43 chưa?';}
+    }
+  }
+  var _sec=window.showAdminSection;
+  window.showAdminSection=function(section){
+    ensureAdmin();
+    var r=typeof _sec==='function'?_sec.apply(this,arguments):undefined;
+    var p=document.getElementById('vkl-admin-panel-theme'); if(p) p.style.display=section==='theme'?'block':'none';
+    return r;
+  };
+  var _tab=window.showAccountTab;
+  window.showAccountTab=function(tab){
+    var r=typeof _tab==='function'?_tab.apply(this,arguments):undefined;
+    if(tab==='topup') ensureAdmin();
+    return r;
   };
 })();
 </script>
