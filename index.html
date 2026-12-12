@@ -12600,6 +12600,14 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
 .vt-bob{animation:vtBob 3.4s ease-in-out infinite}
 .vt-float{animation:vtBob 4.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.vt-fly,.vt-bob,.vt-float{animation:none}.vt-fly{transform:translateX(120px)}}
+@keyframes vtCloud{from{transform:translateX(-120px)}to{transform:translateX(520px)}}
+@keyframes vtSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes vtWing{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.6)}}
+.vt-cloud{animation:vtCloud 80s linear infinite}
+.vt-bird{animation:vtCloud 26s linear infinite}
+.vt-wing{animation:vtWing .7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.vt-sway{animation:vtSway 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.vt-cloud,.vt-bird,.vt-wing,.vt-sway{animation:none}}
 @keyframes vtTw{0%,100%{opacity:1}50%{opacity:.3}}
 .vt-bulb{animation:vtTw 1.7s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.vt-bulb{animation:none}#vklThemeFx{display:none!important}}
@@ -12701,6 +12709,44 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
       +'</g></g></g>';
     return o+'</svg>';
   }
+  function springSky(){
+    var dk=isDark(),o='<svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMin slice" style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden">';
+    var cc=dk?'#cfe3ff':'#ffffff', co=dk?.16:.85;
+    [[60,'0s',50,1],[150,'-20s',64,.8],[230,'-38s',46,1.2],[300,'-10s',74,.7]].forEach(function(c,i){
+      o+='<g class="vt-cloud" style="animation-duration:'+(70+i*13)+'s;animation-delay:'+c[1]+'"><g transform="translate(0 '+c[0]+') scale('+c[3]+')" fill="'+cc+'" opacity="'+co+'"><ellipse cx="0" cy="0" rx="30" ry="10"/><ellipse cx="-14" cy="-7" rx="16" ry="10"/><ellipse cx="10" cy="-10" rx="18" ry="12"/></g></g>';});
+    [[110,'-3s',24],[190,'-14s',30],[70,'-22s',36]].forEach(function(b){
+      o+='<g class="vt-bird" style="animation-duration:'+b[2]+'s;animation-delay:'+b[1]+'"><g transform="translate(0 '+b[0]+')"><path class="vt-wing" d="M-7 0Q-3.5 -6 0 0Q3.5 -6 7 0" fill="none" stroke="'+(dk?'#e8f2ff':'#33495f')+'" stroke-width="1.8" stroke-linecap="round"/></g></g>';});
+    var env=[[56,250,0],[340,230,1.2],[210,320,.5],[120,150,1.8]];
+    env.forEach(function(e){o+='<g class="vt-float" style="animation-delay:'+e[2]+'s"><g transform="translate('+e[0]+' '+e[1]+') rotate('+(e[2]*8-6)+')"><rect x="-8" y="-12" width="16" height="24" rx="2.5" fill="#e53935"/><path d="M-8 -12h16v8q-8 5-16 0z" fill="#c62828"/><circle cy="2" r="4" fill="#ffd23f"/><circle cy="2" r="1.6" fill="#e53935"/></g></g>';});
+    return o+'</svg>';
+  }
+  function tree5(cx,base,col,col2,ctr){
+    var o='<path d="M'+cx+' '+base+'q-2-26 2-46M'+cx+' '+(base-28)+'q-12-8-18-20M'+(cx+1)+' '+(base-34)+'q12-6 18-18" stroke="#6b3e26" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    [[0,-58,15],[-18,-52,12],[18,-50,12],[-9,-68,10],[11,-66,10],[-24,-42,9],[24,-40,9]].forEach(function(q,i){o+=flower(cx+q[0],base+q[1],q[2],i%2?col2:col,ctr);});
+    return o;
+  }
+  function springGround(){
+    var o='';
+    o+=tree5(44,276,'#ff9ec7','#ffb7d5','#ffd23f');
+    o+=tree5(358,276,'#ffd23f','#ffe27a','#e08a00');
+    /* cây quất */
+    o+='<g transform="translate(128 280)"><path d="M-13 -14h26l-4 14h-18z" fill="#c0392b"/><rect x="-14" y="-17" width="28" height="4" rx="1.5" fill="#e74c3c"/><circle cy="-34" r="19" fill="#2e9b4f"/><circle cx="-9" cy="-26" r="11" fill="#38b05c"/><circle cx="10" cy="-27" r="10" fill="#2e9b4f"/>';
+    [[-10,-38],[6,-44],[11,-30],[-4,-26],[-14,-27],[2,-34]].forEach(function(q){o+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.8" fill="#ff9800"/>';});
+    o+='</g>';
+    /* bánh chưng */
+    o+='<g transform="translate(205 280)"><path d="M-17 -2L0 -30L17 -2L0 6z" fill="#2e8b57"/><path d="M-17 -2L0 -30L17 -2L0 6z" fill="none" stroke="#1d6b40" stroke-width="1.4"/><path d="M-8.5 -16L8.5 -16M-12.5 -9L12.5 -9M0 -30V6" stroke="#d9c27a" stroke-width="1.6"/></g>';
+    /* câu đối / lì xì đứng */
+    o+='<g transform="translate(246 280)"><rect x="-9" y="-34" width="18" height="34" rx="2.5" fill="#e53935"/><path d="M-9 -34h18v11q-9 6-18 0z" fill="#c62828"/><circle cy="-14" r="5" fill="#ffd23f"/><circle cy="-14" r="2" fill="#e53935"/></g>';
+    /* hộp mứt */
+    o+='<g transform="translate(284 280)"><rect x="-15" y="-16" width="30" height="16" rx="2" fill="#c62828"/><rect x="-15" y="-20" width="30" height="6" rx="2" fill="#e53935"/><path d="M-15 -8h30" stroke="#ffd23f" stroke-width="2"/><circle cy="-8" r="3" fill="#ffd23f"/></g>';
+    return o;
+  }
+  function lanternsSvg(){
+    var o='',xs=[.3,.5,.7],ls=[34,52,38];
+    xs.forEach(function(f,i){var x=Math.round(W*f),L=ls[i];
+      o+='<svg width="44" height="'+(L+66)+'" viewBox="0 0 44 '+(L+66)+'" class="vt-sway" style="position:absolute;top:0;left:'+(x-22)+'px;animation-delay:'+(i*.7)+'s;transform-origin:22px 0"><path d="M22 0V'+L+'" stroke="#8a5a34" stroke-width="1.6"/><rect x="12" y="'+L+'" width="20" height="5" rx="2" fill="#ffd23f"/><ellipse cx="22" cy="'+(L+24)+'" rx="17" ry="20" fill="#e53935"/><ellipse cx="22" cy="'+(L+24)+'" rx="8" ry="20" fill="#ff5a4f"/><path d="M5 '+(L+24)+'h34" stroke="#c62828" stroke-width="1.2"/><rect x="12" y="'+(L+43)+'" width="20" height="5" rx="2" fill="#ffd23f"/><path d="M22 '+(L+48)+'v14M17 '+(L+48)+'v10M27 '+(L+48)+'v10" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"/><text x="22" y="'+(L+30)+'" text-anchor="middle" font-size="15" font-weight="900" fill="#ffd23f" font-family="serif">福</text></svg>';});
+    return o;
+  }
   function bgSvg(){
     var dk=isDark(), o='';
     function trees(xs,base,h,col){var t='';xs.forEach(function(x){t+='<path d="M'+(x-h*.28)+' '+base+'L'+x+' '+(base-h)+'L'+(x+h*.28)+' '+base+'Z" fill="'+col+'"/><path d="M'+(x-h*.22)+' '+(base-h*.3)+'L'+x+' '+(base-h*1.1)+'L'+(x+h*.22)+' '+(base-h*.3)+'Z" fill="'+col+'" transform="translate(0 '+(h*.08)+')"/>';});return t;}
@@ -12719,6 +12765,7 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
       o+='<g transform="translate(4 138)">'+Lg+'</g><g transform="translate(216 138)">'+Rg+'</g>';
       o+='<rect x="0" y="298" width="400" height="120" fill="'+hill+'"/></svg>';
     } else if(cur==='spring'){
+      o+=springSky();
       var g1=dk?'#1f5a3a':'#8fd694', g2=dk?'#2a7048':'#6cc47a', g3=dk?'#318454':'#4fb064';
       o+='<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" style="position:absolute;left:0;bottom:58px;width:100%;height:auto;max-height:75%;overflow:visible">';
       o+='<circle cx="70" cy="70" r="'+(dk?20:26)+'" fill="'+(dk?'#fff6c9':'#ffe27a')+'" opacity="'+(dk?.9:.85)+'"/>';
@@ -12729,6 +12776,7 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
       o+='<path d="M0 225Q100 190 200 220T400 205V300H0z" fill="'+g2+'"/><path d="M0 262Q110 235 220 258T400 248V300H0z" fill="'+g3+'"/>';
       var fl=[[30,248,'#ffd23f'],[80,270,'#ff7fb3'],[130,252,'#fff'],[190,276,'#ffd23f'],[250,262,'#ff7fb3'],[310,280,'#fff'],[360,258,'#ffd23f'],[110,236,'#fff'],[330,236,'#ff7fb3']];
       fl.forEach(function(f){o+='<g><circle cx="'+f[0]+'" cy="'+f[1]+'" r="4" fill="'+f[2]+'"/><circle cx="'+f[0]+'" cy="'+f[1]+'" r="1.6" fill="#e08a00"/></g>';});
+      o+=springGround();
       o+='<rect x="0" y="298" width="400" height="120" fill="'+g3+'"/></svg>';
     }
     return o;
@@ -12737,7 +12785,7 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
     var bg=document.getElementById('vklThemeBg'); if(bg) bg.innerHTML=(cur==='night')?'':bgSvg();
     deco.innerHTML='';
     if(cur==='noel') deco.innerHTML=lightsSvg();
-    else if(cur==='spring') deco.innerHTML=branchSvg(false)+branchSvg(true);
+    else if(cur==='spring') deco.innerHTML=branchSvg(false)+branchSvg(true)+lanternsSvg();
   }
 
   /* ---------- Hạt rơi ---------- */
