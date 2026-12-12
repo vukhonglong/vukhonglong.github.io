@@ -12026,6 +12026,7 @@ window.vklSaveContactAll=async function(){
       var t=document.getElementById("vkl-account-display-name"), h=document.getElementById("home-info-name");
       if(t) t.textContent=nv; if(h) h.textContent=nv; if(nameEl) nameEl.value=nv;
       if(nm) nm.textContent="Đã lưu tên hiển thị!";
+      if(nameEl) nameEl.dataset.dirty='';
     }catch(e){ if(nm) nm.textContent=(e&&e.message)?String(e.message):"Lưu tên thất bại!"; } }
   }
   if(ph.trim()) await window.saveCustomerContact("phone");
@@ -12040,7 +12041,7 @@ window.vklSaveContactAll=async function(){
     var el=document.getElementById("vkl-orig-username");
     var u=window.auth&&window.auth.currentUser;
     var nameEl=document.getElementById("vkl-contact-name");
-    if(nameEl&&document.activeElement!==nameEl){
+    if(nameEl&&document.activeElement!==nameEl&&nameEl.dataset.dirty!=='1'){
       var cn=((document.getElementById("vkl-account-display-name")||{}).textContent||"").trim();
       if(cn) nameEl.value=cn;
     }
@@ -12050,6 +12051,7 @@ window.vklSaveContactAll=async function(){
     if(ji&&hi&&/\d/.test(hi.textContent)) ji.textContent=hi.textContent.trim();
     if(el&&u&&u.email){ el.value=u.email.indexOf("@login.vukhonglong.github.io")>0?u.email.split("@")[0]:u.email; }
   }
+  document.addEventListener('input',function(e){if(e.target&&e.target.id==='vkl-contact-name')e.target.dataset.dirty='1'},true);
   setInterval(fill,800);
 })();
 </script>
@@ -12704,7 +12706,7 @@ html[data-vkl-theme="spring"] body.dark #vklThemeBg{background:radial-gradient(7
     function trees(xs,base,h,col){var t='';xs.forEach(function(x){t+='<path d="M'+(x-h*.28)+' '+base+'L'+x+' '+(base-h)+'L'+(x+h*.28)+' '+base+'Z" fill="'+col+'"/><path d="M'+(x-h*.22)+' '+(base-h*.3)+'L'+x+' '+(base-h*1.1)+'L'+(x+h*.22)+' '+(base-h*.3)+'Z" fill="'+col+'" transform="translate(0 '+(h*.08)+')"/>';});return t;}
     if(cur==='noel'){
       o+=skySvg();
-      var hill=dk?'#dbe8f5':'#ffffff', hill2=dk?'#b9cde2':'#e3eef9', tr=dk?'#0b3a28':'#2b8a5a', tr2=dk?'#0f4d35':'#3aa56e';
+      var hill=dk?'#3a557a':'#ffffff', hill2=dk?'#2a4263':'#e3eef9', tr=dk?'#0b3a28':'#2b8a5a', tr2=dk?'#0f4d35':'#3aa56e';
       o+='<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" style="position:absolute;left:0;bottom:58px;width:100%;height:auto;max-height:75%;overflow:visible">';
       if(dk) o+='<circle cx="318" cy="64" r="26" fill="#fff6c9"/><circle cx="328" cy="58" r="23" fill="#0f1c33"/><path d="M0 120Q100 80 200 118T400 100V150H0z" fill="#3ddc84" opacity=".08"/>';
       else o+='<circle cx="320" cy="62" r="22" fill="#fff3b0" opacity=".9"/>';
