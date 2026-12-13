@@ -2094,16 +2094,6 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
     <b>MUA THẺ GARENA</b>
     <span class="svc-cta">XEM TẤT CẢ</span>
    </button>
-   <button type="button" class="svc-cat vkl-cat-bag" data-cat="chest" onclick="window.openModal('chest')">
-    <img src="banners/cat-tuimu.jpg?v=2" alt="" width="693" height="404" loading="lazy">
-    <b>TÚI MÙ KHO BÁU</b>
-    <span class="svc-cta">MỞ TÚI</span>
-   </button>
-   <button type="button" class="svc-cat" data-cat="flash" onclick="window.vklFlash&&window.vklFlash.open()">
-    <img src="banners/cat-flash.jpg?v=1" alt="" width="693" height="404" loading="lazy">
-    <b>FLASH SALE</b>
-    <span class="svc-cta">XEM TẤT CẢ</span>
-   </button>
   </div>
 
   <div class="svc-bar svc-hidden" id="svcBar">
@@ -2580,13 +2570,11 @@ const CATEGORY_TITLES = {
  event: "SỰ KIỆN CHUNG SỨC",
  garena: "MUA THẺ GARENA",
  like: "BUFF LIKE LQ",
- flash: "FLASH SALE"
 };
 
 function serviceCategory(key){
  if (key.startsWith("clone")) return "clone";
  if (key.startsWith("buffLike")) return "like";
- if (key.startsWith("flash")) return "flash";
  return key.startsWith("garena") ? "garena" : "event";
 }
 
@@ -6267,45 +6255,6 @@ window.loadCustomerOrderHistory = async function(){
       return timeOf(b.createdAt||b.date)-timeOf(a.createdAt||a.date);
     });
     area.innerHTML="";
-    // Đơn mua Flash Sale hiển thị chung trong mục Đơn hàng ở trang chủ.
-    const flashHost=document.createElement("section");
-    flashHost.style.cssText="margin:0 0 18px;padding:14px;border:1px solid rgba(128,128,128,.3);border-radius:14px;background:rgba(128,128,128,.07)";
-    try{
-      const flashMy=await window.vklDb.rpc("flash_my");
-      const flashOrders=(flashMy&&flashMy.buying)||[];
-      if(flashOrders.length){
-        const fh=document.createElement("h3");fh.textContent="⚡ ĐƠN HÀNG FLASH SALE";fh.style.cssText="margin:0 0 12px;font-size:16px;font-weight:900";flashHost.appendChild(fh);
-        flashOrders.forEach(x=>{
-          const card=document.createElement("div");
-          card.style.cssText="padding:12px;margin:9px 0 0;border-radius:11px;border:1px solid rgba(128,128,128,.25);background:rgba(128,128,128,.06)";
-          const statusNames={paid:"Chờ người bán giao",delivered:"Đã giao · Chờ bạn xác nhận",completed:"Hoàn tất",refunded:"Đã hoàn Xu",disputed:"Đang chờ Admin xử lý"};
-          const statusColors={paid:"#d99b16",delivered:"#d99b16",completed:"#16a36a",refunded:"#64748b",disputed:"#dc5555"};
-          const title=document.createElement("b");title.textContent=x.title||"Sản phẩm Flash Sale";title.style.cssText="display:block;font-size:15px;margin-bottom:6px";
-          const meta=document.createElement("div");meta.style.cssText="font-size:12px;opacity:.8;line-height:1.8";meta.title="Mã đơn đầy đủ: "+(x.id||"");
-          const shortId=String(x.id||"");
-          [["Mã đơn: ",shortId.length>10?shortId.slice(0,8)+"…":shortId],["Giá: ",money(Number(x.price||0))],["Người bán: ",x.seller_name||""]].forEach(([label,value])=>{const line=document.createElement("div");line.textContent=label+value;line.style.cssText="display:block;overflow-wrap:anywhere";meta.appendChild(line)});
-          const st=document.createElement("b");st.textContent=statusNames[x.status]||x.status;st.style.cssText="display:inline-block;margin-top:8px;color:"+(statusColors[x.status]||"inherit")+";font-size:13px";
-          card.append(title,meta,st);
-          if(x.delivery_info&&["delivered","completed","disputed"].includes(x.status)){
-            const info=document.createElement("div");info.textContent=x.delivery_info;info.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px;padding:10px;border-radius:8px;background:rgba(128,128,128,.12);font-size:13px";card.appendChild(info);
-          }
-          if(x.status==="paid"){
-            const hint=document.createElement("p");hint.textContent="Người bán có 24 giờ để giao hàng. Quá hạn, Xu sẽ được hoàn tự động.";hint.style.cssText="font-size:12px;opacity:.75;margin:8px 0 0";card.appendChild(hint);
-          }
-          if(x.status==="delivered"){
-            const hint=document.createElement("p");hint.textContent="Vui lòng kiểm tra hàng. Nếu không xác nhận, sau 24 giờ hệ thống sẽ tự thanh toán cho người bán.";hint.style.cssText="font-size:12px;opacity:.75;margin:8px 0";card.appendChild(hint);
-            const actions=document.createElement("div");actions.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px";
-            const confirmBtn=document.createElement("button");confirmBtn.type="button";confirmBtn.textContent="ĐÃ NHẬN HÀNG";confirmBtn.style.cssText="padding:10px 13px;border:0;border-radius:8px;background:#16a36a;color:#fff;font-weight:800";
-            confirmBtn.onclick=async()=>{if(!confirm("Xác nhận đã nhận đúng hàng? Xu sẽ chuyển cho người bán."))return;confirmBtn.disabled=true;try{await window.vklDb.rpc("flash_confirm",{p_order:x.id});await window.loadCustomerOrderHistory()}catch(e){alert(e.message||"Không thể xác nhận đơn.");confirmBtn.disabled=false}};
-            const reportBtn=document.createElement("button");reportBtn.type="button";reportBtn.textContent="BÁO VẤN ĐỀ";reportBtn.style.cssText="padding:10px 13px;border:1px solid rgba(128,128,128,.4);border-radius:8px;background:transparent;color:inherit;font-weight:800";
-            reportBtn.onclick=async()=>{const reason=prompt("Mô tả vấn đề (5 đến 500 ký tự):");if(!reason)return;try{await window.vklDb.rpc("flash_dispute",{p_order:x.id,p_reason:reason});await window.loadCustomerOrderHistory()}catch(e){alert(e.message||"Không thể gửi báo vấn đề.")}};
-            actions.append(confirmBtn,reportBtn);card.appendChild(actions);
-          }
-          flashHost.appendChild(card);
-        });
-      }
-    }catch(flashError){console.error("Lỗi tải đơn Flash Sale:",flashError)}
-    if(flashHost.children.length)area.appendChild(flashHost);
     if(!rows.length){if(!flashHost.children.length)area.textContent="Bạn chưa có đơn hàng nào.";return;}
     const wrap=document.createElement("div"); wrap.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch";
     const table=document.createElement("table"); table.className="vkl-hist-table vkl-ord-table";
@@ -13660,6 +13609,9 @@ body.dark #vkl-faq-modal > div a {
 
 /* Pastel pink controls: keep labels clearly readable */
 [style*="#E99AB8"],[style*="#F4BDD0"]{color:#49333d!important;-webkit-text-fill-color:#49333d!important}
+
+/* Flash Sale đã ngừng hiển thị; giữ nguyên dữ liệu và lịch sử trong hệ thống. */
+#vklFlash,#vklFlashAdminBtn,#vkl-admin-panel-flash{display:none!important}
 </style>
 
 </html>
