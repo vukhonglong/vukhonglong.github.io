@@ -1833,6 +1833,8 @@ vklInitFx(document.getElementById("vklLogoFx"));
   <span class="vkl-logo-wrap vkl-wl-wrap"><img class="vkl-glow" src="banners/logo-vukhonglong-3.png?v=1" alt="" aria-hidden="true"><img class="vkl-logo-fx" src="banners/logo-vukhonglong-3.png?v=1" alt="VUKHONGLONG" width="900" height="339" style="display:block;width:100%;height:auto"><span class="vkl-shine vkl-shine-lr" aria-hidden="true"><i></i><canvas id="vklWelcomeFx" aria-hidden="true"></canvas></span><span class="vkl-shine vkl-shine-rl" aria-hidden="true"><i></i></span></span>
   <div class="vkl-welcome-badge"><i></i>VUKHONGLONG · đang hoạt động</div>
   <h2 class="vkl-welcome-title">Chào Bạn <span id="vklWelcomeName"></span>!</h2>
+  <button type="button" id="vklWelcomeRank" class="vkl-wl-rank" onclick="openRankProgress()" style="display:none"></button>
+  <div class="vkl-wl-sep" aria-hidden="true"><i></i><b>✦</b><i></i></div>
   <p class="vkl-welcome-note">Những chính sách và quy định chung của Web bạn hãy xem qua và đồng ý với những quy định nhé !</p>
   <div class="vkl-welcome-links">
     <button type="button" style="margin-bottom:10px" onclick="var e=document.getElementById('vklHowTrust'),h=document.querySelector('.header');if(e){var offset=h?h.getBoundingClientRect().height:0;window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top-offset-45,behavior:'smooth'})}">Hướng Dẫn Bạn Mới</button>
@@ -13696,6 +13698,39 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
     render(LV);page.style.display="block";page.scrollTop=0;
     levels().then(render);
   };
+})();
+</script>
+<style>
+.vkl-wl-rank{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 4px;padding:10px 12px;border-radius:16px;border:1px solid #ffffff3d;background:linear-gradient(135deg,#1b1450a8,#33257ea0);color:#fff;text-align:left;cursor:pointer;box-shadow:0 6px 20px #12083c55,inset 0 1px 0 #ffffff30;font-family:inherit}
+.vkl-wl-rank .pl{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ffffff1c,transparent 70%);border:1px dashed #ffffff40}
+.vkl-wl-rank .pl svg{width:38px;height:38px;overflow:visible}
+.vkl-wl-rank .tx{flex:1;min-width:0}
+.vkl-wl-rank small{display:block;font-size:10.5px;font-weight:900;letter-spacing:1.3px;color:#cdb8ff}
+.vkl-wl-rank b{display:block;font-size:17px;line-height:1.2;font-weight:900;color:#fff}
+.vkl-wl-rank .bar{display:block;height:6px;margin-top:6px;border-radius:6px;background:#ffffff26;overflow:hidden}
+.vkl-wl-rank .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#9b7bff,#4fd8ff)}
+.vkl-wl-rank .ar{flex:none;font-size:22px;opacity:.8}
+.vkl-wl-sep{display:flex;align-items:center;gap:10px;margin:12px 0 10px}
+.vkl-wl-sep i{flex:1;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffffff80)}
+.vkl-wl-sep i:last-child{background:linear-gradient(90deg,#ffffff80,transparent)}
+.vkl-wl-sep b{font-size:13px;color:#ffe08a;text-shadow:0 0 8px #ffd24a99}
+</style>
+<script>
+(function(){
+  var last="";
+  function upd(){
+    var el=document.getElementById("vklWelcomeRank"),w=window.currentRankData;
+    if(!el)return;
+    if(!w||!window.vklPlanet){el.style.display="none";return}
+    var L=window.vklRankLevels||[],total=Number(w.totalTopup||0);
+    if(!total&&w.rankIndex){var r=Math.min(9,Number(w.rankIndex||0));total=L[r]?L[r][1]:0}
+    var idx=0;for(var i=0;i<L.length;i++)if(total>=L[i][1])idx=i;
+    var key=idx+"|"+total;if(key===last&&el.style.display!=="none")return;last=key;
+    var cur=L[idx],nxt=L[idx+1],pct=nxt?Math.min(100,Math.max(0,(total-cur[1])/(nxt[1]-cur[1])*100)):100;
+    el.innerHTML='<span class="pl">'+window.vklPlanet(idx)+'</span><span class="tx"><small>THỨ HẠNG · CẤP '+idx+'</small><b>'+cur[0]+'</b><span class="bar"><i style="width:'+pct+'%"></i></span></span><span class="ar">›</span>';
+    el.style.display="flex";
+  }
+  setInterval(upd,1200);setTimeout(upd,400);
 })();
 </script>
 </body>
