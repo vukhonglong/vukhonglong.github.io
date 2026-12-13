@@ -13367,6 +13367,19 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
 .vf-info-box{white-space:pre-wrap;word-break:break-word;background:#2fd3a022;border:1px dashed #2fd3a0;border-radius:10px;padding:9px;margin:6px 0;font-size:13px}
 .vf-empty{text-align:center;opacity:.65;padding:30px 10px;font-weight:700}
 .vf-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.vf-btns .vf-btn{flex:1;min-width:110px}
+
+/* VKL Flash Sale button refresh */
+#vklFlash .vf-top{background:linear-gradient(115deg,#273fba 0%,#5148d9 52%,#a044c5 100%);box-shadow:0 5px 22px #5148d955;border-bottom:1px solid #aab4ff55}
+#vklFlash .vf-top button{border:1px solid #ffffff45;border-radius:14px;padding:10px 14px;background:linear-gradient(135deg,#ffffff30,#ffffff12);box-shadow:inset 0 1px 0 #ffffff35,0 4px 12px #11193655;transition:transform .18s,filter .18s}
+#vklFlash .vf-tabs{gap:8px;padding:12px;background:linear-gradient(180deg,#111a35,#101629)}
+#vklFlash .vf-tabs button{border:1px solid #8997ff35;border-radius:14px;padding:11px 7px;background:linear-gradient(145deg,#222d50,#171f38);color:#c5d0f2;box-shadow:inset 0 1px 0 #ffffff10;transition:all .18s}
+#vklFlash .vf-tabs button.on{border-color:#a9a4ff;background:linear-gradient(120deg,#4058e8,#7651df 65%,#a34ed0);color:#fff;box-shadow:0 5px 16px #6356e966,inset 0 1px 0 #ffffff55}
+#vklFlash .vf-btn{position:relative;overflow:hidden;border:1px solid #b8b5ff66;border-radius:13px;padding:11px 14px;background:linear-gradient(115deg,#3d59e8,#6652df 58%,#9850ce);color:#fff;font-weight:950;letter-spacing:.35px;text-shadow:0 1px 2px #20205c88;box-shadow:0 5px 14px #554de955,inset 0 1px 0 #ffffff55;transition:transform .18s,box-shadow .18s,filter .18s}
+#vklFlash .vf-btn.alt{border-color:#8e9bcb55;background:linear-gradient(135deg,#303c60,#222d4a);color:#e0e7ff;text-shadow:none;box-shadow:inset 0 1px 0 #ffffff20}
+#vklFlash .vf-btn.ok{border-color:#6df0d099;background:linear-gradient(120deg,#159d9a,#28c99a);color:#fff;box-shadow:0 5px 14px #18b99a44,inset 0 1px 0 #ffffff55}
+#vklFlash .vf-btn:active,#vklFlash .vf-top button:active,#vklFlash .vf-tabs button:active{transform:scale(.97);filter:brightness(1.12)}
+#vklFlash .vf-btn:disabled{border-color:#ffffff20;background:linear-gradient(135deg,#4a5268,#353d52);color:#aeb8d0;opacity:.65;box-shadow:none}
+#vklFlash .vf-btns .vf-btn{min-height:42px}
 </style>
 <div id="vklFlash" role="dialog" aria-label="Flash Sale"><div class="vf-top"><button type="button" id="vfBack">← Quay lại</button><h2>⚡ FLASH SALE</h2><span style="width:78px"></span></div>
 <div class="vf-tabs" id="vfTabs"><button type="button" data-t="shop" class="on">Đang bán</button><button type="button" data-t="buy">Đơn mua</button><button type="button" data-t="sell">Bán hàng</button></div>
