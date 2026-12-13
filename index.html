@@ -6267,7 +6267,44 @@ window.loadCustomerOrderHistory = async function(){
       return timeOf(b.createdAt||b.date)-timeOf(a.createdAt||a.date);
     });
     area.innerHTML="";
-    if(!rows.length){area.textContent="Bạn chưa có đơn hàng nào.";return;}
+    // Đơn mua Flash Sale hiển thị chung trong mục Đơn hàng ở trang chủ.
+    const flashHost=document.createElement("section");
+    flashHost.style.cssText="margin:0 0 18px;padding:14px;border:1px solid rgba(128,128,128,.3);border-radius:14px;background:rgba(128,128,128,.07)";
+    try{
+      const flashMy=await window.vklDb.rpc("flash_my");
+      const flashOrders=(flashMy&&flashMy.buying)||[];
+      if(flashOrders.length){
+        const fh=document.createElement("h3");fh.textContent="⚡ ĐƠN HÀNG FLASH SALE";fh.style.cssText="margin:0 0 12px;font-size:16px;font-weight:900";flashHost.appendChild(fh);
+        flashOrders.forEach(x=>{
+          const card=document.createElement("div");
+          card.style.cssText="padding:12px;margin:9px 0 0;border-radius:11px;border:1px solid rgba(128,128,128,.25);background:rgba(128,128,128,.06)";
+          const statusNames={paid:"Chờ người bán giao",delivered:"Đã giao · Chờ bạn xác nhận",completed:"Hoàn tất",refunded:"Đã hoàn Xu",disputed:"Đang chờ Admin xử lý"};
+          const statusColors={paid:"#d99b16",delivered:"#d99b16",completed:"#16a36a",refunded:"#64748b",disputed:"#dc5555"};
+          const title=document.createElement("b");title.textContent=x.title||"Sản phẩm Flash Sale";title.style.cssText="display:block;font-size:15px;margin-bottom:6px";
+          const meta=document.createElement("div");meta.textContent="Mã đơn: "+x.id+" · "+money(Number(x.price||0))+" · Người bán: "+(x.seller_name||"");meta.style.cssText="font-size:12px;opacity:.8;overflow-wrap:anywhere;line-height:1.6";
+          const st=document.createElement("b");st.textContent=statusNames[x.status]||x.status;st.style.cssText="display:inline-block;margin-top:8px;color:"+(statusColors[x.status]||"inherit")+";font-size:13px";
+          card.append(title,meta,st);
+          if(x.delivery_info&&["delivered","completed","disputed"].includes(x.status)){
+            const info=document.createElement("div");info.textContent=x.delivery_info;info.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px;padding:10px;border-radius:8px;background:rgba(128,128,128,.12);font-size:13px";card.appendChild(info);
+          }
+          if(x.status==="paid"){
+            const hint=document.createElement("p");hint.textContent="Người bán có 24 giờ để giao hàng. Quá hạn, Xu sẽ được hoàn tự động.";hint.style.cssText="font-size:12px;opacity:.75;margin:8px 0 0";card.appendChild(hint);
+          }
+          if(x.status==="delivered"){
+            const hint=document.createElement("p");hint.textContent="Vui lòng kiểm tra hàng. Nếu không xác nhận, sau 24 giờ hệ thống sẽ tự thanh toán cho người bán.";hint.style.cssText="font-size:12px;opacity:.75;margin:8px 0";card.appendChild(hint);
+            const actions=document.createElement("div");actions.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px";
+            const confirmBtn=document.createElement("button");confirmBtn.type="button";confirmBtn.textContent="ĐÃ NHẬN HÀNG";confirmBtn.style.cssText="padding:10px 13px;border:0;border-radius:8px;background:#16a36a;color:#fff;font-weight:800";
+            confirmBtn.onclick=async()=>{if(!confirm("Xác nhận đã nhận đúng hàng? Xu sẽ chuyển cho người bán."))return;confirmBtn.disabled=true;try{await window.vklDb.rpc("flash_confirm",{p_order:x.id});await window.loadCustomerOrderHistory()}catch(e){alert(e.message||"Không thể xác nhận đơn.");confirmBtn.disabled=false}};
+            const reportBtn=document.createElement("button");reportBtn.type="button";reportBtn.textContent="BÁO VẤN ĐỀ";reportBtn.style.cssText="padding:10px 13px;border:1px solid rgba(128,128,128,.4);border-radius:8px;background:transparent;color:inherit;font-weight:800";
+            reportBtn.onclick=async()=>{const reason=prompt("Mô tả vấn đề (5 đến 500 ký tự):");if(!reason)return;try{await window.vklDb.rpc("flash_dispute",{p_order:x.id,p_reason:reason});await window.loadCustomerOrderHistory()}catch(e){alert(e.message||"Không thể gửi báo vấn đề.")}};
+            actions.append(confirmBtn,reportBtn);card.appendChild(actions);
+          }
+          flashHost.appendChild(card);
+        });
+      }
+    }catch(flashError){console.error("Lỗi tải đơn Flash Sale:",flashError)}
+    if(flashHost.children.length)area.appendChild(flashHost);
+    if(!rows.length){if(!flashHost.children.length)area.textContent="Bạn chưa có đơn hàng nào.";return;}
     const wrap=document.createElement("div"); wrap.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch";
     const table=document.createElement("table"); table.className="vkl-hist-table vkl-ord-table";
     table.innerHTML="<thead><tr><th>Mã Đơn</th><th>Sản Phẩm</th><th>Số Lượng</th><th>Giá</th><th>Thời Gian</th><th>Trạng Thái</th></tr></thead>";
@@ -13382,7 +13419,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
 #vklFlash .vf-btns .vf-btn{min-height:42px}
 </style>
 <div id="vklFlash" role="dialog" aria-label="Flash Sale"><div class="vf-top"><button type="button" id="vfBack">← Quay lại</button><h2>⚡ FLASH SALE</h2><span style="width:78px"></span></div>
-<div class="vf-tabs" id="vfTabs"><button type="button" data-t="shop" class="on">Đang bán</button><button type="button" data-t="buy">Đơn hàng</button><button type="button" data-t="sell">Bán hàng</button><button type="button" data-t="admin" id="vfAdminTab" style="display:none">Duyệt</button></div>
+<div class="vf-tabs" id="vfTabs"><button type="button" data-t="shop" class="on">Đang bán</button><button type="button" data-t="buy">Đơn mua</button><button type="button" data-t="sell">Bán hàng</button><button type="button" data-t="admin" id="vfAdminTab" style="display:none">Duyệt</button></div>
 <div class="vf-body" id="vfBody"></div></div>
 <script>
 (function(){
@@ -13455,7 +13492,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
       if(pic){var im=h('img',{src:pic,alt:'',loading:'lazy',referrerpolicy:'no-referrer'});im.onerror=function(){im.remove();img.textContent='⚡'};img.appendChild(im);img.style.cursor='pointer';img.onclick=function(){viewer(l.id)}}else img.textContent='⚡';
       var btn=l.mine?h('button',{class:'vf-btn alt',type:'button',disabled:'disabled',text:'Tin của bạn'}):h('button',{class:'vf-btn',type:'button',text:'MUA NGAY',onclick:function(){
         if(!confirm('Mua "'+l.title+'" với giá '+xu(l.price)+'?\nXu sẽ được web giữ đến khi bạn xác nhận đã nhận hàng.'))return;
-        act(function(){return rpc('flash_buy',{p_id:l.id}).then(function(res){tab='buy';return res})},'Mua thành công! Đơn hàng đã được chuyển vào tab Đơn hàng.')}});
+        act(function(){return rpc('flash_buy',{p_id:l.id})},'Mua thành công! Bạn xem đơn tại mục Đơn hàng ở trang chủ.')}});
       g.appendChild(h('div',{class:'vf-card'},img,h('div',{class:'vf-info'},h('b',{text:l.title}),l.description?h('p',{text:l.description}):null,h('span',{class:'vf-seller',text:'Người bán: '+l.seller_name}),h('span',{class:'vf-price',text:xu(l.price)}),btn)));
     });
     w.appendChild(g);return w;
