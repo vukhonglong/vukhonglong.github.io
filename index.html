@@ -13382,7 +13382,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
 #vklFlash .vf-btns .vf-btn{min-height:42px}
 </style>
 <div id="vklFlash" role="dialog" aria-label="Flash Sale"><div class="vf-top"><button type="button" id="vfBack">← Quay lại</button><h2>⚡ FLASH SALE</h2><span style="width:78px"></span></div>
-<div class="vf-tabs" id="vfTabs"><button type="button" data-t="shop" class="on">Đang bán</button><button type="button" data-t="buy">Đơn mua</button><button type="button" data-t="sell">Bán hàng</button></div>
+<div class="vf-tabs" id="vfTabs"><button type="button" data-t="shop" class="on">Đang bán</button><button type="button" data-t="buy">Đơn mua</button><button type="button" data-t="sell">Bán hàng</button><button type="button" data-t="admin" id="vfAdminTab" style="display:none">Duyệt</button></div>
 <div class="vf-body" id="vfBody"></div></div>
 <script>
 (function(){
@@ -13519,14 +13519,18 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
         w.appendChild(r)})}
     return w;
   }
+  function adminInline(){
+    var w=h('div'),msg=h('p',{id:'vfAdminMsg',class:'vf-msg'}),host=h('div',{id:'vfAdminBody'});
+    w.appendChild(msg);w.appendChild(host);aload(host,msg);return w;
+  }
   function render(){
     bodyEl.innerHTML='';
-    bodyEl.appendChild(tab==='shop'?shop():tab==='buy'?buy():sell());
+    bodyEl.appendChild(tab==='shop'?shop():tab==='buy'?buy():tab==='sell'?sell():adminInline());
     Array.prototype.forEach.call(document.querySelectorAll('#vfTabs button'),function(b){b.classList.toggle('on',b.dataset.t===tab)});
   }
   document.getElementById('vfTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tab=b.dataset.t;render()});
   document.getElementById('vfBack').onclick=function(){root.classList.remove('on');document.body.style.overflow=''};
-  window.vklFlash={open:async function(){root.classList.add('on');document.body.style.overflow='hidden';tab='shop';bodyEl.innerHTML='';bodyEl.appendChild(h('div',{class:'vf-empty',text:'Đang tải...'}));await loadAll();render()}};
+  window.vklFlash={open:async function(){root.classList.add('on');document.body.style.overflow='hidden';tab='shop';var au=window.auth&&window.auth.currentUser,adm=!!(au&&au.email&&au.email.toLowerCase()==='haphamngu123@gmail.com'),ab=$('vfAdminTab');if(ab)ab.style.display=adm?'':'none';bodyEl.innerHTML='';bodyEl.appendChild(h('div',{class:'vf-empty',text:'Đang tải...'}));await loadAll();render()}};
   /* admin */
   function admin(){return document.getElementById('vkl-admin-panel-flash')}
   function $(i){return document.getElementById(i)}
@@ -13539,11 +13543,11 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
       s.innerHTML='<button type="button" class="vkl-admin-back" onclick="window.showAdminSection(\'\')">← QUAY LẠI DANH MỤC</button><h3>FLASH SALE</h3><p id="vfaMsg" style="font-size:13px;margin:6px 0"></p><div id="vfaBody"></div>';
       menu.parentNode.insertBefore(s,menu.nextSibling)}
   }
-  function amsg(m,g){var e=$('vfaMsg');if(e){e.style.color=g?'#7ef0a8':'#ff8a80';e.textContent=m}}
-  async function aload(){
-    ensureAdmin();amsg('Đang tải...',true);var host=$('vfaBody');
+  function amsg(m,g,msgEl){var e=msgEl||$('vfaMsg');if(e){e.style.color=g?'#7ef0a8':'#ff8a80';e.textContent=m}}
+  async function aload(hostEl,msgEl){
+    ensureAdmin();amsg('Đang tải...',true,msgEl);var host=hostEl||$('vfaBody');
     try{
-      var r=await rpc('admin_flash_overview');host.innerHTML='';amsg('',true);
+      var r=await rpc('admin_flash_overview');host.innerHTML='';amsg('',true,msgEl);
       function sec(t){host.appendChild(h('h4',{text:t,style:'margin:14px 0 8px'}))}
       function card(){var c=h('div',{style:'background:#ffffff12;border-radius:12px;padding:10px;margin:0 0 8px;font-size:13px;line-height:1.5'});for(var i=0;i<arguments.length;i++)if(arguments[i])c.appendChild(arguments[i]);return c}
       var btn=function(t,fn,col){return h('button',{type:'button',text:t,onclick:fn,style:'border:0;border-radius:10px;padding:9px 12px;font-weight:900;font-size:12.5px;margin:6px 6px 0 0;color:#fff;background:'+(col||'#1b9aa0')})};
@@ -13561,9 +13565,9 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
       sec('Giao dịch gần đây');
       if(!r.recent.length)host.appendChild(h('div',{text:'Chưa có giao dịch.',style:'opacity:.7;font-size:13px'}));
       r.recent.forEach(function(o){host.appendChild(card(h('b',{text:o.title}),h('div',{text:xu(o.price)+' (phí '+xu(o.fee)+') · '+(ST[o.status]||[o.status])[0]}),h('div',{text:o.buyer_name+' → '+o.seller_name,style:'opacity:.7'})))});
-    }catch(e){amsg(err(e)+' (đã chạy SQL 46 chưa?)',false)}
+    }catch(e){amsg(err(e)+' (đã chạy SQL 46 chưa?)',false,msgEl)}
   }
-  async function aact(fn){try{await fn();await aload();amsg('Xong!',true)}catch(e){amsg(err(e),false)}}
+  async function aact(fn){try{await fn();if(tab==='admin'&&$('vfAdminBody')){await aload($('vfAdminBody'),$('vfAdminMsg'));amsg('Xong!',true,$('vfAdminMsg'))}else{await aload();amsg('Xong!',true)}}catch(e){amsg(err(e),false,tab==='admin'?$('vfAdminMsg'):null)}}
   var _sec=window.showAdminSection;
   window.showAdminSection=function(section){
     ensureAdmin();var r=typeof _sec==='function'?_sec.apply(this,arguments):undefined;
