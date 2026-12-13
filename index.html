@@ -12624,7 +12624,8 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
   window.openModal=function(type){
     if(type==='chest'){ _open('events'); window.vklRenderChest(); return; }
     var out=_open.apply(this,arguments);
-    /* thẻ Túi Mù đã chuyển ra trang chủ */
+    /* Đưa thẻ Túi Mù trở lại danh sách Sự kiện. */
+    if(type==='events') setTimeout(addCard,0);
     return out;
   };
 })();
