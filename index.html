@@ -6255,7 +6255,7 @@ window.loadCustomerOrderHistory = async function(){
       return timeOf(b.createdAt||b.date)-timeOf(a.createdAt||a.date);
     });
     area.innerHTML="";
-    if(!rows.length){if(!flashHost.children.length)area.textContent="Bạn chưa có đơn hàng nào.";return;}
+    if(!rows.length){area.textContent="Bạn chưa có đơn hàng nào.";return;}
     const wrap=document.createElement("div"); wrap.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch";
     const table=document.createElement("table"); table.className="vkl-hist-table vkl-ord-table";
     table.innerHTML="<thead><tr><th>Mã Đơn</th><th>Sản Phẩm</th><th>Số Lượng</th><th>Giá</th><th>Thời Gian</th><th>Trạng Thái</th></tr></thead>";
