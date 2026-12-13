@@ -13386,7 +13386,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
 <div class="vf-body" id="vfBody"></div></div>
 <script>
 (function(){
-  var root=document.getElementById('vklFlash'),bodyEl=document.getElementById('vfBody'),tab='shop',cache={list:[],my:null},busy=false;
+  var root=document.getElementById('vklFlash'),bodyEl=document.getElementById('vfBody'),tab='shop',cache={list:[],my:null,isAdmin:false},busy=false;
   function h(tag,props){var e=document.createElement(tag);props=props||{};for(var k in props){if(k==='class')e.className=props[k];else if(k==='text')e.textContent=props[k];else if(k.slice(0,2)==='on')e[k]=props[k];else e.setAttribute(k,props[k]);}
     for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;e.appendChild(typeof c==='string'?document.createTextNode(c):c);}return e;}
   function xu(n){return Number(n||0).toLocaleString('vi-VN')+' Xu'}
@@ -13481,7 +13481,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
   function sell(){
     var w=h('div'),my=cache.my;w.appendChild(h('div',{id:'vfMsg',class:'vf-msg'}));
     if(!my){w.appendChild(h('div',{class:'vf-empty',text:'Vui lòng đăng nhập để bán hàng.'}));return w}
-    if(!my.can_sell){w.appendChild(h('div',{class:'vf-row'},h('h4',{text:'Chưa đủ cấp bậc'}),h('small',{text:'Chỉ khách từ bậc Vàng trở lên mới được đăng bán. Hãy nạp tiền để lên bậc nhé!'})));}
+    if(!my.can_sell&&!cache.isAdmin){w.appendChild(h('div',{class:'vf-row'},h('h4',{text:'Chưa đủ cấp bậc'}),h('small',{text:'Chỉ khách đạt hạng Thách Đấu mới được đăng bán. Hãy nâng cấp hạng để mở tính năng này nhé!'})));}
     else{
       var f=h('div',{class:'vf-row vf-form'},h('h4',{text:'Đăng bán sản phẩm'}),
         h('small',{text:'Tin sẽ hiện sau khi admin duyệt. Phí '+my.fee_pct+'% khi bán thành công. Giá từ 2.000 đến 50.000.000 Xu.'}));
@@ -13523,14 +13523,21 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
     var w=h('div'),msg=h('p',{id:'vfAdminMsg',class:'vf-msg'}),host=h('div',{id:'vfAdminBody'});
     w.appendChild(msg);w.appendChild(host);aload(host,msg);return w;
   }
+  function syncTabs(){
+    var sellTab=document.querySelector('#vfTabs [data-t="sell"]'),adminTab=$('vfAdminTab');
+    if(sellTab)sellTab.style.display=(cache.isAdmin||!!(cache.my&&cache.my.can_sell))?'':'none';
+    if(adminTab)adminTab.style.display=cache.isAdmin?'':'none';
+    if(tab==='sell'&&!(cache.isAdmin||!!(cache.my&&cache.my.can_sell)))tab='shop';
+    if(tab==='admin'&&!cache.isAdmin)tab='shop';
+  }
   function render(){
-    bodyEl.innerHTML='';
+    syncTabs();bodyEl.innerHTML='';
     bodyEl.appendChild(tab==='shop'?shop():tab==='buy'?buy():tab==='sell'?sell():adminInline());
     Array.prototype.forEach.call(document.querySelectorAll('#vfTabs button'),function(b){b.classList.toggle('on',b.dataset.t===tab)});
   }
-  document.getElementById('vfTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tab=b.dataset.t;render()});
+  document.getElementById('vfTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var next=b.dataset.t;if(next==='admin'&&!cache.isAdmin)return;if(next==='sell'&&!(cache.isAdmin||!!(cache.my&&cache.my.can_sell)))return;tab=next;render()});
   document.getElementById('vfBack').onclick=function(){root.classList.remove('on');document.body.style.overflow=''};
-  window.vklFlash={open:async function(){root.classList.add('on');document.body.style.overflow='hidden';tab='shop';var au=window.auth&&window.auth.currentUser,adm=!!(au&&au.email&&au.email.toLowerCase()==='haphamngu123@gmail.com'),ab=$('vfAdminTab');if(ab)ab.style.display=adm?'':'none';bodyEl.innerHTML='';bodyEl.appendChild(h('div',{class:'vf-empty',text:'Đang tải...'}));await loadAll();render()}};
+  window.vklFlash={open:async function(){root.classList.add('on');document.body.style.overflow='hidden';tab='shop';var au=window.auth&&window.auth.currentUser;cache.isAdmin=!!(au&&au.email&&au.email.toLowerCase()==='haphamngu123@gmail.com');bodyEl.innerHTML='';bodyEl.appendChild(h('div',{class:'vf-empty',text:'Đang tải...'}));await loadAll();render()}};
   /* admin */
   function admin(){return document.getElementById('vkl-admin-panel-flash')}
   function $(i){return document.getElementById(i)}
