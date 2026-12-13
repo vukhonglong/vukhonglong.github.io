@@ -13382,7 +13382,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
 #vklFlash .vf-btns .vf-btn{min-height:42px}
 </style>
 <div id="vklFlash" role="dialog" aria-label="Flash Sale"><div class="vf-top"><button type="button" id="vfBack">← Quay lại</button><h2>⚡ FLASH SALE</h2><span style="width:78px"></span></div>
-<div class="vf-tabs" id="vfTabs"><button type="button" data-t="shop" class="on">Đang bán</button><button type="button" data-t="buy">Đơn mua</button><button type="button" data-t="sell">Bán hàng</button><button type="button" data-t="admin" id="vfAdminTab" style="display:none">Duyệt</button></div>
+<div class="vf-tabs" id="vfTabs"><button type="button" data-t="shop" class="on">Đang bán</button><button type="button" data-t="buy">Đơn hàng</button><button type="button" data-t="sell">Bán hàng</button><button type="button" data-t="admin" id="vfAdminTab" style="display:none">Duyệt</button></div>
 <div class="vf-body" id="vfBody"></div></div>
 <script>
 (function(){
@@ -13445,7 +13445,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
   }
   function shop(){
     var w=h('div');
-    w.appendChild(h('p',{class:'vf-note',text:'Mua bằng Xu thường. Web giữ Xu của bạn đến khi bạn nhận được hàng và xác nhận. Người bán không giao sau 3 ngày sẽ được hoàn Xu tự động.'}));
+    w.appendChild(h('p',{class:'vf-note',text:'Mua bằng Xu thường. Web giữ Xu của bạn đến khi bạn nhận được hàng và xác nhận. Người bán không giao sau 24 giờ sẽ được hoàn Xu tự động.'}));
     w.appendChild(h('div',{id:'vfMsg',class:'vf-msg'}));
     if(!cache.list.length){w.appendChild(h('div',{class:'vf-empty',text:'Chưa có sản phẩm nào đang bán. Quay lại sau nhé!'}));return w}
     var g=h('div',{class:'vf-grid'});
@@ -13455,7 +13455,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
       if(pic){var im=h('img',{src:pic,alt:'',loading:'lazy',referrerpolicy:'no-referrer'});im.onerror=function(){im.remove();img.textContent='⚡'};img.appendChild(im);img.style.cursor='pointer';img.onclick=function(){viewer(l.id)}}else img.textContent='⚡';
       var btn=l.mine?h('button',{class:'vf-btn alt',type:'button',disabled:'disabled',text:'Tin của bạn'}):h('button',{class:'vf-btn',type:'button',text:'MUA NGAY',onclick:function(){
         if(!confirm('Mua "'+l.title+'" với giá '+xu(l.price)+'?\nXu sẽ được web giữ đến khi bạn xác nhận đã nhận hàng.'))return;
-        act(function(){return rpc('flash_buy',{p_id:l.id})},'Mua thành công! Xem đơn ở tab "Đơn mua".')}});
+        act(function(){return rpc('flash_buy',{p_id:l.id}).then(function(res){tab='buy';return res})},'Mua thành công! Đơn hàng đã được chuyển vào tab Đơn hàng.')}});
       g.appendChild(h('div',{class:'vf-card'},img,h('div',{class:'vf-info'},h('b',{text:l.title}),l.description?h('p',{text:l.description}):null,h('span',{class:'vf-seller',text:'Người bán: '+l.seller_name}),h('span',{class:'vf-price',text:xu(l.price)}),btn)));
     });
     w.appendChild(g);return w;
@@ -13466,10 +13466,10 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
     if(!o.length){w.appendChild(h('div',{class:'vf-empty',text:cache.my?'Bạn chưa mua sản phẩm nào.':'Vui lòng đăng nhập để xem đơn mua.'}));return w}
     o.forEach(function(x){
       var r=h('div',{class:'vf-row'},h('h4',{text:x.title},tag(ST[x.status]||[x.status,''])),h('small',{text:'Giá '+xu(x.price)+' · Người bán: '+x.seller_name}));
-      if(x.status==='paid')r.appendChild(h('small',{text:'Người bán sẽ gửi thông tin giao hàng tại đây. Quá 3 ngày không giao, Xu tự hoàn lại cho bạn.'}));
+      if(x.status==='paid')r.appendChild(h('small',{text:'Người bán sẽ gửi thông tin giao hàng tại đây. Quá 24 giờ không giao, Xu tự hoàn lại cho bạn.'}));
       if(x.status==='delivered'||x.status==='disputed'||x.status==='completed'){if(x.delivery_info)r.appendChild(h('div',{class:'vf-info-box',text:x.delivery_info}))}
       if(x.status==='delivered'){
-        r.appendChild(h('small',{text:'Kiểm tra hàng rồi bấm xác nhận. Nếu không bấm, sau 3 ngày web tự chuyển Xu cho người bán.'}));
+        r.appendChild(h('small',{text:'Kiểm tra hàng rồi bấm xác nhận. Nếu không bấm, sau 24 giờ web tự chuyển Xu cho người bán.'}));
         r.appendChild(h('div',{class:'vf-btns'},
           h('button',{class:'vf-btn ok',type:'button',text:'ĐÃ NHẬN HÀNG',onclick:function(){if(confirm('Xác nhận đã nhận đúng hàng? Xu sẽ chuyển cho người bán.'))act(function(){return rpc('flash_confirm',{p_order:x.id})},'Đã xác nhận, cảm ơn bạn!')}}),
           h('button',{class:'vf-btn alt',type:'button',text:'BÁO VẤN ĐỀ',onclick:function(){var t=prompt('Mô tả vấn đề (5 đến 500 ký tự):');if(t)act(function(){return rpc('flash_dispute',{p_order:x.id,p_reason:t})},'Đã gửi cho admin xử lý.')}})));
@@ -13512,7 +13512,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
     if(S.length){w.appendChild(h('h4',{text:'Đơn bán của tôi',style:'margin:14px 2px 8px'}));
       S.forEach(function(x){var r=h('div',{class:'vf-row'},h('h4',{text:x.title},tag(ST[x.status]||[x.status,''])),h('small',{text:'Người mua: '+x.buyer_name+' · Giá '+xu(x.price)+' · Bạn nhận '+xu(x.price-x.fee)}));
         if(x.status==='paid'){var ta=h('textarea',{rows:'3',placeholder:'Nhập thông tin giao hàng cho người mua (tài khoản, hướng dẫn nhận...)',maxlength:'2000'});
-          r.appendChild(h('small',{text:'Người mua đã trả Xu, web đang giữ. Hãy giao hàng trong 3 ngày, quá hạn Xu sẽ hoàn cho người mua.'}));r.appendChild(ta);
+          r.appendChild(h('small',{text:'Người mua đã trả Xu, web đang giữ. Hãy giao hàng trong 24 giờ, quá hạn Xu sẽ hoàn cho người mua.'}));r.appendChild(ta);
           r.appendChild(h('button',{class:'vf-btn',type:'button',style:'width:100%',text:'GỬI THÔNG TIN GIAO HÀNG',onclick:function(){act(function(){return rpc('flash_deliver',{p_order:x.id,p_info:ta.value})},'Đã gửi. Chờ người mua xác nhận.')}}))}
         if(x.delivery_info&&x.status!=='paid')r.appendChild(h('div',{class:'vf-info-box',text:x.delivery_info}));
         if(x.status==='disputed')r.appendChild(h('small',{text:'Người mua báo vấn đề: '+x.dispute_reason+'. Admin sẽ xử lý.'}));
