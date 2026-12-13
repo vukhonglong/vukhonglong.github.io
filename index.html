@@ -8064,16 +8064,19 @@ if (rankEl) {
   window.currentRankData = walletSnap.data();
 
  const rankColors = [
-  ["#d99a62", "#8b542d"],
+  ["#c4cad8", "#6f7686"],
   ["#f2f5ff", "#8996ad"],
   ["#ffe66b", "#c58a12"],
-  ["#b8fff4", "#4aa99c"],
-  ["#8be7ff", "#426bff"],
-  ["#e5a0ff", "#8144e8"],
-  ["#ffcf72", "#ff4545"]
+  ["#8be7ff", "#2a7fe0"],
+  ["#ffb07a", "#e2552a"],
+  ["#ffd2a0", "#d98a45"],
+  ["#fff0a0", "#d9a62e"],
+  ["#b8fbff", "#2fb7c4"],
+  ["#9bbcff", "#2f5de0"],
+  ["#e0c8ff", "#7a4ee8"]
 ];
 
-const colors = rankColors[Math.min(6, Math.max(0, Number(walletSnap.data().rankIndex || 0)))];
+const colors = rankColors[Math.min(9, Math.max(0, Number(walletSnap.data().rankIndex || 0)))] || rankColors[0];
 
 rankEl.style.background = `linear-gradient(90deg, ${colors[0]} 0%, ${colors[1]} 45%, #ffffff 49%, #ffffff 51%, ${colors[1]} 55%, ${colors[0]} 100%)`;
 rankEl.style.backgroundSize = "200% auto";
@@ -8096,18 +8099,10 @@ if (rankImage) {
   "rank-thach-dau.PNG"
 ];
 
-  const index = Math.min(6, Math.max(0, Number(walletSnap.data().rankIndex || 0)));
-rankImage.src = rankImages[index] || rankImages[0];
-rankImage.classList.toggle("challenger-rank", index === 6);
-const glowColors = [
-  "#d99a62",
-  "#dce5f5",
-  "#ffd84d",
-  "#62e8d5",
-  "#438cff",
-  "#bd69ff",
-  "#ff6848"
-];
+  const index = Math.min(9, Math.max(0, Number(walletSnap.data().rankIndex || 0)));
+rankImage.src = window.vklPlanetUri ? window.vklPlanetUri(index) : (rankImages[Math.min(6,index)] || rankImages[0]);
+rankImage.classList.toggle("challenger-rank", index === 9);
+const glowColors = ["#9aa4b8","#dce5f5","#ffd84d","#4fc3f7","#ff7a4d","#ff9a5a","#ffd54f","#4dd0e1","#6a95ff","#b388ff"];
 
 rankImage.style.setProperty("--rank-glow", glowColors[index]);
 }
@@ -13603,6 +13598,106 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
 })();
 </script>
 
+<style>
+#rank-progress-page{background:radial-gradient(120% 60% at 20% 0%,#2a1a5a 0%,#0b0a22 55%,#05060f 100%)!important;padding:14px 12px 30px!important}
+#rank-progress-page>div{max-width:620px!important;margin:8px auto!important;padding:0!important;background:transparent!important;border:0!important;color:#eef0ff!important}
+#rank-progress-page>div>div:first-child{display:none!important}
+#rank-progress-page::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff9 50%,transparent 52%),radial-gradient(1px 1px at 78% 12%,#fff8 50%,transparent 52%),radial-gradient(1.4px 1.4px at 44% 36%,#fff7 50%,transparent 52%),radial-gradient(1px 1px at 90% 52%,#fff7 50%,transparent 52%),radial-gradient(1.2px 1.2px at 24% 70%,#fff7 50%,transparent 52%),radial-gradient(1px 1px at 62% 84%,#fff8 50%,transparent 52%),radial-gradient(1.3px 1.3px at 6% 92%,#fff6 50%,transparent 52%);z-index:0}
+.rk-close{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;margin:0 0 6px}
+.rk-close button{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff30;background:#0b0d24cc;color:#fff;font-size:18px;backdrop-filter:blur(6px)}
+.rk-top{position:relative;z-index:1;display:flex;gap:14px;align-items:center;padding:16px;border-radius:20px;border:1px solid #9b7bff55;background:linear-gradient(135deg,#3b2a78cc,#1a1d4acc);box-shadow:0 10px 40px #5a3cff33;overflow:hidden}
+.rk-top .pl{flex:none;width:92px;height:92px;display:grid;place-items:center}
+.rk-top .pl svg{width:92px;height:92px;overflow:visible}
+.rk-top small{color:#c9a9ff;font-weight:900;letter-spacing:1.5px;font-size:11px}
+.rk-top h2{margin:2px 0 6px;font-size:21px;line-height:1.2;color:#cdb4ff}
+.rk-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.rk-tags span{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px;border:1px solid}
+.rk-tags .g{color:#6ff0b0;border-color:#2fbf8a88;background:#1c6a5444}
+.rk-tags .o{color:#ffc678;border-color:#e0993a88;background:#7a4d1a44}
+.rk-bar{height:9px;border-radius:9px;background:#ffffff1f;overflow:hidden}
+.rk-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8a5cff,#4fd2ff)}
+.rk-pr{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;color:#c8cdf0;gap:8px}
+.rk-pr b{color:#6ff0ff;white-space:nowrap}
+.rk-sum{position:relative;z-index:1;margin:10px 0 14px;padding:12px 16px;border-radius:16px;border:1px solid #ffffff22;background:#101436b0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rk-sum small{color:#9aa3d6;display:block;font-size:12px}
+.rk-sum strong{font-size:22px;color:#ffd24a;letter-spacing:.5px}
+.rk-sum button{border:0;border-radius:12px;padding:11px 14px;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(100deg,#7a5cff,#37d6ff);cursor:pointer;box-shadow:0 6px 18px #5a7cff55}
+.rk-h{position:relative;z-index:1;margin:6px 2px 12px;font-size:15.5px;line-height:1.45;font-weight:900;color:#fff}
+.rk-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rk-card{position:relative;padding:12px 12px 11px;border-radius:16px;border:1px solid color-mix(in srgb,var(--ac) 45%,#ffffff18);background:linear-gradient(150deg,#161a40cc,#0a0c26e6);overflow:hidden}
+.rk-card::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 30%,transparent),transparent 70%);pointer-events:none}
+.rk-card.cur{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 8px 28px color-mix(in srgb,var(--ac) 35%,transparent)}
+.rk-card .hd{display:flex;gap:9px;align-items:center;margin-bottom:8px;position:relative;z-index:1}
+.rk-card .hd .pl{flex:none;width:44px;height:44px;border-radius:50%;border:1px dashed #ffffff30;display:grid;place-items:center}
+.rk-card .hd svg{width:36px;height:36px;overflow:visible}
+.rk-card .hd small{display:block;font-size:10.5px;font-weight:900;letter-spacing:1px;color:#9aa3d6}
+.rk-card .hd b{display:block;font-size:15px;color:var(--ac);line-height:1.2}
+.rk-card .hd em{display:block;font-style:normal;font-size:12px;color:#aab2e0;font-family:ui-monospace,Menlo,monospace}
+.rk-card ul{list-style:none;margin:0 0 8px;padding:0;font-size:12px;line-height:1.55;color:#dfe3ff;position:relative;z-index:1}
+.rk-card li::before{content:"✦ ";color:var(--ac)}
+.rk-card .ft{display:flex;justify-content:space-between;font-size:11px;color:#9aa3d6;margin-bottom:4px;position:relative;z-index:1}
+.rk-card .ft b{color:var(--ac)}
+.rk-card .rk-bar{position:relative;z-index:1}
+.rk-card .rk-bar i{background:linear-gradient(90deg,#7a5cff,var(--ac))}
+@media(max-width:380px){.rk-grid{grid-template-columns:1fr}.rk-top h2{font-size:18px}}
+</style>
+<script>
+(function(){
+  var LV=[["Tiểu Hành Tinh",0,0,0,"#9aa4b8"],["Sao Thủy",500000,5,2,"#d9dff0"],["Sao Kim",1000000,10,4,"#ffd34d"],["Trái Đất",2000000,15,6,"#4fc3f7"],["Sao Hỏa",5000000,20,8,"#ff7a4d"],["Sao Mộc",10000000,25,10,"#ff9a5a"],["Sao Thổ",18000000,30,12,"#ffd54f"],["Sao Thiên Vương",28000000,35,14,"#4dd0e1"],["Sao Hải Vương",38000000,40,16,"#6a95ff"],["Tinh Vân / Hố Đen",50000000,45,18,"#b388ff"]];
+  var uid=0;
+  function money(n){return Number(n||0).toLocaleString("vi-VN")}
+  /* vẽ 10 hành tinh bằng SVG */
+  window.vklPlanet=function(i){
+    i=Math.max(0,Math.min(9,i|0));var k="pl"+(++uid),s='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs>';
+    var g=function(a,b,c){return '<radialGradient id="'+k+'" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="'+a+'"/><stop offset=".6" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient><clipPath id="'+k+'c"><circle cx="50" cy="50" r="30"/></clipPath>'};
+    if(i===0){return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="'+k+'" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#b9bfcc"/><stop offset=".6" stop-color="#6f7686"/><stop offset="1" stop-color="#3a3f4c"/></radialGradient></defs><path d="M30 38L44 24L66 28L78 44L72 66L54 78L34 70L24 54Z" fill="url(#'+k+')"/><circle cx="46" cy="42" r="6" fill="#4a505e" opacity=".7"/><circle cx="62" cy="58" r="8" fill="#4a505e" opacity=".6"/><circle cx="38" cy="60" r="4" fill="#4a505e" opacity=".7"/></svg>'}
+    if(i===1){s+=g("#f1f3f8","#a9afbd","#575c6a")+'</defs><circle cx="50" cy="50" r="30" fill="url(#'+k+')"/><g clip-path="url(#'+k+'c)" fill="#4f5463" opacity=".55"><circle cx="40" cy="42" r="6"/><circle cx="60" cy="56" r="8"/><circle cx="46" cy="64" r="4"/><circle cx="64" cy="36" r="3.5"/></g></svg>';return s}
+    if(i===2){s+=g("#fff0a8","#f2b130","#a8641a")+'</defs><circle cx="50" cy="50" r="30" fill="url(#'+k+')"/><g clip-path="url(#'+k+'c)" fill="none" stroke="#fff4c8" stroke-width="3" opacity=".6"><path d="M18 40Q40 30 60 42T84 38"/><path d="M18 54Q40 44 60 56T84 52"/><path d="M18 68Q40 58 60 70T84 66"/></g></svg>';return s}
+    if(i===3){s+=g("#8fe3ff","#2a7fe0","#0f3d8a")+'</defs><circle cx="50" cy="50" r="30" fill="url(#'+k+')"/><g clip-path="url(#'+k+'c)"><path d="M30 36q10-8 18 0t-2 12q-10 4-14-2z" fill="#4fcf6c"/><path d="M52 52q12-6 18 4t-6 14q-10 0-12-8z" fill="#4fcf6c"/><path d="M34 62q8-2 10 6t-8 6z" fill="#4fcf6c"/><g fill="#fff" opacity=".75"><ellipse cx="38" cy="30" rx="12" ry="3"/><ellipse cx="62" cy="46" rx="10" ry="2.6"/><ellipse cx="44" cy="72" rx="12" ry="3"/></g></g></svg>';return s}
+    if(i===4){s+=g("#ffb07a","#e2552a","#7a2410")+'</defs><circle cx="50" cy="50" r="30" fill="url(#'+k+')"/><g clip-path="url(#'+k+'c)"><path d="M32 46q10-8 18 0t14 6-10 10-14-2z" fill="#8f2e14" opacity=".55"/><circle cx="62" cy="38" r="5" fill="#8f2e14" opacity=".5"/><ellipse cx="50" cy="23" rx="12" ry="4" fill="#fff" opacity=".85"/></g></svg>';return s}
+    if(i===5){s+=g("#ffe1b8","#e49a55","#8a4a22")+'</defs><circle cx="50" cy="50" r="30" fill="url(#'+k+')"/><g clip-path="url(#'+k+'c)"><rect x="18" y="32" width="64" height="6" fill="#b5642e" opacity=".6"/><rect x="18" y="44" width="64" height="7" fill="#fff0d6" opacity=".6"/><rect x="18" y="57" width="64" height="6" fill="#b5642e" opacity=".55"/><rect x="18" y="68" width="64" height="5" fill="#fff0d6" opacity=".5"/><ellipse cx="62" cy="58" rx="7" ry="4.5" fill="#c9442a"/></g></svg>';return s}
+    if(i===6){s+=g("#fff2b0","#e8b83c","#8f6516")+'</defs><path d="M10 60Q50 34 90 44Q50 70 10 60Z" fill="none" stroke="#c9a05a" stroke-width="5" opacity=".7"/><circle cx="50" cy="50" r="24" fill="url(#'+k+')"/><path d="M10 60Q50 74 90 44" fill="none" stroke="#f0d28a" stroke-width="5"/><path d="M14 56Q50 70 86 46" fill="none" stroke="#fff3c9" stroke-width="1.6" opacity=".7"/></svg>';return s}
+    if(i===7){s+=g("#d9fbff","#4fd0d8","#16788a")+'</defs><ellipse cx="50" cy="50" rx="8" ry="40" fill="none" stroke="#bff6ff" stroke-width="2.6" opacity=".75" transform="rotate(20 50 50)"/><circle cx="50" cy="50" r="27" fill="url(#'+k+')"/><path d="M42 23Q50 32 58 23" fill="none" stroke="#fff" opacity=".35" stroke-width="2"/></svg>';return s}
+    if(i===8){s+=g("#9bbcff","#2f5de0","#0c1f78")+'</defs><circle cx="50" cy="50" r="30" fill="url(#'+k+')"/><g clip-path="url(#'+k+'c)"><rect x="18" y="38" width="64" height="5" fill="#7ea3ff" opacity=".6"/><rect x="18" y="60" width="64" height="5" fill="#0a1a66" opacity=".45"/><ellipse cx="40" cy="52" rx="7" ry="4" fill="#07124f" opacity=".7"/></g></svg>';return s}
+    s+='<radialGradient id="'+k+'" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#1a0a3a"/></radialGradient><linearGradient id="'+k+'r" x1="0" x2="1"><stop offset="0" stop-color="#7a5cff"/><stop offset=".5" stop-color="#ffe9a8"/><stop offset="1" stop-color="#37d6ff"/></linearGradient></defs><ellipse cx="50" cy="50" rx="44" ry="13" fill="none" stroke="url(#'+k+'r)" stroke-width="5" transform="rotate(-18 50 50)" opacity=".9"/><circle cx="50" cy="50" r="22" fill="url(#'+k+')" stroke="#b388ff" stroke-width="1.5"/><path d="M6 58Q50 78 94 42" fill="none" stroke="url(#'+k+'r)" stroke-width="4" opacity=".95"/></svg>';return s;
+  };
+  window.vklPlanetUri=function(i){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(window.vklPlanet(i))};
+  window.vklRankLevels=LV;
+  function levels(){return Promise.resolve().then(function(){
+    if(!window.vklDb||!window.vklDb.rpc)return LV;
+    return window.vklDb.rpc("get_rank_levels",{}).then(function(r){
+      if(!Array.isArray(r)||r.length!==10)return LV;
+      return r.map(function(x,i){return [x.name,Number(x.threshold),Number(x.fee_pct),Number(x.bonus_pct),LV[i]?LV[i][4]:"#9aa4b8"]});
+    }).catch(function(){return LV});
+  })}
+  function render(L){
+    var content=document.getElementById("rank-progress-content");if(!content)return;
+    var w=window.currentRankData||{};
+    var total=Number(w.totalTopup||0);
+    if(!total&&w.rankIndex){var ri=Math.min(9,Number(w.rankIndex||0));total=L[ri]?L[ri][1]:0}
+    var idx=0;for(var i=0;i<L.length;i++)if(total>=L[i][1])idx=i;
+    var cur=L[idx],nxt=L[idx+1],max=idx>=9;
+    var pct=max?100:Math.min(100,Math.max(0,(total-cur[1])/(nxt[1]-cur[1])*100));
+    var h='<div class="rk-close"><button type="button" onclick="closeRankProgress()" aria-label="Đóng">✕</button></div>';
+    h+='<div class="rk-top"><div class="pl">'+window.vklPlanet(idx)+'</div><div style="flex:1;min-width:0"><small>BẠN ĐANG Ở QUỸ ĐẠO</small><h2>'+cur[0]+'</h2><div class="rk-tags"><span class="g">Giảm '+cur[2]+'% phí thẻ cào</span><span class="o">Cộng +'+cur[3]+'% khi nạp</span></div>'
+      +'<div class="rk-pr"><span>'+(max?"Đã đạt cấp cao nhất!":"Cần thêm "+money(nxt[1]-total)+"đ để lên "+nxt[0])+'</span><b>'+pct.toFixed(1)+'%</b></div><div class="rk-bar"><i style="width:'+pct+'%"></i></div></div></div>';
+    h+='<div class="rk-sum"><div><small>Tổng nạp tích lũy</small><strong>'+money(total)+'đ</strong></div><button type="button" onclick="closeRankProgress();openModal(\'transfer\')">+ Tiếp Nhiên Liệu</button></div>';
+    h+='<div class="rk-h">🪐 Hệ Mặt Trời 8 Hành Tinh + Tiểu Hành Tinh + Tinh Vân / Hố Đen (10 Cấp · −5% phí thẻ cào / Cấp · +2% khi nạp / Cấp)</div><div class="rk-grid">';
+    L.forEach(function(x,i){
+      var done=total>=x[1],p=done?100:Math.min(100,total/x[1]*100);
+      h+='<div class="rk-card'+(i===idx?" cur":"")+'" style="--ac:'+x[4]+'"><div class="hd"><div class="pl">'+window.vklPlanet(i)+'</div><div><small>CẤP '+i+(i===idx?" · ĐANG Ở ĐÂY":"")+'</small><b>'+x[0]+'</b><em>'+money(x[1])+'đ</em></div></div><ul>'
+        +(i===0?'<li>Cấp khởi đầu, chưa có ưu đãi</li><li>Nạp để bắt đầu lên cấp</li>':'<li>Giảm '+x[2]+'% phí thẻ cào</li><li>Cộng thêm +'+x[3]+'% khi nạp Xu</li><li>Huy hiệu hành tinh '+x[0]+'</li>')
+        +'</ul><div class="ft"><span>'+(done?"Đã mở khóa":"Chưa mở khóa")+'</span><b>'+(done?"100":p.toFixed(1))+'%</b></div><div class="rk-bar"><i style="width:'+p+'%"></i></div></div>';
+    });
+    content.innerHTML=h+'</div>';
+  }
+  window.openRankProgress=function(){
+    var page=document.getElementById("rank-progress-page");if(!page)return;
+    render(LV);page.style.display="block";page.scrollTop=0;
+    levels().then(render);
+  };
+})();
+</script>
 </body>
 
 <style id="vkl-policy-dark-theme">
