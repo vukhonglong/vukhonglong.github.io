@@ -2739,7 +2739,7 @@ async function submitBuffOrder(){
    "\nTổng tiền: " + money(total))) return;
 
  const order = {
-  id: "VKL-" + Array.from(crypto.getRandomValues(new Uint8Array(7)), b => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[b % 36]).join(""),
+  id: vklDb.randomId("VKL-"),
   service: model.service, count: amount, total,
   date: new Date().toLocaleString("vi-VN")
  };
@@ -2918,7 +2918,7 @@ function createOrder(){
  }
  const pack = PACKAGES[selected];
  pendingOrder = {
-  id: "VKL-" + Array.from(crypto.getRandomValues(new Uint8Array(7)), b => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[b % 36]).join(""),
+  id: vklDb.randomId("VKL-"),
   service: pack.name,
   count: requestedCount,
   quantity: cloneMode ? requestedCount : requestedCount * pack.quantity,
