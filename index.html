@@ -6281,7 +6281,9 @@ window.loadCustomerOrderHistory = async function(){
           const statusNames={paid:"Chờ người bán giao",delivered:"Đã giao · Chờ bạn xác nhận",completed:"Hoàn tất",refunded:"Đã hoàn Xu",disputed:"Đang chờ Admin xử lý"};
           const statusColors={paid:"#d99b16",delivered:"#d99b16",completed:"#16a36a",refunded:"#64748b",disputed:"#dc5555"};
           const title=document.createElement("b");title.textContent=x.title||"Sản phẩm Flash Sale";title.style.cssText="display:block;font-size:15px;margin-bottom:6px";
-          const meta=document.createElement("div");meta.textContent="Mã đơn: "+x.id+" · "+money(Number(x.price||0))+" · Người bán: "+(x.seller_name||"");meta.style.cssText="font-size:12px;opacity:.8;overflow-wrap:anywhere;line-height:1.6";
+          const meta=document.createElement("div");meta.style.cssText="font-size:12px;opacity:.8;line-height:1.8";meta.title="Mã đơn đầy đủ: "+(x.id||"");
+          const shortId=String(x.id||"");
+          [["Mã đơn: ",shortId.length>10?shortId.slice(0,8)+"…":shortId],["Giá: ",money(Number(x.price||0))],["Người bán: ",x.seller_name||""]].forEach(([label,value])=>{const line=document.createElement("div");line.textContent=label+value;line.style.cssText="display:block;overflow-wrap:anywhere";meta.appendChild(line)});
           const st=document.createElement("b");st.textContent=statusNames[x.status]||x.status;st.style.cssText="display:inline-block;margin-top:8px;color:"+(statusColors[x.status]||"inherit")+";font-size:13px";
           card.append(title,meta,st);
           if(x.delivery_info&&["delivered","completed","disputed"].includes(x.status)){
