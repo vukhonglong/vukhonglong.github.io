@@ -12944,6 +12944,7 @@ html[data-vkl-theme="autumn"] body.dark #vklThemeBg{background:radial-gradient(7
     var dk=isDark(), o='';
     function trees(xs,base,h,col){var t='';xs.forEach(function(x){t+='<path d="M'+(x-h*.28)+' '+base+'L'+x+' '+(base-h)+'L'+(x+h*.28)+' '+base+'Z" fill="'+col+'"/><path d="M'+(x-h*.22)+' '+(base-h*.3)+'L'+x+' '+(base-h*1.1)+'L'+(x+h*.22)+' '+(base-h*.3)+'Z" fill="'+col+'" transform="translate(0 '+(h*.08)+')"/>';});return t;}
     if(cur==='noel'){
+      return '<div style="position:absolute;inset:0;background:url(banners/noel-bg.jpg?v=1) center bottom/cover no-repeat"></div>'+(dk?'<div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a1a4a66,#0a1a4a33)"></div>':'');
       o+=skySvg();
       var flk=function(x,y,r,op){var t='';for(var a=0;a<6;a++){t+='<g transform="rotate('+(a*60)+')"><path d="M0 0V'+(-r)+'M0 '+(-r*.55)+'l'+(-r*.22)+' '+(-r*.2)+'M0 '+(-r*.55)+'l'+(r*.22)+' '+(-r*.2)+'M0 '+(-r*.8)+'l'+(-r*.16)+' '+(-r*.14)+'M0 '+(-r*.8)+'l'+(r*.16)+' '+(-r*.14)+'" /></g>'}return '<g transform="translate('+x+' '+y+')" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="'+op+'">'+t+'</g>'};
       o+='<svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMin slice" style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden">'+flk(340,70,22,.9)+flk(70,150,20,.85)+flk(205,95,14,.7)+flk(300,235,17,.8)+flk(120,260,12,.65)+'</svg>';
