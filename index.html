@@ -7427,6 +7427,14 @@ window.renderOrderAdmin = async function() {
             style="width:100%;box-sizing:border-box;padding:11px;border:0;border-radius:8px;background:#d97706;color:white;font-weight:bold;">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ĐẶT THỜI GIAN TẤT CẢ ĐƠN CS
           </button>
+          <button type="button" onclick="window.completeAllBuffLikeOrders()"
+            style="width:100%;box-sizing:border-box;padding:11px;border:0;border-radius:8px;background:#16a36a;color:white;font-weight:bold;">
+            ✓ HOÀN THÀNH TẤT CẢ ĐƠN BUFF LIKE
+          </button>
+          <button type="button" onclick="window.openBulkBuffSchedule()"
+            style="width:100%;box-sizing:border-box;padding:11px;border:0;border-radius:8px;background:#d97706;color:white;font-weight:bold;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ĐẶT THỜI GIAN TẤT CẢ ĐƠN BUFF LIKE
+          </button>
         </div>
 
         <div style="display:block;width:calc(100% + 28px);max-width:none;min-width:0;margin-left:-14px;box-sizing:border-box;background:#293650;padding:14px;border-radius:12px;margin-top:12px;">
@@ -7826,6 +7834,76 @@ window.saveBulkChungSucSchedule = async function(){
   }catch(error){
     console.error("Lỗi đặt thời gian hàng loạt Chung Sức:",error);
     alert("Không thể cập nhật thời gian: "+(error && error.message || error));
+  }
+};
+
+window.completeAllBuffLikeOrders = async function(){
+  if(!currentManager || currentManager.email !== managerEmail){ alert("Bạn không có quyền thực hiện."); return; }
+  if(!confirm("Xác nhận đánh dấu HOÀN THÀNH tất cả đơn BUFF LIKE?\n\nChỉ áp dụng cho đơn Buff like, không ảnh hưởng đơn Chung Sức, ACC hoặc thẻ.")) return;
+  try{
+    const result=await vklDb.rpc("admin_complete_all_buff_like",{});
+    const count=Number(result)||0;
+    if(!count){ alert("Không có đơn Buff like nào cần cập nhật."); return; }
+    alert("Đã đánh dấu hoàn thành "+count+" đơn Buff like.");
+    await window.renderOrderAdmin();
+  }catch(error){
+    console.error("Lỗi hoàn thành tất cả đơn Buff like:",error);
+    const m=String(error&&error.message||error);
+    alert(error&&error.code==="PGRST202"?"Chưa bật tính năng này (cần chạy file SQL 51).":"Không thể hoàn thành các đơn Buff like: "+m);
+  }
+};
+
+window.openBulkBuffSchedule = function(){
+  if(!currentManager || currentManager.email !== managerEmail){ alert("Bạn không có quyền quản lý đơn hàng."); return; }
+  const pad=n=>String(n).padStart(2,"0");
+  const toLocalInput=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes());
+  const start=new Date(); const end=new Date(start.getTime()+60*60*1000);
+  const old=document.getElementById("vkl-bulk-buff-schedule"); if(old) old.remove();
+  const modal=document.createElement("div");
+  modal.id="vkl-bulk-buff-schedule";
+  modal.style.cssText="position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:15px;";
+  modal.innerHTML=`
+    <div class="admin-dark-panel" style="width:100%;max-width:430px;max-height:90vh;overflow:auto">
+      <h3>ĐẶT THỜI GIAN TẤT CẢ ĐƠN BUFF LIKE</h3>
+      <p style="color:#aab8df">Áp dụng chung cho các đơn Buff like chưa hoàn thành, không ảnh hưởng đơn Chung Sức, ACC hoặc thẻ.</p>
+      <label>Trạng thái đơn hàng</label>
+      <input id="vkl-bulkbuff-status" value="Đang buff" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px">
+      <label>Thời gian bắt đầu</label>
+      <input id="vkl-bulkbuff-start" type="datetime-local" value="${toLocalInput(start)}" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px">
+      <label>Thời gian hoàn thành dự kiến</label>
+      <input id="vkl-bulkbuff-end" type="datetime-local" value="${toLocalInput(end)}" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px">
+      <label>Ghi chú cho khách hàng</label>
+      <textarea id="vkl-bulkbuff-note" placeholder="Nhập ghi chú..." style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px"></textarea>
+      <button type="button" onclick="window.saveBulkBuffSchedule()" style="width:100%;padding:13px;background:#16a36a;color:white;border:0;border-radius:9px;font-weight:bold">ÁP DỤNG CHO TẤT CẢ ĐƠN</button>
+      <button type="button" onclick="document.getElementById('vkl-bulk-buff-schedule').remove()" style="width:100%;padding:12px;margin-top:8px">HỦY</button>
+    </div>`;
+  document.body.appendChild(modal);
+};
+
+window.saveBulkBuffSchedule = async function(){
+  if(!currentManager || currentManager.email !== managerEmail){ alert("Bạn không có quyền quản lý đơn hàng."); return; }
+  const status=document.getElementById("vkl-bulkbuff-status").value.trim();
+  const startText=document.getElementById("vkl-bulkbuff-start").value;
+  const endText=document.getElementById("vkl-bulkbuff-end").value;
+  const note=document.getElementById("vkl-bulkbuff-note").value.trim();
+  const startAt=new Date(startText).getTime(), endAt=new Date(endText).getTime();
+  if(!status || !startText || !endText || !Number.isFinite(startAt) || !Number.isFinite(endAt) || endAt<=startAt){
+    alert("Vui lòng chọn thời gian hợp lệ. Thời gian kết thúc phải sau thời gian bắt đầu."); return;
+  }
+  if(!confirm("Áp dụng thời gian này cho tất cả đơn Buff like chưa hoàn thành?")) return;
+  const modal=document.getElementById("vkl-bulk-buff-schedule");
+  const btn=modal&&modal.querySelector("button");
+  if(btn){ btn.disabled=true; btn.textContent="ĐANG CẬP NHẬT..."; }
+  try{
+    const result=await vklDb.rpc("admin_set_all_buff_schedule",{p_status:status,p_start:startAt,p_end:endAt,p_note:note});
+    const count=Number(result)||0;
+    if(modal) modal.remove();
+    alert(count?("Đã cập nhật lịch cho "+count+" đơn Buff like."):"Không có đơn Buff like nào cần cập nhật.");
+    await window.renderOrderAdmin();
+  }catch(error){
+    console.error("Lỗi đặt thời gian hàng loạt Buff like:",error);
+    if(btn){ btn.disabled=false; btn.textContent="ÁP DỤNG CHO TẤT CẢ ĐƠN"; }
+    alert(error&&error.code==="PGRST202"?"Chưa bật tính năng này (cần chạy file SQL 51).":"Không thể cập nhật thời gian: "+String(error&&error.message||error));
   }
 };
 
