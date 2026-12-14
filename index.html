@@ -13752,6 +13752,9 @@ body:not(.dark) #vkl-customer-order-history .vkl-ord-table{background:#fffffff2!
 body:not(.dark) #vkl-customer-order-history .vkl-ord-table th{background:#e6ecfb!important;color:#14203f!important}
 body:not(.dark) #vkl-customer-order-history .vkl-ord-table td{color:#14203f!important}
 </style>
+<style>/* nhẹ máy khi mở trang thứ hạng (tránh Safari treo khi zoom) */
+html:has(#rank-progress-page[style*="display: block"]) #vklThemeBg,html:has(#rank-progress-page[style*="display: block"]) #vklThemeDeco,html:has(#rank-progress-page[style*="display: block"]) canvas{display:none!important}
+#rank-progress-page{contain:paint;-webkit-overflow-scrolling:touch}</style>
 </body>
 
 <style id="vkl-policy-dark-theme">
