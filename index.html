@@ -13881,6 +13881,27 @@ body:not(.tabs-hidden) .nav.home-tabs{visibility:visible}
   };
 })();
 </script>
+<style>
+/* LỊCH SỬ NẠP TIỀN: nền đặc dễ đọc + mỗi giao dịch là 1 thẻ trên điện thoại (không bị cắt cột) */
+body.dark #vkl-transfer-history-box{background:#0f1536f2!important;border:1px solid #2c3566!important;border-radius:16px!important;padding:14px!important;color:#fff!important}
+#vkl-transfer-history .vkl-hist-table{min-width:0!important}
+@media(max-width:700px){
+  #vkl-transfer-history .vkl-hist-table,#vkl-transfer-history .vkl-hist-table tbody{display:block;width:100%}
+  #vkl-transfer-history .vkl-hist-table thead{display:none}
+  #vkl-transfer-history .vkl-hist-table tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:10px 0;padding:12px;border:1px solid #3a4580;border-radius:12px;background:#1a2147;color:#fff}
+  body:not(.dark) #vkl-transfer-history .vkl-hist-table tr{background:#fff;border-color:#b8bfd6;color:#222936}
+  #vkl-transfer-history .vkl-hist-table td{display:block;border:0;padding:0;white-space:normal;font-size:13.5px;font-weight:700;background:transparent}
+  #vkl-transfer-history .vkl-hist-table td::before{display:block;font-size:11px;font-weight:600;opacity:.65;margin-bottom:2px}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(1)::before{content:"Nạp bằng"}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(2)::before{content:"Trước giao dịch"}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(3)::before{content:"Số tiền"}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(4)::before{content:"Sau giao dịch"}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(5)::before{content:"Ngày tạo"}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(6)::before{content:"Trạng thái"}
+  #vkl-transfer-history .vkl-hist-table tbody tr:nth-child(even){background:#1a2147}
+  body:not(.dark) #vkl-transfer-history .vkl-hist-table tbody tr:nth-child(even){background:#fff}
+}
+</style>
 </body>
 
 <style id="vkl-policy-dark-theme">
