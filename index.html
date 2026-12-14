@@ -10534,9 +10534,11 @@ window.vklSupportSend = async function() {
 
   window.renderTopupAdminList = async function () {
     if (!auth.currentUser || auth.currentUser.email?.toLowerCase() !== managerEmail) return;
-    const list = document.getElementById("vkl-topup-admin-list");
-    if (!list) return;
-    list.textContent = "Đang tải yêu cầu...";
+    const realList = document.getElementById("vkl-topup-admin-list");
+    if (!realList) return;
+    const myTok = window.__vklTopupTok = (window.__vklTopupTok || 0) + 1;
+    const list = document.createElement("div");
+    realList.textContent = "Đang tải yêu cầu...";
     try {
       const snap = await db.collection("topupRequests").limit(300).get();
       const allRequests = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }))
@@ -10564,8 +10566,8 @@ window.vklSupportSend = async function() {
           ? '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="vertical-align:-4px;margin-right:6px;fill:none;stroke:#f59e0b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
           : '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="vertical-align:-4px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M3 6h7l2 2h9v11H3z"/><path d="M3 9h18"/></svg>';
         sectionTitle.innerHTML=sectionIcon+cleanTitle+" ("+items.length+")";
-        sectionTitle.style.cssText="margin:18px 0 8px";
-        if(!title.includes("LỊCH SỬ ĐÃ DUYỆT")) list.appendChild(sectionTitle);
+        sectionTitle.style.cssText="margin:18px 0 8px;font-size:16px";
+        list.appendChild(sectionTitle);
         if(!items.length){const empty=document.createElement("p");empty.textContent=emptyText;list.appendChild(empty);return;}
         for(const request of items){
           const card=document.createElement("div");
@@ -10590,6 +10592,7 @@ window.vklSupportSend = async function() {
       }
       await addSection("🟠 YÊU CẦU ĐANG CHỜ",pending,"Không có yêu cầu nào đang chờ.");
       await addSection("📁 LỊCH SỬ ĐÃ DUYỆT / TỪ CHỐI",completed,"Chưa có yêu cầu nào đã được xử lý.");
+      const cardPane = document.createElement("div"); let cardPending = 0;
       /* THẺ CÀO: hiện chung trong mục này (chờ duyệt + đã xử lý, tự xoá sau 3 ngày) */
       try{
         const cardRows=await vklDb.rpc("admin_card_topups",{});
@@ -10598,15 +10601,36 @@ window.vklSupportSend = async function() {
         const cp=(cardRows||[]).filter(r=>r.status==="pending"), cd=(cardRows||[]).filter(r=>r.status!=="pending");
         const stTxt={approved:"Đã cộng Xu",rejected:"Bị từ chối"};
         const box=document.createElement("div");
-        let h='<h3 style="margin:18px 0 8px;display:block">&#128179; THẺ CÀO ĐANG CHỜ ('+cp.length+')</h3>';
+        let h='<h3 style="margin:18px 0 8px;display:block;font-size:16px">&#128179; THẺ CÀO ĐANG CHỜ ('+cp.length+')</h3>';
         if(!cp.length)h+='<p>Không có thẻ nào đang chờ.</p>';
         cp.forEach(r=>{h+='<div style="padding:12px;margin:10px 0;border:1px solid #52617f;border-radius:10px;background:#202b40;color:white;font-size:13px;line-height:1.7;overflow-wrap:anywhere"><b>'+esc2(r.username||"Khách")+'</b> • ID '+esc2(r.userId||"?")+'<br>'+esc2(r.carrier)+' • '+mny(r.face_value)+'đ<br>Seri: <b>'+esc2(r.serial)+'</b><br>Mã thẻ: <b>'+esc2(r.code)+'</b><br><span style="font-size:12px;opacity:.8">Thời gian: '+new Date(r.createdAt).toLocaleString("vi-VN")+'</span><div style="display:flex;gap:8px;margin-top:8px"><button type="button" onclick="window.vklAdminReviewCard('+r.id+',true,'+r.face_value+')" style="flex:1;padding:10px;border:0;border-radius:8px;background:#08a879;color:white;font-weight:bold">DUYỆT</button><button type="button" onclick="window.vklAdminReviewCard('+r.id+',false,0)" style="flex:1;padding:10px;border:0;border-radius:8px;background:#dc4661;color:white;font-weight:bold">TỪ CHỐI</button></div></div>'});
-        h+='<h3 style="margin:18px 0 8px;display:block">&#128193; LỊCH SỬ THẺ CÀO ('+cd.length+')</h3><p style="font-size:12px;opacity:.8">Thẻ đã xử lý tự xoá sau 3 ngày.</p>';
+        h+='<h3 style="margin:18px 0 8px;display:block;font-size:16px">&#128193; LỊCH SỬ THẺ CÀO ('+cd.length+')</h3><p style="font-size:12px;opacity:.8">Thẻ đã xử lý tự xoá sau 3 ngày.</p>';
         if(!cd.length)h+='<p>Chưa có thẻ nào đã được xử lý.</p>';
         cd.forEach(r=>{h+='<div style="padding:12px;margin:10px 0;border:1px solid #52617f;border-radius:10px;background:#202b40;color:white;font-size:12px;line-height:1.6;overflow-wrap:anywhere"><b>'+esc2(r.username||"Khách")+' • '+esc2(r.carrier)+' '+mny(r.face_value)+'đ</b><br>Seri: '+esc2(r.serial)+' | Mã: '+esc2(r.code)+'<br>'+(stTxt[r.status]||r.status)+(r.status==="approved"?" +"+mny(r.xu_amount)+" Xu":"")+(r.note?" | "+esc2(r.note):"")+' | '+new Date(r.createdAt).toLocaleString("vi-VN")+'</div>'});
-        box.innerHTML=h;list.appendChild(box);
+        box.innerHTML=h;cardPane.appendChild(box);cardPending=cp.length;
       }catch(cardErr){console.error("Lỗi tải thẻ cào:",cardErr);}
-    } catch(error){console.error("Lỗi tải yêu cầu nạp tiền:",error);list.textContent="Không tải được danh sách: "+(error.code||error.message);}
+      if(myTok !== window.__vklTopupTok) return;
+      const bankPending = pending.length;
+      const tabKey = window.__vklTopupTab || (bankPending === 0 && cardPending > 0 ? "card" : "bank");
+      const wrap = document.createElement("div");
+      const bar = document.createElement("div");
+      bar.style.cssText = "display:flex;gap:8px;margin:10px 0 4px";
+      const mk = (key, label, n) => {
+        const b = document.createElement("button"); b.type = "button";
+        const on = key === tabKey;
+        b.innerHTML = label + (n ? ' <span style="background:#ef4444;color:#fff;border-radius:10px;padding:1px 7px;font-size:12px;margin-left:4px">' + n + '</span>' : '');
+        b.style.cssText = "flex:1;padding:11px 6px;border-radius:10px;font-weight:bold;border:1px solid " + (on ? "#8b7cff" : "#52617f") + ";background:" + (on ? "linear-gradient(135deg,#6a5cff,#a855f7)" : "#202b40") + ";color:#fff";
+        b.onclick = () => { window.__vklTopupTab = key; bankWrap.style.display = key === "bank" ? "block" : "none"; cardPane.style.display = key === "card" ? "block" : "none"; [...bar.children].forEach((c, i) => { const act = (i === 0) === (key === "bank"); c.style.background = act ? "linear-gradient(135deg,#6a5cff,#a855f7)" : "#202b40"; c.style.borderColor = act ? "#8b7cff" : "#52617f"; }); };
+        return b;
+      };
+      const bankWrap = document.createElement("div"); bankWrap.appendChild(list);
+      bankWrap.style.display = tabKey === "bank" ? "block" : "none";
+      cardPane.style.display = tabKey === "card" ? "block" : "none";
+      bar.append(mk("bank", "CHUYỂN KHOẢN", bankPending), mk("card", "THẺ CÀO", cardPending));
+      wrap.append(bar, bankWrap, cardPane);
+      realList.innerHTML = ""; realList.appendChild(wrap);
+      return;
+    } catch(error){console.error("Lỗi tải yêu cầu nạp tiền:",error);realList.textContent="Không tải được danh sách: "+(error.code||error.message);}
   };
 
   window.vklAdminReviewCard = async function(id, ok, face){
