@@ -13888,16 +13888,17 @@ body.dark #vkl-transfer-history-box{background:#0f1536f2!important;border:1px so
 @media(max-width:700px){
   #vkl-transfer-history .vkl-hist-table,#vkl-transfer-history .vkl-hist-table tbody{display:block;width:100%}
   #vkl-transfer-history .vkl-hist-table thead{display:none}
-  #vkl-transfer-history .vkl-hist-table tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:10px 0;padding:12px;border:1px solid #3a4580;border-radius:12px;background:#1a2147;color:#fff}
+  #vkl-transfer-history .vkl-hist-table tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"m s" "a st" "b b" "d d";gap:3px 10px;align-items:center;margin:8px 0;padding:10px 12px;border:1px solid #3a4580;border-radius:12px;background:#1a2147;color:#fff}
   body:not(.dark) #vkl-transfer-history .vkl-hist-table tr{background:#fff;border-color:#b8bfd6;color:#222936}
-  #vkl-transfer-history .vkl-hist-table td{display:block;border:0;padding:0;white-space:normal;font-size:13.5px;font-weight:700;background:transparent}
-  #vkl-transfer-history .vkl-hist-table td::before{display:block;font-size:11px;font-weight:600;opacity:.65;margin-bottom:2px}
-  #vkl-transfer-history .vkl-hist-table td:nth-child(1)::before{content:"Nạp bằng"}
-  #vkl-transfer-history .vkl-hist-table td:nth-child(2)::before{content:"Trước giao dịch"}
-  #vkl-transfer-history .vkl-hist-table td:nth-child(3)::before{content:"Số tiền"}
-  #vkl-transfer-history .vkl-hist-table td:nth-child(4)::before{content:"Sau giao dịch"}
-  #vkl-transfer-history .vkl-hist-table td:nth-child(5)::before{content:"Ngày tạo"}
-  #vkl-transfer-history .vkl-hist-table td:nth-child(6)::before{content:"Trạng thái"}
+  #vkl-transfer-history .vkl-hist-table td{display:block;border:0;padding:0;white-space:normal;font-size:12.5px;font-weight:600;background:transparent;line-height:1.4}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(1){grid-area:m;font-size:14.5px;font-weight:800}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(3){grid-area:s;font-size:15px;font-weight:800;text-align:right}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(2){grid-area:a;opacity:.8}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(4){grid-area:b;opacity:.8}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(5){grid-area:d;opacity:.65;font-size:11.5px}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(6){grid-area:st;text-align:right}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(2)::before{content:"Trước: ";opacity:.7}
+  #vkl-transfer-history .vkl-hist-table td:nth-child(4)::before{content:"Sau: ";opacity:.7}
   #vkl-transfer-history .vkl-hist-table tbody tr:nth-child(even){background:#1a2147}
   body:not(.dark) #vkl-transfer-history .vkl-hist-table tbody tr:nth-child(even){background:#fff}
 }
