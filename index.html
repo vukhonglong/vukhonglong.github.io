@@ -12579,6 +12579,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
   function mount(){
     var body=document.getElementById('modalBody'); if(!body) return null;
     Array.prototype.slice.call(body.children).forEach(function(c){ body.removeChild(c) });
+    body.insertAdjacentHTML('afterbegin','<button type="button" class="vkl-admin-back vkl-ev-back" onclick="openModal(\'events\')" style="display:inline-flex;align-items:center;width:fit-content;padding:10px 12px;margin:0 0 12px;border-radius:10px">← QUAY LẠI SỰ KIỆN</button>');
     var box=document.createElement('div'); box.id='vklChest'; body.appendChild(box);
     return box;
   }
@@ -13860,6 +13861,7 @@ body:not(.tabs-hidden) .nav.home-tabs{visibility:visible}
   window.openModal=function(type){
     var r=_o.apply(this,arguments);
     try{
+      if(type==="topup-x2"){var mb=document.getElementById("modalBody");if(mb&&!mb.querySelector(".vkl-ev-back"))mb.insertAdjacentHTML("afterbegin",'<button type="button" class="vkl-admin-back vkl-ev-back" onclick="openModal(\'events\')" style="display:inline-flex;align-items:center;width:fit-content;padding:10px 12px;margin:0 0 12px;border-radius:10px">← QUAY LẠI SỰ KIỆN</button>');}
       var m=document.getElementById("modal");
       if(m&&m.classList.contains("page-mode")){
         document.body.classList.remove("tabs-hidden");
