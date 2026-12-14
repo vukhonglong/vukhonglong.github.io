@@ -11917,7 +11917,7 @@ window.vklPaginate=function(container,selector,perPage,pagerHost){
   window.vklOldAccount=function(tab){ window.__vklOldAcct=true; try{ openModal('account') } finally { window.__vklOldAcct=false } if(tab){ ['info','security','intro','topup'].forEach(function(k){ var e=document.getElementById('vkl-tab-'+k); if(e) e.style.display=(k===tab?'block':'none') }); if(window.showAccountTab){ try{ showAccountTab(tab) }catch(e){} } } };
   function render(){
     var body=g('modalBody'), t=g('vklProfTpl'); if(!body||!t) return;
-    Array.prototype.slice.call(body.children).forEach(function(c,i){ if(i>0) body.removeChild(c) }); body.appendChild(t.content.cloneNode(true));
+    Array.prototype.slice.call(body.children).forEach(function(c){ body.removeChild(c) }); body.appendChild(t.content.cloneNode(true));
     var n=((g('home-info-name')||{}).textContent||'').trim(), id=((g('home-info-id')||{}).textContent||'').trim(), b=((g('home-info-balance')||{}).textContent||'').trim(), vt=((g('home-info-virtual-balance')||{}).textContent||'').trim();
     var em=''; try{em=(window.auth.currentUser.email||'').toLowerCase()}catch(e){}
     var nm=n&&!/^(Đang tải|Vui lòng)/i.test(n)?n:(em.split('@')[0]||'Khách');
@@ -12578,7 +12578,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
 
   function mount(){
     var body=document.getElementById('modalBody'); if(!body) return null;
-    Array.prototype.slice.call(body.children).forEach(function(c,i){ if(i>0) body.removeChild(c) });
+    Array.prototype.slice.call(body.children).forEach(function(c){ body.removeChild(c) });
     var box=document.createElement('div'); box.id='vklChest'; body.appendChild(box);
     return box;
   }
@@ -13851,7 +13851,7 @@ body:not(.tabs-hidden) .nav.home-tabs{visibility:visible}
 </style>
 <script>
 (function(){
-  var MAP={transfer:1,mailbox:2,history:3,account:4,events:4,"topup-x2":1};
+  var MAP={transfer:1,mailbox:2,history:3,account:4,events:4,"topup-x2":4};
   function setActive(i){
     var bs=document.querySelectorAll(".nav.home-tabs button");
     bs.forEach(function(b,k){b.classList.toggle("active",k===i)});
