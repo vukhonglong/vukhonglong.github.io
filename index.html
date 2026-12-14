@@ -5064,6 +5064,13 @@ if (clearOldMailsButton && isAdmin) {
     clearOldMailsButton.disabled = true;
     try {
       await vklDb.rpc("admin_clear_mailbox");
+      // Các thẻ "Đơn hàng mới nhất" cũng được xóa (ẩn) cùng lúc.
+      try{
+        const ids=JSON.parse(localStorage.getItem("vklHiddenAdminOrderIds")||"[]");
+        const set=new Set(Array.isArray(ids)?ids:[]);
+        document.querySelectorAll('[data-admin-order-card="1"]').forEach(el=>{const id=el.getAttribute("data-order-id");if(id)set.add(id)});
+        localStorage.setItem("vklHiddenAdminOrderIds",JSON.stringify([...set]));
+      }catch(_){}
       alert("Đã xóa tất cả thư cũ.");
       await window.loadMailboxMessages();
     } catch (error) {
@@ -5270,6 +5277,7 @@ list.textContent = "Đang tải thư...";
           }
         };
         item.setAttribute("data-admin-order-card", "1");
+        item.setAttribute("data-order-id", String(order.id));
         item.append(title, detail, date, deleteOrderButton);
         list.appendChild(item);
       });
