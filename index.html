@@ -4208,6 +4208,7 @@ if (transferUser) {
  if(type === "topup-x2"){
   body.innerHTML = `
    <div style="max-width:560px;margin:0 auto;padding-bottom:24px">
+    <button type="button" onclick='openModal("events")' style="width:100%;margin:0 0 12px;padding:12px;border:1px solid #d5a75d;border-radius:13px;background:transparent;color:inherit;font-weight:850">← QUAY LẠI SỰ KIỆN</button>
     <style>
      @keyframes vklX2Shine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
      @keyframes vklX2Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -4235,7 +4236,6 @@ if (transferUser) {
      </div>
     </div>
     <button type="button" onclick='openModal("transfer")' style="width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:linear-gradient(100deg,#e17b17,#f6b038);color:#fff;font-size:15px;font-weight:950;letter-spacing:.5px;box-shadow:0 9px 20px #b45a1855">NẠP NGAY ➜</button>
-    <button type="button" onclick='openModal("events")' style="width:100%;margin-top:9px;padding:12px;border:1px solid #d5a75d;border-radius:13px;background:transparent;color:inherit;font-weight:850">← QUAY LẠI SỰ KIỆN</button>
    </div>
   `;
   if(window.loadTopupMilestones) window.loadTopupMilestones();
