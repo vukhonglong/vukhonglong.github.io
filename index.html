@@ -13861,7 +13861,6 @@ body:not(.tabs-hidden) .nav.home-tabs{visibility:visible}
   window.openModal=function(type){
     var r=_o.apply(this,arguments);
     try{
-      if(type==="topup-x2"){var mb=document.getElementById("modalBody");if(mb&&!mb.querySelector(".vkl-ev-back"))mb.insertAdjacentHTML("afterbegin",'<button type="button" class="vkl-admin-back vkl-ev-back" onclick="openModal(\'events\')" style="display:inline-flex;align-items:center;width:fit-content;padding:10px 12px;margin:0 0 12px;border-radius:10px">← QUAY LẠI SỰ KIỆN</button>');}
       var m=document.getElementById("modal");
       if(m&&m.classList.contains("page-mode")){
         document.body.classList.remove("tabs-hidden");
@@ -13904,6 +13903,13 @@ body:not(.dark) #vkl-transfer-history .vkl-hist-table th,body:not(.dark) #vkl-tr
 body:not(.dark) #vkl-transfer-history .vkl-hist-table th{background:#e3e6f0!important;color:#222936}
 body:not(.dark) #vkl-transfer-history .vkl-hist-table tbody tr{background:#fff}
 </style>
+<script>
+/* Từ Vòng quay may mắn bấm "← Sự kiện" thì mở lại danh sách Sự kiện */
+(function(){
+  function go(){ if(location.hash==="#events"&&window.openModal){ try{ history.replaceState(null,"",location.pathname+location.search) }catch(e){} window.openModal("events"); } }
+  if(document.readyState==="complete") setTimeout(go,300); else window.addEventListener("load",function(){setTimeout(go,500)});
+})();
+</script>
 </body>
 
 <style id="vkl-policy-dark-theme">
