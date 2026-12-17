@@ -4208,7 +4208,7 @@ if (transferUser) {
  if(type === "topup-x2"){
   body.innerHTML = `
    <div style="max-width:560px;margin:0 auto;padding-bottom:24px">
-    <button type="button" onclick='openModal("events")' style="width:100%;margin:0 0 12px;padding:12px;border:1px solid #d5a75d;border-radius:13px;background:transparent;color:inherit;font-weight:850">← QUAY LẠI SỰ KIỆN</button>
+    <button type="button" onclick='openModal("events")' style="display:inline-flex;align-items:center;gap:8px;width:fit-content;margin:0 0 14px;padding:10px 13px;border:1px solid #4b2c69;border-radius:12px;background:#1a1027;color:#eadcff;font-weight:750;font-size:15px;cursor:pointer;font-family:inherit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Sự kiện</button>
     <style>
      @keyframes vklX2Shine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
      @keyframes vklX2Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -12579,7 +12579,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
   function mount(){
     var body=document.getElementById('modalBody'); if(!body) return null;
     Array.prototype.slice.call(body.children).forEach(function(c){ body.removeChild(c) });
-    body.insertAdjacentHTML('afterbegin','<button type="button" class="vkl-admin-back vkl-ev-back" onclick="openModal(\'events\')" style="display:inline-flex;align-items:center;width:fit-content;padding:10px 12px;margin:0 0 12px;border-radius:10px">← QUAY LẠI SỰ KIỆN</button>');
+    body.insertAdjacentHTML('afterbegin','<button type="button" class="vkl-ev-back" onclick="openModal(\'events\')" style="display:inline-flex;align-items:center;gap:8px;width:fit-content;margin:0 0 14px;padding:10px 13px;border:1px solid #4b2c69;border-radius:12px;background:#1a1027;color:#eadcff;font-weight:750;font-size:15px;cursor:pointer;font-family:inherit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Sự kiện</button>');
     var box=document.createElement('div'); box.id='vklChest'; body.appendChild(box);
     return box;
   }
