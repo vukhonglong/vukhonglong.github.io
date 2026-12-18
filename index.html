@@ -11553,7 +11553,7 @@ function vklApplyLineIcons(){
  };
  const make=(key)=>'<svg class="vkl-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[key]||paths.star)+'</svg>';
  document.querySelectorAll('.home-tabs button').forEach((b,i)=>{
-  const keys=['home','wallet','mail','cart','user'];
+  const keys=['home','wallet','zap','cart','user'];
   const s=b.querySelector('span'); if(s) s.innerHTML=make(keys[i]);
  });
  document.querySelectorAll('#quick .action').forEach((b,i)=>{
