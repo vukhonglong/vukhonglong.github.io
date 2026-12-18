@@ -13954,27 +13954,36 @@ body.dark #vkl-faq-modal > div a {
 
 
 <style>
-/* VKL: nút Flash Sale nổi bật ở chính giữa thanh điều hướng */
+/* VKL: nút Flash Sale dạng huy hiệu tròn nổi giữa thanh điều hướng */
 .nav.home-tabs button.flash-sale-tab{
-  position:relative;z-index:2;transform:translateY(-12px);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  color:#fff!important;font-size:10px;font-weight:900;line-height:1.15;
-  text-shadow:0 1px 3px #20104c;
+  position:relative;z-index:3;align-self:stretch;overflow:visible;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  min-width:0;padding:0 1px 5px!important;margin:0;
+  color:#fff!important;background:transparent!important;
+  font-size:10px;font-weight:900;line-height:1.1;text-shadow:0 1px 3px #080d27;
+  transform:none!important;border:0!important;box-shadow:none!important;
 }
 .nav.home-tabs button.flash-sale-tab span{
-  width:54px;height:54px;margin:0 0 3px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  color:#fff;background:linear-gradient(145deg,#ff8a24 0%,#f04465 48%,#8b42e8 100%);
-  border:3px solid #fff;box-shadow:0 0 0 3px #f0446570,0 7px 20px #a33df0a8,0 0 18px #ff6a4c88;
-  animation:vklFlashPulse 2s ease-in-out infinite;
+  position:absolute;left:50%;top:-23px;transform:translateX(-50%);
+  width:64px;height:64px;box-sizing:border-box;margin:0!important;padding:0;
+  border-radius:50%;display:flex!important;align-items:center;justify-content:center;
+  color:#fff;background:radial-gradient(circle at 35% 25%,#ffbd64 0%,#ff684c 27%,#d92f76 57%,#713ce5 82%,#252c75 100%);
+  border:4px solid #f8eaff;
+  outline:3px solid #a84dff;
+  box-shadow:0 0 0 6px #b94dff35,0 5px 18px #ff4c9a99,0 0 26px #8d55ff;
 }
-.nav.home-tabs button.flash-sale-tab span svg{width:25px;height:25px;margin:0}
-body.dark .nav.home-tabs button.flash-sale-tab{color:#fff!important}
-@keyframes vklFlashPulse{0%,100%{filter:brightness(1);box-shadow:0 0 0 3px #f0446570,0 7px 20px #a33df0a8,0 0 18px #ff6a4c88}50%{filter:brightness(1.16);box-shadow:0 0 0 5px #f0446540,0 8px 25px #a33df0cc,0 0 23px #ff6a4caa}}
+.nav.home-tabs button.flash-sale-tab span:before{
+  content:"";position:absolute;inset:5px;border:1px solid #ffffff9c;border-radius:50%;
+  box-shadow:inset 0 0 12px #fff5;
+}
+.nav.home-tabs button.flash-sale-tab span svg{
+  position:relative;z-index:1;width:28px;height:28px;margin:0!important;
+  filter:drop-shadow(0 2px 3px #3b155c);
+}
+.nav.home-tabs button.flash-sale-tab:active span{filter:brightness(1.18);transform:translateX(-50%) scale(.94)}
 .vkl-mail-unread-dot{width:10px;height:10px;min-width:10px;border-radius:50%;background:#ff263f;border:1.5px solid #fff;box-shadow:0 0 0 2px #ff263f35;pointer-events:none}
 .nav.home-tabs .vkl-mail-unread-dot{position:absolute;left:calc(50% + 8px);top:3px}
 .vkl-mail-tile{position:relative}
 .vkl-mail-tile .vkl-mail-unread-dot{position:absolute;top:9px;right:10px}
-\n
 </style>
 </html>
