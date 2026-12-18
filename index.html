@@ -11602,8 +11602,7 @@ else vklApplyLineIcons();
  function svg(k){if(k==='settings')return '<img class="vkl-line-icon" src="https://www.svgrepo.com/show/547161/settings.svg" alt="" width="24" height="24" style="width:24px;height:24px;object-fit:contain;display:block">';return '<svg class="vkl-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[k]||p.chart)+'</svg>'}
  function put(el,k){if(el&&!el.dataset.vklIcon){el.innerHTML=svg(k);el.dataset.vklIcon='1'}}
  function apply(){
-  const mailboxTab=document.querySelectorAll('.home-tabs button')[2];
-  if(mailboxTab) put(mailboxTab.querySelector('span'),'mail');
+  // Flash Sale ở tab giữa: giữ nguyên icon tia sét, không ghi đè thành icon hộp thư.
   const clearMails=document.getElementById('vkl-clear-old-mails');
   if(clearMails&&!clearMails.dataset.vklIcon){clearMails.innerHTML=svg('trash')+' XÓA TẤT CẢ THƯ CŨ';clearMails.dataset.vklIcon='1'}
   const sendHeading=[...document.querySelectorAll('#vkl-mailbox-admin h3')].find(el=>el.textContent.includes('GỬI THÔNG BÁO'));
