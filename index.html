@@ -2875,7 +2875,7 @@ function update(){
  const count = cloneMode ? getCloneQuantity() : getCodes().length;
  const pack = selected ? PACKAGES[selected] : null;
  const quantity = pack ? (cloneMode ? count : count * pack.quantity) : 0;
- const total = pack ? window.vklSvcPrice(count * pack.price) : 0;
+ const total = pack ? (isGarenaService() ? count * pack.price : window.vklSvcPrice(count * pack.price)) : 0;
  document.getElementById("lines").textContent = count;
  document.getElementById("lines").previousElementSibling.textContent = cloneMode ? "Số Lượng " : "Số dòng mã";
  document.getElementById("quantityLabel").textContent = "Trạng Thái";
