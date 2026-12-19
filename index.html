@@ -14001,4 +14001,25 @@ body.dark .nav.home-tabs button.flash-sale-tab:after{color:#d2d5ff}
 .vkl-mail-tile{position:relative}
 .vkl-mail-tile .vkl-mail-unread-dot{position:absolute;top:9px;right:10px}
 </style>
+<style>
+/* DECOR nút Flash Sale: to hơn, nổi cao hơn, viền sáng + nhịp thở, nhãn luôn hiện đủ */
+.nav.home-tabs button.flash-sale-tab,
+.nav.home-tabs button.flash-sale-tab.active,
+.nav.home-tabs button.flash-sale-tab:active{
+  flex:0 0 62px!important;width:62px!important;min-width:62px!important;max-width:62px!important;
+  height:62px!important;min-height:62px!important;max-height:62px!important;
+  border:3px solid #fff4ff!important;outline:3px solid #8f4dff!important;
+  background:radial-gradient(circle at 32% 22%,#ffd36e 0%,#ff8a3d 26%,#ff3d77 56%,#9a3cf0 84%,#4a2fb8 100%)!important;
+  box-shadow:0 0 0 5px #a855f738,0 8px 20px #ff3d7799,0 0 26px #a855f7cc,inset 0 2px 5px #ffffff66!important;
+  transform:translateY(-14px)!important;
+  animation:vklFlashBreath 2.4s ease-in-out infinite;
+}
+.nav.home-tabs button.flash-sale-tab span svg{width:30px!important;height:30px!important;fill:#fff!important;stroke:#fff!important;stroke-width:1.2!important;filter:drop-shadow(0 2px 4px #5b1a7c)!important}
+.nav.home-tabs button.flash-sale-tab:after{
+  bottom:-13px!important;font-size:10.5px!important;font-weight:950!important;letter-spacing:.2px;
+  background:linear-gradient(90deg,#ff9a3d,#ff3d77,#b05cff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important
+}
+body.dark .nav.home-tabs button.flash-sale-tab,body.dark .nav.home-tabs button.flash-sale-tab.active,body.dark .nav.home-tabs button.flash-sale-tab:active,html[data-vkl-theme] .nav.home-tabs button.flash-sale-tab{background:radial-gradient(circle at 32% 22%,#ffd36e 0%,#ff8a3d 26%,#ff3d77 56%,#9a3cf0 84%,#4a2fb8 100%)!important;color:#fff!important}
+@keyframes vklFlashBreath{0%,100%{box-shadow:0 0 0 5px #a855f738,0 8px 20px #ff3d7799,0 0 26px #a855f7cc,inset 0 2px 5px #ffffff66}50%{box-shadow:0 0 0 9px #a855f72a,0 10px 24px #ff3d77cc,0 0 38px #c77dffee,inset 0 2px 5px #ffffff66}}
+</style>
 </html>
