@@ -2733,7 +2733,7 @@ async function submitBuffOrder(){
  const error = buffAmountError();
  if (error) return alert(error);
  const amount = Number(document.getElementById("buffAmount").value);
- const total = amount / model.per * model.price;
+ const total = window.vklSvcPrice(amount / model.per * model.price);
  if (!confirm("Xác nhận đặt " + model.service + "?\n\nNhân vật/UID: " + target +
    "\nSố lượng: " + numberFormat(amount) + " " + model.unit +
    "\nTổng tiền: " + money(total))) return;
@@ -2875,7 +2875,7 @@ function update(){
  const count = cloneMode ? getCloneQuantity() : getCodes().length;
  const pack = selected ? PACKAGES[selected] : null;
  const quantity = pack ? (cloneMode ? count : count * pack.quantity) : 0;
- const total = pack ? count * pack.price : 0;
+ const total = pack ? window.vklSvcPrice(count * pack.price) : 0;
  document.getElementById("lines").textContent = count;
  document.getElementById("lines").previousElementSibling.textContent = cloneMode ? "Số Lượng " : "Số dòng mã";
  document.getElementById("quantityLabel").textContent = "Trạng Thái";
@@ -13729,7 +13729,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
 </style>
 <script>
 (function(){
-  var LV=[["Tiểu Hành Tinh",0,0,0,"#9aa4b8"],["Sao Thủy",20000,5,2,"#d9dff0"],["Sao Kim",50000,10,4,"#ffd34d"],["Trái Đất",100000,15,6,"#4fc3f7"],["Sao Hỏa",200000,20,8,"#ff7a4d"],["Sao Mộc",500000,25,10,"#ff9a5a"],["Sao Thổ",1000000,30,12,"#ffd54f"],["Sao Thiên Vương",2000000,35,14,"#4dd0e1"],["Sao Hải Vương",5000000,40,16,"#6a95ff"],["Tinh Vân / Hố Đen",10000000,45,18,"#b388ff"]];
+  var LV=[["Tiểu Hành Tinh",0,0,0,"#9aa4b8"],["Sao Thủy",20000,0,2,"#d9dff0"],["Sao Kim",50000,0,4,"#ffd34d"],["Trái Đất",100000,5,6,"#4fc3f7"],["Sao Hỏa",200000,10,8,"#ff7a4d"],["Sao Mộc",500000,15,10,"#ff9a5a"],["Sao Thổ",1000000,20,12,"#ffd54f"],["Sao Thiên Vương",2000000,30,14,"#4dd0e1"],["Sao Hải Vương",5000000,50,16,"#6a95ff"],["Tinh Vân / Hố Đen",10000000,80,18,"#b388ff"]];
   var uid=0;
   function money(n){return Number(n||0).toLocaleString("vi-VN")}
   /* vẽ 10 hành tinh bằng SVG */
@@ -13775,14 +13775,14 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
     var cur=L[idx],nxt=L[idx+1],max=idx>=9;
     var pct=max?100:Math.min(100,Math.max(0,(total-cur[1])/(nxt[1]-cur[1])*100));
     var h='<div class="rk-close"><button type="button" onclick="closeRankProgress()" aria-label="Đóng">✕</button></div>';
-    h+='<div class="rk-top"><div class="pl">'+window.vklPlanet(idx)+'</div><div style="flex:1;min-width:0"><small>BẠN ĐANG Ở QUỸ ĐẠO</small><h2>'+cur[0]+'</h2><div class="rk-tags"><span class="g">Giảm '+cur[2]+'% phí thẻ cào</span><span class="o">Cộng +'+cur[3]+'% khi nạp</span></div>'
+    h+='<div class="rk-top"><div class="pl">'+window.vklPlanet(idx)+'</div><div style="flex:1;min-width:0"><small>BẠN ĐANG Ở QUỸ ĐẠO</small><h2>'+cur[0]+'</h2><div class="rk-tags">'+(cur[2]>0?'<span class="g">Giảm '+cur[2]+'% giá dịch vụ</span>':'')+'<span class="o">Cộng +'+cur[3]+'% khi nạp</span></div>'
       +'<div class="rk-pr"><span>'+(max?"Đã đạt cấp cao nhất!":"Cần thêm "+money(nxt[1]-total)+"đ để lên "+nxt[0])+'</span><b>'+pct.toFixed(1)+'%</b></div><div class="rk-bar"><i style="width:'+pct+'%"></i></div></div></div>';
     h+='<div class="rk-sum"><div><small>Tổng nạp tích lũy</small><strong>'+money(total)+'đ</strong></div><button type="button" onclick="closeRankProgress();openModal(\'transfer\')">+ Tiếp Nhiên Liệu</button></div>';
-    h+='<div class="rk-h">🪐 Hệ Mặt Trời 8 Hành Tinh + Tiểu Hành Tinh + Tinh Vân / Hố Đen (10 Cấp · −5% phí thẻ cào / Cấp · +2% khi nạp / Cấp)</div><div class="rk-grid">';
+    h+='<div class="rk-h">🪐 Hệ Mặt Trời 8 Hành Tinh + Tiểu Hành Tinh + Tinh Vân / Hố Đen (10 Cấp · giảm đến −80% giá dịch vụ · +2% khi nạp / Cấp)</div><div class="rk-grid">';
     L.forEach(function(x,i){
       var done=total>=x[1],p=done?100:Math.min(100,total/x[1]*100);
       h+='<div class="rk-card'+(i===idx?" cur":"")+'" style="--ac:'+x[4]+'"><div class="hd"><div class="pl">'+window.vklPlanet(i)+'</div><div><small>CẤP '+i+(i===idx?" · ĐANG Ở ĐÂY":"")+'</small><b>'+x[0]+'</b><em>'+money(x[1])+'đ</em></div></div><ul>'
-        +(i===0?'<li>Cấp khởi đầu, chưa có ưu đãi</li><li>Nạp để bắt đầu lên cấp</li>':'<li>Giảm '+x[2]+'% phí thẻ cào</li><li>Cộng thêm +'+x[3]+'% khi nạp Xu</li><li>Huy hiệu hành tinh '+x[0]+'</li>')
+        +(i===0?'<li>Cấp khởi đầu, chưa có ưu đãi</li><li>Nạp để bắt đầu lên cấp</li>':''+(x[2]>0?'<li>Giảm '+x[2]+'% giá dịch vụ</li>':'')+'<li>Cộng thêm +'+x[3]+'% khi nạp Xu</li><li>Huy hiệu hành tinh '+x[0]+'</li>')
         +'</ul><div class="ft"><span>'+(done?"Đã mở khóa":"Chưa mở khóa")+'</span><b>'+(done?"100":p.toFixed(1))+'%</b></div><div class="rk-bar"><i style="width:'+p+'%"></i></div></div>';
     });
     content.innerHTML=h+'</div>';
@@ -13909,6 +13909,11 @@ body:not(.dark) #vkl-transfer-history .vkl-hist-table tbody tr{background:#fff}
   function go(){ if(location.hash==="#events"&&window.openModal){ try{ history.replaceState(null,"",location.pathname+location.search) }catch(e){} window.openModal("events"); } }
   if(document.readyState==="complete") setTimeout(go,300); else window.addEventListener("load",function(){setTimeout(go,500)});
 })();
+</script>
+<script>
+/* Giảm giá dịch vụ theo cấp (khớp với server: hàm rank_service_pct) */
+window.vklSvcPct=function(){try{var d=window.currentRankData||{};var i=Math.max(0,Math.min(9,Number(d.rankIndex)||0));var L=window.vklRankLevels||[];return Number((L[i]||[])[2])||0}catch(e){return 0}};
+window.vklSvcPrice=function(t){var p=window.vklSvcPct();t=Number(t)||0;return p>0&&t>0?Math.max(1,Math.round(t*(100-p)/100)):t};
 </script>
 </body>
 
