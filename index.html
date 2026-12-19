@@ -14071,37 +14071,21 @@ body.dark .nav.home-tabs button.flash-sale-tab,body.dark .nav.home-tabs button.f
 @keyframes vklFlashBreath{0%,100%{box-shadow:0 0 0 5px #a855f738,0 8px 20px #ff3d7799,0 0 26px #a855f7cc,inset 0 2px 5px #ffffff66}50%{box-shadow:0 0 0 9px #a855f72a,0 10px 24px #ff3d77cc,0 0 38px #c77dffee,inset 0 2px 5px #ffffff66}}
 </style>
 <style>
-/* DECOR v3 nút Flash Sale: lõi tối + tia sét vàng, vòng cầu vồng xoay, tia lấp lánh */
+/* Nút Flash Sale dùng ảnh riêng của chủ web */
 .nav.home-tabs button.flash-sale-tab,
 .nav.home-tabs button.flash-sale-tab.active,
 .nav.home-tabs button.flash-sale-tab:active,
 body.dark .nav.home-tabs button.flash-sale-tab,
 html[data-vkl-theme] .nav.home-tabs button.flash-sale-tab{
-  flex:0 0 60px!important;width:60px!important;min-width:60px!important;max-width:60px!important;
-  height:60px!important;min-height:60px!important;max-height:60px!important;
-  border:0!important;outline:0!important;
-  background:radial-gradient(circle at 50% 35%,#4a1d8f 0%,#2a1160 55%,#150a38 100%)!important;
-  box-shadow:0 0 0 3px #150a38,0 6px 18px #ff3d7788,0 0 24px #a855f7aa!important;
-  transform:translateY(-15px)!important;animation:vklFlashPop 2.2s ease-in-out infinite!important;
+  flex:0 0 62px!important;width:62px!important;min-width:62px!important;max-width:62px!important;
+  height:62px!important;min-height:62px!important;max-height:62px!important;
+  border:0!important;outline:0!important;border-radius:50%!important;padding:0!important;
+  background:#12061f url(banners/flash-sale-icon.png) center/100% 100% no-repeat!important;
+  box-shadow:0 0 0 2px #12061f,0 6px 18px #ff2d5f88,0 0 22px #a855f799!important;
+  transform:translateY(-14px)!important;animation:vklFlashImgPulse 2.2s ease-in-out infinite!important;
 }
-.nav.home-tabs button.flash-sale-tab span{position:relative!important;overflow:visible!important}
-.nav.home-tabs button.flash-sale-tab span:before{
-  content:""!important;display:block!important;position:absolute;inset:-6px;border-radius:50%;
-  background:conic-gradient(from 0deg,#ffd36e,#ff3d77,#a855f7,#3fe0ff,#ffd36e);
-  -webkit-mask:radial-gradient(circle,transparent 0 62%,#000 64% 100%);mask:radial-gradient(circle,transparent 0 62%,#000 64% 100%);
-  animation:vklFlashSpin 3s linear infinite;pointer-events:none;
-}
-.nav.home-tabs button.flash-sale-tab span:after{
-  content:"✦";position:absolute;top:-9px;right:-7px;font-size:13px;color:#fff3b0;text-shadow:0 0 8px #ffd36e;
-  animation:vklFlashTwinkle 1.6s ease-in-out infinite;pointer-events:none;
-}
-.nav.home-tabs button.flash-sale-tab span svg{
-  width:30px!important;height:30px!important;fill:#ffd84a!important;stroke:#fff1a8!important;stroke-width:1!important;
-  filter:drop-shadow(0 0 6px #ffb82e) drop-shadow(0 0 2px #fff)!important;position:relative!important;z-index:2!important;
-}
+.nav.home-tabs button.flash-sale-tab span{display:none!important}
 .nav.home-tabs button.flash-sale-tab:after{content:none!important;display:none!important}
-@keyframes vklFlashSpin{to{transform:rotate(360deg)}}
-@keyframes vklFlashTwinkle{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
-@keyframes vklFlashPop{0%,100%{box-shadow:0 0 0 3px #150a38,0 6px 18px #ff3d7788,0 0 22px #a855f7aa}50%{box-shadow:0 0 0 3px #150a38,0 8px 22px #ff3d77cc,0 0 36px #c77dffee}}
+@keyframes vklFlashImgPulse{0%,100%{box-shadow:0 0 0 2px #12061f,0 6px 16px #ff2d5f77,0 0 18px #a855f788}50%{box-shadow:0 0 0 2px #12061f,0 8px 22px #ff2d5fcc,0 0 32px #c77dffdd}}
 </style>
 </html>
