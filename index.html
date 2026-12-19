@@ -4703,13 +4703,14 @@ XEM THÊM
 .vkl-top10-name{display:flex;align-items:center;gap:9px;min-width:0}
 .vkl-top10-tag{display:block;font-size:11px;font-weight:800;letter-spacing:.4px;opacity:.9}
 .vkl-top10-planet{width:34px;height:34px;flex:none}
-.vkl-top10-row.vkl-top10-vip{position:relative;margin:4px 6px;border:1.5px solid #b58cff;border-radius:14px;background:linear-gradient(100deg,#2a1650,#1a1038 55%,#2a1650);box-shadow:0 0 14px #9b6bff66,inset 0 0 12px #9b6bff33;color:#f2e7ff}
+.vkl-top10-row.vkl-top10-vip{position:relative;margin:4px 6px;border:1.5px solid #e0a800;border-radius:14px;background:linear-gradient(100deg,#3a2a05,#241a05 55%,#3a2a05);box-shadow:0 0 14px #ffd04e66,inset 0 0 12px #ffd04e2b;color:#fff3cf}
 .vkl-top10-row.vkl-top10-vip .vkl-top10-total{color:#ffe27a;font-weight:900}
 .vkl-top10-row.vkl-top10-vip .vkl-top10-tag{color:#d9b8ff}
-.vkl-top10-row.vip8{border-color:#5ec8ff;background:linear-gradient(100deg,#0f2a55,#0b1a3a 55%,#0f2a55);box-shadow:0 0 16px #3fb4ff77,inset 0 0 12px #3fb4ff33}
-.vkl-top10-row.vip8 .vkl-top10-tag{color:#9fdcff}
-.vkl-top10-row.vip9{border:2px solid transparent;background:linear-gradient(100deg,#2b0f47,#12082a 55%,#2b0f47) padding-box,linear-gradient(90deg,#ff5fd2,#8a6bff,#3fe0ff,#ff5fd2) border-box;background-size:auto,300% 100%;box-shadow:0 0 20px #ff5fd277,0 0 30px #8a6bff55;animation:vklVipFlow 4s linear infinite}
-.vkl-top10-row.vip9 .vkl-top10-tag{color:#ffb8ec}
+.vkl-top10-row.top1{border:2px solid transparent;background:linear-gradient(100deg,#3d2a00,#1f1500 55%,#3d2a00) padding-box,linear-gradient(90deg,#ffe27a,#ff9f1c,#fff1b0,#ffe27a) border-box;background-size:auto,300% 100%;box-shadow:0 0 20px #ffc83a88,0 0 30px #ff9f1c44;animation:vklVipFlow 4s linear infinite}
+.vkl-top10-row.top2{border-color:#cfd6e6;background:linear-gradient(100deg,#2c3446,#171c28 55%,#2c3446);box-shadow:0 0 14px #cfd6e688,inset 0 0 12px #cfd6e633;color:#f1f4fb}
+.vkl-top10-row.top2 .vkl-top10-total{color:#e6ebf7}
+.vkl-top10-row.top3{border-color:#d9853f;background:linear-gradient(100deg,#3b200c,#21120a 55%,#3b200c);box-shadow:0 0 14px #d9853f77,inset 0 0 12px #d9853f2b;color:#ffe6cf}
+.vkl-top10-row.top3 .vkl-top10-total{color:#ffbf85}
 @keyframes vklVipFlow{to{background-position:0 0,300% 0}}
 .vkl-top10-row.vkl-top10-h{background:#0f1424;font-size:12px;font-weight:800;letter-spacing:.8px;color:#9aa6cc;padding:11px 14px}
 .vkl-top10-rank{font-weight:800;color:#c3cbe6}
@@ -4764,7 +4765,7 @@ XEM THÊM
         rows.forEach(function(r,i){
           var rk=i+1, badge=rk<=3?'<span class="vkl-top10-medal m'+rk+'">'+rk+'</span>':'#'+rk;
           var uid=String(r.user_id||r.userId||r.uid||r.auth_uid||""), ri=ranks[uid]|0;
-          var cls=ri>=7?' vkl-top10-vip vip'+ri:'';
+          var cls=rk<=3?' vkl-top10-vip top'+rk:'';
           var pl=ri>=7&&window.vklPlanetUri?'<img class="vkl-top10-planet" alt="" src="'+window.vklPlanetUri(ri)+'">':'';
           var tag=ri>=7?'<small class="vkl-top10-tag">'+(["","","","","","","","Sao Thiên Vương","Sao Hải Vương","Tinh Vân"][ri]||"")+'</small>':'';
           html+='<div class="vkl-top10-row'+cls+'"><span class="vkl-top10-rank">'+badge+'</span><span class="vkl-top10-name">'+pl+'<span>'+esc(r.member_name||"Khách")+tag+'</span></span><span class="vkl-top10-total">'+fmt(r.total_amount)+' đ</span></div>';
