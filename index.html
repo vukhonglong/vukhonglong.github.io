@@ -4706,6 +4706,15 @@ XEM THÊM
 .vkl-top10-planet{width:34px;height:34px;flex:none}
 .vkl-top10-row.vkl-top10-vip{position:relative;margin:4px 6px;border:1.5px solid #fff;border-radius:14px}
 .vkl-top10-row.vkl-top10-vip .vkl-top10-total{font-weight:900}
+.vkl-top10-row.lv0{border-color:#9aa4b8;background:linear-gradient(100deg,#1c2230,#10141f 55%,#1c2230);box-shadow:0 0 14px #9aa4b877,inset 0 0 12px #9aa4b82b;color:#fff}
+.vkl-top10-row.lv0 .vkl-top10-total{color:#9aa4b8}
+.vkl-top10-row.lv0 .vkl-top10-tag{color:#9aa4b8}
+.vkl-top10-row.lv1{border-color:#d9dff0;background:linear-gradient(100deg,#232a3d,#10141f 55%,#232a3d);box-shadow:0 0 14px #d9dff077,inset 0 0 12px #d9dff02b;color:#fff}
+.vkl-top10-row.lv1 .vkl-top10-total{color:#d9dff0}
+.vkl-top10-row.lv1 .vkl-top10-tag{color:#d9dff0}
+.vkl-top10-row.lv2{border-color:#ffd34d;background:linear-gradient(100deg,#33290a,#10141f 55%,#33290a);box-shadow:0 0 14px #ffd34d77,inset 0 0 12px #ffd34d2b;color:#fff}
+.vkl-top10-row.lv2 .vkl-top10-total{color:#ffd34d}
+.vkl-top10-row.lv2 .vkl-top10-tag{color:#ffd34d}
 .vkl-top10-row.lv3{border-color:#4fc3f7;background:linear-gradient(100deg,#0d2a3a,#10141f 55%,#0d2a3a);box-shadow:0 0 14px #4fc3f777,inset 0 0 12px #4fc3f72b;color:#fff}
 .vkl-top10-row.lv3 .vkl-top10-total{color:#4fc3f7}
 .vkl-top10-row.lv3 .vkl-top10-tag{color:#4fc3f7}
@@ -4780,9 +4789,9 @@ XEM THÊM
         rows.forEach(function(r,i){
           var rk=i+1, badge=rk<=3?'<span class="vkl-top10-medal m'+rk+'">'+rk+'</span>':'#'+rk;
           var uid=String(r.user_id||r.userId||r.uid||r.auth_uid||""), ri=ranks[uid]|0;
-          var cls=ri>=3?' vkl-top10-vip lv'+ri:'';
-          var pl=ri>=3&&window.vklPlanetUri?'<img class="vkl-top10-planet" alt="" src="'+window.vklPlanetUri(ri)+'">':'';
-          var tag=ri>=3?'<small class="vkl-top10-tag">'+(["","","","Trái Đất","Sao Hỏa","Sao Mộc","Sao Thổ","Sao Thiên Vương","Sao Hải Vương","Tinh Vân"][ri]||"")+'</small>':'';
+          var cls=' vkl-top10-vip lv'+ri;
+          var pl=window.vklPlanetUri?'<img class="vkl-top10-planet" alt="" src="'+window.vklPlanetUri(ri)+'">':'';
+          var tag=true?'<small class="vkl-top10-tag">'+(["Tiểu Hành Tinh","Sao Thủy","Sao Kim","Trái Đất","Sao Hỏa","Sao Mộc","Sao Thổ","Sao Thiên Vương","Sao Hải Vương","Tinh Vân"][ri]||"")+'</small>':'';
           html+='<div class="vkl-top10-row'+cls+'"><span class="vkl-top10-rank">'+badge+'</span><span class="vkl-top10-name">'+pl+'<span>'+esc(r.member_name||"Khách")+tag+'</span></span><span class="vkl-top10-total">'+fmt(r.total_amount)+' đ</span></div>';
         });
         list.innerHTML=html;
