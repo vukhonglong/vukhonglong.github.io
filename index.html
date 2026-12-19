@@ -14071,32 +14071,37 @@ body.dark .nav.home-tabs button.flash-sale-tab,body.dark .nav.home-tabs button.f
 @keyframes vklFlashBreath{0%,100%{box-shadow:0 0 0 5px #a855f738,0 8px 20px #ff3d7799,0 0 26px #a855f7cc,inset 0 2px 5px #ffffff66}50%{box-shadow:0 0 0 9px #a855f72a,0 10px 24px #ff3d77cc,0 0 38px #c77dffee,inset 0 2px 5px #ffffff66}}
 </style>
 <style>
-/* DECOR v4 nút Flash Sale: nhỏ gọn, cam-hồng bóng, sóng lan toả */
+/* DECOR v3 nút Flash Sale: lõi tối + tia sét vàng, vòng cầu vồng xoay, tia lấp lánh */
 .nav.home-tabs button.flash-sale-tab,
 .nav.home-tabs button.flash-sale-tab.active,
 .nav.home-tabs button.flash-sale-tab:active,
 body.dark .nav.home-tabs button.flash-sale-tab,
 html[data-vkl-theme] .nav.home-tabs button.flash-sale-tab{
-  flex:0 0 46px!important;width:46px!important;min-width:46px!important;max-width:46px!important;
-  height:46px!important;min-height:46px!important;max-height:46px!important;
-  border:2px solid #ffffffcc!important;outline:0!important;border-radius:50%!important;
-  background:linear-gradient(150deg,#ffc83a 0%,#ff7a2f 48%,#ff2d6f 100%)!important;
-  box-shadow:0 5px 14px #ff2d6f77,inset 0 2px 3px #ffffff88,inset 0 -3px 5px #b3123a66!important;
-  transform:translateY(-10px)!important;animation:none!important;overflow:visible!important;
+  flex:0 0 60px!important;width:60px!important;min-width:60px!important;max-width:60px!important;
+  height:60px!important;min-height:60px!important;max-height:60px!important;
+  border:0!important;outline:0!important;
+  background:radial-gradient(circle at 50% 35%,#4a1d8f 0%,#2a1160 55%,#150a38 100%)!important;
+  box-shadow:0 0 0 3px #150a38,0 6px 18px #ff3d7788,0 0 24px #a855f7aa!important;
+  transform:translateY(-15px)!important;animation:vklFlashPop 2.2s ease-in-out infinite!important;
 }
 .nav.home-tabs button.flash-sale-tab span{position:relative!important;overflow:visible!important}
-.nav.home-tabs button.flash-sale-tab span:before,
-.nav.home-tabs button.flash-sale-tab span:after{
-  content:""!important;display:block!important;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;
-  border-radius:50%;border:2px solid #ff7a2f;background:none;pointer-events:none;opacity:0;
-  animation:vklFlashWave 2.4s ease-out infinite;
+.nav.home-tabs button.flash-sale-tab span:before{
+  content:""!important;display:block!important;position:absolute;inset:-6px;border-radius:50%;
+  background:conic-gradient(from 0deg,#ffd36e,#ff3d77,#a855f7,#3fe0ff,#ffd36e);
+  -webkit-mask:radial-gradient(circle,transparent 0 62%,#000 64% 100%);mask:radial-gradient(circle,transparent 0 62%,#000 64% 100%);
+  animation:vklFlashSpin 3s linear infinite;pointer-events:none;
 }
-.nav.home-tabs button.flash-sale-tab span:after{animation-delay:1.2s;border-color:#ff2d6f;top:50%;right:auto;font-size:0}
+.nav.home-tabs button.flash-sale-tab span:after{
+  content:"✦";position:absolute;top:-9px;right:-7px;font-size:13px;color:#fff3b0;text-shadow:0 0 8px #ffd36e;
+  animation:vklFlashTwinkle 1.6s ease-in-out infinite;pointer-events:none;
+}
 .nav.home-tabs button.flash-sale-tab span svg{
-  width:23px!important;height:23px!important;fill:#fff!important;stroke:#fff!important;stroke-width:.6!important;
-  filter:drop-shadow(0 1px 2px #b3123aaa)!important;position:relative!important;z-index:2!important;
+  width:30px!important;height:30px!important;fill:#ffd84a!important;stroke:#fff1a8!important;stroke-width:1!important;
+  filter:drop-shadow(0 0 6px #ffb82e) drop-shadow(0 0 2px #fff)!important;position:relative!important;z-index:2!important;
 }
 .nav.home-tabs button.flash-sale-tab:after{content:none!important;display:none!important}
-@keyframes vklFlashWave{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.75);opacity:0}}
+@keyframes vklFlashSpin{to{transform:rotate(360deg)}}
+@keyframes vklFlashTwinkle{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+@keyframes vklFlashPop{0%,100%{box-shadow:0 0 0 3px #150a38,0 6px 18px #ff3d7788,0 0 22px #a855f7aa}50%{box-shadow:0 0 0 3px #150a38,0 8px 22px #ff3d77cc,0 0 36px #c77dffee}}
 </style>
 </html>
