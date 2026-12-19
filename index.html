@@ -13592,7 +13592,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
       var btn=l.mine?h('button',{class:'vf-btn alt',type:'button',disabled:'disabled',text:'Tin của bạn'}):h('button',{class:'vf-btn',type:'button',text:'MUA NGAY',onclick:function(){
         if(!confirm('Mua "'+l.title+'" với giá '+xu(l.price)+'?\nXu sẽ được web giữ đến khi bạn xác nhận đã nhận hàng.'))return;
         act(function(){return rpc('flash_buy',{p_id:l.id})},'Mua thành công! Bạn xem đơn tại mục Đơn hàng ở trang chủ.')}});
-      g.appendChild(h('div',{class:'vf-card'},img,h('div',{class:'vf-info'},h('b',{text:l.title}),l.description?h('p',{text:l.description}):null,h('span',{class:'vf-seller',text:'Người bán: '+l.seller_name}),h('span',{class:'vf-price',text:xu(l.price)}),btn)));
+      g.appendChild(h('div',{class:'vf-card'},img,h('div',{class:'vf-info'},h('b',{text:l.title}),l.description?h('p',{text:l.description}):null,h('span',{class:'vf-price',text:xu(l.price)}),btn)));
     });
     w.appendChild(g);return w;
   }
