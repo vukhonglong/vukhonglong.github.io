@@ -2026,7 +2026,7 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
   </button>
 
   <button id="nav-flash-sale-tab" class="flash-sale-tab" type="button" onclick="window.vklFlash&&window.vklFlash.open()" aria-label="Flash Sale">
-   <span><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 11-13h-7z"/></svg></span>Flash Sale
+   <span><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 11-13h-7z"/></svg></span>
   </button>
 
   <button id="nav-orders-tab" type="button" onclick="openMainTab('history')" aria-label="Đơn hàng">
@@ -14090,7 +14090,7 @@ html[data-vkl-theme] .nav.home-tabs button.flash-sale-tab{
   width:30px!important;height:30px!important;fill:#ffd84a!important;stroke:#fff1a8!important;stroke-width:1!important;
   filter:drop-shadow(0 0 6px #ffb82e) drop-shadow(0 0 2px #fff)!important;position:relative!important;z-index:2!important;
 }
-.nav.home-tabs button.flash-sale-tab:after{bottom:-12px!important}
+.nav.home-tabs button.flash-sale-tab:after{content:none!important;display:none!important}
 @keyframes vklFlashSpin{to{transform:rotate(360deg)}}
 @keyframes vklFlashTwinkle{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
 @keyframes vklFlashPop{0%,100%{box-shadow:0 0 0 3px #150a38,0 6px 18px #ff3d7788,0 0 22px #a855f7aa}50%{box-shadow:0 0 0 3px #150a38,0 8px 22px #ff3d77cc,0 0 36px #c77dffee}}
