@@ -4700,6 +4700,17 @@ XEM THÊM
 .vkl-top10-table{border:1px solid #2c3552;border-radius:12px;overflow:hidden}
 .vkl-top10-row{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:8px;padding:13px 14px;border-top:1px solid #2c3552;font-size:15.5px}
 .vkl-top10-row:first-child{border-top:0}
+.vkl-top10-name{display:flex;align-items:center;gap:9px;min-width:0}
+.vkl-top10-tag{display:block;font-size:11px;font-weight:800;letter-spacing:.4px;opacity:.9}
+.vkl-top10-planet{width:34px;height:34px;flex:none}
+.vkl-top10-row.vkl-top10-vip{position:relative;margin:4px 6px;border:1.5px solid #b58cff;border-radius:14px;background:linear-gradient(100deg,#2a1650,#1a1038 55%,#2a1650);box-shadow:0 0 14px #9b6bff66,inset 0 0 12px #9b6bff33;color:#f2e7ff}
+.vkl-top10-row.vkl-top10-vip .vkl-top10-total{color:#ffe27a;font-weight:900}
+.vkl-top10-row.vkl-top10-vip .vkl-top10-tag{color:#d9b8ff}
+.vkl-top10-row.vip8{border-color:#5ec8ff;background:linear-gradient(100deg,#0f2a55,#0b1a3a 55%,#0f2a55);box-shadow:0 0 16px #3fb4ff77,inset 0 0 12px #3fb4ff33}
+.vkl-top10-row.vip8 .vkl-top10-tag{color:#9fdcff}
+.vkl-top10-row.vip9{border:2px solid transparent;background:linear-gradient(100deg,#2b0f47,#12082a 55%,#2b0f47) padding-box,linear-gradient(90deg,#ff5fd2,#8a6bff,#3fe0ff,#ff5fd2) border-box;background-size:auto,300% 100%;box-shadow:0 0 20px #ff5fd277,0 0 30px #8a6bff55;animation:vklVipFlow 4s linear infinite}
+.vkl-top10-row.vip9 .vkl-top10-tag{color:#ffb8ec}
+@keyframes vklVipFlow{to{background-position:0 0,300% 0}}
 .vkl-top10-row.vkl-top10-h{background:#0f1424;font-size:12px;font-weight:800;letter-spacing:.8px;color:#9aa6cc;padding:11px 14px}
 .vkl-top10-rank{font-weight:800;color:#c3cbe6}
 .vkl-top10-medal{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-weight:900;font-size:14px;color:#1b1400}
@@ -4744,16 +4755,24 @@ XEM THÊM
         });
       }
       if(myRank) myRank.textContent="Thứ hạng của bạn: "+(myIndex>=0?"#"+(myIndex+1):"#");
+      var uids=rows.map(function(r){return String(r.user_id||r.userId||r.uid||r.auth_uid||"")}).filter(Boolean);
+      return (uids.length?Promise.resolve(window.vklDb.rpc("public_rank_of",{p_uids:uids})).catch(function(){return []}):Promise.resolve([])).then(function(rr){
+      var ranks={}; (Array.isArray(rr)?rr:(rr&&Array.isArray(rr.data)?rr.data:[])).forEach(function(x){ranks[String(x.user_id)]=Number(x.rank_index)||0});
       if(!rows.length){ list.innerHTML='<p class="vkl-top10-empty">Chưa có dữ liệu nạp tiền.</p>'; }
       else{
         var html='<div class="vkl-top10-row vkl-top10-h"><span>HẠNG</span><span>THÀNH VIÊN</span><span>TỔNG NẠP</span></div>';
         rows.forEach(function(r,i){
           var rk=i+1, badge=rk<=3?'<span class="vkl-top10-medal m'+rk+'">'+rk+'</span>':'#'+rk;
-          html+='<div class="vkl-top10-row"><span class="vkl-top10-rank">'+badge+'</span><span>'+esc(r.member_name||"Khách")+'</span><span class="vkl-top10-total">'+fmt(r.total_amount)+' đ</span></div>';
+          var uid=String(r.user_id||r.userId||r.uid||r.auth_uid||""), ri=ranks[uid]|0;
+          var cls=ri>=7?' vkl-top10-vip vip'+ri:'';
+          var pl=ri>=7&&window.vklPlanetUri?'<img class="vkl-top10-planet" alt="" src="'+window.vklPlanetUri(ri)+'">':'';
+          var tag=ri>=7?'<small class="vkl-top10-tag">'+(["","","","","","","","Sao Thiên Vương","Sao Hải Vương","Tinh Vân"][ri]||"")+'</small>':'';
+          html+='<div class="vkl-top10-row'+cls+'"><span class="vkl-top10-rank">'+badge+'</span><span class="vkl-top10-name">'+pl+'<span>'+esc(r.member_name||"Khách")+tag+'</span></span><span class="vkl-top10-total">'+fmt(r.total_amount)+' đ</span></div>';
         });
         list.innerHTML=html;
       }
       if(time) time.textContent="Cập nhật lúc "+new Date().toLocaleTimeString("vi-VN");
+      });
     }).catch(function(){ list.innerHTML='<p class="vkl-top10-empty">Không tải được bảng xếp hạng. Vui lòng thử lại.</p>'; var myRank=document.getElementById("vklTop10MyRank"); if(myRank) myRank.textContent="Thứ hạng của bạn: #"; });
   };
   window.vklOpenTop10=function(){ document.getElementById("vkl-top10-modal").style.display="flex"; window.vklLoadTop10(); };
