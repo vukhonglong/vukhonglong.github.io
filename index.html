@@ -2194,9 +2194,9 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
    </button>
 
    <button type="button" class="service" id="buffLike1" onclick="openProductPage('buffLike1')">
-    <div class="service-art"><img src="banners/cat-like.jpg?v=3" alt="Buff like 1" width="693" height="404" loading="lazy"></div>
+    <div class="service-art"><img src="banners/cat-like.jpg?v=3" alt="Buff Like Liên Quân" width="693" height="404" loading="lazy"></div>
     <div class="service-info">
-     <b>Buff like 1</b>
+     <b>Buff Like Liên Quân</b>
      <small>Buff like Liên Quân</small>
      <div class="price">1 Xu / 1 like</div>
      <span class="badge">❤️</span>
@@ -2726,7 +2726,7 @@ async function submitBuffOrder(){
  if (error) return alert(error);
  const amount = Number(document.getElementById("buffAmount").value);
  const total = window.vklSvcPrice(amount / model.per * model.price);
- if (!confirm("Xác nhận đặt " + model.service + "?\n\nNhân vật/UID: " + target +
+ if (!confirm("Xác nhận đặt Buff Like Liên Quân?\n\nNhân vật/UID: " + target +
    "\nSố lượng: " + numberFormat(amount) + " " + model.unit +
    "\nTổng tiền: " + money(total))) return;
 
