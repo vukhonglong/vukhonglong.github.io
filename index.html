@@ -13602,7 +13602,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
       if(pic){var im=h('img',{src:pic,alt:'',loading:'lazy',referrerpolicy:'no-referrer'});im.onerror=function(){im.remove();img.textContent='⚡'};img.appendChild(im);img.style.cursor='pointer';img.onclick=function(){viewer(l.id)};var eye=h('button',{type:'button',class:'vf-eye','aria-label':'Xem ảnh lớn'});eye.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>';img.appendChild(eye)}else img.textContent='⚡';
       var btn=l.mine?h('button',{class:'vf-btn alt',type:'button',disabled:'disabled',text:'Tin của bạn'}):h('button',{class:'vf-btn',type:'button',text:'MUA NGAY',onclick:function(){
         if(!confirm('Mua "'+l.title+'" với giá '+xu(l.price)+'?\nXu sẽ được web giữ đến khi bạn xác nhận đã nhận hàng.'))return;
-        act(function(){return rpc('flash_buy',{p_id:l.id})},'Mua thành công! Bạn xem đơn tại mục Đơn hàng ở trang chủ.')}});
+        act(function(){return rpc('flash_buy',{p_id:l.id})},'Mua thành công! Nếu tin tự giao, thông tin acc đã có ở mục Đơn hàng.')}});
       g.appendChild(h('div',{class:'vf-card'},img,h('div',{class:'vf-info'},h('span',{class:'vf-lbl',text:'Thông tin'}),h('b',{text:l.title}),l.description?h('p',{text:l.description}):null,h('span',{class:'vf-lbl',text:'Giá'}),h('span',{class:'vf-price',text:xu(l.price)}),btn)));
     });
     w.appendChild(g);return w;
@@ -13638,6 +13638,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
       var t=h('input',{placeholder:'Tên sản phẩm (5 đến 80 ký tự)',maxlength:'80'}),p=h('input',{placeholder:'Giá (Xu)',inputmode:'numeric'}),
           d=h('textarea',{placeholder:'Mô tả sản phẩm (tối đa 1000 ký tự). Không ghi mật khẩu ở đây.',rows:'4',maxlength:'1000'}),
           im=h('input',{placeholder:'Hoặc dán link ảnh https://... (không bắt buộc)'}),
+          au=h('textarea',{placeholder:'TỰ GIAO (không bắt buộc): nhập tài khoản | mật khẩu... Có điền thì khách mua xong hệ thống tự giao ngay và bạn nhận Xu ngay. Để trống thì bạn tự giao tay.',rows:'3',maxlength:'2000'}),
           fi=h('input',{type:'file',accept:'image/*',multiple:'multiple',style:'display:none'}),
           pv=h('div',{style:'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0'}),pics=[];
       var drawPv=function(){pv.textContent='';pics.forEach(function(x,i){pv.appendChild(h('div',{style:'position:relative'},h('img',{src:x.thumb,style:'width:64px;height:64px;object-fit:cover;border-radius:8px'}),h('button',{type:'button',text:'×',onclick:function(){pics.splice(i,1);drawPv()},style:'position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#d4202c;color:#fff;font-weight:900'})))})};
@@ -13646,15 +13647,16 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
         for(var k=0;k<fl.length;k++){if(pics.length>=4){alert('Tối đa 4 ảnh.');break}
           try{pickBtn.textContent='Đang xử lý ảnh...';var pk=await packImage(fl[k]);if(pk)pics.push(pk)}catch(e){alert('Ảnh "'+fl[k].name+'" không dùng được, hãy chọn ảnh khác.')}}
         pickBtn.textContent='📷 CHỌN ẢNH (TỐI ĐA 4)';drawPv()};
-      f.appendChild(t);f.appendChild(p);f.appendChild(d);f.appendChild(pickBtn);f.appendChild(fi);f.appendChild(pv);f.appendChild(im);
+      f.appendChild(t);f.appendChild(p);f.appendChild(d);f.appendChild(pickBtn);f.appendChild(fi);f.appendChild(pv);f.appendChild(im);f.appendChild(h('div',{style:'margin-top:8px;font-weight:800;color:#8f9bff;font-size:12px',text:'⚡ THÔNG TIN TỰ GIAO ACC (ẨN, CHỈ NGƯỜI MUA THẤY SAU KHI MUA)'}));f.appendChild(au);
       f.appendChild(h('button',{class:'vf-btn',type:'button',style:'width:100%;margin-top:6px',text:'ĐĂNG TIN (CHỜ DUYỆT)',onclick:function(){
         var price=Math.floor(Number(String(p.value).replace(/[^0-9]/g,'')));
-        act(function(){return rpc('flash_create',{p_title:t.value,p_desc:d.value,p_price:price,p_image:im.value,p_images:pics.map(function(x){return x.full}),p_thumb:pics.length?pics[0].thumb:''})},'Đã gửi tin, chờ admin duyệt.')}}));
+        act(async function(){var r=await rpc('flash_create',{p_title:t.value,p_desc:d.value,p_price:price,p_image:im.value,p_images:pics.map(function(x){return x.full}),p_thumb:pics.length?pics[0].thumb:''});
+          var id=r&&(r.id||(r.data&&r.data.id));if(id&&au.value.trim())await rpc('flash_set_auto',{p_id:id,p_info:au.value});return r},'Đã gửi tin, chờ admin duyệt.')}}));
       w.appendChild(f);
     }
     var L=my.listings||[];
     if(L.length){w.appendChild(h('h4',{text:'Tin của tôi',style:'margin:14px 2px 8px'}));
-      L.forEach(function(l){var r=h('div',{class:'vf-row'},h('h4',{text:l.title},tag(LST[l.status]||[l.status,''])),h('small',{text:xu(l.price)}));
+      L.forEach(function(l){var r=h('div',{class:'vf-row'},h('h4',{text:l.title},tag(LST[l.status]||[l.status,''])),h('small',{text:xu(l.price)+(l.auto?' · ⚡ Tự giao acc':'')}));
         if(l.status==='rejected'&&l.reject_reason)r.appendChild(h('small',{text:'Lý do: '+l.reject_reason}));
         if(l.status==='pending'||l.status==='approved')r.appendChild(h('div',{class:'vf-btns'},h('button',{class:'vf-btn alt',type:'button',text:'HUỶ TIN',onclick:function(){if(confirm('Huỷ tin này?'))act(function(){return rpc('flash_cancel',{p_id:l.id})},'Đã huỷ tin.')}})));
         w.appendChild(r)})}
