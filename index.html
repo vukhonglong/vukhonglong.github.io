@@ -13603,7 +13603,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
       if(pic){var im=h('img',{src:pic,alt:'',loading:'lazy',referrerpolicy:'no-referrer'});im.onerror=function(){im.remove();img.textContent='⚡'};img.appendChild(im);img.style.cursor='pointer';img.onclick=function(){viewer(l.id)};var eye=h('button',{type:'button',class:'vf-eye','aria-label':'Xem ảnh lớn'});eye.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>';img.appendChild(eye)}else img.textContent='⚡';
       var btn=l.mine?h('button',{class:'vf-btn alt',type:'button',disabled:'disabled',text:'Tin của bạn'}):h('button',{class:'vf-btn',type:'button',text:'MUA NGAY',onclick:function(){
         if(!confirm('Mua "'+l.title+'" với giá '+xu(l.price)+'?\nXu sẽ được web giữ đến khi bạn xác nhận đã nhận hàng.'))return;
-        act(function(){return rpc('flash_buy',{p_id:l.id})},'Mua thành công! Nếu tin tự giao, thông tin acc đã có ở mục Đơn hàng.')}});
+        act(function(){return rpc('flash_buy',{p_id:l.id})},'Mua thành công! Vui lòng kiểm tra Đơn hàng.')}});
       g.appendChild(h('div',{class:'vf-card'},img,h('div',{class:'vf-info'},h('span',{class:'vf-lbl',text:'Thông tin'}),h('b',{text:l.title}),l.description?h('p',{text:l.description}):null,h('span',{class:'vf-lbl',text:'Giá'}),h('span',{class:'vf-price',text:xu(l.price)}),btn)));
     });
     w.appendChild(g);return w;
