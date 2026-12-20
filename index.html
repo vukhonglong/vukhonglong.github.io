@@ -13530,7 +13530,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
 #vklFlash .vf-btns .vf-btn{min-height:42px}
 </style>
 <div id="vklFlash" role="dialog" aria-label="Flash Sale"><div class="vf-top"><button type="button" id="vfBack">← Quay lại</button><h2>⚡ FLASH SALE</h2><span style="width:78px"></span></div>
-<div class="vf-tabs" id="vfTabs"><button type="button" data-t="shop" class="on">Đang bán</button><button type="button" data-t="sell">Bán hàng</button><button type="button" data-t="admin" id="vfAdminTab" style="display:none">Duyệt</button></div>
+<div class="vf-tabs" id="vfTabs"><button type="button" data-t="shop" class="on">Đang bán</button><button type="button" data-t="sell">Bán hàng</button></div>
 <div class="vf-body" id="vfBody"></div></div>
 <script>
 (function(){
@@ -13679,9 +13679,9 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
   function syncTabs(){
     var sellTab=document.querySelector('#vfTabs [data-t="sell"]'),adminTab=$('vfAdminTab');
     if(sellTab)sellTab.style.display=cache.isAdmin?'':'none';
-    if(adminTab)adminTab.style.display=cache.isAdmin?'':'none';
+    if(adminTab)adminTab.style.display='none';
     if(tab==='sell'&&!cache.isAdmin)tab='shop';
-    if(tab==='admin'&&!cache.isAdmin)tab='shop';
+    if(tab==='admin')tab='shop';
   }
   function render(){
     syncTabs();bodyEl.innerHTML='';
