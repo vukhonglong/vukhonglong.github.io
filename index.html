@@ -13547,6 +13547,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
   async function loadAll(){
     try{cache.list=(await rpc('flash_list'))||[]}catch(e){cache.list=[]}
     try{cache.my=await rpc('flash_my')}catch(e){cache.my=null}
+    if(cache.my&&cache.my.listings){try{var ids=(await rpc('flash_auto_ids'))||[];cache.my.listings.forEach(function(l){l.auto=ids.indexOf(l.id)>=0})}catch(e){}}
   }
   async function act(fn,okMsg){
     if(busy)return;busy=true;
