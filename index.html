@@ -13616,7 +13616,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
     if(!o.length)return null;
     w.appendChild(h('h3',{text:'⚡ Đơn mua Flash Sale',style:'margin:18px 2px 10px'}));w.appendChild(h('div',{id:'vfMsg2',class:'vf-msg'}));
     o.forEach(function(x){
-      var r=h('div',{class:'vf-row'},h('h4',{text:x.title},tag(ST[x.status]||[x.status,''])),h('small',{text:'Giá '+xu(x.price)+' · Người bán: '+x.seller_name}));
+      var r=h('div',{class:'vf-row'},h('h4',{text:x.title},tag(ST[x.status]||[x.status,''])),h('small',{text:'Giá '+xu(x.price)}));
       if(x.status==='paid')r.appendChild(h('small',{text:'Người bán sẽ gửi thông tin giao hàng tại đây. Quá 24 giờ không giao, Xu tự hoàn lại cho bạn.'}));
       if(x.status==='delivered'||x.status==='disputed'||x.status==='completed'){if(x.delivery_info)r.appendChild(h('div',{class:'vf-info-box',text:x.delivery_info}))}
       if(x.status==='delivered'){
