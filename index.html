@@ -13632,10 +13632,10 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
   function sell(){
     var w=h('div'),my=cache.my;w.appendChild(h('div',{id:'vfMsg',class:'vf-msg'}));
     if(!my){w.appendChild(h('div',{class:'vf-empty',text:'Vui lòng đăng nhập để bán hàng.'}));return w}
-    if(!my.can_sell&&!cache.isAdmin){w.appendChild(h('div',{class:'vf-row'},h('h4',{text:'Chưa đủ cấp bậc'}),h('small',{text:'Chỉ khách đạt hạng Thách Đấu mới được đăng bán. Hãy nâng cấp hạng để mở tính năng này nhé!'})));}
+    if(!cache.isAdmin){w.appendChild(h('div',{class:'vf-row'},h('h4',{text:'Chỉ admin được đăng bán'}),h('small',{text:'Flash Sale hiện chỉ do admin đăng sản phẩm. Bạn có thể xem và mua ở tab Đang bán nhé!'})));}
     else{
       var f=h('div',{class:'vf-row vf-form'},h('h4',{text:'Đăng bán sản phẩm'}),
-        h('small',{text:'Tin sẽ hiện sau khi admin duyệt. Phí '+my.fee_pct+'% khi bán thành công. Giá từ 2.000 đến 50.000.000 Xu.'}));
+        h('small',{text:'Không mất phí khi bán. Giá từ 2.000 đến 50.000.000 Xu.'}));
       var t=h('input',{placeholder:'Tên sản phẩm (5 đến 80 ký tự)',maxlength:'80'}),p=h('input',{placeholder:'Giá (Xu)',inputmode:'numeric'}),
           d=h('textarea',{placeholder:'Mô tả sản phẩm (tối đa 1000 ký tự). Không ghi mật khẩu ở đây.',rows:'4',maxlength:'1000'}),
           im=h('input',{placeholder:'Hoặc dán link ảnh https://... (không bắt buộc)'}),
