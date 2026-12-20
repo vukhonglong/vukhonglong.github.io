@@ -2571,6 +2571,8 @@ function serviceCategory(key){
 }
 
 function showServiceCategory(category, shouldScroll = true){
+ // Buff like chỉ còn 1 gói: bấm vào là vào thẳng trang Buff like 1.
+ if(category === "like"){ openProductPage("buffLike1"); return; }
  clearSelectedService();
  const cards = Array.from(document.querySelectorAll("#serviceList .service"));
  cards.forEach(card => {
