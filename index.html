@@ -13649,10 +13649,10 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
           try{pickBtn.textContent='Đang xử lý ảnh...';var pk=await packImage(fl[k]);if(pk)pics.push(pk)}catch(e){alert('Ảnh "'+fl[k].name+'" không dùng được, hãy chọn ảnh khác.')}}
         pickBtn.textContent='📷 CHỌN ẢNH (TỐI ĐA 4)';drawPv()};
       f.appendChild(t);f.appendChild(p);f.appendChild(d);f.appendChild(pickBtn);f.appendChild(fi);f.appendChild(pv);f.appendChild(im);f.appendChild(h('div',{style:'margin-top:8px;font-weight:800;color:#8f9bff;font-size:12px',text:'⚡ THÔNG TIN TỰ GIAO ACC (ẨN, CHỈ NGƯỜI MUA THẤY SAU KHI MUA)'}));f.appendChild(au);
-      f.appendChild(h('button',{class:'vf-btn',type:'button',style:'width:100%;margin-top:6px',text:'ĐĂNG TIN (CHỜ DUYỆT)',onclick:function(){
+      f.appendChild(h('button',{class:'vf-btn',type:'button',style:'width:100%;margin-top:6px',text:'ĐĂNG BÁN NGAY',onclick:function(){
         var price=Math.floor(Number(String(p.value).replace(/[^0-9]/g,'')));
         act(async function(){var r=await rpc('flash_create',{p_title:t.value,p_desc:d.value,p_price:price,p_image:im.value,p_images:pics.map(function(x){return x.full}),p_thumb:pics.length?pics[0].thumb:''});
-          var id=r&&(r.id||(r.data&&r.data.id));if(id&&au.value.trim())await rpc('flash_set_auto',{p_id:id,p_info:au.value});return r},'Đã gửi tin, chờ admin duyệt.')}}));
+          var id=r&&(r.id||(r.data&&r.data.id));if(id&&au.value.trim())await rpc('flash_set_auto',{p_id:id,p_info:au.value});return r},'Đã đăng! Sản phẩm đã hiện ở tab Đang bán.')}}));
       w.appendChild(f);
     }
     var L=my.listings||[];
