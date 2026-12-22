@@ -13651,7 +13651,24 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
     if(L.length){w.appendChild(h('h4',{text:'Tin của tôi',style:'margin:14px 2px 8px'}));
       L.forEach(function(l){var r=h('div',{class:'vf-row'},h('h4',{text:l.title},tag(LST[l.status]||[l.status,''])),h('small',{text:xu(l.price)+(l.auto?' · ⚡ Tự giao acc':'')}));
         if(l.status==='rejected'&&l.reject_reason)r.appendChild(h('small',{text:'Lý do: '+l.reject_reason}));
-        if(l.status==='pending'||l.status==='approved')r.appendChild(h('div',{class:'vf-btns'},h('button',{class:'vf-btn alt',type:'button',text:'HUỶ TIN',onclick:function(){if(confirm('Huỷ tin này?'))act(function(){return rpc('flash_cancel',{p_id:l.id})},'Đã huỷ tin.')}})));
+        if(l.status==='pending'||l.status==='approved'){
+          var ed=h('div',{class:'vf-edit',style:'display:none;margin-top:8px'});
+          var editBtn=h('button',{class:'vf-btn',type:'button',text:'✏️ SỬA',onclick:async function(){
+            if(ed.style.display!=='none'){ed.style.display='none';return}
+            ed.textContent='';ed.style.display='block';
+            var et=h('input',{value:l.title||'',maxlength:'80',placeholder:'Tên sản phẩm'}),ep=h('input',{value:String(l.price||''),inputmode:'numeric',placeholder:'Giá (Xu)'}),
+                edd=h('textarea',{rows:'4',maxlength:'1000',placeholder:'Mô tả sản phẩm'}),ea=h('textarea',{rows:'3',maxlength:'2000',placeholder:'Thông tin tự giao (để trống = giao tay)'});
+            edd.value=l.description||'';
+            try{var cur=await rpc('flash_get_auto',{p_id:l.id});ea.value=(typeof cur==='string'?cur:(cur&&cur.data)||'')||''}catch(e){}
+            ed.appendChild(et);ed.appendChild(ep);ed.appendChild(edd);
+            ed.appendChild(h('div',{style:'margin-top:6px;font-weight:800;color:#8f9bff;font-size:12px',text:'⚡ THÔNG TIN TỰ GIAO ACC (ẨN)'}));ed.appendChild(ea);
+            ed.appendChild(h('button',{class:'vf-btn',type:'button',style:'width:100%;margin-top:6px',text:'LƯU THAY ĐỔI',onclick:function(){
+              var price=Math.floor(Number(String(ep.value).replace(/[^0-9]/g,'')));
+              act(function(){return rpc('flash_update',{p_id:l.id,p_title:et.value,p_desc:edd.value,p_price:price,p_auto:ea.value})},'Đã lưu thay đổi.')}}));
+          }});
+          r.appendChild(h('div',{class:'vf-btns'},cache.isAdmin?editBtn:null,h('button',{class:'vf-btn alt',type:'button',text:'HUỶ TIN',onclick:function(){if(confirm('Huỷ tin này?'))act(function(){return rpc('flash_cancel',{p_id:l.id})},'Đã huỷ tin.')}})));
+          r.appendChild(ed);
+        }
         w.appendChild(r)})}
     var S=my.selling||[];
     if(S.length){w.appendChild(h('h4',{text:'Đơn bán của tôi',style:'margin:14px 2px 8px'}));
