@@ -3127,7 +3127,12 @@ window.vklAuthSwitch = function(mode){ window.__vklAuthMode = mode; openModal("a
 window.vklAuthToggleEye = function(btn){
   var i = document.getElementById("vkl-auth-password"); if(!i) return;
   var show = i.type === "password"; i.type = show ? "text" : "password";
-  btn.setAttribute("aria-pressed", show ? "true" : "false"); btn.style.opacity = show ? "1" : ".65";
+  btn.setAttribute("aria-pressed", show ? "true" : "false");
+  btn.classList.toggle("on", show);
+  btn.innerHTML = show
+    ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.8 10.8 0 0 1 12 19.5C5.6 19.5 2 12 2 12a18.6 18.6 0 0 1 5-5.9M9.9 4.6A10 10 0 0 1 12 4.5c6.4 0 10 7.5 10 7.5a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){}
 };
 window.vklAuthKey = function(e){
   if(e.key !== "Enter") return;
@@ -4695,6 +4700,11 @@ html body.dark .vkl-au-card .vkl-au-field input#vkl-auth-username::placeholder,h
 html body.dark .vkl-au-card p.vkl-au-switch a,html body:not(.dark) .vkl-au-card p.vkl-au-switch a{color:#ff4a1c!important;-webkit-text-fill-color:#ff4a1c!important}
 html body.dark .vkl-au-card p.vkl-au-msg,html body:not(.dark) .vkl-au-card p.vkl-au-msg{color:#ff8a6b!important}
 html body.dark .vkl-au-card .vkl-au-forgot,html body:not(.dark) .vkl-au-card .vkl-au-forgot{display:block!important;width:fit-content!important;margin:10px auto 0!important;text-align:center!important;float:none!important}
+html body .vkl-au-card .vkl-au-eye{transition:color .15s,opacity .15s,transform .15s}
+html body .vkl-au-card .vkl-au-eye:active{transform:scale(.88)}
+html body .vkl-au-card .vkl-au-eye.on{color:#ff6a3d!important;opacity:1!important;background:rgba(255,106,61,.14)!important}
+html body .vkl-au-card .vkl-au-field input:-webkit-autofill,html body .vkl-au-card .vkl-au-field input:-webkit-autofill:hover,html body .vkl-au-card .vkl-au-field input:-webkit-autofill:focus,html body .vkl-au-card .vkl-au-field input:-webkit-autofill:active,html body.dark .vkl-au-card .vkl-au-field input#vkl-auth-username:-webkit-autofill,html body.dark .vkl-au-card .vkl-au-field input#vkl-auth-password:-webkit-autofill,html body:not(.dark) .vkl-au-card .vkl-au-field input#vkl-auth-username:-webkit-autofill,html body:not(.dark) .vkl-au-card .vkl-au-field input#vkl-auth-password:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #1f2229 inset!important;box-shadow:0 0 0 1000px #1f2229 inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff!important;background-color:#1f2229!important;transition:background-color 99999s ease-in-out 0s!important}
+html body .vkl-au-card .vkl-au-field input:autofill{box-shadow:0 0 0 1000px #1f2229 inset!important;-webkit-text-fill-color:#fff!important;background-color:#1f2229!important}
 </style>
 <div id="vkl-top10-modal" role="dialog" aria-modal="true" aria-label="Top 10 nạp tháng" onclick="if(event.target===this)window.vklCloseTop10()" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(5,8,18,.8);padding:16px;box-sizing:border-box;align-items:center;justify-content:center">
  <div class="vkl-top10-card">
