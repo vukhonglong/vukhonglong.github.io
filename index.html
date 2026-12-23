@@ -3122,6 +3122,45 @@ function vklContactSupport(){
  if(menu) menu.classList.remove("show");
  if(typeof window.vklToggleChat === "function") window.vklToggleChat();
 }
+window.__vklAuthMode = window.__vklAuthMode || "login";
+window.vklAuthSwitch = function(mode){ window.__vklAuthMode = mode; openModal("account"); };
+window.vklAuthToggleEye = function(btn){
+  var i = document.getElementById("vkl-auth-password"); if(!i) return;
+  var show = i.type === "password"; i.type = show ? "text" : "password";
+  btn.setAttribute("aria-pressed", show ? "true" : "false"); btn.style.opacity = show ? "1" : ".65";
+};
+window.vklAuthKey = function(e){
+  if(e.key !== "Enter") return;
+  e.preventDefault();
+  if(window.__vklAuthMode === "register") window.customerRegister(); else window.customerLogin();
+};
+window.vklAuthHtml = function(){
+  var reg = window.__vklAuthMode === "register";
+  var ic = {
+    user:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+    lock:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    eye:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'
+  };
+  return '<div class="vkl-au-card">'
+   + '<h2 class="vkl-au-title">' + (reg ? "Tạo tài khoản" : "Đăng Nhập") + '</h2>'
+   + '<p class="vkl-au-sub">' + (reg ? "Đăng ký miễn phí và bắt đầu ngay hôm nay" : "Đăng nhập để tiếp tục trải nghiệm của bạn") + '</p>'
+   + '<label class="vkl-au-lb" for="vkl-auth-username">' + (reg ? "Tên tài khoản" : "Tài khoản") + '</label>'
+   + '<div class="vkl-au-field"><span class="vkl-au-ic">' + ic.user + '</span><input id="vkl-auth-username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="' + (reg ? "Nhập tên tài khoản của bạn" : "Nhập tên tài khoản") + '" onkeydown="vklAuthKey(event)"></div>'
+   + '<label class="vkl-au-lb" for="vkl-auth-password">Mật khẩu</label>'
+   + '<div class="vkl-au-field"><span class="vkl-au-ic">' + ic.lock + '</span><input id="vkl-auth-password" type="password" autocomplete="' + (reg ? "new-password" : "current-password") + '" placeholder="Nhập mật khẩu của bạn" onkeydown="vklAuthKey(event)"><button type="button" class="vkl-au-eye" aria-label="Hiện hoặc ẩn mật khẩu" onclick="vklAuthToggleEye(this)">' + ic.eye + '</button></div>'
+   + (reg ? '<p class="vkl-au-hint">Tên tài khoản 4–20 ký tự chữ và số, mật khẩu ít nhất 6 ký tự.</p>' : '')
+   + '<button type="button" class="vkl-au-btn" onclick="' + (reg ? "window.customerRegister()" : "window.customerLogin()") + '">' + (reg ? "Đăng ký ngay" : "Đăng nhập") + '</button>'
+   + '<p id="vkl-auth-message" class="vkl-au-msg"></p>'
+   + (reg ? '' : '<button type="button" class="vkl-au-forgot" onclick="window.showForgotPasswordById()">Quên mật khẩu?</button>'
+       + '<div id="vkl-forgot-id-box" class="vkl-au-forgotbox" style="display:none"><h3>YÊU CẦU KHÔI PHỤC TÀI KHOẢN</h3>'
+       + '<input id="vkl-recovery-username" type="text" required placeholder="Tên tài khoản (bắt buộc)">'
+       + '<input id="vkl-recovery-id" type="text" inputmode="numeric" maxlength="6" placeholder="ID tài khoản (nếu nhớ)">'
+       + '<input id="vkl-recovery-contact" type="text" placeholder="SĐT hoặc email đã liên kết (nếu có)">'
+       + '<button type="button" onclick="window.sendRecoveryRequest()">GỬI YÊU CẦU</button><p id="vkl-forgot-id-message"></p></div>')
+   + '<p class="vkl-au-switch">' + (reg ? 'Bạn đã có tài khoản? <a href="#" onclick="vklAuthSwitch(\'login\');return false">Đăng nhập ngay</a>' : 'Bạn chưa có tài khoản? <a href="#" onclick="vklAuthSwitch(\'register\');return false">Đăng ký ngay</a>') + '</p>'
+   + '</div>';
+};
+
 function openModal(type){
  document.body.classList.add("tabs-hidden");
  const body = document.getElementById("modalBody");
@@ -3862,61 +3901,8 @@ if (isOwnerAccount) {
 }
 
   } else {
-    body.innerHTML = `
-      <div style="max-width:420px;margin:25px auto;text-align:center">
-        <div style="display:flex;justify-content:center;align-items:center;margin-bottom:4px;"><svg width="55" height="55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-        <h2>TÀI KHOẢN</h2>
-        <p class="muted">Đăng nhập hoặc tạo tài khoản để sử dụng dịch vụ</p>
+    body.innerHTML = window.vklAuthHtml();
 
-        <input id="vkl-auth-username" type="text"
-          placeholder="Tên tài khoản / Email / SĐT đã liên kết"
-          style="width:100%;box-sizing:border-box;padding:14px;margin:9px 0;border:1px solid #ddd;border-radius:10px">
-
-        <input id="vkl-auth-password" type="password"
-  placeholder="Mật khẩu (ít nhất 6 ký tự)"
-  style="width:100%;box-sizing:border-box;padding:14px;margin:9px 0;border:1px solid #ddd;border-radius:10px">
-
-<button onclick="window.showForgotPasswordById()"
-style="display:block;width:auto;padding:4px 0;margin:8px 0;background:transparent;color:#6650ed;border:0;font-weight:bold;text-align:left;cursor:pointer">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 8-8L22 6l-2 2 2 2-3 3-2-2-3 3"/></svg>QUÊN MẬT KHẨU?
-</button>
-
-<div id="vkl-forgot-id-box" style="display:none;margin-top:12px;padding:14px;border:1px solid #ddd;border-radius:10px">
-  <h3>YÊU CẦU KHÔI PHỤC TÀI KHOẢN</h3>
-
-  <input id="vkl-recovery-username" type="text" required
-    placeholder="Tên tài khoản (bắt buộc)"
-    style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:8px">
-
-  <input id="vkl-recovery-id" type="text" inputmode="numeric" maxlength="6"
-    placeholder="ID tài khoản (nếu nhớ)"
-    style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:8px">
-
-  <input id="vkl-recovery-contact" type="text"
-    placeholder="SĐT hoặc email đã liên kết (nếu có)"
-    style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:8px">
-
-  <button onclick="window.sendRecoveryRequest()" type="button"
-    style="width:100%;padding:12px;margin-top:8px;background:#6650ed;color:white;border:0;border-radius:8px;font-weight:bold">
-    GỬI YÊU CẦU
-  </button>
-
-  <p id="vkl-forgot-id-message"></p>
-</div>
-
-<button onclick="window.customerRegister()"
-style="width:100%;padding:14px;margin-top:12px;background:#16a36a;color:white;border:0;border-radius:10px;font-weight:bold">
-ĐĂNG KÝ
-</button>
-
-<button onclick="window.customerLogin()"
-style="width:100%;padding:14px;margin-top:10px;background:#6650ed;color:white;border:0;border-radius:10px;font-weight:bold">
-ĐĂNG NHẬP
-</button>
-
-        <p id="vkl-auth-message" style="font-size:13px"></p>
-      </div>
-    `;
   }
 }
 
@@ -4666,6 +4652,49 @@ XEM THÊM
 .vkl-copy-in span{display:block;margin-top:10px;margin-bottom:10px;font-size:13.5px;font-weight:600;color:#9fb0cf}
 </style>
 
+<style id="vkl-auth-style">
+.vkl-au-card{max-width:440px;margin:14px auto 22px;padding:26px 20px 22px;border-radius:26px;background:linear-gradient(180deg,#111a2e,#0d1424);border:1px solid #243049;box-shadow:0 12px 36px rgba(0,0,0,.45);color:#fff;text-align:left;box-sizing:border-box}
+.vkl-au-title{margin:6px 0 4px;text-align:center;font-size:30px;font-weight:900;color:#fff;letter-spacing:.2px}
+.vkl-au-sub{margin:0 0 22px;text-align:center;font-size:14.5px;font-weight:600;color:#c9d2e8}
+.vkl-au-lb{display:block;margin:14px 2px 8px;font-size:15px;font-weight:800;color:#e8edf8}
+.vkl-au-field{display:flex;align-items:center;gap:10px;padding:0 14px;height:56px;border-radius:16px;background:#1f2229;border:1.5px solid #2c313b;transition:border-color .15s,box-shadow .15s}
+.vkl-au-field:focus-within{border-color:#ff4a1c;box-shadow:0 0 0 4px rgba(255,74,28,.18)}
+.vkl-au-ic{display:flex;color:#aab3c8;flex:none}
+.vkl-au-field input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:#fff;font-size:16px;font-weight:600;font-family:inherit}
+.vkl-au-field input::placeholder{color:#7f8aa3;font-weight:600}
+.vkl-au-eye{flex:none;display:flex;border:0;background:transparent;color:#c3cbe0;padding:4px;opacity:.65;cursor:pointer}
+.vkl-au-hint{margin:8px 2px 0;font-size:12.5px;color:#93a0bd}
+.vkl-au-btn{display:block;width:100%;height:56px;margin-top:22px;border:0;border-radius:16px;background:linear-gradient(180deg,#f2441b,#c71f00);color:#fff;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(230,50,10,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.vkl-au-btn:active{transform:translateY(1px);filter:brightness(.95)}
+.vkl-au-msg{min-height:18px;margin:12px 2px 0;text-align:center;font-size:13.5px;font-weight:700;color:#ff8a6b}
+.vkl-au-forgot{display:block;margin:6px auto 0;border:0;background:transparent;color:#aab4cf;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.vkl-au-forgotbox{margin-top:12px;padding:14px;border-radius:14px;background:#161d30;border:1px solid #2b3550}
+.vkl-au-forgotbox h3{margin:0 0 8px;font-size:14px;color:#ffd35a}
+.vkl-au-forgotbox input{width:100%;box-sizing:border-box;height:46px;margin:6px 0;padding:0 12px;border-radius:12px;border:1px solid #2c313b;background:#1f2229;color:#fff;font-size:15px}
+.vkl-au-forgotbox button{width:100%;height:46px;margin-top:6px;border:0;border-radius:12px;background:#f2441b;color:#fff;font-weight:900}
+.vkl-au-switch{margin:20px 0 4px;text-align:center;font-size:15px;font-weight:700;color:#e0e6f5}
+.vkl-au-switch a{color:#ff4a1c;font-weight:900;text-decoration:none}
+.vkl-au-card .vkl-au-field input{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;border-radius:0!important;padding:0!important;margin:0!important;height:100%!important;width:auto!important;color:#fff!important;font-size:16px!important;-webkit-appearance:none;appearance:none}
+.vkl-au-card .vkl-au-field input::placeholder{color:#7f8aa3!important;opacity:1}
+.vkl-au-card .vkl-au-field{background:#1f2229!important;border:1.5px solid #2c313b!important;border-radius:16px!important;margin:0!important}
+.vkl-au-card .vkl-au-field:focus-within{border-color:#ff4a1c!important;box-shadow:0 0 0 4px rgba(255,74,28,.18)!important}
+.vkl-au-card .vkl-au-eye{background:transparent!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important;padding:4px!important;margin:0!important;border-radius:8px!important}
+.vkl-au-card .vkl-au-btn{background:linear-gradient(180deg,#f2441b,#c71f00)!important;color:#fff!important;border:0!important;border-radius:16px!important;box-shadow:0 8px 20px rgba(230,50,10,.35),inset 0 1px 0 rgba(255,255,255,.25)!important;animation:none!important}
+.vkl-au-card .vkl-au-btn::before,.vkl-au-card .vkl-au-btn::after{display:none!important}
+.vkl-au-card .vkl-au-switch a{color:#ff4a1c!important}
+.vkl-au-card .vkl-au-forgot{background:transparent!important;border:0!important;box-shadow:none!important;color:#aab4cf!important;width:auto!important;padding:4px 0!important}
+.vkl-au-card .vkl-au-forgotbox input{background:#1f2229!important;color:#fff!important;border:1px solid #2c313b!important;border-radius:12px!important;height:46px!important;padding:0 12px!important;width:100%!important}
+.vkl-au-card .vkl-au-forgotbox button{background:#f2441b!important;color:#fff!important;border:0!important;border-radius:12px!important}
+html body .vkl-au-card #vkl-auth-username,html body .vkl-au-card #vkl-auth-password{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;border-radius:0!important;padding:0!important;margin:0!important;height:100%!important;width:auto!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:16px!important}
+html body .vkl-au-card #vkl-auth-username::placeholder,html body .vkl-au-card #vkl-auth-password::placeholder{color:#7f8aa3!important;-webkit-text-fill-color:#7f8aa3!important;opacity:1!important}
+html body .vkl-au-card .vkl-au-switch a{color:#ff4a1c!important}
+html body .vkl-au-card .vkl-au-btn::before,html body .vkl-au-card .vkl-au-btn::after{display:none!important;content:none!important}
+html body .vkl-au-card .vkl-au-btn{background-image:linear-gradient(180deg,#f2441b,#c71f00)!important}
+html body.dark .vkl-au-card .vkl-au-field input#vkl-auth-username,html body.dark .vkl-au-card .vkl-au-field input#vkl-auth-password,html body:not(.dark) .vkl-au-card .vkl-au-field input#vkl-auth-username,html body:not(.dark) .vkl-au-card .vkl-au-field input#vkl-auth-password{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-radius:0!important}
+html body.dark .vkl-au-card .vkl-au-field input#vkl-auth-username::placeholder,html body.dark .vkl-au-card .vkl-au-field input#vkl-auth-password::placeholder,html body:not(.dark) .vkl-au-card .vkl-au-field input#vkl-auth-username::placeholder,html body:not(.dark) .vkl-au-card .vkl-au-field input#vkl-auth-password::placeholder{color:#7f8aa3!important;-webkit-text-fill-color:#7f8aa3!important;opacity:1!important}
+html body.dark .vkl-au-card p.vkl-au-switch a,html body:not(.dark) .vkl-au-card p.vkl-au-switch a{color:#ff4a1c!important;-webkit-text-fill-color:#ff4a1c!important}
+html body.dark .vkl-au-card p.vkl-au-msg,html body:not(.dark) .vkl-au-card p.vkl-au-msg{color:#ff8a6b!important}
+</style>
 <div id="vkl-top10-modal" role="dialog" aria-modal="true" aria-label="Top 10 nạp tháng" onclick="if(event.target===this)window.vklCloseTop10()" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(5,8,18,.8);padding:16px;box-sizing:border-box;align-items:center;justify-content:center">
  <div class="vkl-top10-card">
   <div class="vkl-top10-head">
