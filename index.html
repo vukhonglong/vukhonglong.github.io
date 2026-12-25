@@ -4299,17 +4299,6 @@ if (transferUser) {
        <span style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:20px;background:#fff;color:#5130b8;font-size:10px;font-weight:950">THAM GIA NGAY <span aria-hidden="true">➜</span></span>
       </span>
      </a>
-     <a href="#" onclick='event.preventDefault();openModal("topup-x2")' aria-label="Xem chương trình nạp thưởng x2" style="position:relative;isolation:isolate;overflow:hidden;min-height:132px;display:flex;align-items:center;gap:16px;padding:18px;border:1px solid #ffd18a;border-radius:21px;background:radial-gradient(circle at 92% 10%,#fbbf2488 0,transparent 35%),linear-gradient(115deg,#54230c,#a94b12 58%,#e28a22);color:#fff;text-decoration:none!important;cursor:pointer;box-shadow:0 9px 22px #b45a1833">
-      <span aria-hidden="true" style="position:absolute;z-index:-1;right:-14px;bottom:-44px;font-size:145px;opacity:.12;transform:rotate(12deg)">🎁</span>
-      <span style="width:72px;height:72px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:21px;background:linear-gradient(145deg,#ffd166,#f28b19);border:1px solid #fff5cf;box-shadow:0 7px 18px #54200666;font-size:42px">🎁</span>
-      <span style="min-width:0;display:block;flex:1">
-       <span style="display:inline-block;padding:4px 9px;margin-bottom:7px;border-radius:20px;background:#ffffff22;border:1px solid #ffffff55;color:#fff0cb;font-size:9px;font-weight:900;letter-spacing:1px">EVENT 02 · ƯU ĐÃI</span>
-       <b style="display:block;font-size:17px;line-height:1.25;font-weight:950;letter-spacing:.25px;color:#fff">NẠP THƯỞNG X2</b>
-       <small style="display:block;margin-top:6px;color:#ffedcf;font-size:12px;line-height:1.4">Nạp nhận thêm thưởng · Nhân đôi ưu đãi</small>
-       <small style="display:block;margin-top:5px;color:#ffe3b5;font-size:11px;font-weight:800">📅 01/12/2026 - 01/01/2027</small>
-       <span style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:20px;background:#fff4d8;color:#9a410d;font-size:10px;font-weight:950">XEM MỐC THƯỞNG <span aria-hidden="true">➜</span></span>
-      </span>
-     </a>
     </div>
    </div>
   `;
@@ -12944,7 +12933,7 @@ body.dark .modal.page-mode .modal-content{background:transparent !important;box-
     if(type==='chest'){ _open('events'); window.vklRenderChest(); return; }
     var out=_open.apply(this,arguments);
     /* Đưa thẻ Túi Mù trở lại danh sách Sự kiện. */
-    if(type==='events') setTimeout(addCard,0);
+    /* Túi Mù đã tạm ẩn khỏi danh sách Sự kiện */
     return out;
   };
 })();
