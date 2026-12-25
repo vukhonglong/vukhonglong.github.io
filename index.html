@@ -1978,6 +1978,12 @@ window.loadTopupLeaderboard=async function(){
  finally{if(btn)btn.disabled=false;}
 };
 </script>
+<a class="wheel-bottom-bar" id="vklPreBanner" href="#" onclick="event.preventDefault();vklPreOpen()" aria-label="Đặt trước Chung Sức" style="margin-bottom:10px">
+  <span class="wheel-bottom-link">
+    <span class="wheel-icon">🎁</span>
+    <span class="wheel-copy"><b>ĐẶT TRƯỚC CHUNG SỨC</b><small>Giữ suất sớm chỉ từ 15.000 Xu</small></span>
+  </span>
+</a>
 <a class="wheel-bottom-bar" id="homeWheelBanner" href="#" onclick="event.preventDefault();openMainTab('events')" aria-label="Mở mục Sự kiện">
   <span class="wheel-bottom-link">
     <span class="wheel-icon">🎉</span>
@@ -2124,11 +2130,6 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
   </div>
 
   <div class="svc-cats">
-   <button type="button" class="svc-cat vkl-pre-cat" data-cat="predat" onclick="vklPreOpen()">
-    <img src="banners/cat-dat-truoc.jpg?v=1" alt="" width="693" height="404">
-    <b>ĐẶT TRƯỚC CHUNG SỨC</b>
-    <span class="svc-cta">ĐẶT TRƯỚC NGAY</span>
-   </button>
    <button type="button" class="svc-cat" data-cat="clone" onclick="showServiceCategory('clone')">
     <img src="banners/cat-clone.jpg?v=5" alt="" width="693" height="404">
     <b>ACC CLONE</b>
@@ -4805,9 +4806,9 @@ body:not(.dark) .vkl-pre-card{background:#fff;border-color:#e3e6ef;color:#16203a
  function fmt(n){return Number(n).toLocaleString("vi-VN")}
  function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
  function msg(t,ok){var m=$("vklPreMsg");if(m){m.textContent=t||"";m.style.color=ok?"#4ade80":"#ff8a8d"}}
-window.vklPreOpen=function(){var e=document.getElementById('vklPreSec');if(!e)return;e.style.display='block';var g=document.getElementById('svcSection');if(g)g.style.display='none';e.scrollIntoView({block:'start'});window.scrollBy(0,-70)};
- window.vklPreClose=function(){var e=document.getElementById('vklPreSec');if(e)e.style.display='none';var g=document.getElementById('svcSection');if(g){g.style.display='';g.scrollIntoView({block:'start'});window.scrollBy(0,-70)}};
-  window.vklPreSel=function(c){chests=c;document.querySelectorAll(".vkl-pre-pack").forEach(function(b){b.classList.toggle("on",Number(b.dataset.c)===c)});$("vklPreGoPrice").textContent=c===3?"30.000 Xu":"15.000 Xu"};
+window.vklPreOpen=function(){var e=document.getElementById('vklPreSec');if(!e)return;e.style.display='block';e.scrollIntoView({block:'start'});window.scrollBy(0,-70)};
+ window.vklPreClose=function(){var e=document.getElementById('vklPreSec');if(e)e.style.display='none';var b=document.getElementById('vklPreBanner');if(b){b.scrollIntoView({block:'center'})}};
+ window.vklPreSel=function(c){chests=c;document.querySelectorAll(".vkl-pre-pack").forEach(function(b){b.classList.toggle("on",Number(b.dataset.c)===c)});$("vklPreGoPrice").textContent=c===3?"30.000 Xu":"15.000 Xu"};
  function user(){return window.auth&&window.auth.currentUser}
  function stAttr(s){return s==="Đã xử lý"?"ok":(s==="Đã huỷ"?"no":"")}
  function when(t){try{return new Date(t).toLocaleString("vi-VN")}catch(e){return ""}}
