@@ -2078,7 +2078,8 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
   </div>
 </div>
 
-<section class="section vkl-pre" id="vklPreSec" style="display:none">
+<div id="vklPreHold" style="display:none">
+<section class="section vkl-pre" id="vklPreSec">
   <button type="button" class="vkl-pre-back" onclick="vklPreClose()">← Quay lại</button>
   <div class="vkl-pre-hero">
    <span class="vkl-pre-tag">Đặt trước Chung Sức</span>
@@ -2122,6 +2123,7 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
    <div id="vklPreAdminList" class="vkl-pre-mine">Đang tải…</div>
   </div>
  </section>
+</div>
 
 <section class="section" id="svcSection">
   <div class="section-head">
@@ -4761,13 +4763,13 @@ body:not(.dark) .vkl-pre-card{background:#fff;border-color:#e3e6ef;color:#16203a
 .vkl-pre-card h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#4f46e533;color:#8f89ff;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
 .vkl-pre-live{margin-left:auto;font-size:12px;color:#22c55e;font-weight:700}
 .vkl-pre-packs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-.vkl-pre-pack{position:relative;text-align:left;border:2px solid #3a4562;background:transparent;border-radius:16px;padding:12px;color:inherit;font-family:inherit;display:flex;flex-direction:column;gap:2px}
+.vkl-pre-pack{position:relative;text-align:left;border:2px solid #3a4562;background:transparent;border-radius:16px;padding:34px 12px 12px;color:inherit;font-family:inherit;display:flex;flex-direction:column;gap:2px}
 .vkl-pre-pack.on{border-color:#6d6bff;background:#4f46e51f}
 .vkl-pre-pack>span{font-weight:800;font-size:14px}
 .vkl-pre-pack strong{font-size:34px;font-weight:900;line-height:1.1}.vkl-pre-pack strong small{font-size:13px;font-weight:600;opacity:.7}
 .vkl-pre-pack>b{color:#8f89ff;font-size:18px;font-weight:900;margin-top:6px}
 .vkl-pre-pack>small{font-size:12px;opacity:.7}
-.vkl-pre-pack em{position:absolute;top:10px;right:10px;font-style:normal;font-size:10px;font-weight:900;padding:3px 8px;border-radius:8px;background:#4f46e533;color:#a5a1ff}
+.vkl-pre-pack em{position:absolute;top:10px;left:12px;font-style:normal;font-size:10px;font-weight:900;padding:3px 8px;border-radius:8px;background:#4f46e533;color:#a5a1ff}
 .vkl-pre-pack em.g{background:#22c55e26;color:#4ade80}
 .vkl-pre-pack u{text-decoration:none;margin-top:6px;align-self:flex-start;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;background:#22c55e26;color:#4ade80}
 .vkl-pre-card label{display:block;font-size:13px;font-weight:800;margin:8px 0 6px}
@@ -4791,12 +4793,14 @@ body:not(.dark) .vkl-pre-card{background:#fff;border-color:#e3e6ef;color:#16203a
 <script>
 (function(){
  var chests=1,busy=false;
+ var _om=window.openModal;if(typeof _om==='function'&&!_om.__pre){window.openModal=function(){if(arguments[0]!=='more'||!window.__vklPreOpening)window.vklPreHome&&window.vklPreHome();return _om.apply(this,arguments)};window.openModal.__pre=1}
  function $(i){return document.getElementById(i)}
  function fmt(n){return Number(n).toLocaleString("vi-VN")}
  function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
  function msg(t,ok){var m=$("vklPreMsg");if(m){m.textContent=t||"";m.style.color=ok?"#4ade80":"#ff8a8d"}}
-window.vklPreOpen=function(){var e=document.getElementById('vklPreSec');if(!e)return;e.style.display='block';e.scrollIntoView({block:'start'});window.scrollBy(0,-70)};
- window.vklPreClose=function(){var e=document.getElementById('vklPreSec');if(e)e.style.display='none';var b=document.getElementById('vklPreBanner');if(b){b.scrollIntoView({block:'center'})}};
+window.vklPreHome=function(){var e=document.getElementById('vklPreSec'),h=document.getElementById('vklPreHold');if(e&&h&&e.parentNode!==h)h.appendChild(e)};
+ window.vklPreOpen=function(){var e=document.getElementById('vklPreSec');if(!e)return;window.vklPreHome();window.openModal('more');var b=document.getElementById('modalBody');if(!b)return;b.innerHTML='';b.appendChild(e);var m=document.getElementById('modal');if(m){m.classList.add('page-mode');var c=m.querySelector('.modal-content');if(c)c.scrollTop=0}window.scrollTo(0,0);try{refresh()}catch(x){}};
+ window.vklPreClose=function(){window.vklPreHome();if(typeof window.goHome==='function'){var m=document.getElementById('modal');if(m){m.classList.remove('show');m.classList.remove('page-mode')}window.goHome()}else closeModal()};
  window.vklPreSel=function(c){chests=c;document.querySelectorAll(".vkl-pre-pack").forEach(function(b){b.classList.toggle("on",Number(b.dataset.c)===c)});$("vklPreGoPrice").textContent=c===3?"30.000 Xu":"15.000 Xu"};
  function user(){return window.auth&&window.auth.currentUser}
  function stAttr(s){return s==="Đã xử lý"?"ok":(s==="Đã huỷ"?"no":"")}
