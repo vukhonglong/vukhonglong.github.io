@@ -2101,7 +2101,14 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
     <div><label>Tên Zalo <em>không bắt buộc</em></label><input id="vklPreName" placeholder="Tên hiển thị trên Zalo" maxlength="60"></div>
     <div><label>Ghi chú <em>không bắt buộc</em></label><input id="vklPreNote" placeholder="Giờ tiện liên hệ, yêu cầu thêm…" maxlength="300"></div>
    </div>
-   <button type="button" class="vkl-pre-go" id="vklPreGo" onclick="vklPreHold()">GIỮ SUẤT · <span id="vklPreGoPrice">15.000 Xu</span></button>
+   <div class="vkl-pre-sep"></div>
+   <h3><i>3</i>Xác nhận</h3>
+   <label class="vkl-pre-chk"><input type="checkbox" id="vklPreChk" onchange="document.getElementById('vklPreMsg').dataset.keep='';vklPreSync()"><span>Tôi đã kiểm tra, số Zalo đúng. Nhập sai số sẽ không liên hệ được với bạn.</span></label>
+   <div class="vkl-pre-two2">
+    <div class="vkl-pre-box"><small>Số dư</small><b id="vklPreBal">0 Xu</b></div>
+    <div class="vkl-pre-box"><small>Cần trả</small><b id="vklPreCost">15.000 Xu</b></div>
+   </div>
+   <button type="button" class="vkl-pre-go" id="vklPreGo" onclick="vklPreHold()" disabled>Giữ suất ngay</button>
    <p class="vkl-pre-msg" id="vklPreMsg"></p>
   </div>
   <div class="vkl-pre-card">
@@ -4750,6 +4757,7 @@ html body .vkl-au-card .vkl-au-field input:-webkit-autofill,html body .vkl-au-ca
 html body .vkl-au-card .vkl-au-field input:autofill{box-shadow:0 0 0 1000px #1f2229 inset!important;-webkit-text-fill-color:#fff!important;background-color:#1f2229!important}
 </style>
 <style id="vkl-pre-style">
+.vkl-pre-sep{height:1px;background:#3a4562;margin:18px 0 14px}.vkl-pre-chk{display:flex!important;align-items:flex-start;gap:12px;font-size:14px!important;line-height:1.45;cursor:pointer}.vkl-pre-card .vkl-pre-chk input{width:24px;height:24px;flex:none;padding:0;margin:0;accent-color:#6d6bff}.vkl-pre-two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.vkl-pre-box{border:1px solid #3a4562;border-radius:14px;padding:12px 14px}.vkl-pre-box small{display:block;opacity:.7;font-size:12px}.vkl-pre-box b{display:block;margin-top:4px;font-size:19px;font-weight:900}.vkl-pre-msg a{color:#8f89ff;font-weight:800;text-decoration:underline}
 .vkl-pre-back{margin:0 0 10px;padding:9px 16px;border-radius:12px;border:1.5px solid #3a4562;background:transparent;color:inherit;font-weight:800;font-family:inherit}#svcSection .vkl-pre-cat{grid-column:1/-1}.vkl-pre{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .vkl-pre-hero{background:linear-gradient(135deg,#4f46e5,#6d4cf0);border-radius:22px;padding:20px 18px;color:#fff;margin-bottom:12px}
 .vkl-pre-tag{display:inline-block;background:#ffffff2e;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
@@ -4797,11 +4805,24 @@ body:not(.dark) .vkl-pre-card{background:#fff;border-color:#e3e6ef;color:#16203a
  function $(i){return document.getElementById(i)}
  function fmt(n){return Number(n).toLocaleString("vi-VN")}
  function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
- function msg(t,ok){var m=$("vklPreMsg");if(m){m.textContent=t||"";m.style.color=ok?"#4ade80":"#ff8a8d"}}
+ function msg(t,ok){var m=$("vklPreMsg");if(m){m.dataset.keep=t?"1":"";m.textContent=t||"";m.style.color=ok?"#4ade80":"#ff8a8d"}}
 window.vklPreHome=function(){var e=document.getElementById('vklPreSec'),h=document.getElementById('vklPreHold');if(e&&h&&e.parentNode!==h)h.appendChild(e)};
  window.vklPreOpen=function(){var e=document.getElementById('vklPreSec');if(!e)return;window.vklPreHome();window.openModal('more');var b=document.getElementById('modalBody');if(!b)return;b.innerHTML='';b.appendChild(e);var m=document.getElementById('modal');if(m){m.classList.add('page-mode');var c=m.querySelector('.modal-content');if(c)c.scrollTop=0}window.scrollTo(0,0);try{refresh()}catch(x){}};
  window.vklPreClose=function(){window.vklPreHome();if(typeof window.goHome==='function'){var m=document.getElementById('modal');if(m){m.classList.remove('show');m.classList.remove('page-mode')}window.goHome()}else closeModal()};
- window.vklPreSel=function(c){chests=c;document.querySelectorAll(".vkl-pre-pack").forEach(function(b){b.classList.toggle("on",Number(b.dataset.c)===c)});$("vklPreGoPrice").textContent=c===3?"30.000 Xu":"15.000 Xu"};
+ function bal(){var e=document.getElementById("home-info-balance");return e?(parseInt((e.textContent||"").replace(/[^0-9]/g,""),10)||0):0}
+ window.vklPreSync=function(){
+  var cost=chests===3?30000:15000,b=bal(),chk=$("vklPreChk");if(!chk)return;
+  $("vklPreBal").textContent=fmt(b)+" Xu";$("vklPreCost").textContent=fmt(cost)+" Xu";
+  var ok=!!user()&&b>=cost;
+  $("vklPreGo").disabled=!(chk.checked&&ok&&!busy);
+  var m=$("vklPreMsg");if(!m||m.dataset.keep==="1")return;
+  if(!user()){m.style.color="#ff8a8d";m.textContent="Vui lòng đăng nhập để giữ suất."}
+  else if(!ok){m.style.color="#ff8a8d";m.innerHTML='Số dư chưa đủ. <a href="#" onclick="event.preventDefault();openModal(\'transfer\')">Nạp thêm Xu</a>'}
+  else if(!chk.checked){m.style.color="#fbbf24";m.textContent="Tích vào ô xác nhận để giữ suất."}
+  else m.textContent="";
+ };
+ setInterval(function(){try{if($("vklPreSec")&&$("vklPreSec").parentNode.id==="modalBody")vklPreSync()}catch(e){}},1500);
+ window.vklPreSel=function(c){chests=c;document.querySelectorAll(".vkl-pre-pack").forEach(function(b){b.classList.toggle("on",Number(b.dataset.c)===c)});var mm=$("vklPreMsg");if(mm)mm.dataset.keep="";vklPreSync()};
  function user(){return window.auth&&window.auth.currentUser}
  function stAttr(s){return s==="Đã xử lý"?"ok":(s==="Đã huỷ"?"no":"")}
  function when(t){try{return new Date(t).toLocaleString("vi-VN")}catch(e){return ""}}
@@ -4826,23 +4847,24 @@ window.vklPreHome=function(){var e=document.getElementById('vklPreSec'),h=docume
    box.innerHTML=rows.map(function(r,i){return '<div class="vkl-pre-row"><b>#'+(i+1)+' · '+esc(r.id)+' · '+esc(r.username)+(r.memberId?' (ID '+esc(r.memberId)+')':'')+'</b><small>'+r.chests+' rương · '+fmt(r.price)+' Xu · Zalo <a href="https://zalo.me/'+esc(r.zalo)+'" style="color:#8f89ff">'+esc(r.zalo)+'</a>'+(r.zaloName?' ('+esc(r.zaloName)+')':'')+'</small>'+(r.note?'<small>Ghi chú: '+esc(r.note)+'</small>':'')+'<small>'+esc(when(r.createdAt))+'</small><span class="vkl-pre-st '+stAttr(r.status)+'">'+esc(r.status)+'</span>'+(r.status==="Đang giữ"?'<button type="button" class="ok" onclick="vklPreDone(\''+esc(r.id)+'\')">Đánh dấu đã xử lý</button>':'')+'</div>'}).join("");
   }catch(e){$("vklPreAdminList").textContent="Chưa tải được: "+((e&&e.message)||"lỗi")}
  }
- function refresh(){stats();mine();admin()}
+ function refresh(){stats();mine();admin();try{vklPreSync()}catch(e){}}
  window.vklPreHold=async function(){
   if(busy)return;
   if(!user()){alert("Vui lòng đăng nhập hoặc đăng ký tài khoản trước khi giữ suất!");if(window.openCustomerAuth)window.openCustomerAuth();return}
   var zalo=($("vklPreZalo").value||"").trim();
   if(!zalo){msg("Vui lòng nhập số Zalo.");return}
+  if(!$("vklPreChk").checked){msg("Vui lòng tích xác nhận số Zalo đúng.");return}
   var price=chests===3?"30.000":"15.000";
   if(!confirm("Giữ suất "+chests+" rương?\nXu sẽ bị trừ ngay: "+price+" Xu.\nZalo liên hệ: "+zalo+"\n(Chưa đến lượt bạn có thể huỷ để nhận lại đủ Xu.)"))return;
   busy=true;var b=$("vklPreGo");b.disabled=true;msg("Đang xử lý…",true);
   try{
    var r=await window.vklDb.rpc("hold_preorder",{p_chests:chests,p_zalo:zalo,p_zalo_name:$("vklPreName").value||"",p_note:$("vklPreNote").value||""});
    msg("Giữ suất thành công! Mã đơn: "+r.id+". Số dư còn "+fmt(r.balance)+" Xu.",true);
-   $("vklPreNote").value="";
+   $("vklPreNote").value="";$("vklPreChk").checked=false;
    try{var u=user();if(typeof window.loadCustomerWallet==="function")window.loadCustomerWallet(u.uid,(u.email||"").split("@")[0])}catch(e){}
    refresh();
   }catch(e){msg((e&&e.message)||"Không giữ được suất. Vui lòng thử lại.")}
-  busy=false;b.disabled=false;
+  busy=false;vklPreSync();
  };
  window.vklPreCancel=async function(id){
   if(!confirm("Huỷ suất "+id+" và nhận lại đủ Xu?"))return;
