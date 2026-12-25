@@ -13941,6 +13941,7 @@ body:not(.dark) #vklFlash .vf-price{background:none;-webkit-text-fill-color:#d42
   function syncTabs(){
     var sellTab=document.querySelector('#vfTabs [data-t="sell"]'),adminTab=$('vfAdminTab');
     if(sellTab)sellTab.style.display=cache.isAdmin?'':'none';
+    var shopTab=document.querySelector('#vfTabs [data-t="shop"]'),bar=$('vfTabs');if(shopTab)shopTab.style.display='none';if(bar)bar.style.display=cache.isAdmin?'':'none';if(sellTab)sellTab.textContent=tab==='sell'?'← Về cửa hàng':'Bán hàng';
     if(adminTab)adminTab.style.display='none';
     if(tab==='sell'&&!cache.isAdmin)tab='shop';
     if(tab==='admin')tab='shop';
@@ -13950,7 +13951,7 @@ body:not(.dark) #vklFlash .vf-price{background:none;-webkit-text-fill-color:#d42
     bodyEl.appendChild(tab==='shop'?shop():tab==='sell'?sell():adminInline());
     Array.prototype.forEach.call(document.querySelectorAll('#vfTabs button'),function(b){b.classList.toggle('on',b.dataset.t===tab)});
   }
-  document.getElementById('vfTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var next=b.dataset.t;if(next==='admin'&&!cache.isAdmin)return;if(next==='sell'&&!cache.isAdmin)return;tab=next;render()});
+  document.getElementById('vfTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var next=b.dataset.t;if(next==='sell'&&tab==='sell')next='shop';if(next==='admin'&&!cache.isAdmin)return;if(next==='sell'&&!cache.isAdmin)return;tab=next;render()});
   document.getElementById('vfBack').onclick=function(){root.classList.remove('on');document.body.style.overflow=''};
   window.vklFlash={mountOrders:async function(el){mountEl=el;try{await loadAll()}catch(e){}remount()},open:async function(){root.classList.add('on');document.body.style.overflow='hidden';tab='shop';cat='all';var au=window.auth&&window.auth.currentUser;cache.isAdmin=!!(au&&au.email&&au.email.toLowerCase()==='haphamngu123@gmail.com');bodyEl.innerHTML='';bodyEl.appendChild(h('div',{class:'vf-empty',text:'Đang tải...'}));await loadAll();render()}};
   /* admin */
