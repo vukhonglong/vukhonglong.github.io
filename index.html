@@ -13737,15 +13737,42 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
 #vklFlash .vf-btn:disabled{border-color:#ffffff20;background:linear-gradient(135deg,#4a5268,#353d52);color:#aeb8d0;opacity:.65;box-shadow:none}
 #vklFlash .vf-btns .vf-btn{min-height:42px}
 </style>
+<style id="vf-decor">
+#vklFlash .vf-top{background:linear-gradient(115deg,#1d2a8f 0%,#5b2bd6 50%,#d6246e 100%);position:relative;overflow:hidden}
+#vklFlash .vf-top:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff2e 50%,transparent 70%);transform:translateX(-120%);animation:vfSweep 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes vfSweep{60%,100%{transform:translateX(120%)}}
+#vklFlash .vf-top h2{text-shadow:0 2px 10px #0006,0 0 18px #ffb52e88;background:linear-gradient(180deg,#fff7c2,#ffc83a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:19px;white-space:nowrap}
+#vklFlash .vf-body{background:radial-gradient(80% 30% at 85% 0,#a855f726,transparent 70%),radial-gradient(70% 28% at 5% 12%,#ff3d7722,transparent 70%)}
+.vf-hero{display:flex;align-items:center;gap:12px;margin:10px 0 12px;padding:14px 16px;border-radius:20px;border:1px solid #ffd27a66;background:linear-gradient(120deg,#ff7a2f,#e11d63 55%,#8b2fd8);color:#fff;box-shadow:0 8px 24px #e11d6344,inset 0 1px 0 #ffffff55;position:relative;overflow:hidden}
+.vf-hero:after{content:"⚡";position:absolute;right:-6px;bottom:-28px;font-size:110px;opacity:.14;transform:rotate(14deg)}
+.vf-hero-bolt{width:46px;height:46px;flex:none;border-radius:15px;background:linear-gradient(145deg,#fff3b0,#ffb52e);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 18px #ffc83acc;animation:vfBolt 1.8s ease-in-out infinite}
+@keyframes vfBolt{50%{transform:scale(1.1) rotate(-6deg);box-shadow:0 0 28px #ffd75fff}}
+.vf-hero b{display:block;font-size:20px;font-weight:950;letter-spacing:1px;font-style:italic;text-shadow:0 2px 8px #0005}
+.vf-hero small{display:block;margin-top:3px;font-size:12px;opacity:.95}
+.vf-chips{display:flex;gap:8px;margin:0 0 10px}
+.vf-chip{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid #8997ff44;background:linear-gradient(145deg,#222d50,#171f38);color:#c5d0f2;font-weight:900;font-size:13.5px;font-family:inherit}
+body:not(.dark) .vf-chip{background:#fff;color:#3b4672;border-color:#0000001f}
+.vf-chip em{font-style:normal;font-size:11px;min-width:20px;padding:2px 6px;border-radius:99px;background:#ffffff1f;text-align:center}
+.vf-chip.on{border-color:#ffd27a;background:linear-gradient(120deg,#ff7a2f,#e11d63);color:#fff;box-shadow:0 5px 16px #e11d6355}
+.vf-chip.on em{background:#ffffff40}
+#vklFlash .vf-card{border-radius:18px;border:1px solid #8997ff33;background:linear-gradient(180deg,#1b2342,#141b33);box-shadow:0 6px 18px #0004;position:relative}
+body:not(.dark) #vklFlash .vf-card{background:#fff;border-color:#0000001a}
+.vf-ribbon{position:absolute;left:8px;top:8px;z-index:2;padding:3px 9px;border-radius:99px;background:linear-gradient(120deg,#ff7a2f,#e11d63);color:#fff;font-size:10.5px;font-weight:950;letter-spacing:.4px;box-shadow:0 3px 10px #e11d6377}
+#vklFlash .vf-price{font-size:18px;font-weight:950;background:linear-gradient(180deg,#fff0a8,#ffb52e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #ffb52e66)}
+body:not(.dark) #vklFlash .vf-price{background:none;-webkit-text-fill-color:#d4202c;color:#d4202c;filter:none}
+#vklFlash .vf-btn:not(.alt):not(.ok){background:linear-gradient(120deg,#ff8a1e,#e11d63);border-color:#ffd27a88;box-shadow:0 5px 14px #e11d6355,inset 0 1px 0 #ffffff55}
+.vf-sel{width:100%;box-sizing:border-box;margin:6px 0;padding:11px;border-radius:11px;border:1px solid #ffffff2a;background:#0e1424;color:#fff;font-size:14px;font-family:inherit}
+</style>
 <div id="vklFlash" role="dialog" aria-label="Flash Sale"><div class="vf-top"><button type="button" id="vfBack">← Quay lại</button><h2>⚡ FLASH SALE</h2><span style="width:78px"></span></div>
 <div class="vf-tabs" id="vfTabs"><button type="button" data-t="shop" class="on">Đang bán</button><button type="button" data-t="sell">Bán hàng</button></div>
 <div class="vf-body" id="vfBody"></div></div>
 <script>
 (function(){
-  var root=document.getElementById('vklFlash'),bodyEl=document.getElementById('vfBody'),tab='shop',cache={list:[],my:null,isAdmin:false},busy=false;
+  var root=document.getElementById('vklFlash'),bodyEl=document.getElementById('vfBody'),tab='shop',cat='all',cache={list:[],my:null,isAdmin:false},busy=false;
   function h(tag,props){var e=document.createElement(tag);props=props||{};for(var k in props){if(k==='class')e.className=props[k];else if(k==='text')e.textContent=props[k];else if(k.slice(0,2)==='on')e[k]=props[k];else e.setAttribute(k,props[k]);}
     for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;e.appendChild(typeof c==='string'?document.createTextNode(c):c);}return e;}
   function xu(n){return Number(n||0).toLocaleString('vi-VN')+' Xu'}
+  function isReg(l){return /(^|[^a-z0-9])reg([^a-z0-9]|$)/i.test((l.title||'')+' '+(l.description||''))}
   function rpc(n,a){return window.vklDb.rpc(n,a||{})}
   function err(e){return (e&&e.message)||'Có lỗi xảy ra, thử lại nhé.'}
   var ST={paid:['Chờ người bán giao','o'],delivered:['Đã giao, chờ bạn xác nhận','o'],completed:['Hoàn tất','g'],refunded:['Đã hoàn Xu','r'],disputed:['Đang chờ admin xử lý','r']};
@@ -13802,16 +13829,25 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
   }
   function shop(){
     var w=h('div');
+    w.appendChild(h('div',{class:'vf-hero'},h('span',{class:'vf-hero-bolt',text:'⚡'}),h('div',{},h('b',{text:'FLASH SALE'}),h('small',{text:'Giá sốc · Số lượng có hạn · Mua là giao'}))));
+    var regN=cache.list.filter(isReg).length;
+    var chips=h('div',{class:'vf-chips'});
+    [['all','Tất cả',cache.list.length],['reg','Acc reg',regN]].forEach(function(c){
+      chips.appendChild(h('button',{type:'button',class:'vf-chip'+(cat===c[0]?' on':''),onclick:function(){cat=c[0];render()}},h('span',{text:c[1]}),h('em',{text:String(c[2])})));
+    });
+    w.appendChild(chips);
     w.appendChild(h('div',{id:'vfMsg',class:'vf-msg'}));
-    if(!cache.list.length){w.appendChild(h('div',{class:'vf-empty',text:'Chưa có sản phẩm nào đang bán. Quay lại sau nhé!'}));return w}
+    var shown=cat==='reg'?cache.list.filter(isReg):cache.list;
+    if(!shown.length){w.appendChild(h('div',{class:'vf-empty',text:cache.list.length?'Chưa có Acc reg nào đang bán. Quay lại sau nhé!':'Chưa có sản phẩm nào đang bán. Quay lại sau nhé!'}));return w}
     var g=h('div',{class:'vf-grid'});
-    cache.list.forEach(function(l){
+    shown.forEach(function(l){
       var img=h('div',{class:'vf-img'});
       var pic=l.thumb||l.image_url;
       if(pic){var im=h('img',{src:pic,alt:'',loading:'lazy',referrerpolicy:'no-referrer'});im.onerror=function(){im.remove();img.textContent='⚡'};img.appendChild(im);img.style.cursor='pointer';img.onclick=function(){viewer(l.id)};var eye=h('button',{type:'button',class:'vf-eye','aria-label':'Xem ảnh lớn'});eye.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>';img.appendChild(eye)}else img.textContent='⚡';
       var btn=l.mine?h('button',{class:'vf-btn alt',type:'button',disabled:'disabled',text:'Tin của bạn'}):h('button',{class:'vf-btn',type:'button',text:'MUA NGAY',onclick:function(){
         if(!confirm('Xác nhận mua “'+l.title+'” với giá '+xu(l.price)+'?'))return;
         act(function(){return rpc('flash_buy',{p_id:l.id})},'Mua thành công! Vui lòng kiểm tra Đơn hàng.')}});
+      img.appendChild(h('span',{class:'vf-ribbon',text:isReg(l)?'⚡ ACC REG':'⚡ FLASH'}));
       g.appendChild(h('div',{class:'vf-card'},img,h('div',{class:'vf-info'},h('span',{class:'vf-lbl',text:'Thông tin'}),h('b',{text:l.title}),l.description?h('p',{text:l.description}):null,h('span',{class:'vf-lbl',text:'Giá'}),h('span',{class:'vf-price',text:xu(l.price)}),btn)));
     });
     w.appendChild(g);return w;
@@ -13856,10 +13892,11 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
         for(var k=0;k<fl.length;k++){if(pics.length>=4){alert('Tối đa 4 ảnh.');break}
           try{pickBtn.textContent='Đang xử lý ảnh...';var pk=await packImage(fl[k]);if(pk)pics.push(pk)}catch(e){alert('Ảnh "'+fl[k].name+'" không dùng được, hãy chọn ảnh khác.')}}
         pickBtn.textContent='📷 CHỌN ẢNH (TỐI ĐA 4)';drawPv()};
-      f.appendChild(t);f.appendChild(p);f.appendChild(d);f.appendChild(pickBtn);f.appendChild(fi);f.appendChild(pv);f.appendChild(im);f.appendChild(h('div',{style:'margin-top:8px;font-weight:800;color:#8f9bff;font-size:12px',text:'⚡ THÔNG TIN TỰ GIAO ACC (ẨN, CHỈ NGƯỜI MUA THẤY SAU KHI MUA)'}));f.appendChild(au);
+      var ty=h('select',{class:'vf-sel'},h('option',{value:'n',text:'Loại: Acc thường'}),h('option',{value:'reg',text:'Loại: Acc reg'}));
+      f.appendChild(t);f.appendChild(ty);f.appendChild(p);f.appendChild(d);f.appendChild(pickBtn);f.appendChild(fi);f.appendChild(pv);f.appendChild(im);f.appendChild(h('div',{style:'margin-top:8px;font-weight:800;color:#8f9bff;font-size:12px',text:'⚡ THÔNG TIN TỰ GIAO ACC (ẨN, CHỈ NGƯỜI MUA THẤY SAU KHI MUA)'}));f.appendChild(au);
       f.appendChild(h('button',{class:'vf-btn',type:'button',style:'width:100%;margin-top:6px',text:'ĐĂNG BÁN NGAY',onclick:function(){
         var price=Math.floor(Number(String(p.value).replace(/[^0-9]/g,'')));
-        act(async function(){var r=await rpc('flash_create',{p_title:t.value,p_desc:d.value,p_price:price,p_image:im.value,p_images:pics.map(function(x){return x.full}),p_thumb:pics.length?pics[0].thumb:''});
+        act(async function(){var ttl=t.value;if(ty.value==='reg'&&!/(^|[^a-z0-9])reg([^a-z0-9]|$)/i.test(ttl))ttl=('Acc reg · '+ttl).slice(0,80);var r=await rpc('flash_create',{p_title:ttl,p_desc:d.value,p_price:price,p_image:im.value,p_images:pics.map(function(x){return x.full}),p_thumb:pics.length?pics[0].thumb:''});
           var id=r&&(r.id||(r.data&&r.data.id));if(id&&au.value.trim())await rpc('flash_set_auto',{p_id:id,p_info:au.value});return r},'Đã đăng! Sản phẩm đã hiện ở tab Đang bán.')}}));
       w.appendChild(f);
     }
@@ -13915,7 +13952,7 @@ body.dark .vf-form input,body.dark .vf-form textarea,body.dark .vf-row textarea{
   }
   document.getElementById('vfTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var next=b.dataset.t;if(next==='admin'&&!cache.isAdmin)return;if(next==='sell'&&!cache.isAdmin)return;tab=next;render()});
   document.getElementById('vfBack').onclick=function(){root.classList.remove('on');document.body.style.overflow=''};
-  window.vklFlash={mountOrders:async function(el){mountEl=el;try{await loadAll()}catch(e){}remount()},open:async function(){root.classList.add('on');document.body.style.overflow='hidden';tab='shop';var au=window.auth&&window.auth.currentUser;cache.isAdmin=!!(au&&au.email&&au.email.toLowerCase()==='haphamngu123@gmail.com');bodyEl.innerHTML='';bodyEl.appendChild(h('div',{class:'vf-empty',text:'Đang tải...'}));await loadAll();render()}};
+  window.vklFlash={mountOrders:async function(el){mountEl=el;try{await loadAll()}catch(e){}remount()},open:async function(){root.classList.add('on');document.body.style.overflow='hidden';tab='shop';cat='all';var au=window.auth&&window.auth.currentUser;cache.isAdmin=!!(au&&au.email&&au.email.toLowerCase()==='haphamngu123@gmail.com');bodyEl.innerHTML='';bodyEl.appendChild(h('div',{class:'vf-empty',text:'Đang tải...'}));await loadAll();render()}};
   /* admin */
   function admin(){return document.getElementById('vkl-admin-panel-flash')}
   function $(i){return document.getElementById(i)}
