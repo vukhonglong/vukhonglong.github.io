@@ -2072,7 +2072,8 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
   </div>
 </div>
 
-<section class="section vkl-pre" id="vklPreSec">
+<section class="section vkl-pre" id="vklPreSec" style="display:none">
+  <button type="button" class="vkl-pre-back" onclick="vklPreClose()">← Quay lại</button>
   <div class="vkl-pre-hero">
    <span class="vkl-pre-tag">Đặt trước Chung Sức</span>
    <h2>Đặt trước Chung Sức, giữ suất chỉ từ 15.000 Xu</h2>
@@ -2123,6 +2124,11 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
   </div>
 
   <div class="svc-cats">
+   <button type="button" class="svc-cat vkl-pre-cat" data-cat="predat" onclick="vklPreOpen()">
+    <img src="banners/cat-dat-truoc.jpg?v=1" alt="" width="693" height="404">
+    <b>ĐẶT TRƯỚC CHUNG SỨC</b>
+    <span class="svc-cta">ĐẶT TRƯỚC NGAY</span>
+   </button>
    <button type="button" class="svc-cat" data-cat="clone" onclick="showServiceCategory('clone')">
     <img src="banners/cat-clone.jpg?v=5" alt="" width="693" height="404">
     <b>ACC CLONE</b>
@@ -2130,7 +2136,6 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
    </button>
    <button type="button" class="svc-cat" data-cat="event" onclick="showServiceCategory('event')">
     <img src="banners/cat-event.jpg?v=3" alt="" width="693" height="404">
-    <span class="vkl-pre-pill" role="button" onclick="event.stopPropagation();var e=document.getElementById('vklPreSec');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">ĐẶT TRƯỚC CS</span>
     <b>SỰ KIỆN CHUNG SỨC</b>
     <span class="svc-cta">XEM TẤT CẢ</span>
    </button>
@@ -4753,7 +4758,7 @@ html body .vkl-au-card .vkl-au-field input:-webkit-autofill,html body .vkl-au-ca
 html body .vkl-au-card .vkl-au-field input:autofill{box-shadow:0 0 0 1000px #1f2229 inset!important;-webkit-text-fill-color:#fff!important;background-color:#1f2229!important}
 </style>
 <style id="vkl-pre-style">
-.vkl-pre{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.vkl-pre-back{margin:0 0 10px;padding:9px 16px;border-radius:12px;border:1.5px solid #3a4562;background:transparent;color:inherit;font-weight:800;font-family:inherit}#svcSection .vkl-pre-cat{grid-column:1/-1}.vkl-pre{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .vkl-pre-hero{background:linear-gradient(135deg,#4f46e5,#6d4cf0);border-radius:22px;padding:20px 18px;color:#fff;margin-bottom:12px}
 .vkl-pre-tag{display:inline-block;background:#ffffff2e;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
 .vkl-pre-hero h2{margin:10px 0 6px;font-size:24px;line-height:1.2;font-weight:900;color:#fff}
@@ -4800,7 +4805,9 @@ body:not(.dark) .vkl-pre-card{background:#fff;border-color:#e3e6ef;color:#16203a
  function fmt(n){return Number(n).toLocaleString("vi-VN")}
  function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
  function msg(t,ok){var m=$("vklPreMsg");if(m){m.textContent=t||"";m.style.color=ok?"#4ade80":"#ff8a8d"}}
- window.vklPreSel=function(c){chests=c;document.querySelectorAll(".vkl-pre-pack").forEach(function(b){b.classList.toggle("on",Number(b.dataset.c)===c)});$("vklPreGoPrice").textContent=c===3?"30.000 Xu":"15.000 Xu"};
+window.vklPreOpen=function(){var e=document.getElementById('vklPreSec');if(!e)return;e.style.display='block';var g=document.getElementById('svcSection');if(g)g.style.display='none';e.scrollIntoView({block:'start'});window.scrollBy(0,-70)};
+ window.vklPreClose=function(){var e=document.getElementById('vklPreSec');if(e)e.style.display='none';var g=document.getElementById('svcSection');if(g){g.style.display='';g.scrollIntoView({block:'start'});window.scrollBy(0,-70)}};
+  window.vklPreSel=function(c){chests=c;document.querySelectorAll(".vkl-pre-pack").forEach(function(b){b.classList.toggle("on",Number(b.dataset.c)===c)});$("vklPreGoPrice").textContent=c===3?"30.000 Xu":"15.000 Xu"};
  function user(){return window.auth&&window.auth.currentUser}
  function stAttr(s){return s==="Đã xử lý"?"ok":(s==="Đã huỷ"?"no":"")}
  function when(t){try{return new Date(t).toLocaleString("vi-VN")}catch(e){return ""}}
