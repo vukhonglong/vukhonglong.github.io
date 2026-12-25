@@ -4830,7 +4830,7 @@ window.vklPreOpen=function(){var e=document.getElementById('vklPreSec');if(!e)re
    var rows=await window.vklDb.rpc("admin_list_preorders",{});
    var box=$("vklPreAdminList");
    if(!rows||!rows.length){box.textContent="Chưa có suất nào.";return}
-   box.innerHTML=rows.map(function(r,i){return '<div class="vkl-pre-row"><b>#'+(i+1)+' · '+esc(r.id)+' · '+esc(r.username)+'</b><small>'+r.chests+' rương · '+fmt(r.price)+' Xu · Zalo <a href="https://zalo.me/'+esc(r.zalo)+'" style="color:#8f89ff">'+esc(r.zalo)+'</a>'+(r.zaloName?' ('+esc(r.zaloName)+')':'')+'</small>'+(r.note?'<small>Ghi chú: '+esc(r.note)+'</small>':'')+'<small>'+esc(when(r.createdAt))+'</small><span class="vkl-pre-st '+stAttr(r.status)+'">'+esc(r.status)+'</span>'+(r.status==="Đang giữ"?'<button type="button" class="ok" onclick="vklPreDone(\''+esc(r.id)+'\')">Đánh dấu đã xử lý</button>':'')+'</div>'}).join("");
+   box.innerHTML=rows.map(function(r,i){return '<div class="vkl-pre-row"><b>#'+(i+1)+' · '+esc(r.id)+' · '+esc(r.username)+(r.memberId?' (ID '+esc(r.memberId)+')':'')+'</b><small>'+r.chests+' rương · '+fmt(r.price)+' Xu · Zalo <a href="https://zalo.me/'+esc(r.zalo)+'" style="color:#8f89ff">'+esc(r.zalo)+'</a>'+(r.zaloName?' ('+esc(r.zaloName)+')':'')+'</small>'+(r.note?'<small>Ghi chú: '+esc(r.note)+'</small>':'')+'<small>'+esc(when(r.createdAt))+'</small><span class="vkl-pre-st '+stAttr(r.status)+'">'+esc(r.status)+'</span>'+(r.status==="Đang giữ"?'<button type="button" class="ok" onclick="vklPreDone(\''+esc(r.id)+'\')">Đánh dấu đã xử lý</button>':'')+'</div>'}).join("");
   }catch(e){$("vklPreAdminList").textContent="Chưa tải được: "+((e&&e.message)||"lỗi")}
  }
  function refresh(){stats();mine();admin()}
