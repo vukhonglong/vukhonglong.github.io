@@ -2072,6 +2072,50 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
   </div>
 </div>
 
+<section class="section vkl-pre" id="vklPreSec">
+  <div class="vkl-pre-hero">
+   <span class="vkl-pre-tag">Đặt trước Chung Sức</span>
+   <h2>Đặt trước Chung Sức, giữ suất chỉ từ 15.000 Xu</h2>
+   <p>Giữ suất trước khi sự kiện mở. Để lại số Zalo, ai đặt trước được xử lý trước.</p>
+   <div class="vkl-pre-stats"><div><b id="vklPreHeld">--</b><span>suất đã giữ</span></div><div><b>15.000 Xu</b><span>giá thấp nhất</span></div></div>
+  </div>
+  <div class="vkl-pre-card">
+   <h3><i>1</i>Chọn gói</h3>
+   <div class="vkl-pre-packs">
+    <button type="button" class="vkl-pre-pack on" data-c="1" onclick="vklPreSel(1)"><em>ƯU ĐÃI</em><span>1 Rương</span><strong>1 <small>rương</small></strong><b>15.000 Xu</b><small>Giá 1 rương</small></button>
+    <button type="button" class="vkl-pre-pack" data-c="3" onclick="vklPreSel(3)"><em class="g">TIẾT KIỆM</em><span>3 Rương</span><strong>3 <small>rương</small></strong><b>30.000 Xu</b><small>10.000 Xu / rương</small><u>Tiết kiệm 15.000 Xu</u></button>
+   </div>
+   <h3><i>2</i>Số Zalo liên hệ</h3>
+   <label>Số Zalo <em class="r">bắt buộc</em></label>
+   <input id="vklPreZalo" type="tel" inputmode="tel" placeholder="Ví dụ 0912 345 678" autocomplete="tel">
+   <p class="vkl-pre-hint">Nhập số điện thoại đang dùng Zalo. Chúng tôi chỉ dùng số này để liên hệ về suất của bạn.</p>
+   <div class="vkl-pre-two">
+    <div><label>Tên Zalo <em>không bắt buộc</em></label><input id="vklPreName" placeholder="Tên hiển thị trên Zalo" maxlength="60"></div>
+    <div><label>Ghi chú <em>không bắt buộc</em></label><input id="vklPreNote" placeholder="Giờ tiện liên hệ, yêu cầu thêm…" maxlength="300"></div>
+   </div>
+   <button type="button" class="vkl-pre-go" id="vklPreGo" onclick="vklPreHold()">GIỮ SUẤT · <span id="vklPreGoPrice">15.000 Xu</span></button>
+   <p class="vkl-pre-msg" id="vklPreMsg"></p>
+  </div>
+  <div class="vkl-pre-card">
+   <h3>Suất của bạn <span class="vkl-pre-live">● Tự cập nhật</span></h3>
+   <div id="vklPreMine" class="vkl-pre-mine">Bạn chưa giữ suất nào.</div>
+  </div>
+  <div class="vkl-pre-card">
+   <h3>Hướng dẫn</h3>
+   <ol class="vkl-pre-guide">
+    <li>Chọn gói 1 rương hoặc 3 rương (3 rương có giá rẻ hơn mua lẻ).</li>
+    <li>Nhập số Zalo của bạn thật chính xác. Đây là cách duy nhất để liên hệ khi sự kiện mở.</li>
+    <li>Bấm Giữ suất, Xu được trừ ngay và bạn nhận mã đơn bắt đầu bằng DT.</li>
+    <li>Ai đặt trước được xử lý trước. Khi sự kiện mở, bạn sẽ được liên hệ qua Zalo.</li>
+    <li>Chưa đến lượt, bạn có thể huỷ để nhận lại đủ Xu. Đơn đã xử lý thì không huỷ được.</li>
+   </ol>
+  </div>
+  <div class="vkl-pre-card" id="vklPreAdmin" style="display:none">
+   <h3>Quản lý đặt trước (Admin)</h3>
+   <div id="vklPreAdminList" class="vkl-pre-mine">Đang tải…</div>
+  </div>
+ </section>
+
 <section class="section" id="svcSection">
   <div class="section-head">
    <h2><span class="svc-head-icon" aria-hidden="true">⚡</span>Dịch Vụ &amp; Sự Kiện</h2>
@@ -2086,7 +2130,7 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
    </button>
    <button type="button" class="svc-cat" data-cat="event" onclick="showServiceCategory('event')">
     <img src="banners/cat-event.jpg?v=3" alt="" width="693" height="404">
-    <span class="vkl-pre-pill" role="button" onclick="event.stopPropagation();showServiceCategory('event',false);setTimeout(function(){var e=document.getElementById('preSS');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})},150)">ĐẶT TRƯỚC CS</span>
+    <span class="vkl-pre-pill" role="button" onclick="event.stopPropagation();var e=document.getElementById('vklPreSec');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">ĐẶT TRƯỚC CS</span>
     <b>SỰ KIỆN CHUNG SỨC</b>
     <span class="svc-cta">XEM TẤT CẢ</span>
    </button>
@@ -2174,27 +2218,6 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
      <div class="price">10.000 Xu</div>
      <span class="badge">❤️</span>
      <span class="svc-cta">CHỌN NGAY</span>
-    </div>
-   </button>
-   <button class="service" id="preSS" onclick="choose('preSS')">
-    <div class="service-art vkl-pre-art"><img src="banners/ss.jpg?v=3" alt="ĐẶT TRƯỚC RƯƠNG SS" width="693" height="404" loading="lazy"></div>
-    <div class="service-info">
-     <b>ĐẶT TRƯỚC RƯƠNG SS</b>
-     <small>Đặt trước sự kiện CS</small>
-     <div class="price">15.000 Xu</div>
-     <span class="badge">❤️</span>
-     <span class="svc-cta">ĐẶT TRƯỚC</span>
-    </div>
-   </button>
-
-   <button class="service" id="preFull" onclick="choose('preFull')">
-    <div class="service-art vkl-pre-art"><img src="banners/full.jpg?v=3" alt="ĐẶT TRƯỚC FULL SK" width="693" height="404" loading="lazy"></div>
-    <div class="service-info">
-     <b>ĐẶT TRƯỚC FULL SK</b>
-     <small>Đặt trước sự kiện CS</small>
-     <div class="price">30.000 Xu</div>
-     <span class="badge">❤️</span>
-     <span class="svc-cta">ĐẶT TRƯỚC</span>
     </div>
    </button>
    <button class="service" id="cloneLv12" onclick="openProductPage('cloneLv12')">
@@ -2505,19 +2528,6 @@ const PACKAGES = {
   price: 10000,
   quantity: 20000,
   label: "Tổng số vé"
- },
-
- preSS: {
-  name: "ĐẶT TRƯỚC RƯƠNG SS",
-  price: 15000,
-  quantity: 4,
-  label: ""
- },
- preFull: {
-  name: "ĐẶT TRƯỚC FULL SK",
-  price: 30000,
-  quantity: 8,
-  label: ""
  },
 
  cloneLv12: {
@@ -4742,6 +4752,111 @@ html body .vkl-au-card .vkl-au-eye.on{color:#ff6a3d!important;opacity:1!importan
 html body .vkl-au-card .vkl-au-field input:-webkit-autofill,html body .vkl-au-card .vkl-au-field input:-webkit-autofill:hover,html body .vkl-au-card .vkl-au-field input:-webkit-autofill:focus,html body .vkl-au-card .vkl-au-field input:-webkit-autofill:active,html body.dark .vkl-au-card .vkl-au-field input#vkl-auth-username:-webkit-autofill,html body.dark .vkl-au-card .vkl-au-field input#vkl-auth-password:-webkit-autofill,html body:not(.dark) .vkl-au-card .vkl-au-field input#vkl-auth-username:-webkit-autofill,html body:not(.dark) .vkl-au-card .vkl-au-field input#vkl-auth-password:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #1f2229 inset!important;box-shadow:0 0 0 1000px #1f2229 inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff!important;background-color:#1f2229!important;transition:background-color 99999s ease-in-out 0s!important}
 html body .vkl-au-card .vkl-au-field input:autofill{box-shadow:0 0 0 1000px #1f2229 inset!important;-webkit-text-fill-color:#fff!important;background-color:#1f2229!important}
 </style>
+<style id="vkl-pre-style">
+.vkl-pre{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.vkl-pre-hero{background:linear-gradient(135deg,#4f46e5,#6d4cf0);border-radius:22px;padding:20px 18px;color:#fff;margin-bottom:12px}
+.vkl-pre-tag{display:inline-block;background:#ffffff2e;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
+.vkl-pre-hero h2{margin:10px 0 6px;font-size:24px;line-height:1.2;font-weight:900;color:#fff}
+.vkl-pre-hero p{margin:0 0 14px;font-size:14px;opacity:.9}
+.vkl-pre-stats{display:flex;gap:10px}.vkl-pre-stats div{flex:1;background:#ffffff26;border-radius:14px;padding:10px 12px}
+.vkl-pre-stats b{display:block;font-size:20px;font-weight:900}.vkl-pre-stats span{font-size:12px;opacity:.85}
+.vkl-pre-card{background:#1b2336;border:1px solid #303951;border-radius:20px;padding:16px;margin-bottom:12px;color:#e8ecf7}
+body:not(.dark) .vkl-pre-card{background:#fff;border-color:#e3e6ef;color:#16203a}
+.vkl-pre-card h3{display:flex;align-items:center;gap:8px;margin:4px 0 12px;font-size:17px;font-weight:900}
+.vkl-pre-card h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#4f46e533;color:#8f89ff;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.vkl-pre-live{margin-left:auto;font-size:12px;color:#22c55e;font-weight:700}
+.vkl-pre-packs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.vkl-pre-pack{position:relative;text-align:left;border:2px solid #3a4562;background:transparent;border-radius:16px;padding:12px;color:inherit;font-family:inherit;display:flex;flex-direction:column;gap:2px}
+.vkl-pre-pack.on{border-color:#6d6bff;background:#4f46e51f}
+.vkl-pre-pack>span{font-weight:800;font-size:14px}
+.vkl-pre-pack strong{font-size:34px;font-weight:900;line-height:1.1}.vkl-pre-pack strong small{font-size:13px;font-weight:600;opacity:.7}
+.vkl-pre-pack>b{color:#8f89ff;font-size:18px;font-weight:900;margin-top:6px}
+.vkl-pre-pack>small{font-size:12px;opacity:.7}
+.vkl-pre-pack em{position:absolute;top:10px;right:10px;font-style:normal;font-size:10px;font-weight:900;padding:3px 8px;border-radius:8px;background:#4f46e533;color:#a5a1ff}
+.vkl-pre-pack em.g{background:#22c55e26;color:#4ade80}
+.vkl-pre-pack u{text-decoration:none;margin-top:6px;align-self:flex-start;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;background:#22c55e26;color:#4ade80}
+.vkl-pre-card label{display:block;font-size:13px;font-weight:800;margin:8px 0 6px}
+.vkl-pre-card label em{font-style:normal;font-size:11px;font-weight:600;opacity:.6;margin-left:4px}.vkl-pre-card label em.r{color:#ff6b6b;opacity:1}
+.vkl-pre-card input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1.5px solid #3a4562;background:transparent;color:inherit;font-size:15px;font-family:inherit}
+.vkl-pre-card input:focus{outline:0;border-color:#6d6bff;box-shadow:0 0 0 3px #6d6bff33}
+.vkl-pre-hint{font-size:12px;opacity:.7;margin:8px 0 4px}
+.vkl-pre-two{display:grid;grid-template-columns:1fr;gap:6px}
+.vkl-pre-go{width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ff9f1c,#ef4a1e);box-shadow:0 6px 16px #ef4a1e44;font-family:inherit}
+.vkl-pre-go:disabled{opacity:.55}
+.vkl-pre-msg{margin:10px 0 0;font-size:13px;font-weight:700;min-height:16px}
+.vkl-pre-mine{font-size:14px;opacity:.95}
+.vkl-pre-row{border:1px solid #3a4562;border-radius:14px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.vkl-pre-row b{font-size:15px}.vkl-pre-row small{opacity:.7}
+.vkl-pre-st{align-self:flex-start;font-size:11px;font-weight:900;padding:3px 9px;border-radius:8px;background:#f59e0b26;color:#fbbf24}
+.vkl-pre-st.ok{background:#22c55e26;color:#4ade80}.vkl-pre-st.no{background:#ff5a5f26;color:#ff8a8d}
+.vkl-pre-row button{align-self:flex-start;margin-top:4px;padding:7px 14px;border-radius:10px;border:1.5px solid #ff8a8d;background:transparent;color:#ff8a8d;font-weight:800;font-family:inherit}
+.vkl-pre-row button.ok{border-color:#4ade80;color:#4ade80}
+.vkl-pre-guide{margin:0;padding-left:20px;font-size:14px;line-height:1.55}.vkl-pre-guide li{margin-bottom:8px}
+</style>
+<script>
+(function(){
+ var chests=1,busy=false;
+ function $(i){return document.getElementById(i)}
+ function fmt(n){return Number(n).toLocaleString("vi-VN")}
+ function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ function msg(t,ok){var m=$("vklPreMsg");if(m){m.textContent=t||"";m.style.color=ok?"#4ade80":"#ff8a8d"}}
+ window.vklPreSel=function(c){chests=c;document.querySelectorAll(".vkl-pre-pack").forEach(function(b){b.classList.toggle("on",Number(b.dataset.c)===c)});$("vklPreGoPrice").textContent=c===3?"30.000 Xu":"15.000 Xu"};
+ function user(){return window.auth&&window.auth.currentUser}
+ function stAttr(s){return s==="Đã xử lý"?"ok":(s==="Đã huỷ"?"no":"")}
+ function when(t){try{return new Date(t).toLocaleString("vi-VN")}catch(e){return ""}}
+ async function stats(){try{var r=await window.vklDb.rpc("preorder_stats",{});if($("vklPreHeld"))$("vklPreHeld").textContent=fmt((r&&r.held)||0)}catch(e){if($("vklPreHeld"))$("vklPreHeld").textContent="0"}}
+ async function mine(){
+  var box=$("vklPreMine");if(!box)return;
+  if(!user()){box.textContent="Đăng nhập để xem suất của bạn.";return}
+  try{
+   var rows=await window.vklDb.rpc("my_preorders",{});
+   if(!rows||!rows.length){box.textContent="Bạn chưa giữ suất nào.";return}
+   box.innerHTML=rows.map(function(r){return '<div class="vkl-pre-row"><b>'+esc(r.id)+' · '+r.chests+' rương · '+fmt(r.price)+' Xu</b><small>Zalo '+esc(r.zalo)+' · '+esc(when(r.createdAt))+'</small><span class="vkl-pre-st '+stAttr(r.status)+'">'+esc(r.status)+'</span>'+(r.status==="Đang giữ"?'<button type="button" onclick="vklPreCancel(\''+esc(r.id)+'\')">Huỷ &amp; nhận lại Xu</button>':'')+'</div>'}).join("");
+  }catch(e){box.textContent="Chưa tải được. Bạn thử lại sau nhé."}
+ }
+ async function admin(){
+  var card=$("vklPreAdmin");if(!card)return;
+  if(!window.vklIsAdmin){card.style.display="none";return}
+  card.style.display="block";
+  try{
+   var rows=await window.vklDb.rpc("admin_list_preorders",{});
+   var box=$("vklPreAdminList");
+   if(!rows||!rows.length){box.textContent="Chưa có suất nào.";return}
+   box.innerHTML=rows.map(function(r,i){return '<div class="vkl-pre-row"><b>#'+(i+1)+' · '+esc(r.id)+' · '+esc(r.username)+'</b><small>'+r.chests+' rương · '+fmt(r.price)+' Xu · Zalo <a href="https://zalo.me/'+esc(r.zalo)+'" style="color:#8f89ff">'+esc(r.zalo)+'</a>'+(r.zaloName?' ('+esc(r.zaloName)+')':'')+'</small>'+(r.note?'<small>Ghi chú: '+esc(r.note)+'</small>':'')+'<small>'+esc(when(r.createdAt))+'</small><span class="vkl-pre-st '+stAttr(r.status)+'">'+esc(r.status)+'</span>'+(r.status==="Đang giữ"?'<button type="button" class="ok" onclick="vklPreDone(\''+esc(r.id)+'\')">Đánh dấu đã xử lý</button>':'')+'</div>'}).join("");
+  }catch(e){$("vklPreAdminList").textContent="Chưa tải được: "+((e&&e.message)||"lỗi")}
+ }
+ function refresh(){stats();mine();admin()}
+ window.vklPreHold=async function(){
+  if(busy)return;
+  if(!user()){alert("Vui lòng đăng nhập hoặc đăng ký tài khoản trước khi giữ suất!");if(window.openCustomerAuth)window.openCustomerAuth();return}
+  var zalo=($("vklPreZalo").value||"").trim();
+  if(!zalo){msg("Vui lòng nhập số Zalo.");return}
+  var price=chests===3?"30.000":"15.000";
+  if(!confirm("Giữ suất "+chests+" rương?\nXu sẽ bị trừ ngay: "+price+" Xu.\nZalo liên hệ: "+zalo+"\n(Chưa đến lượt bạn có thể huỷ để nhận lại đủ Xu.)"))return;
+  busy=true;var b=$("vklPreGo");b.disabled=true;msg("Đang xử lý…",true);
+  try{
+   var r=await window.vklDb.rpc("hold_preorder",{p_chests:chests,p_zalo:zalo,p_zalo_name:$("vklPreName").value||"",p_note:$("vklPreNote").value||""});
+   msg("Giữ suất thành công! Mã đơn: "+r.id+". Số dư còn "+fmt(r.balance)+" Xu.",true);
+   $("vklPreNote").value="";
+   try{var u=user();if(typeof window.loadCustomerWallet==="function")window.loadCustomerWallet(u.uid,(u.email||"").split("@")[0])}catch(e){}
+   refresh();
+  }catch(e){msg((e&&e.message)||"Không giữ được suất. Vui lòng thử lại.")}
+  busy=false;b.disabled=false;
+ };
+ window.vklPreCancel=async function(id){
+  if(!confirm("Huỷ suất "+id+" và nhận lại đủ Xu?"))return;
+  try{var r=await window.vklDb.rpc("cancel_preorder",{p_id:id});alert("Đã huỷ. Số dư còn "+fmt(r.balance)+" Xu.");
+   try{var u=user();if(typeof window.loadCustomerWallet==="function")window.loadCustomerWallet(u.uid,(u.email||"").split("@")[0])}catch(e){}
+   refresh()}catch(e){alert((e&&e.message)||"Không huỷ được.")}
+ };
+ window.vklPreDone=async function(id){
+  try{await window.vklDb.rpc("admin_set_preorder_status",{p_id:id,p_status:"Đã xử lý"});refresh()}catch(e){alert((e&&e.message)||"Lỗi")}
+ };
+ setTimeout(refresh,1200);setTimeout(refresh,4000);
+ try{window.auth.onAuthStateChanged(function(){setTimeout(refresh,800)})}catch(e){}
+ setInterval(function(){if(document.visibilityState==="visible")refresh()},30000);
+})();
+</script>
 <div id="vkl-top10-modal" role="dialog" aria-modal="true" aria-label="Top 10 nạp tháng" onclick="if(event.target===this)window.vklCloseTop10()" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(5,8,18,.8);padding:16px;box-sizing:border-box;align-items:center;justify-content:center">
  <div class="vkl-top10-card">
   <div class="vkl-top10-head">
@@ -12313,7 +12428,7 @@ window.vklOrderFilterApply=function(area){
 <script>
 /* ===== GIÁ SẢN PHẨM: đọc từ Supabase, admin tự chỉnh ===== */
 (function(){
-  var NAMES = {ss:"RƯƠNG SS",full:"FULL SK",preSS:"ĐẶT TRƯỚC RƯƠNG SS",preFull:"ĐẶT TRƯỚC FULL SK",ticket1000:"1.000 VÉ",ticket5000:"5.000 VÉ",ticket10000:"10.000 VÉ",ticket20000:"20.000 VÉ",cloneLv12:"Acc clone rương CS",cloneHelpCS:"Tài khoản clone giúp SK",garena5000:"Thẻ Garena 5.000",garena10000:"Thẻ Garena 10.000",garena20000:"Thẻ Garena 20.000",garena50000:"Thẻ Garena 50.000",buffLike1:"Buff like 1",buffLike2:"Buff like 2"};
+  var NAMES = {ss:"RƯƠNG SS",full:"FULL SK",ticket1000:"1.000 VÉ",ticket5000:"5.000 VÉ",ticket10000:"10.000 VÉ",ticket20000:"20.000 VÉ",cloneLv12:"Acc clone rương CS",cloneHelpCS:"Tài khoản clone giúp SK",garena5000:"Thẻ Garena 5.000",garena10000:"Thẻ Garena 10.000",garena20000:"Thẻ Garena 20.000",garena50000:"Thẻ Garena 50.000",buffLike1:"Buff like 1",buffLike2:"Buff like 2"};
   var BUFF = {buffLike1:"profile",buffLike2:"moment"};
   var prices = null;
   function fmt(n){ return Number(n).toLocaleString("vi-VN"); }
