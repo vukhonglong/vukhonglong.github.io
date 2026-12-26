@@ -3029,7 +3029,7 @@ function createOrder(){
   '<div class="confirm-order-details">' +
   '<b>Dịch vụ:</b> ' + pendingOrder.service + '<br><br>' +
   (cardMode ? "" : '<b>' + (cloneMode ? "Số lượng tài khoản:" : "Số dòng mã:") + '</b> ' + pendingOrder.count + '<br><br>') +
-  (pendingOrder.label ? '<b>' + pendingOrder.label + ':</b> ' + numberFormat(pendingOrder.quantity) + '<br><br>' : "") +
+  (pendingOrder.label && !cloneMode ? '<b>' + pendingOrder.label + ':</b> ' + numberFormat(pendingOrder.quantity) + '<br><br>' : "") +
   '<b>Tổng tiền:</b> ' + orderPriceText(pendingOrder.total) +
   (cloneMode || cardMode || String(pendingOrder.service).indexOf("ĐẶT TRƯỚC")===0 ? "" :
    '<div style="margin-top:14px;padding:12px;border:1px solid #8792a5;border-radius:10px;text-align:left">' +
@@ -4525,7 +4525,7 @@ function goOrder(){
 
 <div id="confirmOrderModal" class="confirm-order-modal">
   <div class="confirm-order-box">
-    <h2>📋 KIỂM TRA ĐƠN HÀNG</h2>
+    <h2><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px;margin-right:6px"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M8.5 12l2 2 4-4M8.5 17h7"/></svg>KIỂM TRA ĐƠN HÀNG</h2>
     <p>Vui lòng kiểm tra lại thông tin trước khi đặt hàng.</p>
 
     <div id="confirmOrderDetails"></div>
