@@ -10854,12 +10854,12 @@ window.vklSupportSend = async function() {
     reply.className = "vkl-chat-bot";
     const normalizedValue = value.toLocaleLowerCase("vi");
     const sentTopic = String(activeSession?.topic || window.vklPendingSupportTopic || "").toLocaleLowerCase("vi");
-    const isTopupProblem = normalizedValue.includes("chưa được cộng xu") || sentTopic === "nạp tiền";
+    const isTopupProblem = normalizedValue.includes("chưa được cộng xu");
     const isWrongTransferNote = normalizedValue.includes("chuyển khoản sai nội dung") || normalizedValue.includes("chuyển khoản sai");
     const isSlowOrder = normalizedValue.includes("đơn của mình đã đặt lâu") || normalizedValue.includes("đơn chạy chậm");
     const isOrderCodeError = normalizedValue.includes("đơn hàng của mình bị lỗi / sai mã") || normalizedValue.includes("đơn bị lỗi / sai mã");
     const isCancelOrder = normalizedValue.includes("mình muốn huỷ đơn") || normalizedValue.includes("muốn huỷ đơn");
-    const isCloneAccountError = sentTopic === "acc clone lỗi" || normalizedValue.includes("acc clone") || normalizedValue.includes("tài khoản vừa nhận");
+    const isCloneAccountError = normalizedValue.includes("acc clone") || normalizedValue.includes("tài khoản vừa nhận");
     const currentUser = window.auth?.currentUser;
     // Không chờ truy vấn Firestore ở bước trả lời tự động để tránh bot bị treo nếu mạng chậm.
     const accountName = currentUser?.email ? currentUser.email.split("@")[0] : "bạn";
