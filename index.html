@@ -3030,7 +3030,15 @@ function createOrder(){
   '<b>Dịch vụ:</b> ' + pendingOrder.service + '<br><br>' +
   (cardMode ? "" : '<b>' + (cloneMode ? "Số lượng tài khoản:" : "Số dòng mã:") + '</b> ' + pendingOrder.count + '<br><br>') +
   (pendingOrder.label && !cloneMode ? '<b>' + pendingOrder.label + ':</b> ' + numberFormat(pendingOrder.quantity) + '<br><br>' : "") +
-  '<b>Tổng tiền:</b> ' + orderPriceText(pendingOrder.total) +
+  (function(){
+   var pct=(!cardMode&&typeof window.vklSvcPct==="function")?window.vklSvcPct():0;
+   if(!(pct>0)||!pendingOrder.total) return '<b>Tổng tiền:</b> ' + orderPriceText(pendingOrder.total);
+   var net=window.vklSvcPrice(pendingOrder.total);
+   var d=window.currentRankData||{},i=Math.max(0,Math.min(9,Number(d.rankIndex)||0)),nm=((window.vklRankLevels||[])[i]||[])[0]||("Cấp "+i);
+   return '<b>Giá gốc:</b> <s style="opacity:.7">'+orderPriceText(pendingOrder.total)+'</s><br><br>'+
+    '<b>Giảm theo cấp:</b> <span style="color:#4ade80;font-weight:800">-'+pct+'% ('+nm+')</span><br><br>'+
+    '<b>Tổng tiền:</b> <span style="color:#fbbf24;font-weight:800">'+orderPriceText(net)+'</span>';
+  })() +
   (cloneMode || cardMode || String(pendingOrder.service).indexOf("ĐẶT TRƯỚC")===0 ? "" :
    '<div style="margin-top:14px;padding:12px;border:1px solid #8792a5;border-radius:10px;text-align:left">' +
    '<b>Chọn ví thanh toán:</b>' +
