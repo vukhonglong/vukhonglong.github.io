@@ -4707,6 +4707,7 @@ color:white;
 font-weight:bold;">
 XEM THÊM
 </button>
+<button id="vklSurveyBtn" type="button" onclick="vklSurveyOpen()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17.5" rx="2.2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 12l1.6 1.6 3-3M8.5 17h7"/></svg><span>KHẢO SÁT Ý KIẾN</span><small>Chỉ 1 phút · Giúp shop phục vụ tốt hơn</small></button>
 </section>
 
 <section id="vkl-site-footer" aria-label="Thông tin VUKHONGLONG">
@@ -4927,6 +4928,108 @@ window.vklPreHome=function(){var e=document.getElementById('vklPreSec'),h=docume
  setTimeout(refresh,1200);setTimeout(refresh,4000);
  try{window.auth.onAuthStateChanged(function(){setTimeout(refresh,800)})}catch(e){}
  setInterval(function(){if(document.visibilityState==="visible")refresh()},30000);
+})();
+</script>
+<style id="vkl-survey-style">
+#vklSurveyBtn{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:14px;padding:13px 10px;border:1.5px solid #ffe08a;border-radius:14px;background:linear-gradient(135deg,#ff8a1e,#e0338a 60%,#7b3fe4);color:#fff;font:inherit;cursor:pointer;box-shadow:0 6px 20px rgba(224,51,138,.35)}
+#vklSurveyBtn span{font-size:16px;font-weight:900;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+#vklSurveyBtn span:before{content:none}
+#vklSurveyBtn svg{flex:none;position:absolute;opacity:0}
+#vklSurveyBtn small{font-size:12px;opacity:.9;font-weight:600}
+#vklSurveyBtn{position:relative}
+#vklSurveyBtn svg{position:static;opacity:1;margin-bottom:2px}
+#vklSvOv{position:fixed;inset:0;z-index:2147483000;background:rgba(5,8,20,.86);display:none;align-items:flex-end;justify-content:center}
+#vklSvOv.on{display:flex}
+#vklSvBox{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#141b2f;border:1px solid #3a4768;border-radius:22px 22px 0 0;padding:18px 16px 26px;color:#eaf0ff;-webkit-overflow-scrolling:touch}
+#vklSvBox h2{margin:0 0 4px;text-align:center;font-size:20px;color:#ffd86b}
+#vklSvBox .sv-sub{text-align:center;color:#aab8df;font-size:13px;margin:0 0 14px}
+#vklSvBox .sv-x{float:right;border:0;background:#26304d;color:#fff;border-radius:50%;width:34px;height:34px;font-size:18px}
+#vklSvBox .sv-q{margin:16px 0 8px;font-weight:800;font-size:15px}
+#vklSvBox .sv-chips{display:flex;flex-wrap:wrap;gap:8px}
+#vklSvBox .sv-chips button{padding:9px 14px;border-radius:999px;border:1px solid #465473;background:#1b2440;color:#dbe4ff;font:inherit;font-size:14px;font-weight:700}
+#vklSvBox .sv-chips button.on{background:linear-gradient(135deg,#ff8a1e,#e0338a);border-color:#ffe08a;color:#fff}
+#vklSvStars{display:flex;gap:8px;justify-content:center}
+#vklSvStars button{border:0;background:none;font-size:38px;line-height:1;color:#46506e;padding:0 2px}
+#vklSvStars button.on{color:#ffc928;text-shadow:0 0 12px #ffc92899}
+#vklSvBox textarea{width:100%;box-sizing:border-box;min-height:70px;padding:10px;border-radius:12px;border:1px solid #465473;background:#0f1628;color:#fff;font:inherit;font-size:14px}
+#vklSvSend{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,#6650ed,#9a5cf5);color:#fff;font:inherit;font-size:16px;font-weight:900}
+#vklSvSend:disabled{opacity:.55}
+#vklSvMsg{text-align:center;margin:10px 0 0;font-size:14px;color:#aab8df;min-height:20px}
+#vklSvAdmin{margin-top:22px;padding-top:14px;border-top:1px dashed #465473}
+#vklSvAdmin h3{margin:0 0 8px;color:#ffd86b;font-size:16px}
+#vklSvAdmin .sv-stat{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+#vklSvAdmin .sv-stat span{padding:6px 10px;border-radius:10px;background:#1b2440;font-size:13px}
+#vklSvAdmin .sv-row{margin-top:10px;padding:10px;border-radius:12px;background:#1b2440;font-size:13px;line-height:1.5}
+#vklSvAdmin .sv-row b{color:#fff}
+</style>
+<div id="vklSvOv" role="dialog" aria-modal="true"><div id="vklSvBox"></div></div>
+<script>
+(function(){
+ var SOURCES=["Facebook","TikTok","Zalo","Bạn bè giới thiệu","Google","Khác"];
+ var SERVICES=["Acc Clone","Sự kiện Chung Sức","Buff Like","Thẻ Garena","Flash Sale","Vòng quay"];
+ var PRICES=["Rẻ","Hợp lý","Hơi cao"];
+ var st={rating:0,source:"",services:[],price:""};
+ var ov=document.getElementById("vklSvOv"),box=document.getElementById("vklSvBox");
+ function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function chips(id,arr,sel,multi){return '<div class="sv-chips" id="'+id+'">'+arr.map(function(x){var on=multi?sel.indexOf(x)>=0:sel===x;return '<button type="button" data-v="'+esc(x)+'"'+(on?' class="on"':'')+'>'+esc(x)+'</button>'}).join("")+'</div>'}
+ function stars(){var h="";for(var i=1;i<=5;i++)h+='<button type="button" data-s="'+i+'"'+(i<=st.rating?' class="on"':'')+'>★</button>';return h}
+ function paint(prev){
+  box.innerHTML='<button class="sv-x" type="button" id="vklSvX">✕</button><h2>KHẢO SÁT Ý KIẾN</h2><p class="sv-sub">Chỉ 1 phút · Ý kiến của bạn giúp shop phục vụ tốt hơn ❤️</p>'+
+  '<div class="sv-q">1. Bạn hài lòng về dịch vụ của shop mấy sao?</div><div id="vklSvStars">'+stars()+'</div>'+
+  '<div class="sv-q">2. Bạn biết VKL qua đâu?</div>'+chips("vklSvSrc",SOURCES,st.source,false)+
+  '<div class="sv-q">3. Bạn hay dùng dịch vụ nào? (chọn nhiều)</div>'+chips("vklSvSvc",SERVICES,st.services,true)+
+  '<div class="sv-q">4. Bạn thấy giá dịch vụ như thế nào?</div>'+chips("vklSvPrice",PRICES,st.price,false)+
+  '<div class="sv-q">5. Bạn muốn shop thêm dịch vụ gì?</div><textarea id="vklSvWish" maxlength="400" placeholder="Ví dụ: thêm dịch vụ..."></textarea>'+
+  '<div class="sv-q">6. Góp ý khác cho shop (không bắt buộc)</div><textarea id="vklSvCmt" maxlength="600" placeholder="Bạn cứ nói thoải mái nhé"></textarea>'+
+  '<button id="vklSvSend" type="button">GỬI KHẢO SÁT</button><p id="vklSvMsg"></p><div id="vklSvAdmin" style="display:none"></div>';
+  if(prev){document.getElementById("vklSvWish").value=prev.wish||"";document.getElementById("vklSvCmt").value=prev.comment||""}
+  bind();
+ }
+ function bind(){
+  document.getElementById("vklSvX").onclick=close;
+  document.getElementById("vklSvStars").onclick=function(e){var b=e.target.closest("button");if(!b)return;st.rating=+b.dataset.s;this.innerHTML=stars()};
+  function single(id,key){document.getElementById(id).onclick=function(e){var b=e.target.closest("button");if(!b)return;st[key]=(st[key]===b.dataset.v?"":b.dataset.v);[].forEach.call(this.children,function(c){c.classList.toggle("on",c.dataset.v===st[key])})}}
+  single("vklSvSrc","source");single("vklSvPrice","price");
+  document.getElementById("vklSvSvc").onclick=function(e){var b=e.target.closest("button");if(!b)return;var v=b.dataset.v,i=st.services.indexOf(v);if(i>=0)st.services.splice(i,1);else st.services.push(v);b.classList.toggle("on",i<0)};
+  document.getElementById("vklSvSend").onclick=send;
+ }
+ function msg(t,bad){var m=document.getElementById("vklSvMsg");if(m){m.textContent=t;m.style.color=bad?"#ff8a8a":"#7ee0a0"}}
+ async function send(){
+  var u=window.auth&&window.auth.currentUser;
+  if(!u){msg("Bạn cần đăng nhập để làm khảo sát.",true);if(typeof window.openCustomerAuth==="function"){close();window.openCustomerAuth()}return}
+  if(!st.rating){msg("Vui lòng chọn số sao ở câu 1.",true);return}
+  var b=document.getElementById("vklSvSend");b.disabled=true;msg("Đang gửi...");
+  try{
+   await window.vklDb.rpc("submit_survey",{p_rating:st.rating,p_source:st.source,p_services:st.services.join(", "),p_price:st.price,
+    p_wish:document.getElementById("vklSvWish").value,p_comment:document.getElementById("vklSvCmt").value});
+   msg("Cảm ơn bạn đã góp ý! ❤️");b.textContent="ĐÃ GỬI · BẤM ĐỂ CẬP NHẬT";
+  }catch(e){msg((e&&e.message)||"Không gửi được, thử lại sau.",true)}
+  b.disabled=false;
+ }
+ async function adminView(){
+  var a=document.getElementById("vklSvAdmin");if(!a)return;a.style.display="block";a.innerHTML="<h3>Kết quả khảo sát (admin)</h3>Đang tải...";
+  try{
+   var r=await window.vklDb.rpc("admin_survey_report",{});r=Array.isArray(r)?r[0]:r;
+   function stat(o){return Object.keys(o||{}).map(function(k){return "<span>"+esc(k)+": <b>"+o[k]+"</b></span>"}).join("")||"<span>Chưa có</span>"}
+   a.innerHTML="<h3>Kết quả khảo sát (admin)</h3><div class='sv-stat'><span>Tổng phiếu: <b>"+r.total+"</b></span><span>Sao trung bình: <b>"+(r.avg==null?"--":r.avg)+"</b></span></div>"+
+    "<div>Biết web qua:</div><div class='sv-stat'>"+stat(r.sources)+"</div><div>Giá:</div><div class='sv-stat'>"+stat(r.prices)+"</div>"+
+    (r.rows||[]).map(function(x){return "<div class='sv-row'><b>"+esc(x.name||x.username)+"</b>"+(x.member?" · ID "+esc(x.member):"")+" · "+"★".repeat(x.rating||0)+
+     "<br>Qua: "+esc(x.source||"—")+" · Dùng: "+esc(x.services||"—")+" · Giá: "+esc(x.price||"—")+
+     (x.wish?"<br>Muốn thêm: "+esc(x.wish):"")+(x.comment?"<br>Góp ý: "+esc(x.comment):"")+"</div>"}).join("");
+  }catch(e){a.innerHTML="<h3>Kết quả khảo sát (admin)</h3>Lỗi: "+esc(e&&e.message)}
+ }
+ function close(){ov.classList.remove("on");document.body.style.overflow=""}
+ window.vklSurveyOpen=async function(){
+  st={rating:0,source:"",services:[],price:""};
+  paint(null);ov.classList.add("on");document.body.style.overflow="hidden";
+  var u=window.auth&&window.auth.currentUser;
+  if(u){try{
+   var m=await window.vklDb.rpc("my_survey",{});m=Array.isArray(m)?m[0]:m;
+   if(m&&m.rating){st={rating:m.rating,source:m.source||"",services:(m.services||"").split(", ").filter(Boolean),price:m.price_opinion||""};paint(m);msg("Bạn đã làm khảo sát rồi — có thể sửa và gửi lại.")}
+  }catch(e){}}
+  if(window.vklIsAdmin)adminView();
+ };
+ ov.addEventListener("click",function(e){if(e.target===ov)close()});
 })();
 </script>
 <div id="vkl-top10-modal" role="dialog" aria-modal="true" aria-label="Top 10 nạp tháng" onclick="if(event.target===this)window.vklCloseTop10()" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(5,8,18,.8);padding:16px;box-sizing:border-box;align-items:center;justify-content:center">
