@@ -13888,7 +13888,7 @@ body:not(.dark) #vklFlash .vf-price{background:none;-webkit-text-fill-color:#d42
   }
   function shop(){
     var w=h('div');
-    w.appendChild(h('div',{class:'vf-hero'},h('span',{class:'vf-hero-bolt',text:'⚡'}),h('div',{},h('b',{text:'FLASH SALE'}),h('small',{text:'Giá sốc · Số lượng có hạn · Mua là giao'}))));
+    w.appendChild(h('div',{class:'vf-hero'},h('span',{class:'vf-hero-bolt',text:'⚡'}),h('div',{},h('b',{text:'FLASH SALE'}))));
     var regN=cache.list.filter(isReg).length;
     var chips=h('div',{class:'vf-chips'});
     [['all','Tất cả',cache.list.length],['clone','Acc Clone',cache.list.filter(isClone).length],['reg','Acc reg',regN]].forEach(function(c){
