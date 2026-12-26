@@ -10676,7 +10676,7 @@ window.vklChatChoose = function(topic) {
     const bot = document.createElement("div");
     bot.className = "vkl-chat-bot";
     const currentUser = window.auth?.currentUser;
-    const accountName = currentUser?.email ? currentUser.email.split("@")[0] : "bạn";
+    const accountName = window.vklSupportName(currentUser);
     let accountId = "chưa có ID";
     if (currentUser) {
       try {
@@ -10710,6 +10710,12 @@ window.vklSupportTab = function(tab) {
 };
 
 // Hiển thị tên tài khoản đang đăng nhập trong lời chào hỗ trợ
+window.vklSupportName = function(user) {
+  const shown = (document.getElementById("home-info-name")?.textContent || "").trim();
+  if (shown && !/^(Đang tải|Vui lòng|Chưa có tên)/i.test(shown)) return shown;
+  const email = user && user.email ? user.email : "";
+  return email.includes("@") ? email.split("@")[0] : "bạn";
+};
 window.vklUpdateSupportGreeting = function(user) {
   const greeting = document.getElementById("vkl-support-greeting");
   if (!greeting) return;
@@ -10862,7 +10868,7 @@ window.vklSupportSend = async function() {
     const isCloneAccountError = normalizedValue.includes("acc clone") || normalizedValue.includes("tài khoản vừa nhận");
     const currentUser = window.auth?.currentUser;
     // Không chờ truy vấn Firestore ở bước trả lời tự động để tránh bot bị treo nếu mạng chậm.
-    const accountName = currentUser?.email ? currentUser.email.split("@")[0] : "bạn";
+    const accountName = window.vklSupportName(currentUser);
     const accountId = "chưa có ID";
     if (isTopupProblem) {
       reply.textContent = "TIN NHẮN TỰ ĐỘNG\n\nChào " + accountName + "! Nạp Xu tự động thường được cộng sau khoảng 2–5 phút.\n\n1) Kiểm tra nội dung chuyển khoản đúng dạng:\nTên chuyentien " + accountId + "\n\n2) Số tiền tối thiểu mỗi lần nạp là 2.000 Xu.\n\nNếu đã quá 30 phút mà vẫn chưa nhận được Xu, vui lòng gửi ảnh biên lai và mã giao dịch để Admin kiểm tra, duyệt thủ công.";
