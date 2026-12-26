@@ -2723,6 +2723,7 @@ function showProductPage(type){
  }
  document.getElementById("productPage").classList.remove("svc-hidden");
  document.body.classList.add("product-open");
+ if (!isBuff) update();
  window.scrollTo(0, 0);
 }
 
@@ -2960,6 +2961,23 @@ function update(){
  // Trạng thái Hoạt động/Hết do renderServiceStatus quản lý riêng.
  // Không ghi đè trạng thái đã lưu khi người dùng nhập mã hoặc cập nhật số lượng.
  document.getElementById("total").textContent = orderPriceText(total);
+ // Hiện rõ giảm giá theo cấp để khách không thấy lệch giá.
+ try {
+  const pct = (pack && !isGarenaService() && typeof window.vklSvcPct === "function") ? window.vklSvcPct() : 0;
+  const sub = document.querySelector(".total .muted");
+  if (sub) {
+   sub.textContent = pct > 0 && count > 0 ? "Giảm " + pct + "% theo cấp (gốc " + orderPriceText(count * pack.price) + ")" : "Tự động cập nhật";
+   sub.style.color = pct > 0 && count > 0 ? "#4ade80" : "";
+  }
+  const pp = document.getElementById("productPrice");
+  if (pp && pack && !selected.startsWith("buffLike") && !document.getElementById("productPage").classList.contains("svc-hidden")) {
+   const unit = isGarenaService() ? "/1 thẻ" : "/1 acc";
+   if (pct > 0 && !isGarenaService()) {
+    const now = window.vklSvcPrice(pack.price);
+    pp.innerHTML = "<s>" + money(pack.price) + "</s> " + money(now) + unit + ' <small style="color:#4ade80;font-size:13px">Giảm ' + pct + "% theo cấp</small>";
+   } else pp.textContent = orderPriceText(pack.price) + unit;
+  }
+ } catch (e) {}
  if(typeof window.renderServiceStatus === "function"){
   window.renderServiceStatus();
  }
