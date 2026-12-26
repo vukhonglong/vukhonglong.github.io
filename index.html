@@ -2646,7 +2646,8 @@ function showServiceCategory(category, shouldScroll = true, fromHistory = false)
   card.classList.toggle("svc-hidden", serviceCategory(card.id) !== category);
  });
  document.getElementById("svcBarTitle").textContent = CATEGORY_TITLES[category];
- setServiceView(category, shouldScroll);
+ setServiceView(category, false);
+ window.scrollTo({ top: 0, left: 0, behavior: "instant" });
  // Mục chưa có gói nào thì hiện lời nhắn.
  const empty = !cards.some(card => serviceCategory(card.id) === category);
  document.getElementById("svcEmpty").classList.toggle("svc-hidden", !empty);
@@ -2661,7 +2662,7 @@ function exitServiceCategory(){
  clearSelectedService();
  setServiceView("", false);
  document.body.classList.remove("cat-open");
- window.scrollTo(0, vklCatScroll || 0);
+ window.scrollTo({ top: vklCatScroll || 0, left: 0, behavior: "instant" });
 }
 
 // Sản phẩm có trang riêng: ảnh lớn ở trên, phần tạo đơn ở dưới.
@@ -2876,7 +2877,7 @@ window.addEventListener("popstate", event => {
  const type = event.state && event.state.vklProduct;
  const cat = event.state && event.state.vklCat;
  if (type && PRODUCT_PAGES[type]) showProductPage(type);
- else if (cat) { hideProductPage(); showServiceCategory(cat, false, true); window.scrollTo(0, 0); }
+ else if (cat) { hideProductPage(); showServiceCategory(cat, false, true); }
  else { hideProductPage(); if (document.body.classList.contains("cat-open")) exitServiceCategory(); }
 });
 
