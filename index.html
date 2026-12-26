@@ -5013,9 +5013,13 @@ window.vklPreHome=function(){var e=document.getElementById('vklPreSec'),h=docume
    function stat(o){return Object.keys(o||{}).map(function(k){return "<span>"+esc(k)+": <b>"+o[k]+"</b></span>"}).join("")||"<span>Chưa có</span>"}
    a.innerHTML="<h3>Kết quả khảo sát (admin)</h3><div class='sv-stat'><span>Tổng phiếu: <b>"+r.total+"</b></span><span>Sao trung bình: <b>"+(r.avg==null?"--":r.avg)+"</b></span></div>"+
     "<div>Biết web qua:</div><div class='sv-stat'>"+stat(r.sources)+"</div><div>Giá:</div><div class='sv-stat'>"+stat(r.prices)+"</div>"+
-    (r.rows||[]).map(function(x){return "<div class='sv-row'><b>"+esc(x.name||x.username)+"</b>"+(x.member?" · ID "+esc(x.member):"")+" · "+"★".repeat(x.rating||0)+
-     "<br>Qua: "+esc(x.source||"—")+" · Dùng: "+esc(x.services||"—")+" · Giá: "+esc(x.price||"—")+
-     (x.wish?"<br>Muốn thêm: "+esc(x.wish):"")+(x.comment?"<br>Góp ý: "+esc(x.comment):"")+"</div>"}).join("");
+    (r.rows||[]).map(function(x,n){var d=function(v){return esc(v||"—")};return "<div class='sv-row'><b>Phiếu "+(n+1)+": "+esc(x.name||x.username)+"</b>"+(x.member?" · ID "+esc(x.member):"")+
+     "<br>1. Hài lòng: "+"★".repeat(x.rating||0)+
+     "<br>2. Biết web qua: "+d(x.source)+
+     "<br>3. Hay dùng: "+d(x.services)+
+     "<br>4. Giá: "+d(x.price)+
+     "<br>5. Muốn thêm: "+d(x.wish)+
+     "<br>6. Góp ý: "+d(x.comment)+"</div>"}).join("");
   }catch(e){a.innerHTML="<h3>Kết quả khảo sát (admin)</h3>Lỗi: "+esc(e&&e.message)}
  }
  function close(){ov.classList.remove("on");document.body.style.overflow=""}
