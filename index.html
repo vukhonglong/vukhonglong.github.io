@@ -1838,7 +1838,7 @@ vklInitFx(document.getElementById("vklLogoFx"));
   <h2 class="vkl-welcome-title">Chào Bạn <span id="vklWelcomeName"></span>!</h2>
   <button type="button" id="vklWelcomeRank" class="vkl-wl-rank" onclick="openRankProgress()" style="display:none"></button>
   <div class="vkl-wl-sep" aria-hidden="true"><i></i><b>✦</b><i></i></div>
-  <div class="vkl-top-inline"><div class="vti-h"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4"/></svg><b>Top 10 nạp tháng</b></div><div class="vkl-top10-table" id="vklTopInlineList"><p class="vkl-top10-empty">Đang tải...</p></div></div>
+  <div class="vkl-top-inline"><div class="vti-h"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4"/></svg><b>Top 10 nạp tháng</b></div><p class="vkl-top10-note">Cảm ơn các bạn đã tin tưởng và luôn đồng hành cùng chúng mình nhé !</p><p class="vkl-top10-my-rank" id="vklTopInlineRank">Thứ hạng của bạn: #</p><p class="vkl-top10-time" id="vklTopInlineTime"></p><div class="vkl-top10-table" id="vklTopInlineList"><p class="vkl-top10-empty">Đang tải...</p></div></div>
   <button type="button" class="vkl-welcome-main" onclick="var e=document.getElementById('svcSection');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})"><svg class="vkl-wl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg> Tất cả sản phẩm</button>
   <div class="vkl-welcome-row">
     <button type="button" onclick="openMainTab('transfer')"><svg class="vkl-wl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg> Chuyển Khoản</button>
@@ -5317,14 +5317,18 @@ window.addEventListener("touchstart",function(){if(an){cancelAnimationFrame(an);
 .vkl-top-inline .vkl-top10-row{border-top:0;padding-left:8px;padding-right:8px;grid-template-columns:40px 1fr auto}
 .vkl-top-inline .vkl-top10-tag{white-space:nowrap}
 .vkl-top-inline .vkl-top10-row.vkl-top10-h{background:transparent;color:#dfe4ff}
+.vkl-top-inline .vkl-top10-note{margin:0 0 6px;text-align:center;color:#dfe4ff;font-size:13.5px}
+.vkl-top-inline .vkl-top10-my-rank{margin:0 0 4px;text-align:center}
+.vkl-top-inline .vkl-top10-time{margin:0 0 10px;text-align:center;color:#c3cbf0}
 .vkl-top-inline .vkl-top10-empty{margin:0;padding:14px;text-align:center;color:#aab4d4;font-size:14px}
 </style>
 <script>
 (function(){
  function init(){var src=document.getElementById("vklTop10List"),dst=document.getElementById("vklTopInlineList");
  if(!src||!dst)return;
- function sync(){dst.innerHTML=src.innerHTML}
- new MutationObserver(sync).observe(src,{childList:true,subtree:true,characterData:true});
+ var mr=document.getElementById("vklTop10MyRank"),mt=document.getElementById("vklTop10Time"),ir=document.getElementById("vklTopInlineRank"),it=document.getElementById("vklTopInlineTime");
+ function sync(){dst.innerHTML=src.innerHTML;if(mr&&ir)ir.textContent=mr.textContent;if(mt&&it)it.textContent=mt.textContent}
+ var mo=new MutationObserver(sync);[src,mr,mt].forEach(function(e){if(e)mo.observe(e,{childList:true,subtree:true,characterData:true})});
  function go(){if(window.vklLoadTop10)window.vklLoadTop10()}
  setTimeout(go,1200);setTimeout(go,5000)}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
