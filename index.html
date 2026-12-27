@@ -4710,6 +4710,67 @@ XEM THÊM
 <button id="vklSurveyBtn" type="button" onclick="vklSurveyOpen()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17.5" rx="2.2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 12l1.6 1.6 3-3M8.5 17h7"/></svg><span>KHẢO SÁT Ý KIẾN</span><small>Chỉ 1 phút · Giúp shop phục vụ tốt hơn</small></button>
 </section>
 
+<style id="vkl-info-style">
+#vklInfo{max-width:760px;margin:30px auto;padding:0 14px;color:#eaf0ff}
+#vklInfo .vi-tag{display:inline-block;padding:5px 14px;border-radius:999px;background:#232c4d;border:1px solid #3b4772;color:#a9b7ff;font-size:13px;font-weight:800}
+#vklInfo h2{margin:10px 0 12px;font-size:26px;line-height:1.2;font-weight:900;color:#fff}
+#vklInfo .vi-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
+#vklInfo .vi-link{border:1.5px solid #3b4772;background:#1a2342;color:#9fb4ff;border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+#vklInfo .vi-sw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+#vklInfo .vi-card{flex:0 0 82%;scroll-snap-align:start;box-sizing:border-box;padding:18px;border-radius:20px;background:#17203b;border:1px solid #33406a;display:flex;flex-direction:column;gap:8px;min-height:190px}
+#vklInfo .vi-card .vi-tag{align-self:flex-start;font-size:12px;padding:4px 12px}
+#vklInfo .vi-card h3{margin:2px 0 0;font-size:21px;color:#fff}
+#vklInfo .vi-card p{margin:0;color:#aab8df;font-size:14px;line-height:1.5}
+#vklInfo .vi-card button.vi-cta{margin-top:auto;align-self:flex-start;border:0;background:none;color:#8ea6ff;font:inherit;font-size:16px;font-weight:900;padding:6px 0;cursor:pointer}
+#vklInfo .vi-feature{margin-top:22px;padding:20px;border-radius:22px;background:linear-gradient(135deg,#1c2a55,#3a2a78);border:1px solid #4b5aa6}
+#vklInfo .vi-feature p{margin:0 0 14px;color:#c9d4ff;font-size:14px;line-height:1.55}
+#vklInfo .vi-feature .vi-btns{display:flex;flex-wrap:wrap;gap:10px}
+#vklInfo .vi-btn{border:0;border-radius:14px;padding:12px 18px;font:inherit;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(135deg,#6650ed,#9a5cf5);cursor:pointer}
+#vklInfo .vi-btn.alt{background:#232c4d;border:1px solid #4b5aa6;color:#cdd8ff}
+#vklInfo .vi-faq{margin-top:28px}
+#vklInfo .vkl-iq{margin-top:10px;border-radius:18px;background:#17203b;border:1px solid #33406a;overflow:hidden}
+#vklInfo .vkl-iq[data-more="1"]{display:none}
+#vklInfo.expanded .vkl-iq[data-more="1"]{display:block}
+#vklInfo .vkl-iq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px;border:0;background:none;color:#fff;font:inherit;font-size:16px;font-weight:800;text-align:left;cursor:pointer}
+#vklInfo .vkl-iq-q i{flex:none;width:30px;height:30px;border-radius:50%;background:#232c4d;position:relative}
+#vklInfo .vkl-iq-q i:before,#vklInfo .vkl-iq-q i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2.4px;background:#8ea6ff;border-radius:2px;transform:translate(-50%,-50%)}
+#vklInfo .vkl-iq-q i:after{transform:translate(-50%,-50%) rotate(90deg);transition:.2s}
+#vklInfo .vkl-iq.open .vkl-iq-q i:after{transform:translate(-50%,-50%) rotate(0)}
+#vklInfo .vkl-iq-a{display:none;padding:0 16px 16px}
+#vklInfo .vkl-iq.open .vkl-iq-a{display:block}
+#vklInfo .vkl-iq-a p{margin:0;color:#b9c5e8;font-size:14.5px;line-height:1.6}
+#vklInfo .vi-more{display:block;margin:16px auto 0;border:1.5px solid #3b4772;background:#1a2342;color:#c3d0ff;border-radius:999px;padding:11px 26px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+#vklInfo .vi-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+#vklInfo .vi-chips button{border:1.5px solid #3b4772;background:#1a2342;color:#a9bcff;border-radius:999px;padding:12px 18px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+</style>
+<section id="vklInfo" aria-label="Quyền lợi và câu hỏi thường gặp">
+ <div class="vi-head"><div><span class="vi-tag">Quyền lợi</span><h2>Giá tốt hơn khi lên cấp</h2></div><button type="button" class="vi-link" onclick="window.openRankProgress&&window.openRankProgress()">Bảng giá đầy đủ <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+ <div class="vi-sw" id="viCards"></div>
+ <div class="vi-feature"><span class="vi-tag">Chung sức</span><h2 style="margin-top:12px">Chung sức nhanh, theo dõi rõ ràng</h2><p>Chọn gói, điền thông tin, xác nhận đơn và theo dõi tiến độ ngay trong mục Lịch sử. Sự kiện chưa mở? Bạn có thể giữ suất trước chỉ từ 15.000 Xu.</p><div class="vi-btns"><button type="button" class="vi-btn" onclick="window.vklPreOpen&&window.vklPreOpen()">Đặt trước ngay</button><button type="button" class="vi-btn alt" onclick="openMainTab('history')">Xem lịch sử đơn</button></div></div>
+ <div class="vi-faq" id="viFaq"><span class="vi-tag">FAQ</span><div class="vi-head"><h2>Câu hỏi thường gặp</h2><button type="button" class="vi-link" onclick="document.getElementById('vkl-policy-modal').style.display='flex'">Điều khoản &amp; FAQ <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+ <div class="vkl-iq"><button type="button" class="vkl-iq-q" aria-expanded="false"><span>Đơn hàng bao lâu thì xong?</span><i></i></button><div class="vkl-iq-a"><p>Đa số đơn được xử lý trong khoảng 5–10 phút. Bạn vào mục <b>Lịch sử</b> để theo dõi trạng thái. Nếu đơn chạy lâu hơn, hãy nhắn <b>Hỗ trợ khách hàng</b> kèm mã đơn.</p></div></div><div class="vkl-iq"><button type="button" class="vkl-iq-q" aria-expanded="false"><span>Nạp tiền thế nào, bao lâu thì cộng Xu?</span><i></i></button><div class="vkl-iq-a"><p>Vào mục <b>Chuyển Khoản</b>, chuyển khoản đúng nội dung và đúng số tiền theo hướng dẫn. Xu tự động cộng sau khoảng 2–5 phút.</p></div></div><div class="vkl-iq"><button type="button" class="vkl-iq-q" aria-expanded="false"><span>Chuyển sai nội dung hoặc sai số tiền thì sao?</span><i></i></button><div class="vkl-iq-a"><p>Bạn gửi lại <b>nội dung, số tiền và thời gian đã chuyển</b> vào Hỗ trợ khách hàng để admin kiểm tra và cộng Xu thủ công.</p></div></div><div class="vkl-iq"><button type="button" class="vkl-iq-q" aria-expanded="false"><span>Chung sức là gì, đặt đơn như thế nào?</span><i></i></button><div class="vkl-iq-a"><p>Vào <b>Dịch vụ &amp; Sự kiện → Sự kiện Chung Sức</b>, chọn gói (Rương SS, Full SK hoặc vé), điền thông tin theo mẫu rồi xác nhận đơn. Đơn sẽ hiện trong mục Lịch sử.</p></div></div><div class="vkl-iq"><button type="button" class="vkl-iq-q" aria-expanded="false"><span>Đặt trước dùng khi nào?</span><i></i></button><div class="vkl-iq-a"><p>Khi sự kiện chưa mở, bạn có thể giữ suất trước: <b>15.000 Xu cho 1 Rương</b> hoặc <b>30.000 Xu cho 3 Rương</b>. Suất của bạn hiển thị trong trang Đặt trước và có thể huỷ để hoàn Xu.</p></div></div><div class="vkl-iq"><button type="button" class="vkl-iq-q" aria-expanded="false"><span>Hạng thành viên và giảm giá hoạt động ra sao?</span><i></i></button><div class="vkl-iq-a"><p>Bạn nạp càng nhiều thì cấp (hành tinh) càng cao. Mỗi cấp được <b>giảm giá dịch vụ</b> và <b>cộng thêm % Xu khi nạp</b>. Cấp cao nhất giảm tới 80% giá dịch vụ. Mua thẻ Garena không áp dụng giảm giá theo cấp.</p></div></div><div class="vkl-iq" data-more="1"><button type="button" class="vkl-iq-q" aria-expanded="false"><span>Acc clone bị lỗi có được đổi không?</span><i></i></button><div class="vkl-iq-a"><p>Acc clone có thể có sai số nhỏ (khoảng 5%). Nếu gặp lỗi như bị ban hoặc sai tài khoản/mật khẩu, bạn báo cho shop để được đổi acc khác.</p></div></div><div class="vkl-iq" data-more="1"><button type="button" class="vkl-iq-q" aria-expanded="false"><span>Đơn có thể huỷ và hoàn Xu không?</span><i></i></button><div class="vkl-iq-a"><p>Bạn cần có lý do chính đáng và nhắn Hỗ trợ khách hàng. Admin sẽ xem xét từng trường hợp.</p></div></div><div class="vkl-iq" data-more="1"><button type="button" class="vkl-iq-q" aria-expanded="false"><span>Đơn hàng được lưu trong bao lâu?</span><i></i></button><div class="vkl-iq-a"><p>Hệ thống lưu đơn hàng trong <b>7 ngày</b> kể từ khi giao dịch thành công. Bạn nên chụp màn hình thông tin đơn để đối soát khi cần.</p></div></div><div class="vkl-iq" data-more="1"><button type="button" class="vkl-iq-q" aria-expanded="false"><span>Bảng Top Nạp có reset không?</span><i></i></button><div class="vkl-iq-a"><p>Có. Bảng Top Nạp được reset vào mỗi tháng.</p></div></div><div class="vkl-iq" data-more="1"><button type="button" class="vkl-iq-q" aria-expanded="false"><span>Liên hệ hỗ trợ ở đâu?</span><i></i></button><div class="vkl-iq-a"><p>Bấm nút chat tròn ở góc phải màn hình để nhắn Hỗ trợ khách hàng, hoặc gửi email về vukhonglongg@gmail.com.</p></div></div>
+ <button type="button" class="vi-more" id="viMore">Xem thêm</button></div>
+ <div class="vi-chips"><button type="button" onclick="document.getElementById('vkl-policy-modal').style.display='flex'">Điều khoản sử dụng</button><button type="button" onclick="document.getElementById('viFaq').scrollIntoView({behavior:'smooth',block:'start'})">Câu hỏi thường gặp</button><button type="button" onclick="window.vklToggleChat&&window.vklToggleChat()">Liên hệ hỗ trợ</button><button type="button" onclick="window.openRankProgress&&window.openRankProgress()">Bảng giá công khai</button></div>
+</section>
+<script>
+(function(){
+ var root=document.getElementById("vklInfo");if(!root)return;
+ function pct(i){var L=window.vklRankLevels||[];return L[i]||[]}
+ function cards(){
+  var L=window.vklRankLevels||[],last=L[L.length-1]||[];
+  var maxSvc=last[2]||80,maxTop=last[3]||18;
+  var c=[
+   ["Thành viên","Thành viên","Nạp Xu tự động, lên cấp theo 10 hành tinh. Cấp càng cao, ưu đãi càng lớn.","Nạp Xu ngay","openMainTab('transfer')"],
+   ["Giảm giá","Giảm đến "+maxSvc+"% dịch vụ","Từ cấp Trái Đất trở lên được giảm giá dịch vụ, cấp cao nhất giảm tới "+maxSvc+"%. Giá trên trang mua đã tính sẵn.","Xem các cấp","window.openRankProgress&&window.openRankProgress()"],
+   ["Thưởng nạp","Cộng thêm đến +"+maxTop+"% Xu","Mỗi cấp được cộng thêm % Xu mỗi lần nạp, nạp càng nhiều cấp càng cao.","Nạp Xu ngay","openMainTab('transfer')"]];
+  document.getElementById("viCards").innerHTML=c.map(function(x){return '<div class="vi-card"><span class="vi-tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p><button type="button" class="vi-cta" onclick="'+x[4]+'">'+x[3]+' &rarr;</button></div>'}).join("");
+ }
+ cards();setTimeout(cards,1500);
+ root.querySelectorAll(".vkl-iq-q").forEach(function(b){b.onclick=function(){var q=b.parentNode,o=q.classList.toggle("open");b.setAttribute("aria-expanded",o)}});
+ var m=document.getElementById("viMore");
+ m.onclick=function(){var e=root.classList.toggle("expanded");m.textContent=e?"Thu gọn":"Xem thêm";if(!e)document.getElementById("viFaq").scrollIntoView({block:"start"})};
+})();
+</script>
 <section id="vkl-site-footer" aria-label="Thông tin VUKHONGLONG">
   <div class="vkl-footer-brand">
     <img src="banners/logo-vukhonglong-6.png?v=1" alt="Logo VUKHONGLONG">
