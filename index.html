@@ -4806,6 +4806,10 @@ body.cat-open #vklKbSec,body.product-open #vklKbSec,body:has(#modal.page-mode) #
 #vklKb .kb-q summary:before{content:'▶ ';font-size:12px;color:#8ea6ff}
 #vklKb .kb-q[open] summary:before{content:'▼ '}
 #vklKb .kb-q p{margin:10px 0 0}
+#vklKb .kb-cta{margin-top:22px;padding:16px;border-radius:18px;background:#1a2447;border:1px solid #3a4880}
+#vklKb .kb-cta b{display:block;font-size:18px}
+#vklKb .kb-cta span{display:block;color:#aab6dd;font-size:14px;margin:4px 0 12px}
+#vklKb .kb-cta button{width:100%;border:0;border-radius:14px;padding:14px;background:linear-gradient(90deg,#5b5bf0,#7b4de0);color:#fff;font:inherit;font-weight:900;font-size:16px}
 #vklKb .kb-back{border:1px solid #33406a;background:#17203b;color:#cfd8ff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:700;margin-bottom:14px}
 </style>
 <div id="vklKb" role="dialog" aria-modal="true"><div class="kb-w" id="kbBody"></div></div>
@@ -4834,22 +4838,24 @@ var A=[
  ["Mã đơn và hỗ trợ","<p>Mỗi đơn có mã hiện trong mục Đơn hàng. Bạn gửi mã này cho Hỗ trợ khi cần kiểm tra đơn.</p>"],
  ["Việc cần làm sau khi mua","<p>Đăng nhập thử từng tài khoản và kiểm tra thông tin. Nếu có tài khoản lỗi ngay lúc nhận, <button class='kb-lk' data-a='chat'>báo Hỗ trợ</button> sớm kèm mã đơn để được kiểm tra và xử lý.</p>"]],
  f:[["Mua clone có cần mã chung sức không?","Không. Mua acc clone là dịch vụ riêng, bạn chỉ cần đủ Xu."],["Clone lỗi thì sao?","Acc clone có thể có sai số nhỏ (khoảng 5%). Nếu bị ban hoặc sai tài khoản/mật khẩu, báo shop kèm mã đơn để được đổi acc khác."],["Có giảm giá khi mua nhiều không?","VKL không giảm theo số lượng mà giảm theo cấp thành viên: nạp càng nhiều, cấp càng cao, giảm càng nhiều."],["Mã đơn dùng để làm gì?","Dùng khi cần Hỗ trợ kiểm tra đơn, nên bạn hãy lưu lại mã sau khi đặt."]]},
-{tag:"Sản phẩm",t:"Bảng giá và cách mua rẻ hơn: giảm theo cấp, thưởng nạp, Flash Sale",r:2,
- i:"VKL giảm giá theo cấp thành viên. Bài này giúp bạn hiểu cách lên cấp và tiết kiệm Xu.",
- s:[["Cấp thành viên (hành tinh)","<p>Bạn nạp càng nhiều thì cấp càng cao, gồm 10 hành tinh. Mỗi cấp được <b>giảm giá dịch vụ</b> và <b>cộng thêm % Xu khi nạp</b>. Cấp cao nhất giảm tới <b>80%</b> giá dịch vụ.</p>"],
- ["Thưởng khi nạp","<p>Mỗi lần nạp Xu, bạn được cộng thêm một phần trăm theo cấp hiện tại. Cấp càng cao, phần thưởng càng nhiều.</p>"],
- ["Flash Sale","<p>Flash Sale là giá ưu đãi trong thời gian và số lượng giới hạn. Bấm nút Flash Sale ở giữa thanh menu dưới để xem các suất đang mở.</p>"],
- ["Mã giới thiệu","<p>Tài khoản của bạn có mã giới thiệu riêng. Khi bạn bè nhập mã thành công, bạn nhận <b>5 lượt quay sự kiện</b>.</p>"],
- ["Lưu ý","<p>Mua thẻ Garena không áp dụng giảm giá theo cấp. Xu chỉ dùng để mua dịch vụ trên hệ thống, không rút ra tiền mặt.</p>"]],
- f:[["Cấp thành viên tính thế nào?","Theo tổng số tiền bạn đã nạp. Xem tiến độ ở mục Hồ sơ."],["Giảm giá có áp dụng cho mọi dịch vụ không?","Áp dụng cho dịch vụ trên web, trừ mua thẻ Garena."]]},
-{tag:"Hỗ trợ",t:"Câu hỏi thường gặp về chung sức và dịch vụ",r:2,
- i:"Những câu bạn hay hỏi nhất về nạp Xu, đơn hàng, huỷ đơn và bảo mật tài khoản.",
- s:[["Nạp Xu mất bao lâu?","<p>Vào mục Chuyển Khoản, chuyển đúng nội dung và số tiền, Xu tự động cộng sau khoảng <b>2–5 phút</b>. Nếu chuyển sai nội dung hoặc sai số tiền, hãy nhắn Hỗ trợ kèm nội dung, số tiền, thời gian chuyển và ảnh biên lai để admin kiểm tra.</p>"],
- ["Đơn hàng xem ở đâu?","<p>Mọi đơn đều nằm trong mục <b>Đơn hàng</b>, có trạng thái đang xử lý hoặc hoàn thành. Hệ thống lưu đơn trong <b>7 ngày</b>.</p>"],
- ["Huỷ đơn và hoàn Xu","<p>Đơn chưa chạy có thể huỷ và hoàn Xu, bạn nhắn Hỗ trợ kèm mã đơn. Đơn đang chạy hoặc đã hoàn thành thì không hoàn. Đơn bị admin huỷ sẽ được hoàn Xu vào số dư.</p>"],
- ["Bảo mật tài khoản","<p>Shop <b>không cần mật khẩu game</b> của bạn, đừng gửi mật khẩu cho bất kỳ ai. Không chia sẻ mật khẩu đăng nhập web và nhớ đăng xuất khi dùng máy lạ.</p>"],
- ["Xem thêm","<p>Toàn bộ điều khoản và câu hỏi nằm ở trang <button class='kb-lk' data-a='legal'>Điều khoản và FAQ</button>. Cần hỗ trợ trực tiếp, <button class='kb-lk' data-a='chat'>bấm vào đây để chat</button> hoặc gửi email về vukhonglongg@gmail.com.</p>"]],
- f:[["Liên hệ hỗ trợ ở đâu?","Bấm nút chat tròn ở góc phải màn hình, hoặc gửi email về vukhonglongg@gmail.com."],["Xu có rút ra tiền mặt được không?","Không. Xu chỉ dùng để mua dịch vụ trên hệ thống."]]}
+{tag:"Sản phẩm",t:"Bảng giá chung sức Liên Quân: cách tính giá và cách mua rẻ hơn",r:2,
+ i:"Giá thay đổi theo gói và cấp thành viên. Dưới đây là cách các khoản giảm được áp dụng để bạn tính đúng.",
+ s:[["Giá theo gói","<p>Mỗi gói (Rương SS, Full SK, vé 1.000 / 5.000 / 10.000 / 20.000) có giá riêng. Giá hiển thị ngay trong mục <b>Dịch vụ &amp; Sự kiện</b>, và admin có thể điều chỉnh theo từng thời điểm.</p>"],
+ ["Giảm theo cấp thành viên","<p>Cấp càng cao thì được giảm càng nhiều trên giá dịch vụ, cấp cao nhất giảm tới <b>80%</b>. VKL giảm theo cấp thành viên, không giảm theo số lượng mua.</p>"],
+ ["Cách mua rẻ hơn","<ul><li>Theo dõi <b>Flash Sale</b>: giá ưu đãi có số lượng giới hạn.</li><li>Nạp để lên cấp, cấp cao được giảm thêm và cộng thêm % Xu khi nạp.</li><li>Giới thiệu bạn bè bằng mã giới thiệu để nhận lượt quay sự kiện.</li></ul>"],
+ ["Giá cuối cùng","<p>Số Xu thực tế bạn trả luôn hiện trước khi bạn bấm xác nhận đặt đơn, nên bạn biết chính xác trước khi trừ.</p>"],
+ ["Số tiền cuối cùng được tính thế nào?","<p>Ở bảng <b>Kiểm tra đơn hàng</b>, hệ thống hiện giá gốc, mức giảm theo cấp của bạn và tổng tiền sau giảm. Mua thẻ Garena không áp dụng giảm giá theo cấp. Nếu thấy chưa đúng ý, bạn đóng bảng lại và kiểm tra trước khi Xu bị trừ.</p>"],
+ ["Hạng thành viên","<p>Cấp (hành tinh) được tính theo <b>tổng tiền đã nạp</b>, gồm 10 cấp. Hồ sơ của bạn hiển thị cấp hiện tại và tiến độ lên cấp kế tiếp. Mốc nạp và % giảm của từng cấp do shop cấu hình nên có thể thay đổi, hãy lấy số hiển thị trong tài khoản làm chuẩn.</p>"],
+ ["Thưởng khi nạp Xu","<p>Mỗi lần nạp Xu, bạn được cộng thêm một phần trăm theo cấp hiện tại, cấp càng cao thưởng càng nhiều. Xem cách nạp ở mục <b>Chuyển Khoản</b>.</p>"]],
+ f:[["Giá có cố định không?","Không hẳn. Admin có thể điều chỉnh giá theo từng thời điểm, nên hãy xem giá ở bước Kiểm tra đơn hàng."],["Cấp thành viên giảm bao nhiêu phần trăm?","Mỗi cấp một mức, cấp cao nhất giảm tới 80% giá dịch vụ. Bạn xem chi tiết ở phần Quyền lợi trên trang chủ."],["Mua thẻ Garena có được giảm theo cấp không?","Không. Mua thẻ Garena không áp dụng giảm giá theo cấp."]]},
+{tag:"Hỗ trợ",t:"Câu hỏi thường gặp về chung sức Liên Quân và dịch vụ",r:3,
+ i:"Tổng hợp những thắc mắc phổ biến nhất. Không thấy câu trả lời thì nhắn Hỗ trợ khách hàng.",
+ s:[["Về đơn hàng","<p>Đơn thường xong trong khoảng <b>5–10 phút</b>, có thể lâu hơn khi nhiều đơn xếp hàng hoặc sự kiện lớn. Mọi đơn đều nằm trong mục <b>Đơn hàng</b> và được lưu trong <b>7 ngày</b>.</p>"],
+ ["Về tiền và hoàn Xu","<p>Đơn chưa chạy có thể huỷ và hoàn Xu qua yêu cầu hỗ trợ. Đơn đang chạy hoặc đã hoàn thành thì không hoàn. Đơn bị admin huỷ được hoàn Xu vào số dư. Chi tiết xem ở <button class='kb-lk' data-a='legal'>điều khoản</button>.</p>"],
+ ["Về nạp tiền và Xu","<ul><li><b>Nạp thế nào?</b> Vào mục Chuyển Khoản, chuyển đúng nội dung và số tiền hoặc quét mã QR.</li><li><b>Bao lâu có Xu?</b> Xu cộng tự động sau khoảng 2–5 phút.</li><li><b>Chuyển sai nội dung?</b> Gửi yêu cầu hỗ trợ kèm ảnh biên lai, nội dung, số tiền và thời gian chuyển, admin kiểm tra và cộng thủ công.</li><li><b>Rút Xu ra tiền được không?</b> Không. Xu chỉ dùng để mua dịch vụ trên hệ thống.</li></ul>"],
+ ["Về hạng thành viên và giá","<p>Cấp thành viên được tính theo <b>tổng tiền đã nạp</b>. Cấp càng cao thì giảm giá dịch vụ càng nhiều và được cộng thêm % Xu khi nạp. Mua thẻ Garena không áp dụng giảm giá theo cấp. Số tiền cuối cùng luôn hiện trước khi bạn xác nhận.</p>"],
+ ["Về đặt trước, giới thiệu và hỗ trợ","<ul><li><b>Đặt trước</b> dùng khi bạn chưa có mã sự kiện. Bạn để lại số Zalo, giữ suất 15.000 Xu cho 1 Rương hoặc 30.000 Xu cho 3 Rương, admin liên hệ khi có sự kiện.</li><li><b>Mã giới thiệu:</b> khi người được mời nhập mã thành công, bạn nhận 5 lượt quay sự kiện.</li><li><b>Gửi yêu cầu hỗ trợ:</b> bấm nút chat tròn ở góc phải màn hình, chọn nhanh 1 trong 6 vấn đề hoặc gõ trực tiếp, kèm mã đơn nếu có. Bạn cũng có thể <button class='kb-lk' data-a='chat'>nhắn Hỗ trợ ngay</button> hoặc gửi email về vukhonglongg@gmail.com.</li></ul>"]],
+ f:[["Một đơn nhập được nhiều mã không?","Được. Bạn dán mã vào ô nhập, mỗi dòng một mã, hệ thống tự đếm và tính tổng tiền."],["Đơn muốn huỷ thì làm sao?","Nhắn Hỗ trợ khách hàng kèm mã đơn. Đơn chưa chạy sẽ được huỷ và hoàn Xu nếu đủ điều kiện."],["Mua acc clone có cần mã chung sức không?","Không. Mua acc clone là dịch vụ riêng, bạn chỉ cần đủ Xu."],["Shop có cần mật khẩu game của tôi không?","Không. Đừng gửi mật khẩu game hoặc mật khẩu đăng nhập web cho bất kỳ ai."]]}
 ];
 var box=document.getElementById("vklKb"),body=document.getElementById("kbBody");
 document.getElementById("kbCards").innerHTML=A.map(function(a,i){return '<button type="button" class="kb-card" data-i="'+i+'"><small>'+a.tag+'</small><b>'+a.t+'</b></button>'}).join("");
@@ -4860,12 +4866,12 @@ window.vklKbClose=function(){box.classList.remove("show");document.body.style.ov
 function list(){body.innerHTML='<button type="button" class="kb-back" onclick="window.vklKbClose()">← Quay lại</button><div class="kb-art"><span class="kb-tag">Kiến thức</span><h1>Kiến thức Chung Sức Liên Quân</h1><div class="kb-list">'+A.map(function(a,i){return '<button type="button" class="kb-card" data-i="'+i+'"><small>'+a.tag+'</small><b>'+a.t+'</b></button>'}).join("")+'</div></div>';
  body.querySelectorAll(".kb-card").forEach(function(b){b.onclick=function(){show(+b.dataset.i)}});open()}
 function show(i){var a=A[i];
- body.innerHTML='<div class="kb-bc"><a href="#" data-g="home">Trang chủ</a> › <a href="#" data-g="list">Kiến thức</a> › '+a.tag+'</div><div class="kb-art"><span class="kb-tag">'+a.tag+'</span><h1>'+a.t+'</h1><div class="kb-meta">Cập nhật 27/12/2026 · Đọc khoảng '+a.r+' phút<br>Bởi VUKHONGLONG.IO.VN</div><p class="kb-intro">'+a.i+'</p><div class="kb-toc"><b>Nội dung bài viết</b><ol>'+a.s.map(function(s,k){return '<li><a href="#" data-s="'+k+'">'+s[0]+'</a></li>'}).join("")+'</ol></div>'+a.s.map(function(s,k){return '<h3 id="kbs'+k+'">'+s[0]+'</h3>'+s[1]}).join("")+(a.f?'<h3>Câu hỏi thường gặp</h3>'+a.f.map(function(q){return '<details class="kb-q"><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join(""):"")+'</div>';
+ body.innerHTML='<div class="kb-bc"><a href="#" data-g="home">Trang chủ</a> › <a href="#" data-g="list">Kiến thức</a> › '+a.tag+'</div><div class="kb-art"><span class="kb-tag">'+a.tag+'</span><h1>'+a.t+'</h1><div class="kb-meta">Cập nhật 27/12/2026 · Đọc khoảng '+a.r+' phút<br>Bởi VUKHONGLONG.IO.VN</div><p class="kb-intro">'+a.i+'</p><div class="kb-toc"><b>Nội dung bài viết</b><ol>'+a.s.map(function(s,k){return '<li><a href="#" data-s="'+k+'">'+s[0]+'</a></li>'}).join("")+'</ol></div>'+a.s.map(function(s,k){return '<h3 id="kbs'+k+'">'+s[0]+'</h3>'+s[1]}).join("")+(a.f?'<h3>Câu hỏi thường gặp</h3>'+a.f.map(function(q){return '<details class="kb-q"><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join(""):"")+'<div class="kb-cta"><b>Sẵn sàng đặt đơn?</b><span>Đặt đơn tự động, theo dõi tiến độ trực tiếp.</span><button type="button" data-a="order">Tạo đơn ngay</button></div>'+'</div>';
  open()}
 body.addEventListener("click",function(e){var l=e.target.closest("a[data-g],a[data-s],button[data-a]");if(!l)return;e.preventDefault();
  if(l.dataset.g==="home")window.vklKbClose();else if(l.dataset.g==="list")list();
  else if(l.dataset.s!==undefined){var t=document.getElementById("kbs"+l.dataset.s);if(t)box.scrollTo(0,t.offsetTop-10)}
- else{var x=l.dataset.a;window.vklKbClose();if(x==="chat"&&window.vklToggleChat)window.vklToggleChat();else if(x==="pre"&&window.vklPreOpen)window.vklPreOpen();else if(x==="legal"&&window.vklLegalOpen)window.vklLegalOpen()}});
+ else{var x=l.dataset.a;window.vklKbClose();if(x==="chat"&&window.vklToggleChat)window.vklToggleChat();else if(x==="pre"&&window.vklPreOpen)window.vklPreOpen();else if(x==="order"&&window.showServiceCategory)window.showServiceCategory("event");else if(x==="legal"&&window.vklLegalOpen)window.vklLegalOpen()}});
 window.vklKbOpen=list;
 })();
 </script>
