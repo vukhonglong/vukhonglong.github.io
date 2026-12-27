@@ -11884,12 +11884,12 @@ window.claimTopupMilestone = async function(amount, button) {
 .svc-hidden{display:none!important}
 /* Trang riêng của một sản phẩm */
 body.product-open main.container > :not(#productPage):not(#orderSection),
-body.product-open #vkl-reviews,
+body.product-open #vkl-reviews,body.product-open #vklInfo,
 body.product-open #orderSection > p.muted{display:none!important}
 body.product-open main.container{padding-bottom:110px}
 /* Trang riêng của một mục Dịch vụ & Sự kiện */
 body.cat-open:not(.product-open) main.container > :not(#svcSection):not(#orderSection),
-body.cat-open #vkl-reviews{display:none!important}
+body.cat-open #vkl-reviews,body.cat-open #vklInfo{display:none!important}
 body.cat-open:not(.product-open) #svcSection{margin-top:0}
 body.cat-open:not(.product-open) #svcSection .section-head{display:none}
 body.cat-open .svc-bar{position:sticky;top:0;z-index:5}
@@ -12765,6 +12765,8 @@ body.dark .modal.page-mode{background:transparent !important}
 body.dark:has(#modal.page-mode) > header.header,
 body.dark:has(#modal.page-mode) > main.container,
 body.dark:has(#modal.page-mode) > #vkl-reviews,
+body:has(#modal.page-mode) > #vklInfo,
+body.dark:has(#modal.page-mode) > #vklInfo,
 body.dark:has(#modal.page-mode) > #vkl-site-footer{visibility:hidden !important}
 body.dark #modal.page-mode .modal-content,
 body.dark .modal.page-mode .modal-content{background:transparent !important;box-shadow:none !important}
