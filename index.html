@@ -5174,6 +5174,8 @@ window.vklPreHome=function(){var e=document.getElementById('vklPreSec'),h=docume
 
 <style>
 #vklTop{touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:fixed;left:14px;bottom:112px;width:42px;height:42px;border-radius:50%;border:0;padding:0;background:#0d1222;z-index:70;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0008;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+#vklTop *{pointer-events:none!important}
+#vklTop::before{content:"";position:absolute;inset:-8px;border-radius:50%}
 #vklTop.show{opacity:1;transform:none;pointer-events:auto}
 #vklTop svg.ring{position:absolute;inset:0;width:42px;height:42px;transform:rotate(-90deg)}
 #vklTop svg.ring circle{fill:none;stroke-width:3.5}
