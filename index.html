@@ -5173,7 +5173,7 @@ window.vklPreHome=function(){var e=document.getElementById('vklPreSec'),h=docume
 </script>
 
 <style>
-#vklTop{position:fixed;left:14px;bottom:112px;width:42px;height:42px;border-radius:50%;border:0;padding:0;background:#0d1222;z-index:70;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0008;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+#vklTop{touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:fixed;left:14px;bottom:112px;width:42px;height:42px;border-radius:50%;border:0;padding:0;background:#0d1222;z-index:70;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0008;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
 #vklTop.show{opacity:1;transform:none;pointer-events:auto}
 #vklTop svg.ring{position:absolute;inset:0;width:42px;height:42px;transform:rotate(-90deg)}
 #vklTop svg.ring circle{fill:none;stroke-width:3.5}
@@ -5189,7 +5189,14 @@ function se(){return document.scrollingElement||document.documentElement}
 function u(){t=0;var e=se(),m=e.scrollHeight-window.innerHeight,y=e.scrollTop||window.pageYOffset||0,p=m>0?Math.min(1,y/m):0;
 r.style.strokeDashoffset=138.2*(1-p);b.classList.toggle("show",y>300)}
 window.addEventListener("scroll",u,{passive:true});window.addEventListener("touchmove",u,{passive:true});
-b.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};u()})();
+var an=0;function go(ev){if(ev){ev.preventDefault();ev.stopPropagation()}
+var st=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;if(an)cancelAnimationFrame(an);
+if(st<=0)return;var t0=null,d=Math.min(700,300+st/6);
+function f(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/d),e=1-Math.pow(1-k,3),y=Math.round(st*(1-e));
+window.scrollTo(0,y);document.documentElement.scrollTop=y;document.body.scrollTop=y;if(k<1)an=requestAnimationFrame(f);else{an=0;window.scrollTo(0,0)}}
+an=requestAnimationFrame(f)}
+b.addEventListener("click",go);b.addEventListener("touchend",go);
+window.addEventListener("touchstart",function(){if(an){cancelAnimationFrame(an);an=0}},{passive:true});u()})();
 </script>
 <div id="vkl-top10-modal" role="dialog" aria-modal="true" aria-label="Top 10 nạp tháng" onclick="if(event.target===this)window.vklCloseTop10()" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(5,8,18,.8);padding:16px;box-sizing:border-box;align-items:center;justify-content:center">
  <div class="vkl-top10-card">
