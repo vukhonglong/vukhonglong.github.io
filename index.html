@@ -5304,10 +5304,19 @@ b.addEventListener("click",go);b.addEventListener("touchend",go);
 window.addEventListener("touchstart",function(){if(an){cancelAnimationFrame(an);an=0}},{passive:true});u()})();
 </script>
 <style>
-.vkl-top-inline{margin:4px 0 16px}
+.vkl-top-inline{position:relative;margin:6px 0 18px;padding:14px 7px 10px;border-radius:24px;border:1.5px solid transparent;background:linear-gradient(160deg,rgba(28,22,86,.62),rgba(60,40,150,.38)) padding-box,linear-gradient(135deg,#ffd35a,#ff7ad9 35%,#6fb7ff 70%,#ffd35a) border-box;box-shadow:0 0 22px rgba(255,211,90,.28),0 0 40px rgba(122,92,255,.35),inset 0 0 26px rgba(255,255,255,.08);overflow:hidden}
+.vkl-top-inline:before{content:"";position:absolute;left:-40%;top:0;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:vtiShine 5s ease-in-out infinite;pointer-events:none}
+.vkl-top-inline:after{content:"✦";position:absolute;right:14px;top:10px;color:#ffd35a;font-size:16px;text-shadow:0 0 8px #ffd35a;animation:vtiTw 2.4s ease-in-out infinite;pointer-events:none}
+.vkl-top-inline .vti-h{justify-content:center;font-size:20px;letter-spacing:.3px;text-shadow:0 0 12px rgba(255,211,90,.55)}
+.vkl-top-inline .vti-h:before,.vkl-top-inline .vti-h:after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#ffd35a99)}
+.vkl-top-inline .vti-h:after{background:linear-gradient(90deg,#ffd35a99,transparent)}
+@keyframes vtiShine{0%,55%{left:-40%}100%{left:130%}}
+@keyframes vtiTw{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.vkl-top-inline:before,.vkl-top-inline:after{animation:none}}
 .vkl-top-inline .vti-h{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:#ffd35a;font-size:18px}
 .vkl-top-inline .vkl-top10-table{background:transparent!important;border:0!important;border-radius:0;overflow:visible}
-.vkl-top-inline .vkl-top10-row{border-top:0}
+.vkl-top-inline .vkl-top10-row{border-top:0;padding-left:8px;padding-right:8px;grid-template-columns:40px 1fr auto}
+.vkl-top-inline .vkl-top10-tag{white-space:nowrap}
 .vkl-top-inline .vkl-top10-row.vkl-top10-h{background:transparent;color:#dfe4ff}
 .vkl-top-inline .vkl-top10-empty{margin:0;padding:14px;text-align:center;color:#aab4d4;font-size:14px}
 </style>
