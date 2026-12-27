@@ -4769,7 +4769,7 @@ XEM THÊM
   var L=window.vklRankLevels||[],last=L[L.length-1]||[];
   var maxSvc=last[2]||80,maxTop=last[3]||18;
   var c=[
-   ["Khách mới","Khách mới","Nạp Xu tự động, lên cấp theo 10 hành tinh. Cấp càng cao, ưu đãi càng lớn.","Nạp Xu ngay","openMainTab('transfer')"],
+   ["Thành viên","Thành viên","Nạp Xu tự động, lên cấp theo 10 hành tinh. Cấp càng cao, ưu đãi càng lớn.","Nạp Xu ngay","openMainTab('transfer')"],
    ["Giảm giá","Giảm đến "+maxSvc+"% dịch vụ","Từ cấp Trái Đất trở lên được giảm giá dịch vụ, cấp cao nhất giảm tới "+maxSvc+"%. Giá trên trang mua đã tính sẵn.","Xem các cấp","window.openRankProgress&&window.openRankProgress()"],
    ["Thưởng nạp","Cộng thêm đến +"+maxTop+"% Xu","Mỗi cấp được cộng thêm % Xu mỗi lần nạp, nạp càng nhiều cấp càng cao.","Nạp Xu ngay","openMainTab('transfer')"]];
   document.getElementById("viCards").innerHTML=c.map(function(x){return '<div class="vi-card"><span class="vi-tag">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p><button type="button" class="vi-cta" onclick="'+x[4]+'">'+x[3]+' &rarr;</button></div>'}).join("");
