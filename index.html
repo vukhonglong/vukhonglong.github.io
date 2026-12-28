@@ -4921,7 +4921,7 @@ function open(){box.classList.add("show");document.body.style.overflow="hidden";
 window.vklKbClose=function(){box.classList.remove("show");document.body.style.overflow=""};
 var KB_Q="",KB_C="Tất cả";
 function kbNorm(x){return (x||"").toLowerCase()}
-function kbCard(a,i,more){return '<button type="button" class="kb-card kb2-card" data-i="'+i+'"><small>'+a.tag+(more?' · 27/12/2026':'')+'</small><b>'+a.t+'</b><span class="kb2-ex">'+(a.d||a.i)+'</span>'+(more?'<em class="kb2-more">Đọc bài →</em>':'')+'</button>'}
+function kbCard(a,i,more){return '<button type="button" class="kb-card kb2-card" data-i="'+i+'"><small>'+a.tag+(more?' · 27/12/2026':'')+'</small><b>'+a.t+'</b><span class="kb2-ex">'+(a.d||a.i)+'</span><em class="kb2-more">Đọc bài →</em>'+'</button>'}
 function kbResults(){
  var q=kbNorm(KB_Q).trim(),c=KB_C,h="";
  var m=A.map(function(a,i){return {a:a,i:i}}).filter(function(o){return (c==="Tất cả"||o.a.tag===c)&&(!q||kbNorm(o.a.t+" "+o.a.i+" "+(o.a.d||"")+" "+o.a.tag).indexOf(q)>-1)});
