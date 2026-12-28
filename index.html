@@ -4913,7 +4913,8 @@ var A=[
  f:[["Dịch vụ có chạy tự động không?","Có. Sau khi bạn xác nhận đơn, hệ thống xử lý tự động."],["Cần đăng nhập mới dùng được không?","Có. Bạn cần đăng nhập để có Xu và theo dõi đơn."],["Xu dùng để làm gì?","Xu dùng để mua dịch vụ trên website và không rút ra tiền được."]]}
 ];
 var box=document.getElementById("vklKb"),body=document.getElementById("kbBody");
-document.getElementById("kbCards").innerHTML=A.map(function(a,i){return '<button type="button" class="kb-card" data-i="'+i+'"><small>'+a.tag+'</small><b>'+a.t+'</b></button>'}).join("");
+var HOME=["Chung sức Liên Quân từ A đến Z","Mua acc clone Liên Quân","Bảng giá chung sức","Câu hỏi thường gặp về chung sức"];
+document.getElementById("kbCards").innerHTML=HOME.map(function(k){var i=A.findIndex(function(a){return a.t.indexOf(k)===0});return i<0?"":'<button type="button" class="kb-card" data-i="'+i+'"><small>'+A[i].tag+'</small><b>'+A[i].t+'</b></button>'}).join("");
 document.getElementById("kbCards").onclick=function(e){var b=e.target.closest(".kb-card");if(b)show(+b.dataset.i)};
 function top(){box.scrollTop=0}
 function open(){box.classList.add("show");document.body.style.overflow="hidden";top()}
