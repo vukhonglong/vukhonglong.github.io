@@ -4809,6 +4809,24 @@ body.cat-open #vklKbSec,body.product-open #vklKbSec,body:has(#modal.page-mode) #
 #vklKb .kb-cta b{display:block;font-size:18px}
 #vklKb .kb-cta span{display:block;color:#aab6dd;font-size:14px;margin:4px 0 12px}
 #vklKb .kb-cta button{width:100%;border:0;border-radius:14px;padding:14px;background:linear-gradient(90deg,#5b5bf0,#7b4de0);color:#fff;font:inherit;font-weight:900;font-size:16px}
+#vklKb .kb2-hero{padding:22px 18px 20px;border-radius:26px;background:linear-gradient(135deg,#1a2a6c 0%,#3358c9 55%,#6b44de 100%);box-shadow:0 10px 30px rgba(40,60,160,.35)}
+#vklKb .kb2-tag{background:#fff;color:#3b4bd6}
+#vklKb .kb2-hero h1{margin:14px 0 10px;font-size:27px;line-height:1.2;color:#fff}
+#vklKb .kb2-hero p{margin:0 0 16px;color:#e3e9ff;font-size:15.5px;line-height:1.6}
+#vklKb .kb2-hero p b{color:#fff}
+#vklKb .kb2-search{color-scheme:light;display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:0 16px;height:50px;color:#7d87ad}
+html body #vklKb .kb2-search input#kb2In{flex:1;min-width:0;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0;box-shadow:none!important;background:transparent!important;font:inherit;font-size:15px;font-weight:700;color:#1a2147!important;-webkit-text-fill-color:#1a2147;-webkit-appearance:none;appearance:none;color-scheme:light}
+html body #vklKb .kb2-search input#kb2In::placeholder{color:#8a93b5!important;font-weight:700}
+#vklKb .kb2-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+#vklKb .kb2-chip{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-size:14.5px;font-weight:900}
+#vklKb .kb2-chip.on{background:#fff;color:#3b4bd6;border-color:#fff}
+#vklKb .kb2-h{margin:26px 2px 4px;font-size:23px;color:#fff;display:flex;align-items:center;gap:10px}
+#vklKb .kb2-n{display:inline-block;min-width:26px;padding:3px 10px;border-radius:999px;background:#232c4d;color:#8ea6ff;font-size:14px;text-align:center}
+#vklKb .kb2-card{margin-top:12px;padding:16px 16px 14px}
+#vklKb .kb2-card b{font-size:17px;line-height:1.4;color:#fff}
+#vklKb .kb2-ex{display:block;margin-top:8px;color:#9fabd0;font-size:14.5px;line-height:1.55}
+#vklKb .kb2-more{display:block;margin-top:10px;font-style:normal;font-weight:900;color:#8ea6ff;font-size:14.5px}
+#vklKb .kb2-empty{margin-top:24px;padding:22px;border-radius:18px;background:#111a33;border:1px solid #33406a;color:#aab6dd;text-align:center;line-height:1.6}
 #vklKb .kb-back{border:1px solid #33406a;background:#17203b;color:#cfd8ff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:700;margin-bottom:14px}
 </style>
 <div id="vklKb" role="dialog" aria-modal="true"><div class="kb-w" id="kbBody"></div></div>
@@ -4862,8 +4880,30 @@ document.getElementById("kbCards").onclick=function(e){var b=e.target.closest(".
 function top(){box.scrollTop=0}
 function open(){box.classList.add("show");document.body.style.overflow="hidden";top()}
 window.vklKbClose=function(){box.classList.remove("show");document.body.style.overflow=""};
-function list(){body.innerHTML='<button type="button" class="kb-back" onclick="window.vklKbClose()">← Quay lại</button><div class="kb-art"><span class="kb-tag">Kiến thức</span><h1>Kiến thức Chung Sức Liên Quân</h1><div class="kb-list">'+A.map(function(a,i){return '<button type="button" class="kb-card" data-i="'+i+'"><small>'+a.tag+'</small><b>'+a.t+'</b></button>'}).join("")+'</div></div>';
- body.querySelectorAll(".kb-card").forEach(function(b){b.onclick=function(){show(+b.dataset.i)}});open()}
+var KB_Q="",KB_C="Tất cả";
+function kbNorm(x){return (x||"").toLowerCase()}
+function kbCard(a,i,more){return '<button type="button" class="kb-card kb2-card" data-i="'+i+'"><small>'+a.tag+(more?' · 27/12/2026':'')+'</small><b>'+a.t+'</b><span class="kb2-ex">'+a.i+'</span>'+(more?'<em class="kb2-more">Đọc bài →</em>':'')+'</button>'}
+function kbResults(){
+ var q=kbNorm(KB_Q).trim(),c=KB_C,h="";
+ var m=A.map(function(a,i){return {a:a,i:i}}).filter(function(o){return (c==="Tất cả"||o.a.tag===c)&&(!q||kbNorm(o.a.t+" "+o.a.i+" "+o.a.tag).indexOf(q)>-1)});
+ if(!m.length)return '<div class="kb2-empty">Không tìm thấy bài phù hợp. Thử từ khoá khác hoặc chọn “Tất cả”.</div>';
+ if(c==="Tất cả"&&!q){h+='<h2 class="kb2-h">Mới cập nhật</h2>'+m.slice(0,3).map(function(o){return kbCard(o.a,o.i,true)}).join("")}
+ var cats=[];m.forEach(function(o){if(cats.indexOf(o.a.tag)<0)cats.push(o.a.tag)});
+ cats.forEach(function(t){var g=m.filter(function(o){return o.a.tag===t});h+='<h2 class="kb2-h">'+t+' <span class="kb2-n">'+g.length+'</span></h2>'+g.map(function(o){return kbCard(o.a,o.i,false)}).join("")});
+ return h}
+function kbPaint(){var r=body.querySelector("#kb2Res");if(r)r.innerHTML=kbResults();
+ body.querySelectorAll(".kb2-chip").forEach(function(b){b.classList.toggle("on",b.dataset.c===KB_C)})}
+function list(){KB_Q="";KB_C="Tất cả";var cats=["Tất cả"];A.forEach(function(a){if(cats.indexOf(a.tag)<0)cats.push(a.tag)});
+ body.innerHTML='<div class="kb-bc"><a href="#" data-g="home">Trang chủ</a> › <b style="color:#c3cdee">Kiến thức</b></div>'
+ +'<div class="kb2-hero"><span class="kb-tag kb2-tag">Kiến thức</span><h1>Kiến thức Chung Sức Liên Quân</h1><p>Hướng dẫn từ cơ bản đến nâng cao: gói chung sức, đặt đơn, acc clone, giá và thanh toán. <b>'+A.length+' bài</b> được cập nhật thường xuyên.</p>'
+ +'<label class="kb2-search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="kb2In" type="search" placeholder="Tìm bài: chung sức, acc clone, giá, hoàn Xu…" autocomplete="off"></label>'
+ +'<div class="kb2-chips">'+cats.map(function(c){return '<button type="button" class="kb2-chip'+(c==="Tất cả"?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join("")+'</div></div>'
+ +'<div id="kb2Res"></div>';
+ body.querySelector("#kb2Res").innerHTML=kbResults();
+ body.querySelector("#kb2In").oninput=function(){KB_Q=this.value;kbPaint()};
+ body.querySelectorAll(".kb2-chip").forEach(function(b){b.onclick=function(){KB_C=b.dataset.c;kbPaint()}});
+ body.querySelector("#kb2Res").onclick=function(e){var b=e.target.closest(".kb-card");if(b)show(+b.dataset.i)};
+ open()}
 function show(i){var a=A[i];
  body.innerHTML='<div class="kb-bc"><a href="#" data-g="home">Trang chủ</a> › <a href="#" data-g="list">Kiến thức</a> › '+a.tag+'</div><div class="kb-art"><span class="kb-tag">'+a.tag+'</span><h1>'+a.t+'</h1><div class="kb-meta">Cập nhật 27/12/2026 · Đọc khoảng '+a.r+' phút<br>Bởi VUKHONGLONG.IO.VN</div><p class="kb-intro">'+a.i+'</p><div class="kb-toc"><b>Nội dung bài viết</b><ol>'+a.s.map(function(s,k){return '<li><a href="#" data-s="'+k+'">'+s[0]+'</a></li>'}).join("")+'</ol></div>'+a.s.map(function(s,k){return '<h3 id="kbs'+k+'">'+s[0]+'</h3>'+s[1]}).join("")+(a.f?'<h3>Câu hỏi thường gặp</h3>'+a.f.map(function(q){return '<details class="kb-q"><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join(""):"")+'</div>';
  open()}
@@ -4961,7 +5001,7 @@ window.vklKbOpen=list;
 .vkl-au-forgotbox button{width:100%;height:46px;margin-top:6px;border:0;border-radius:12px;background:#f2441b;color:#fff;font-weight:900}
 .vkl-au-switch{margin:20px 0 4px;text-align:center;font-size:15px;font-weight:700;color:#e0e6f5}
 .vkl-au-switch a{color:#ff4a1c;font-weight:900;text-decoration:none}
-.vkl-au-card .vkl-au-field input{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;border-radius:0!important;padding:0!important;margin:0!important;height:100%!important;width:auto!important;color:#fff!important;font-size:16px!important;-webkit-appearance:none;appearance:none}
+.vkl-au-card .vkl-au-field input{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;border-radius:0!important;padding:0!important;margin:0!important;height:100%!important;width:auto!important;color:#fff!important;font-size:16px!important;-webkit-appearance:none;appearance:none;color-scheme:light}
 .vkl-au-card .vkl-au-field input::placeholder{color:#7f8aa3!important;opacity:1}
 .vkl-au-card .vkl-au-field{background:#1f2229!important;border:1.5px solid #2c313b!important;border-radius:16px!important;margin:0!important}
 .vkl-au-card .vkl-au-field:focus-within{border-color:#ff4a1c!important;box-shadow:0 0 0 4px rgba(255,74,28,.18)!important}
