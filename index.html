@@ -10351,14 +10351,14 @@ body.dark .vkl-home-info {
 </style>
 
 <style>
-/* Thông báo: ảnh và khung nút tách rời, khung nút giống thanh tab */
-html body .vkl-notice-card{background:transparent!important;box-shadow:none!important;overflow:visible!important;border-radius:0}
-html body .vkl-notice-imgbox{border-radius:22px;overflow:hidden;box-shadow:0 12px 45px rgba(0,0,0,.45)}
-html body .vkl-notice-footer{margin-top:10px;padding:8px!important;border:1px solid #30394a!important;border-radius:22px;background:rgba(17,24,39,.94)!important;backdrop-filter:blur(15px);box-shadow:0 8px 24px rgba(0,0,0,.4);gap:8px!important;justify-content:stretch!important}
-html body .vkl-notice-footer .vkl-notice-button{flex:1 1 0!important;width:auto!important;max-width:none!important;min-width:0!important}
+/* Thanh tab đóng thông báo ở đầu bảng */
+.vkl-notice-tabs{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:2px;padding:5px;background:#111827;border-bottom:1px solid #30394a}
+.vkl-notice-tabs button{border:0;border-radius:14px;background:transparent;color:#e6eaff;font:inherit;font-size:15px;font-weight:800;padding:11px 6px;cursor:pointer}
+.vkl-notice-tabs button+button{background:#232c4d;color:#8ea6ff}
 </style>
 <div id="vkl-notice-overlay">
   <div class="vkl-notice-card">
+    <div class="vkl-notice-tabs"><button type="button" onclick="document.getElementById('vkl-notice-overlay').remove()">Đóng</button><button type="button" onclick="localStorage.setItem('vklNoticeHiddenUntil', Date.now() + 2 * 60 * 60 * 1000); document.getElementById('vkl-notice-overlay').remove()">Đóng 2 giờ</button></div>
     <div class="vkl-notice-imgbox"><img src="banners/notice-popup-2.jpg?v=1" alt="Thông tin quan trọng" width="611" height="614" decoding="async"><button class="vkl-notice-x" aria-label="Đóng" onclick="document.getElementById('vkl-notice-overlay').remove()">×</button></div>
 
     <div class="vkl-notice-footer">
