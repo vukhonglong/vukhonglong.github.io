@@ -9546,6 +9546,8 @@ body.dark .vkl-notice-card {
 }
 .vkl-notice-imgbox{position:relative;line-height:0;background:#0b1226}
 .vkl-notice-imgbox img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;margin:0 auto}
+.vkl-notice-guide{position:absolute;left:57%;top:75%;width:39%;padding:8px 6px;border:2px solid #fff3c2;border-radius:999px;background:linear-gradient(135deg,#ff9a3c,#ff5f6d);color:#fff;font:inherit;font-size:clamp(11px,3.1vw,15px);font-weight:900;line-height:1.2;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;z-index:2}
+#vklHowTrust{scroll-margin-top:190px}
 .vkl-notice-x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;line-height:32px;padding:0;cursor:pointer}
 .vkl-notice-header {
   padding: 22px;
@@ -10358,7 +10360,7 @@ body.dark .vkl-home-info {
 <div id="vkl-notice-overlay">
   <div class="vkl-notice-card">
     <div class="vkl-notice-tabs"><span>Thông Báo</span></div>
-    <div class="vkl-notice-imgbox"><img src="banners/notice-popup-2.jpg?v=1" alt="Thông tin quan trọng" width="611" height="614" decoding="async"><button class="vkl-notice-x" aria-label="Đóng" onclick="document.getElementById('vkl-notice-overlay').remove()">×</button></div>
+    <div class="vkl-notice-imgbox"><img src="banners/notice-popup-2.jpg?v=1" alt="Thông tin quan trọng" width="611" height="614" decoding="async"><button type="button" class="vkl-notice-guide" onclick="document.getElementById('vkl-notice-overlay').remove();setTimeout(function(){var e=document.getElementById('vklHowTrust');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},80)">Hướng dẫn bạn mới <span aria-hidden="true">›</span></button><button class="vkl-notice-x" aria-label="Đóng" onclick="document.getElementById('vkl-notice-overlay').remove()">×</button></div>
 
     <div class="vkl-notice-footer">
   <button class="vkl-notice-button vkl-notice-close-btn"
