@@ -10366,15 +10366,15 @@ html body .vkl-notice-tabs i:last-child{background:linear-gradient(90deg,#ffd35a
 html body .vkl-notice-tabs svg{color:#ffd35a;filter:drop-shadow(0 0 6px rgba(255,211,90,.7))}
 html body .vkl-notice-tabs span{background:linear-gradient(180deg,#fff6cf,#ffc94d);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-size:20px;letter-spacing:.06em;text-transform:uppercase;text-shadow:none}
 html body .vkl-notice-imgbox{margin:4px 14px 0;border-radius:18px;overflow:hidden;border:2px solid rgba(255,211,90,.75);box-shadow:0 0 0 3px rgba(255,255,255,.06),0 8px 22px rgba(0,0,0,.45)}
-html body .vkl-notice-footer{border-top:0!important;background:transparent!important;padding:14px 14px 16px!important;gap:10px!important;justify-content:center!important}
-html body .vkl-notice-footer .vkl-notice-button{flex:1 1 0;max-width:none;border-radius:999px;font-weight:900;letter-spacing:.02em}
+html body .vkl-notice-footer{border-top:0!important;background:transparent!important;padding:14px 14px 16px!important;gap:10px!important;justify-content:flex-end!important}
+html body .vkl-notice-footer .vkl-notice-button{flex:0 0 auto;max-width:none;padding-left:22px;padding-right:22px;border-radius:999px;font-weight:900;letter-spacing:.02em}
 html body .vkl-notice-footer .vkl-notice-close-btn{background:rgba(255,255,255,.08)!important;border:1.5px solid rgba(255,211,90,.7)!important;color:#ffe9a8!important;box-shadow:none!important}
 html body .vkl-notice-footer .vkl-notice-2h-btn{background:linear-gradient(135deg,#ffcf4d,#ff8a3c)!important;border:0!important;color:#3a1c00!important;box-shadow:0 6px 18px rgba(255,150,60,.4)!important}
 </style>
 <div id="vkl-notice-overlay">
   <div class="vkl-notice-card">
     <div class="vkl-notice-tabs"><i></i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Thông Báo</span><i></i></div>
-    <div class="vkl-notice-imgbox"><img src="banners/notice-popup-2.jpg?v=1" alt="Thông tin quan trọng" width="611" height="614" decoding="async"><button type="button" class="vkl-notice-guide" onclick="document.getElementById('vkl-notice-overlay').remove();setTimeout(function(){var e=document.getElementById('vklHowTrust');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},80)">Hướng dẫn bạn mới <span aria-hidden="true">›</span></button><button class="vkl-notice-x" aria-label="Đóng" onclick="document.getElementById('vkl-notice-overlay').remove()">×</button></div>
+    <div class="vkl-notice-imgbox"><img src="banners/notice-popup-2.jpg?v=1" alt="Thông tin quan trọng" width="611" height="614" decoding="async"><button type="button" class="vkl-notice-guide" onclick="document.getElementById('vkl-notice-overlay').remove();setTimeout(function(){var e=document.getElementById('vklHowTrust');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},80)">Hướng dẫn bạn mới <span aria-hidden="true">›</span></button></div>
 
     <div class="vkl-notice-footer">
   <button class="vkl-notice-button vkl-notice-close-btn"
