@@ -10352,13 +10352,12 @@ body.dark .vkl-home-info {
 
 <style>
 /* Thanh tab đóng thông báo ở đầu bảng */
-.vkl-notice-tabs{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:2px;padding:5px;background:#111827;border-bottom:1px solid #30394a}
-.vkl-notice-tabs button{border:0;border-radius:14px;background:transparent;color:#e6eaff;font:inherit;font-size:15px;font-weight:800;padding:11px 6px;cursor:pointer}
-.vkl-notice-tabs button+button{background:#232c4d;color:#8ea6ff}
+.vkl-notice-tabs{display:flex;align-items:center;justify-content:center;padding:14px 5px;background:#111827;border-bottom:1px solid #30394a}
+.vkl-notice-tabs span{color:#fff;font-size:18px;font-weight:900;letter-spacing:.02em}
 </style>
 <div id="vkl-notice-overlay">
   <div class="vkl-notice-card">
-    <div class="vkl-notice-tabs"><button type="button" onclick="document.getElementById('vkl-notice-overlay').remove()">Đóng</button><button type="button" onclick="localStorage.setItem('vklNoticeHiddenUntil', Date.now() + 2 * 60 * 60 * 1000); document.getElementById('vkl-notice-overlay').remove()">Đóng 2 giờ</button></div>
+    <div class="vkl-notice-tabs"><span>Thông Báo</span></div>
     <div class="vkl-notice-imgbox"><img src="banners/notice-popup-2.jpg?v=1" alt="Thông tin quan trọng" width="611" height="614" decoding="async"><button class="vkl-notice-x" aria-label="Đóng" onclick="document.getElementById('vkl-notice-overlay').remove()">×</button></div>
 
     <div class="vkl-notice-footer">
