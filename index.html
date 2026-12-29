@@ -15026,18 +15026,29 @@ window.vklSvcPct=function(){try{var d=window.currentRankData||{};var i=Math.max(
 window.vklSvcPrice=function(t){var p=window.vklSvcPct();t=Number(t)||0;return p>0&&t>0?Math.max(1,Math.round(t*(100-p)/100)):t};
 </script>
 <style>
-#vklBbOv{position:fixed;inset:0;z-index:2147483000;background:rgba(5,8,20,.9);display:none;align-items:flex-end;justify-content:center}
-#vklBbOv.on{display:flex}
-#vklBbBox{width:100%;max-width:560px;max-height:94vh;overflow:auto;background:#141b2f;border:1px solid #3a4768;border-radius:22px 22px 0 0;padding:18px 16px 28px;color:#eaf0ff;-webkit-overflow-scrolling:touch;box-sizing:border-box}
-#vklBbBox h2{margin:0 0 4px;text-align:center;font-size:21px;color:#ffd86b}
-#vklBbBox .bb-sub{text-align:center;color:#aab8df;font-size:13px;margin:0 0 12px}
-#vklBbBox .bb-x{float:right;border:0;background:#26304d;color:#fff;border-radius:50%;width:34px;height:34px;font-size:18px}
-#vklBbBox .bb-bag{font-size:92px;text-align:center;line-height:1.1;margin:6px 0;filter:drop-shadow(0 0 18px #b06cff99)}
-#vklBbBox .bb-bag.shake{animation:bbShake .7s ease-in-out infinite}
-@keyframes bbShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.08)}40%{transform:rotate(12deg) scale(1.1)}60%{transform:rotate(-10deg)}80%{transform:rotate(8deg)}}
-#vklBbBox .bb-stat{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
-#vklBbBox .bb-stat span{padding:7px 12px;border-radius:999px;background:#1b2440;font-size:14px;font-weight:700}
-#vklBbOpen{width:100%;margin-top:10px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#ff8a1e,#e0338a);color:#fff;font:inherit;font-size:17px;font-weight:900}
+#vklBbOv{position:fixed;inset:0;z-index:2147483000;background:#0e1424;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+#vklBbOv.on{display:block}
+#vklBbBox{width:100%;max-width:560px;margin:0 auto;padding:14px 14px 40px;color:#eaf0ff;box-sizing:border-box}
+#vklBbBox .bb-x{border:0;background:#26304d;color:#fff;border-radius:12px;padding:9px 14px;font:inherit;font-weight:800;font-size:14px}
+#vklBbBox .bb-top{background:#18203a;border:1px solid #2e3957;border-radius:28px;padding:14px;margin-top:12px}
+#vklBbBox .bb-top img{width:100%;aspect-ratio:693/404;object-fit:cover;border-radius:20px;display:block}
+#vklBbBox .bb-top h2{margin:14px 2px 6px;font-size:24px;color:#fff}
+#vklBbBox .bb-price{margin:0 2px 4px;font-size:22px;font-weight:900;color:#4d8dff}
+#vklBbBox .bb-price small{font-size:13px;color:#7ee0a0;margin-left:6px}
+#vklBbBox .bb-card{background:#18203a;border:1px solid #2e3957;border-radius:28px;padding:18px 16px;margin-top:14px}
+#vklBbBox .bb-card h3{margin:0 0 12px;font-size:21px;color:#fff}
+#vklBbBox .bb-sel{font-weight:850;color:#8b6bff;margin-bottom:12px}
+#vklBbBox .bb-qty{display:flex;gap:10px;align-items:center;margin:8px 0 14px}
+#vklBbBox .bb-qty button{width:48px;height:48px;border:2px solid #9bd8ff;border-radius:12px;background:linear-gradient(180deg,#3f9bff,#2540c9);color:#fff;font-size:26px;font-weight:800}
+#vklBbBox .bb-qty input{flex:1;min-width:0;height:48px;text-align:center;font-size:18px;font-weight:800;border-radius:12px;border:1px solid #2e3957;background:#0f1628;color:#fff}
+#vklBbBox .bb-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#vklBbBox .bb-sum div,#vklBbBox .bb-tot{background:#252e4d;border-radius:16px;padding:12px 14px}
+#vklBbBox .bb-sum small{display:block;color:#9aa8cf;font-size:14px}
+#vklBbBox .bb-sum strong{font-size:28px;display:block;margin-top:4px}
+#vklBbBox .bb-tot{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#vklBbBox .bb-tot b{font-size:18px}#vklBbBox .bb-tot strong{font-size:26px;color:#6aa4ff}
+#vklBbBox .bb-tot small{color:#7ee0a0;display:block}
+#vklBbOpen{width:100%;margin-top:14px;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#1fae7a,#1b6fb0);color:#fff;font:inherit;font-size:18px;font-weight:900;letter-spacing:.5px}
 #vklBbOpen:disabled{opacity:.5}
 #vklBbMsg{text-align:center;margin:10px 0 0;font-size:14px;color:#aab8df;min-height:20px}
 #vklBbBox .bb-res{margin-top:12px;padding:14px;border-radius:14px;background:#0f1628;border:1px solid #ffd86b}
@@ -15065,35 +15076,55 @@ window.vklSvcPrice=function(t){var p=window.vklSvcPct();t=Number(t)||0;return p>
   try{info=row(await window.vklDb.rpc("blind_bag_info",{}))}catch(e){info=null}
   paint();
  }
+ var qty=1;
+ function maxQ(){return Math.max(1,Math.min(50,info?Number(info.stock||0):1))}
+ function upd(){
+  var q=document.getElementById("vklBbQ"),pr=info?Number(info.price||0):0;qty=Math.max(1,Math.min(maxQ(),parseInt(q.value)||1));
+  if(document.activeElement!==q)q.value=qty;
+  document.getElementById("vklBbN").textContent=qty;document.getElementById("vklBbT").textContent=fmt(pr*qty)+" Xu";
+ }
  function paint(){
-  var ok=info&&info.enabled,stock=info?Number(info.stock||0):0;
-  box.innerHTML='<button class="bb-x" type="button" id="vklBbX">✕</button><h2>TÚI MÙ ACC</h2><p class="bb-sub">Mở túi, nhận ngẫu nhiên 1 tài khoản bất kỳ 🎁</p>'+
-   '<div class="bb-bag" id="vklBbBag">🎁</div>'+
-   '<div class="bb-stat"><span>Giá: <b>'+(info?fmt(info.price):"--")+' Xu</b></span><span>Còn: <b>'+(info?fmt(stock):"--")+'</b> túi</span></div>'+
-   '<button id="vklBbOpen" type="button"'+(ok&&stock>0?'':' disabled')+'>'+(!info?"Đang tải...":!ok?"TẠM ĐÓNG":stock<=0?"HẾT TÚI":"MỞ TÚI MÙ")+'</button>'+
-   '<p id="vklBbMsg">Không giảm giá theo hạng · Tài khoản sẽ lưu trong mục Đơn hàng</p><div id="vklBbRes"></div><div id="vklBbAdm" style="display:none"></div>';
+  var ok=info&&info.enabled,stock=info?Number(info.stock||0):0,can=ok&&stock>0;
+  box.innerHTML='<button class="bb-x" type="button" id="vklBbX">← Quay lại</button>'+
+   '<div class="bb-top"><img src="banners/cat-tuimu-v2.jpg?v=1" alt=""><h2>Túi mù acc</h2><div class="bb-price">'+(info?fmt(info.price):"--")+' Xu/1 túi<small>Không giảm theo cấp</small></div></div>'+
+   '<div class="bb-card"><h3>✦ Tạo đơn hàng &amp; thanh toán</h3><div class="bb-sel">Đã chọn: Túi mù acc - '+(info?fmt(info.price):"--")+' Xu/1</div>'+
+   '<b>Số lượng tài khoản</b><div class="bb-qty"><button type="button" id="vklBbMi">−</button><input id="vklBbQ" type="number" min="1" max="50" value="'+qty+'" inputmode="numeric"><button type="button" id="vklBbPl">+</button></div>'+
+   '<div class="bb-sum"><div><small>Số Lượng</small><strong id="vklBbN">1</strong></div><div><small>Trạng Thái</small><strong style="color:'+(can?'#7ee0a0':'#ff4d5e')+'">'+(!info?"...":!ok?"Đóng":stock<=0?"Hết":"Còn "+fmt(stock))+'</strong></div></div>'+
+   '<div class="bb-tot"><div><b>Tổng thanh toán</b><small>Mở ngẫu nhiên, không chọn được acc</small></div><strong id="vklBbT">0 Xu</strong></div>'+
+   '<button id="vklBbOpen" type="button"'+(can?'':' disabled')+'>XÁC NHẬN ĐƠN HÀNG</button><p id="vklBbMsg"></p><div id="vklBbRes"></div></div><div id="vklBbAdm" style="display:none"></div>';
   document.getElementById("vklBbX").onclick=close;
   document.getElementById("vklBbOpen").onclick=openBag;
+  var q=document.getElementById("vklBbQ");q.oninput=upd;q.onblur=upd;
+  document.getElementById("vklBbMi").onclick=function(){q.value=qty-1;upd()};
+  document.getElementById("vklBbPl").onclick=function(){q.value=qty+1;upd()};
+  upd();
   if(window.vklIsAdmin)adm();
  }
  async function openBag(){
   if(busy)return;
   var u=window.auth&&window.auth.currentUser;
-  if(!u){msg("Bạn cần đăng nhập để mở túi.",true);if(typeof window.openCustomerAuth==="function"){close();window.openCustomerAuth()}return}
-  if(!confirm("Mở túi mù với giá "+fmt(info&&info.price)+" Xu?"))return;
-  busy=true;var b=document.getElementById("vklBbOpen"),bag=document.getElementById("vklBbBag");b.disabled=true;bag.classList.add("shake");msg("Đang mở túi...");
-  try{
-   var r=row(await window.vklDb.rpc("open_blind_bag",{p_order_id:window.vklDb.randomId("VKL-")}));
-   await new Promise(function(s){setTimeout(s,1300)});
-   bag.classList.remove("shake");bag.textContent="🎉";
-   document.getElementById("vklBbRes").innerHTML='<div class="bb-res"><b>Chúc mừng! Tài khoản của bạn:</b><div><span>TK: <b>'+esc(r.account)+'</b></span><button data-c="'+esc(r.account)+'">Chép</button></div><div><span>MK: <b>'+esc(r.password)+'</b></span><button data-c="'+esc(r.password)+'">Chép</button></div><p style="font-size:12px;color:#aab8df;margin:8px 0 0">Đã lưu trong mục Đơn hàng · Số dư còn: '+fmt(r.balance)+' Xu</p></div>';
-   [].forEach.call(document.querySelectorAll("#vklBbRes button"),function(x){x.onclick=function(){copy(x.dataset.c,x)}});
-   msg("Mở túi thành công!");
-   try{info.stock=Math.max(0,info.stock-1)}catch(e){}
-   var st=document.querySelector("#vklBbBox .bb-stat");if(st)st.children[1].innerHTML="Còn: <b>"+fmt(info.stock)+"</b> túi";
-   if(window.vklIsAdmin)adm();
-  }catch(e){bag.classList.remove("shake");msg((e&&e.message)||"Không mở được túi, thử lại sau.",true)}
-  busy=false;b.disabled=false;b.textContent="MỞ TÚI KHÁC";
+  if(!u){msg("Bạn cần đăng nhập để mua.",true);if(typeof window.openCustomerAuth==="function"){close();window.openCustomerAuth()}return}
+  upd();
+  if(!confirm("Mua "+qty+" túi mù với giá "+fmt((info&&info.price)*qty)+" Xu?"))return;
+  busy=true;var b=document.getElementById("vklBbOpen");b.disabled=true;
+  var got=[],err="",bal=null;
+  for(var i=0;i<qty;i++){
+   msg("Đang mở túi "+(i+1)+"/"+qty+"...");
+   try{var r=row(await window.vklDb.rpc("open_blind_bag",{p_order_id:window.vklDb.randomId("VKL-")}));got.push(r);bal=r.balance}
+   catch(e){err=(e&&e.message)||"Không mở được túi, thử lại sau.";break}
+  }
+  if(got.length){
+   var all=got.map(function(r){return r.account+"|"+r.password}).join("\n");
+   document.getElementById("vklBbRes").innerHTML='<div class="bb-res"><b>Chúc mừng! '+got.length+' tài khoản của bạn:</b>'+got.map(function(r){return '<div><span>'+esc(r.account)+' | <b>'+esc(r.password)+'</b></span></div>'}).join("")+
+    '<button type="button" id="vklBbCp" style="margin-top:8px">Chép tất cả</button><p style="font-size:12px;color:#aab8df;margin:8px 0 0">Đã lưu trong mục Đơn hàng · Số dư còn: '+fmt(bal)+' Xu</p></div>';
+   document.getElementById("vklBbCp").onclick=function(){copy(all,this)};
+   try{info.stock=Math.max(0,info.stock-got.length)}catch(e){}
+  }
+  if(err)msg(err+(got.length?" (đã mở "+got.length+"/"+qty+")":""),true);else msg("Mua thành công!");
+  busy=false;
+  if(window.vklIsAdmin)adm();
+  var q=document.getElementById("vklBbQ");if(q){q.max=maxQ();upd()}
+  b.disabled=!(info&&info.enabled&&info.stock>0);
  }
  async function adm(){
   var a=document.getElementById("vklBbAdm");if(!a)return;a.style.display="block";
