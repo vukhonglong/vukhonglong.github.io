@@ -14785,7 +14785,7 @@ body:not(.dark) #vklFlash .vf-price{background:none;-webkit-text-fill-color:#d42
 </style>
 <script>
 (function(){
-  var LV=[["Tiểu Hành Tinh",0,0,0,"#9aa4b8"],["Sao Thủy",20000,0,2,"#d9dff0"],["Sao Kim",50000,0,4,"#ffd34d"],["Trái Đất",100000,5,6,"#4fc3f7"],["Sao Hỏa",200000,10,8,"#ff7a4d"],["Sao Mộc",500000,15,10,"#ff9a5a"],["Sao Thổ",1000000,20,12,"#ffd54f"],["Sao Thiên Vương",2000000,30,14,"#4dd0e1"],["Sao Hải Vương",5000000,50,16,"#6a95ff"],["Hố Đen",10000000,80,18,"#b388ff"],["Tinh Vân",15000000,85,20,"#ff7ad9"],["Thiên Hà",20000000,90,22,"#5cc8ff"],["Vũ Trụ",36000000,95,24,"#ffd86b"]];
+  var LV=[["Tiểu Hành Tinh",0,0,0,"#9aa4b8"],["Sao Thủy",20000,0,0,"#d9dff0"],["Sao Kim",50000,0,0,"#ffd34d"],["Trái Đất",100000,5,6,"#4fc3f7"],["Sao Hỏa",200000,10,8,"#ff7a4d"],["Sao Mộc",500000,15,10,"#ff9a5a"],["Sao Thổ",1000000,20,12,"#ffd54f"],["Sao Thiên Vương",2000000,30,14,"#4dd0e1"],["Sao Hải Vương",5000000,50,16,"#6a95ff"],["Hố Đen",10000000,80,18,"#b388ff"],["Tinh Vân",15000000,85,20,"#ff7ad9"],["Thiên Hà",20000000,90,22,"#5cc8ff"],["Vũ Trụ",36000000,95,24,"#ffd86b"]];
   var uid=0;
   function money(n){return Number(n||0).toLocaleString("vi-VN")}
   /* vẽ 10 hành tinh bằng SVG */
@@ -14838,14 +14838,14 @@ body:not(.dark) #vklFlash .vf-price{background:none;-webkit-text-fill-color:#d42
     var cur=L[idx],nxt=L[idx+1],max=idx>=L.length-1;
     var pct=max?100:Math.min(100,Math.max(0,(total-cur[1])/(nxt[1]-cur[1])*100));
     var h='<div class="rk-close"><button type="button" onclick="closeRankProgress()" aria-label="Đóng">✕</button></div>';
-    h+='<div class="rk-top"><div class="pl">'+window.vklPlanet(idx)+'</div><div style="flex:1;min-width:0"><small>BẠN ĐANG Ở QUỸ ĐẠO</small><h2>'+cur[0]+'</h2><div class="rk-tags">'+(cur[2]>0?'<span class="g">Giảm '+cur[2]+'% giá dịch vụ</span>':'')+'<span class="o">Cộng +'+cur[3]+'% khi nạp</span></div>'
+    h+='<div class="rk-top"><div class="pl">'+window.vklPlanet(idx)+'</div><div style="flex:1;min-width:0"><small>BẠN ĐANG Ở QUỸ ĐẠO</small><h2>'+cur[0]+'</h2><div class="rk-tags">'+(cur[2]>0?'<span class="g">Giảm '+cur[2]+'% giá dịch vụ</span>':'')+''+(cur[3]>0?'<span class="o">Cộng +'+cur[3]+'% khi nạp</span>':'')+'</div>'
       +'<div class="rk-pr"><span>'+(max?"Đã đạt cấp cao nhất!":"Cần thêm "+money(nxt[1]-total)+"đ để lên "+nxt[0])+'</span><b>'+pct.toFixed(1)+'%</b></div><div class="rk-bar"><i style="width:'+pct+'%"></i></div></div></div>';
     h+='<div class="rk-sum"><div><small>Tổng nạp tích lũy</small><strong>'+money(total)+'đ</strong></div><button type="button" onclick="closeRankProgress();openModal(\'transfer\')">+ Tiếp Nhiên Liệu</button></div>';
     h+='<div class="rk-h">🪐 Hệ Mặt Trời 8 Hành Tinh + Tiểu Hành Tinh + Hố Đen + Tinh Vân + Thiên Hà + Vũ Trụ (13 Cấp · giảm đến −95% giá dịch vụ · +2% khi nạp / Cấp)</div><div class="rk-grid">';
     L.forEach(function(x,i){
       var done=total>=x[1],p=done?100:Math.min(100,total/x[1]*100);
       h+='<div class="rk-card'+(i===idx?" cur":"")+'" style="--ac:'+x[4]+'"><div class="hd"><div class="pl">'+window.vklPlanet(i)+'</div><div><small>CẤP '+i+(i===idx?" · ĐANG Ở ĐÂY":"")+'</small><b>'+x[0]+'</b><em>'+money(x[1])+'đ</em></div></div><ul>'
-        +(i===0?'<li>Cấp khởi đầu, chưa có ưu đãi</li><li>Nạp để bắt đầu lên cấp</li>':''+(x[2]>0?'<li>Giảm '+x[2]+'% giá dịch vụ</li>':'')+'<li>Cộng thêm +'+x[3]+'% khi nạp Xu</li><li>Huy hiệu hành tinh '+x[0]+'</li>')
+        +(i===0?'<li>Cấp khởi đầu, chưa có ưu đãi</li><li>Nạp để bắt đầu lên cấp</li>':''+(x[2]>0?'<li>Giảm '+x[2]+'% giá dịch vụ</li>':'')+(x[3]>0?'<li>Cộng thêm +'+x[3]+'% khi nạp Xu</li>':'')+(x[2]>0||x[3]>0?'':'<li>Chưa có ưu đãi, nạp tiếp để lên cấp</li>')+'<li>Huy hiệu hành tinh '+x[0]+'</li>')
         +'</ul><div class="ft"><span>'+(done?"Đã mở khóa":"Chưa mở khóa")+'</span><b>'+(done?"100":p.toFixed(1))+'%</b></div><div class="rk-bar"><i style="width:'+p+'%"></i></div></div>';
     });
     content.innerHTML=h+'</div>';
