@@ -15160,13 +15160,14 @@ html body .nav.home-tabs button#nav-flash-sale-tab,html body .nav.home-tabs butt
 .vkl-chip-avatar::before{left:-6px;top:-15px;width:124%;height:76%;transform:rotate(-12deg);transform-origin:60% 90%}
 #vklAcctCard .vkl-ad-head{margin-top:20px}
 #vklProfPage .vkl-ad-head{margin-top:20px}
-#vklAcctCard::after,#vklProfPage::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:5;
+#vklAcctCard::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:5;
   background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle,#fff 0 1.1px,transparent 1.9px),radial-gradient(circle,#dff1ff 0 2.2px,transparent 3px);
   background-size:97px 97px,61px 61px,151px 151px;background-position:0 0,17px 9px,31px 20px;opacity:.7;animation:vklSnowFall 9s linear infinite}
 #vklProfPage{position:relative}
 body:not(.dark) #vklAcctCard::after{filter:drop-shadow(0 0 1px #6b8ec7) drop-shadow(0 0 1px #6b8ec7)}
 @keyframes vklSnowFall{from{background-position:0 0,17px 9px,31px 20px}to{background-position:18px 140px,-9px 92px,58px 226px}}
-@media (prefers-reduced-motion:reduce){#vklAcctCard::after,#vklProfPage::after{animation:none}}
+#vklProfPage::after{content:none!important;display:none!important}
+@media (prefers-reduced-motion:reduce){#vklAcctCard::after{animation:none}}
 </style>
 <style>
 /* Thanh tab dưới: ngắn và gọn hơn */
