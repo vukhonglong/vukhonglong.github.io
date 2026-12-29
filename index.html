@@ -14789,6 +14789,54 @@ body:not(.dark) #vklFlash .vf-price{background:none;-webkit-text-fill-color:#d42
   var uid=0;
   function money(n){return Number(n||0).toLocaleString("vi-VN")}
   /* vẽ 10 hành tinh bằng SVG */
+function vklNewArt(i,k){
+  var seed=i*977+13;function R(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  var h='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs>';
+  var clip='<clipPath id="'+k+'cp"><circle cx="50" cy="50" r="47"/></clipPath>';
+  function rg(id,stops){return '<radialGradient id="'+k+id+'" cx="50%" cy="50%" r="50%">'+stops.map(function(s){return '<stop offset="'+s[0]+'" stop-color="'+s[1]+'" stop-opacity="'+(s[2]==null?1:s[2])+'"/>'}).join("")+'</radialGradient>'}
+  function stars(n,cols){var o='';for(var j=0;j<n;j++){var a=R()*6.283,d=Math.sqrt(R())*46,x=50+Math.cos(a)*d,y=50+Math.sin(a)*d,r=.35+R()*.95;o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" fill="'+cols[j%cols.length]+'" opacity="'+(.55+R()*.45).toFixed(2)+'"/>'}return o}
+  function sparkle(x,y,s,c){return '<path d="M'+x+' '+(y-s)+'Q'+x+' '+y+' '+(x+s)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+s)+'Q'+x+' '+y+' '+(x-s)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-s)+'Z" fill="'+c+'"/>'}
+  if(i===10){
+    h+=clip+rg('bg',[[0,'#3b1a6e'],[.6,'#1d0e45'],[1,'#080320']])+rg('p',[[0,'#ff8fe6',.95],[1,'#ff8fe6',0]])+rg('c',[[0,'#4fd8ff',.9],[1,'#4fd8ff',0]])+rg('v',[[0,'#9a7bff',.95],[1,'#9a7bff',0]])+rg('o',[[0,'#ffb36b',.85],[1,'#ffb36b',0]])+rg('w',[[0,'#fff',1],[.35,'#ffe6fa',.9],[1,'#ff9be6',0]])
+     +'<linearGradient id="'+k+'rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2f0"/><stop offset=".5" stop-color="#b79bff"/><stop offset="1" stop-color="#6fe0ff"/></linearGradient></defs>'
+     +'<circle cx="50" cy="50" r="48" fill="url(#'+k+'bg)"/><g clip-path="url(#'+k+'cp)">'
+     +'<ellipse cx="38" cy="40" rx="34" ry="19" fill="url(#'+k+'p)" transform="rotate(-28 38 40)"/>'
+     +'<ellipse cx="64" cy="60" rx="32" ry="18" fill="url(#'+k+'c)" transform="rotate(24 64 60)"/>'
+     +'<ellipse cx="52" cy="48" rx="26" ry="14" fill="url(#'+k+'v)" transform="rotate(70 52 48)"/>'
+     +'<ellipse cx="30" cy="66" rx="20" ry="9" fill="url(#'+k+'o)" transform="rotate(-10 30 66)"/>'
+     +'<path d="M20 70C34 56 40 62 52 52S72 40 82 28" fill="none" stroke="#fff" stroke-width="1.2" opacity=".35" stroke-linecap="round"/>'
+     +stars(26,['#fff','#ffd9f5','#cfeeff'])
+     +'<circle cx="50" cy="50" r="13" fill="url(#'+k+'w)"/>'+sparkle(50,50,7,'#fff')+sparkle(72,30,3.2,'#ffd9f5')+sparkle(26,68,2.8,'#cfeeff')
+     +'</g><circle cx="50" cy="50" r="47" fill="none" stroke="url(#'+k+'rg)" stroke-width="2.2"/><circle cx="50" cy="50" r="43.5" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width=".8"/></svg>';
+    return h}
+  if(i===11){
+    h+=clip+rg('bg',[[0,'#12306b'],[.55,'#0a1840'],[1,'#030818']])+rg('halo',[[0,'#8fd0ff',.55],[.6,'#5a7bff',.2],[1,'#5a7bff',0]])+rg('core',[[0,'#fffbe8'],[.25,'#ffe39a'],[.6,'#ffb85a',.6],[1,'#ff9a3c',0]])
+     +'<linearGradient id="'+k+'rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe9ff"/><stop offset=".5" stop-color="#7a9bff"/><stop offset="1" stop-color="#d0b0ff"/></linearGradient></defs>'
+     +'<circle cx="50" cy="50" r="48" fill="url(#'+k+'bg)"/><g clip-path="url(#'+k+'cp)">'
+     +'<circle cx="50" cy="50" r="46" fill="url(#'+k+'halo)"/><g transform="translate(50 50) rotate(-20) scale(1 .62) translate(-50 -50)">';
+    var arms='',body='';for(var a=0;a<2;a++){var pts=[];for(var j=0;j<=40;j++){var t=j/40,ang=a*3.1416+t*4.4,rad=5+t*42;pts.push((50+Math.cos(ang)*rad).toFixed(1)+' '+(50+Math.sin(ang)*rad).toFixed(1))}
+      body+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#6f9bff" stroke-opacity=".28" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#cfe4ff" stroke-opacity=".4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
+      for(var j=0;j<190;j++){var t=Math.pow(R(),.8),ang=a*3.1416+t*4.4+(R()-.5)*.5,rad=5+t*42+(R()-.5)*(3+t*6),x=50+Math.cos(ang)*rad,y=50+Math.sin(ang)*rad,r=(.5+R()*1.2)*(1.2-t*.55),col=t<.3?'#fff4cf':(t<.65?'#cfe6ff':'#b7a6ff');arms+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" fill="'+col+'" opacity="'+(.95-t*.4).toFixed(2)+'"/>'}}
+    arms=body+arms;
+    h+=arms+'</g>'+stars(14,['#fff','#cfe6ff'])+'<circle cx="50" cy="50" r="16" fill="url(#'+k+'core)"/>'+sparkle(50,50,8,'#fffdf2')+sparkle(76,26,3,'#e8f4ff')
+     +'</g><circle cx="50" cy="50" r="47" fill="none" stroke="url(#'+k+'rg)" stroke-width="2.2"/><circle cx="50" cy="50" r="43.5" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".8"/></svg>';
+    return h}
+  h+=clip+rg('bg',[[0,'#3a2468'],[.55,'#170d38'],[1,'#05020f']])+rg('sun',[[0,'#fff'],[.3,'#fff1b0'],[.62,'#ffc94d'],[1,'#ff9a2e',0]])+rg('gl',[[0,'#ffd86b',.5],[1,'#ffd86b',0]])
+   +rg('pa',[[0,'#ffd4f4'],[1,'#e0509e']])+rg('pb',[[0,'#d4f4ff'],[1,'#2f8fe0']])+rg('pc',[[0,'#e8ffd0'],[1,'#4cb85a']])
+   +'<linearGradient id="'+k+'rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".35" stop-color="#ffc94d"/><stop offset=".65" stop-color="#ff9be6"/><stop offset="1" stop-color="#6fe0ff"/></linearGradient></defs>'
+   +'<circle cx="50" cy="50" r="48" fill="url(#'+k+'bg)"/><g clip-path="url(#'+k+'cp)"><circle cx="50" cy="50" r="40" fill="url(#'+k+'gl)"/>'
+   +stars(30,['#fff','#fff0b8','#dff4ff'])
+   +'<ellipse cx="50" cy="50" rx="40" ry="14" fill="none" stroke="#ffd86b" stroke-width="1" opacity=".7" transform="rotate(-24 50 50)"/>'
+   +'<ellipse cx="50" cy="50" rx="31" ry="31" fill="none" stroke="#ff9be6" stroke-width="1" opacity=".6"/>'
+   +'<ellipse cx="50" cy="50" rx="40" ry="14" fill="none" stroke="#6fe0ff" stroke-width="1.1" opacity=".75" transform="rotate(30 50 50)"/>'
+   +'<circle cx="85" cy="38" r="4" fill="url(#'+k+'pa)"/><circle cx="19" cy="64" r="3.4" fill="url(#'+k+'pb)"/><circle cx="50" cy="19" r="3.1" fill="url(#'+k+'pc)"/><circle cx="73" cy="73" r="2.6" fill="url(#'+k+'pa)"/>'
+   +'<g stroke="#fff3b8" stroke-linecap="round" opacity=".95"><path d="M50 27V73M27 50H73" stroke-width="1.6"/><path d="M34 34L66 66M66 34L34 66" stroke-width="1"/></g>'
+   +'<circle cx="50" cy="50" r="15" fill="url(#'+k+'sun)"/>'+sparkle(50,50,10,'#fffdf0')+sparkle(80,22,3.4,'#fff3b8')+sparkle(20,28,2.8,'#ffd9f5')
+   +'</g><circle cx="50" cy="50" r="47" fill="none" stroke="url(#'+k+'rg)" stroke-width="2.6"/><circle cx="50" cy="50" r="43.5" fill="none" stroke="#ffe9a0" stroke-opacity=".3" stroke-width=".8" stroke-dasharray="1.6 2.4"/></svg>';
+  return h;
+}
+
+
   window.vklPlanet=function(i){
     i=Math.max(0,Math.min(12,i|0));var k="pl"+(++uid),s='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs>';
     var g=function(a,b,c){return '<radialGradient id="'+k+'" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="'+a+'"/><stop offset=".6" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient><clipPath id="'+k+'c"><circle cx="50" cy="50" r="30"/></clipPath>'};
@@ -14801,13 +14849,7 @@ body:not(.dark) #vklFlash .vf-price{background:none;-webkit-text-fill-color:#d42
     if(i===6){s+=g("#fff2b0","#e8b83c","#8f6516")+'</defs><path d="M10 60Q50 34 90 44Q50 70 10 60Z" fill="none" stroke="#c9a05a" stroke-width="5" opacity=".7"/><circle cx="50" cy="50" r="24" fill="url(#'+k+')"/><path d="M10 60Q50 74 90 44" fill="none" stroke="#f0d28a" stroke-width="5"/><path d="M14 56Q50 70 86 46" fill="none" stroke="#fff3c9" stroke-width="1.6" opacity=".7"/></svg>';return s}
     if(i===7){s+=g("#d9fbff","#4fd0d8","#16788a")+'</defs><ellipse cx="50" cy="50" rx="8" ry="40" fill="none" stroke="#bff6ff" stroke-width="2.6" opacity=".75" transform="rotate(20 50 50)"/><circle cx="50" cy="50" r="27" fill="url(#'+k+')"/><path d="M42 23Q50 32 58 23" fill="none" stroke="#fff" opacity=".35" stroke-width="2"/></svg>';return s}
     if(i===8){s+=g("#9bbcff","#2f5de0","#0c1f78")+'</defs><circle cx="50" cy="50" r="30" fill="url(#'+k+')"/><g clip-path="url(#'+k+'c)"><rect x="18" y="38" width="64" height="5" fill="#7ea3ff" opacity=".6"/><rect x="18" y="60" width="64" height="5" fill="#0a1a66" opacity=".45"/><ellipse cx="40" cy="52" rx="7" ry="4" fill="#07124f" opacity=".7"/></g></svg>';return s}
-    if(i>=10){
-      var bg='<radialGradient id="'+k+'bg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2a1550"/><stop offset=".75" stop-color="#140a30"/><stop offset="1" stop-color="#07041a"/></radialGradient>';
-      var stars='<g fill="#fff"><circle cx="18" cy="30" r="1.2"/><circle cx="82" cy="26" r="1"/><circle cx="26" cy="76" r="1.1"/><circle cx="76" cy="74" r="1.3"/><circle cx="50" cy="12" r="1"/><circle cx="90" cy="52" r=".9"/><circle cx="10" cy="56" r=".9"/><circle cx="60" cy="90" r="1"/></g>';
-      if(i===10){return s+bg+'<radialGradient id="'+k+'a" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9be6" stop-opacity=".95"/><stop offset="1" stop-color="#ff9be6" stop-opacity="0"/></radialGradient><radialGradient id="'+k+'b" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5ad7ff" stop-opacity=".9"/><stop offset="1" stop-color="#5ad7ff" stop-opacity="0"/></radialGradient><radialGradient id="'+k+'c2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#a98bff" stop-opacity=".9"/><stop offset="1" stop-color="#a98bff" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#'+k+'bg)"/><ellipse cx="40" cy="42" rx="30" ry="20" fill="url(#'+k+'a)" transform="rotate(-25 40 42)"/><ellipse cx="62" cy="58" rx="28" ry="18" fill="url(#'+k+'b)" transform="rotate(20 62 58)"/><ellipse cx="50" cy="50" rx="24" ry="16" fill="url(#'+k+'c2)" transform="rotate(60 50 50)"/><circle cx="50" cy="50" r="4" fill="#fff" opacity=".9"/>'+stars+'<circle cx="50" cy="50" r="48" fill="none" stroke="#ffb3ee" stroke-width="1.4" opacity=".7"/></svg>'}
-      if(i===11){return s+bg+'<radialGradient id="'+k+'a" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".35" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#'+k+'bg)"/><g fill="none" stroke-linecap="round"><path d="M50 50C50 36 62 28 74 32C86 36 88 50 80 60" stroke="#6fd3ff" stroke-width="5" opacity=".85"/><path d="M50 50C50 64 38 72 26 68C14 64 12 50 20 40" stroke="#6fd3ff" stroke-width="5" opacity=".85"/><path d="M50 50C36 50 28 38 32 26C36 14 50 12 60 20" stroke="#c7a8ff" stroke-width="4" opacity=".75"/><path d="M50 50C64 50 72 62 68 74C64 86 50 88 40 80" stroke="#c7a8ff" stroke-width="4" opacity=".75"/></g>'+stars+'<circle cx="50" cy="50" r="15" fill="url(#'+k+'a)"/><circle cx="50" cy="50" r="48" fill="none" stroke="#9fe0ff" stroke-width="1.4" opacity=".7"/></svg>'}
-      return s+bg+'<radialGradient id="'+k+'a" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffbe6"/><stop offset=".4" stop-color="#ffd86b"/><stop offset="1" stop-color="#ffd86b" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#'+k+'bg)"/><g fill="none" stroke-width="1.2"><circle cx="50" cy="50" r="38" stroke="#ffd86b" opacity=".55"/><circle cx="50" cy="50" r="28" stroke="#ff9be6" opacity=".6"/><circle cx="50" cy="50" r="18" stroke="#6fd3ff" opacity=".7"/></g><circle cx="88" cy="50" r="3.4" fill="#ffd86b"/><circle cx="22" cy="36" r="3" fill="#ff9be6"/><circle cx="50" cy="32" r="2.6" fill="#6fd3ff"/><circle cx="50" cy="50" r="12" fill="url(#'+k+'a)"/><g stroke="#fff3b8" stroke-width="1.6" stroke-linecap="round"><path d="M50 30V38M50 62V70M30 50H38M62 50H70"/></g>'+stars+'<circle cx="50" cy="50" r="48" fill="none" stroke="#ffe08a" stroke-width="1.6"/></svg>';
-    }
+    if(i>=10)return vklNewArt(i,k);
     s+='<radialGradient id="'+k+'bg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3a2a78"/><stop offset=".7" stop-color="#241a52"/><stop offset="1" stop-color="#150f33"/></radialGradient><radialGradient id="'+k+'r" cx="50%" cy="50%" r="50%"><stop offset=".45" stop-color="#3f86ff"/><stop offset=".65" stop-color="#6c6dff"/><stop offset=".85" stop-color="#bf98ff"/><stop offset=".95" stop-color="#d9b8ff"/><stop offset="1" stop-color="#a77bff" stop-opacity=".1"/></radialGradient></defs>'
       +'<circle cx="50" cy="50" r="49" fill="url(#'+k+'bg)"/>'
       +'<circle cx="50" cy="50" r="45" fill="none" stroke="#b9a6ff" stroke-width="1" stroke-dasharray="2.5 3" opacity=".6"/>'
