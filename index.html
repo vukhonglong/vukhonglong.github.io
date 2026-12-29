@@ -2155,6 +2155,11 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
     <b>MUA THẺ GARENA</b>
     <span class="svc-cta">XEM TẤT CẢ</span>
    </button>
+   <button type="button" class="svc-cat" data-cat="bag" onclick="vklBagOpen()">
+    <img src="banners/cat-tuimu.jpg?v=1" alt="" width="693" height="404">
+    <b>TÚI MÙ ACC</b>
+    <span class="svc-cta">MỞ TÚI</span>
+   </button>
   </div>
 
   <div class="svc-bar svc-hidden" id="svcBar">
@@ -7226,7 +7231,7 @@ window.loadCustomerOrderHistory = async function(){
       detail.textContent="Số lượng: "+(order.count||1)+" · "+money(Number(order.total||0))+" · "+(order.date||"");
       const status=document.createElement("p"); status.className="muted";
       const isCard=isCardOrderName(order.service);
-      const isAccountOrder=isCard||order.service==="ACC CLONE LV0"||order.service==="ACC CLONE LV12"||order.service==="Acc clone rương CS"||order.service==="Tài khoản clone giúp SK";
+      const isAccountOrder=isCard||order.service==="ACC CLONE LV0"||order.service==="ACC CLONE LV12"||order.service==="Acc clone rương CS"||order.service==="Tài khoản clone giúp SK"||order.service==="Túi mù acc";
       const legacyAccounts=Array.isArray(order.deliveredAccounts)?order.deliveredAccounts:[];
       const hasChunkedAccounts=isAccountOrder&&Number(order.deliveredAccountCount||0)>0;
       status.textContent=isAccountOrder?("Trạng thái: "+(order.deliveryStatus||(legacyAccounts.length||hasChunkedAccounts?"Đã giao tài khoản":"Chờ giao tài khoản"))):(order.deliveryStatus||"Đã tiếp nhận");
@@ -15019,6 +15024,105 @@ body:not(.dark) #vkl-transfer-history .vkl-hist-table tbody tr{background:#fff}
 /* Giảm giá dịch vụ theo cấp (khớp với server: hàm rank_service_pct) */
 window.vklSvcPct=function(){try{var d=window.currentRankData||{};var i=Math.max(0,Math.min(12,Number(d.rankIndex)||0));var L=window.vklRankLevels||[];return Number((L[i]||[])[2])||0}catch(e){return 0}};
 window.vklSvcPrice=function(t){var p=window.vklSvcPct();t=Number(t)||0;return p>0&&t>0?Math.max(1,Math.round(t*(100-p)/100)):t};
+</script>
+<style>
+#svcSection .svc-cat[data-cat="bag"]{grid-column:1/-1}
+#svcSection .svc-cat[data-cat="bag"] img{width:100%;height:auto;max-height:190px;object-fit:cover}
+#vklBbOv{position:fixed;inset:0;z-index:2147483000;background:rgba(5,8,20,.9);display:none;align-items:flex-end;justify-content:center}
+#vklBbOv.on{display:flex}
+#vklBbBox{width:100%;max-width:560px;max-height:94vh;overflow:auto;background:#141b2f;border:1px solid #3a4768;border-radius:22px 22px 0 0;padding:18px 16px 28px;color:#eaf0ff;-webkit-overflow-scrolling:touch;box-sizing:border-box}
+#vklBbBox h2{margin:0 0 4px;text-align:center;font-size:21px;color:#ffd86b}
+#vklBbBox .bb-sub{text-align:center;color:#aab8df;font-size:13px;margin:0 0 12px}
+#vklBbBox .bb-x{float:right;border:0;background:#26304d;color:#fff;border-radius:50%;width:34px;height:34px;font-size:18px}
+#vklBbBox .bb-bag{font-size:92px;text-align:center;line-height:1.1;margin:6px 0;filter:drop-shadow(0 0 18px #b06cff99)}
+#vklBbBox .bb-bag.shake{animation:bbShake .7s ease-in-out infinite}
+@keyframes bbShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.08)}40%{transform:rotate(12deg) scale(1.1)}60%{transform:rotate(-10deg)}80%{transform:rotate(8deg)}}
+#vklBbBox .bb-stat{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+#vklBbBox .bb-stat span{padding:7px 12px;border-radius:999px;background:#1b2440;font-size:14px;font-weight:700}
+#vklBbOpen{width:100%;margin-top:10px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#ff8a1e,#e0338a);color:#fff;font:inherit;font-size:17px;font-weight:900}
+#vklBbOpen:disabled{opacity:.5}
+#vklBbMsg{text-align:center;margin:10px 0 0;font-size:14px;color:#aab8df;min-height:20px}
+#vklBbBox .bb-res{margin-top:12px;padding:14px;border-radius:14px;background:#0f1628;border:1px solid #ffd86b}
+#vklBbBox .bb-res div{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:6px 0;word-break:break-all}
+#vklBbBox .bb-res button,#vklBbAdm button{border:0;border-radius:10px;padding:8px 12px;background:#6650ed;color:#fff;font:inherit;font-weight:800;font-size:13px}
+#vklBbAdm{margin-top:22px;padding-top:14px;border-top:1px dashed #465473}
+#vklBbAdm h3{margin:0 0 8px;color:#ffd86b;font-size:16px}
+#vklBbAdm input[type=number]{width:110px;padding:8px;border-radius:10px;border:1px solid #465473;background:#0f1628;color:#fff;font:inherit}
+#vklBbAdm textarea{width:100%;box-sizing:border-box;min-height:110px;padding:10px;border-radius:12px;border:1px solid #465473;background:#0f1628;color:#fff;font:inherit;font-size:13px;margin-top:8px}
+#vklBbAdm .bb-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#vklBbAdm .bb-it{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 10px;margin-top:6px;border-radius:10px;background:#1b2440;font-size:12px;word-break:break-all}
+#vklBbAdm .bb-red{background:#c0392b!important}
+</style>
+<div id="vklBbOv" role="dialog" aria-modal="true"><div id="vklBbBox"></div></div>
+<script>
+(function(){
+ var ov=document.getElementById("vklBbOv"),box=document.getElementById("vklBbBox"),info=null,busy=false;
+ function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function fmt(n){return Number(n||0).toLocaleString("vi-VN")}
+ function row(r){return Array.isArray(r)?r[0]:r}
+ function msg(t,bad){var m=document.getElementById("vklBbMsg");if(m){m.textContent=t;m.style.color=bad?"#ff8a8a":"#7ee0a0"}}
+ function close(){ov.classList.remove("on");document.body.style.overflow=""}
+ function copy(t,b){try{navigator.clipboard.writeText(t).then(function(){b.textContent="Đã chép"})}catch(e){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");b.textContent="Đã chép"}catch(x){}a.remove()}}
+ async function load(){
+  try{info=row(await window.vklDb.rpc("blind_bag_info",{}))}catch(e){info=null}
+  paint();
+ }
+ function paint(){
+  var ok=info&&info.enabled,stock=info?Number(info.stock||0):0;
+  box.innerHTML='<button class="bb-x" type="button" id="vklBbX">✕</button><h2>TÚI MÙ ACC</h2><p class="bb-sub">Mở túi, nhận ngẫu nhiên 1 tài khoản bất kỳ 🎁</p>'+
+   '<div class="bb-bag" id="vklBbBag">🎁</div>'+
+   '<div class="bb-stat"><span>Giá: <b>'+(info?fmt(info.price):"--")+' Xu</b></span><span>Còn: <b>'+(info?fmt(stock):"--")+'</b> túi</span></div>'+
+   '<button id="vklBbOpen" type="button"'+(ok&&stock>0?'':' disabled')+'>'+(!info?"Đang tải...":!ok?"TẠM ĐÓNG":stock<=0?"HẾT TÚI":"MỞ TÚI MÙ")+'</button>'+
+   '<p id="vklBbMsg">Không giảm giá theo hạng · Tài khoản sẽ lưu trong mục Đơn hàng</p><div id="vklBbRes"></div><div id="vklBbAdm" style="display:none"></div>';
+  document.getElementById("vklBbX").onclick=close;
+  document.getElementById("vklBbOpen").onclick=openBag;
+  if(window.vklIsAdmin)adm();
+ }
+ async function openBag(){
+  if(busy)return;
+  var u=window.auth&&window.auth.currentUser;
+  if(!u){msg("Bạn cần đăng nhập để mở túi.",true);if(typeof window.openCustomerAuth==="function"){close();window.openCustomerAuth()}return}
+  if(!confirm("Mở túi mù với giá "+fmt(info&&info.price)+" Xu?"))return;
+  busy=true;var b=document.getElementById("vklBbOpen"),bag=document.getElementById("vklBbBag");b.disabled=true;bag.classList.add("shake");msg("Đang mở túi...");
+  try{
+   var r=row(await window.vklDb.rpc("open_blind_bag",{p_order_id:window.vklDb.randomId("VKL-")}));
+   await new Promise(function(s){setTimeout(s,1300)});
+   bag.classList.remove("shake");bag.textContent="🎉";
+   document.getElementById("vklBbRes").innerHTML='<div class="bb-res"><b>Chúc mừng! Tài khoản của bạn:</b><div><span>TK: <b>'+esc(r.account)+'</b></span><button data-c="'+esc(r.account)+'">Chép</button></div><div><span>MK: <b>'+esc(r.password)+'</b></span><button data-c="'+esc(r.password)+'">Chép</button></div><p style="font-size:12px;color:#aab8df;margin:8px 0 0">Đã lưu trong mục Đơn hàng · Số dư còn: '+fmt(r.balance)+' Xu</p></div>';
+   [].forEach.call(document.querySelectorAll("#vklBbRes button"),function(x){x.onclick=function(){copy(x.dataset.c,x)}});
+   msg("Mở túi thành công!");
+   try{info.stock=Math.max(0,info.stock-1)}catch(e){}
+   var st=document.querySelector("#vklBbBox .bb-stat");if(st)st.children[1].innerHTML="Còn: <b>"+fmt(info.stock)+"</b> túi";
+   if(window.vklIsAdmin)adm();
+  }catch(e){bag.classList.remove("shake");msg((e&&e.message)||"Không mở được túi, thử lại sau.",true)}
+  busy=false;b.disabled=false;b.textContent="MỞ TÚI KHÁC";
+ }
+ async function adm(){
+  var a=document.getElementById("vklBbAdm");if(!a)return;a.style.display="block";
+  try{
+   var r=row(await window.vklDb.rpc("admin_blind_bag_overview",{p_limit:30,p_offset:0}));
+   a.innerHTML='<h3>Quản lý túi mù (admin)</h3><div class="bb-stat"><span>Kho: <b>'+fmt(r.stock)+'</b></span><span>Đã mở: <b>'+fmt(r.opened)+'</b></span><span>Doanh thu: <b>'+fmt(r.revenue)+'</b> Xu</span></div>'+
+    '<div class="bb-row">Giá <input type="number" id="vklBbPrice" min="100" value="'+esc(r.price)+'"> Xu <label><input type="checkbox" id="vklBbEn"'+(r.enabled?' checked':'')+'> Bật bán</label> <button id="vklBbSave" type="button">Lưu</button></div>'+
+    '<div>Thêm acc (mỗi dòng: <b>tài khoản|mật khẩu</b>):</div><textarea id="vklBbTxt" placeholder="acc1|pass1&#10;acc2|pass2"></textarea>'+
+    '<div class="bb-row"><input type="file" id="vklBbFile" accept=".txt,.csv,text/plain"><button id="vklBbAdd" type="button">Thêm vào kho</button></div><div id="vklBbAm" style="font-size:13px;min-height:18px"></div>'+
+    '<div class="bb-row"><b>Kho (30 acc đầu)</b><button class="bb-red" id="vklBbClr" type="button">Xóa toàn bộ kho</button></div>'+
+    (r.rows||[]).map(function(x){return '<div class="bb-it"><span>'+esc(x.account)+' | '+esc(x.password)+'</span><button class="bb-red" data-id="'+x.id+'">Xóa</button></div>'}).join("");
+   var am=function(t,bad){var e=document.getElementById("vklBbAm");e.textContent=t;e.style.color=bad?"#ff8a8a":"#7ee0a0"};
+   document.getElementById("vklBbFile").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){document.getElementById("vklBbTxt").value=String(rd.result||"")};rd.readAsText(f)};
+   document.getElementById("vklBbSave").onclick=async function(){try{await window.vklDb.rpc("admin_blind_bag_set",{p_price:+document.getElementById("vklBbPrice").value,p_enabled:document.getElementById("vklBbEn").checked});am("Đã lưu.");info=row(await window.vklDb.rpc("blind_bag_info",{}));var st=document.querySelector("#vklBbBox .bb-stat");if(st)st.firstChild.innerHTML="Giá: <b>"+fmt(info.price)+" Xu</b>"}catch(e){am(e.message,1)}};
+   document.getElementById("vklBbAdd").onclick=async function(){
+    var lines=document.getElementById("vklBbTxt").value.split(/\r?\n/).filter(function(l){return l.trim()});
+    if(!lines.length){am("Chưa có dòng nào.",1);return}
+    var add=0,dup=0,bad=0;this.disabled=true;
+    try{for(var i=0;i<lines.length;i+=5000){var q=row(await window.vklDb.rpc("admin_blind_bag_add",{p_text:lines.slice(i,i+5000).join("\n")}));add+=+q.added||0;dup+=+q.duplicate||0;bad+=+q.invalid||0}
+     am("Thêm "+add+" · trùng "+dup+" · sai dạng "+bad);document.getElementById("vklBbTxt").value="";info=row(await window.vklDb.rpc("blind_bag_info",{}));adm()}catch(e){am(e.message,1)}
+    this.disabled=false};
+   document.getElementById("vklBbClr").onclick=async function(){if(!confirm("Xóa TOÀN BỘ acc trong kho túi mù?"))return;try{await window.vklDb.rpc("admin_blind_bag_delete",{});info=row(await window.vklDb.rpc("blind_bag_info",{}));adm()}catch(e){am(e.message,1)}};
+   [].forEach.call(a.querySelectorAll(".bb-it button"),function(b){b.onclick=async function(){try{await window.vklDb.rpc("admin_blind_bag_delete",{p_id:+b.dataset.id});adm()}catch(e){am(e.message,1)}}});
+  }catch(e){a.innerHTML='<h3>Quản lý túi mù (admin)</h3>Lỗi: '+esc(e&&e.message)+' (đã chạy SQL 69 chưa?)'}
+ }
+ window.vklBagOpen=function(){paint();ov.classList.add("on");document.body.style.overflow="hidden";load()};
+})();
 </script>
 </body>
 
