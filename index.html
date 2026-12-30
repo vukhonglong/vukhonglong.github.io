@@ -15169,53 +15169,86 @@ window.vklSvcPrice=function(t){var p=window.vklSvcPct();t=Number(t)||0;return p>
 </script>
 <style>
 /* Giao diện mua gọn, đồng bộ với Túi mù */
-body.product-open #productPage{padding:12px 14px 14px}
-body.product-open #productPage .product-bar{margin-bottom:10px}
-body.product-open #productPage #productImage{width:100%;max-height:190px;aspect-ratio:693/404;height:auto;object-fit:cover;border-radius:16px}
+body.product-open #productPage{padding:12px 14px 14px;background:transparent!important;border:0!important;box-shadow:none!important}
+body.product-open #productPage .product-bar{margin-bottom:6px}
+#vklPChips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+#vklPChips span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid #465473;background:#1b2440;color:#dbe4ff;font-weight:700;font-size:13px}
+#vklPChips span.ok{border-color:#1c5a43;background:#0b1f18;color:#52e5a6}
+#vklPChips span.no{border-color:#6a2a2f;background:#1a0d0f;color:#ff6b78}
+#vklPChips svg{flex:none}
+body.product-open #productPage #productImage{width:100%;max-height:190px;aspect-ratio:693/404;height:auto;object-fit:cover;border-radius:16px;margin-top:8px}
 body.product-open #productPage #productName{margin:12px 0 4px;font-size:21px;line-height:1.2}
 body.product-open #productPage #productPrice{font-size:20px;font-weight:900;margin:0 0 6px}
-body.product-open #orderSection{padding:14px 13px;border-radius:20px}
-body.product-open #orderSection .section-head h2{font-size:17px;margin:0 0 8px}
-body.product-open #orderSection #selectedText{font-size:13.5px;margin-bottom:6px}
-body.product-open #orderSection label{font-size:14px}
-body.product-open #orderSection #cloneQuantitySection>div:first-of-type{max-width:none!important;gap:6px!important;margin-top:6px}
-body.product-open #orderSection #cloneQuantitySection button{width:38px!important;height:38px!important;border-radius:11px!important;font-size:20px!important}
-body.product-open #orderSection #cloneQuantitySection input{height:38px!important;font-size:16px!important;border-radius:11px!important}
+body.product-open #orderSection{padding:14px 13px;border-radius:20px;margin-top:0}
+body.product-open #orderSection .section-head,body.product-open #orderSection #selectedText{display:none}
+body.product-open #orderSection label{font-size:15px}
+body.product-open #orderSection.vkl-q #cloneQuantitySection{display:flex!important;justify-content:space-between;align-items:center;margin-top:0!important;padding:2px 2px 12px}
+body.product-open #orderSection.vkl-q #cloneQuantitySection>div:nth-of-type(1){display:flex;align-items:center;gap:0!important;max-width:none!important;margin:0!important;border:1px solid #2e3957;border-radius:15px;background:#0f1628;overflow:hidden}
+body.product-open #orderSection.vkl-q #cloneQuantitySection>div.muted{display:none}
+body.product-open #orderSection.vkl-q #cloneQuantitySection button{width:38px!important;height:38px!important;border:0!important;border-radius:0!important;background:none!important;color:#9bb0e8!important;font-size:20px!important}
+body.product-open #orderSection.vkl-q #cloneQuantitySection input{flex:none!important;width:46px!important;height:38px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;font-size:16px!important;font-weight:700;padding:0}
+body.product-open #orderSection.vkl-q:not(.vkl-adm) .summary{display:none}
 body.product-open #orderSection .summary{margin-top:10px;gap:8px}
 body.product-open #orderSection .summary div{padding:9px 12px;border-radius:13px}
-body.product-open #orderSection .summary small{font-size:12px}
 body.product-open #orderSection .summary strong{font-size:17px;margin-top:3px}
-body.product-open #orderSection .total{margin-top:8px;padding:11px 13px;border-radius:15px}
-body.product-open #orderSection .total b{font-size:15px}
-body.product-open #orderSection .total strong{font-size:20px;white-space:nowrap}
-body.product-open #orderSection .total .muted{font-size:12px}
-body.product-open #orderSection #vklPBal{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:8px 13px;border-radius:13px;font-size:14px}
-body.product-open #orderSection #vklPBal span{display:inline-flex;align-items:center;gap:6px}
-body.product-open #orderSection #vklPBal b{font-weight:700}
+#vklPBox{border:1px solid #2e3957;border-radius:15px;padding:4px 13px 12px;background:#141b30;margin-top:10px}
+#vklPBox .vr{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:14px;color:#9aa8cf}
+#vklPBox .vr b{color:#dbe4ff;font-weight:600}
+#vklPBox .vr.l{border-bottom:1px solid #2e3957}
+#vklPBox .total{margin:0!important;padding:10px 0 4px!important;background:transparent!important;border:0!important}
+#vklPBox .total b{font-size:15px}
+#vklPBox .total strong{font-size:20px;white-space:nowrap}
+#vklPBox .total .muted{font-size:12px}
+#vklPBal{display:flex;justify-content:space-between;align-items:center;padding:6px 0 0;font-size:14px;color:#9aa8cf}
+#vklPBal span{display:inline-flex;align-items:center;gap:6px}
 body.product-open #orderSection #createOrderButton{margin-top:12px!important;padding:13px;font-size:15.5px;border-radius:13px}
-body.dark.product-open #productPage,body.dark.product-open #orderSection{background:#18203a;border:1px solid #2e3957}
-body.dark.product-open #orderSection .summary div,body.dark.product-open #orderSection .total,body.dark.product-open #orderSection #vklPBal{background:#141b30;border:1px solid #2e3957}
+body.dark.product-open #orderSection{background:#18203a;border:1px solid #2e3957}
+body.dark.product-open #orderSection .summary div{background:#141b30;border:1px solid #2e3957}
 </style>
 <script>
 (function(){
  var ICON='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16.5" cy="14" r="1.2"/></svg>';
+ var DOT='<svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg>';
+ var BAG='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>';
  var bal=null,busy=false;
- function num(t){return parseInt(String(t||"").replace(/\D/g,""),10)}
+ function num(t){return parseInt(String(t||"").replace(/\D/g,""),10)||0}
  function fmt(n){return Number(n||0).toLocaleString("vi-VN")}
+ function $(i){return document.getElementById(i)}
  function ensure(){
-  var tot=document.querySelector("#orderSection .total");if(!tot)return null;
-  var b=document.getElementById("vklPBal");
-  if(!b){b=document.createElement("div");b.id="vklPBal";b.innerHTML='<span>'+ICON+' Số dư của bạn</span><b id="vklPBalV">--</b>';tot.insertAdjacentElement("afterend",b)}
-  return b;
+  var o=$("orderSection"),tot=o&&o.querySelector(".total");if(!tot)return null;
+  var box=$("vklPBox");
+  if(!box){
+   box=document.createElement("div");box.id="vklPBox";
+   box.innerHTML='<div class="vr"><span>Đơn giá</span><b id="vklPUnit">--</b></div><div class="vr l"><span>Số lượng</span><b id="vklPCnt">× 0</b></div>';
+   tot.parentNode.insertBefore(box,tot);box.appendChild(tot);
+   var b=document.createElement("div");b.id="vklPBal";b.innerHTML='<span>'+ICON+' Số dư của bạn</span><b id="vklPBalV">--</b>';box.appendChild(b);
+  }
+  var pg=$("productPage");
+  if(pg&&!$("vklPChips")){var c=document.createElement("div");c.id="vklPChips";pg.insertBefore(c,$("productImage"))}
+  return box;
+ }
+ function cat(){
+  var t=(window.selected||(typeof selected!=="undefined"?selected:"")||"");
+  if(/^buffLike/.test(t))return"Buff like";if(/^garena/.test(t))return"Thẻ Garena";if(/^clone/.test(t))return"Acc clone";if(t)return"Sự kiện";return"Dịch vụ";
  }
  function paint(){
-  var b=ensure();if(!b)return;
-  var v=document.getElementById("vklPBalV"),t=document.getElementById("total"),cost=t?num(t.textContent):0;
-  var el=document.getElementById("vkl-coin-balance");if(!el||!/\d/.test(el.textContent))el=document.getElementById("home-info-balance");
-  var x=bal!=null?bal:(el&&/\d/.test(el.textContent)?num(el.textContent):null);
+  if(!ensure())return;
+  var o=$("orderSection"),q=$("cloneQuantitySection");
+  var quick=q&&getComputedStyle(q).display!=="none"||(q&&q.style.display==="flex");
+  o.classList.toggle("vkl-q",!!(q&&q.style.display!=="none"));
+  o.classList.toggle("vkl-adm",!!window.vklIsAdmin);
+  var cnt=num(($("lines")||{}).textContent),cost=num(($("total")||{}).textContent),unit=0;
+  try{var pk=PACKAGES[selected];unit=cnt>0?Math.round(cost/cnt):(pk?(typeof isGarenaService==="function"&&isGarenaService()?pk.price:window.vklSvcPrice(pk.price)):0)}catch(e){}
+  $("vklPUnit").textContent=fmt(unit)+" Xu";$("vklPCnt").textContent="× "+cnt;
+  var el=$("vkl-coin-balance");if(!el||!/\d/.test(el.textContent))el=$("home-info-balance");
+  var x=bal!=null?bal:(el&&/\d/.test(el.textContent)?num(el.textContent):null),v=$("vklPBalV");
   if(x==null){v.textContent="Đăng nhập để xem";v.style.color=""}else{v.textContent=fmt(x)+" Xu";v.style.color=(cost&&x<cost)?"#ff6b78":"#52e5a6"}
-  var bv=document.getElementById("vklBuffBalV"),bt=document.getElementById("buffSumTotal");
+  var bv=$("vklBuffBalV"),bt=$("buffSumTotal");
   if(bv){var bc=bt?num(bt.textContent):0;if(x==null){bv.textContent="Đăng nhập để xem";bv.style.color=""}else{bv.textContent=fmt(x)+" Xu";bv.style.color=(bc&&x<bc)?"#ff6b78":"#52e5a6"}}
+  var btn=$("createOrderButton");if(btn&&/XÁC NHẬN ĐƠN HÀNG/i.test(btn.textContent)&&!btn.dataset.vklm)btn.textContent="Mua ngay";
+  var st=($("quantity")||{}).textContent||"",cls="",lb="";
+  if(/hết/i.test(st)){cls="no";lb="Hết hàng"}else if(/hoạt/i.test(st)){cls="ok";lb="Còn hàng"}
+  var ch=$("vklPChips");if(ch)ch.innerHTML='<span>'+BAG+' '+cat()+'</span>'+(lb?'<span class="'+cls+'">'+DOT+' '+lb+'</span>':"");
  }
  async function load(){
   if(busy)return;busy=true;
@@ -15223,12 +15256,13 @@ body.dark.product-open #orderSection .summary div,body.dark.product-open #orderS
   busy=false;paint();
  }
  function start(){
-  var t=document.getElementById("total");if(!t)return;
+  var t=$("total");if(!t)return;
   paint();
-  new MutationObserver(paint).observe(t,{childList:true,characterData:true,subtree:true});
-  var bt=document.getElementById("buffSumTotal");if(bt)new MutationObserver(paint).observe(bt,{childList:true,characterData:true,subtree:true});
-  new MutationObserver(function(){if(document.body.classList.contains("product-open"))load()}).observe(document.body,{attributes:true,attributeFilter:["class"]});
-  var be=document.getElementById("vkl-coin-balance");if(be)new MutationObserver(function(){bal=null;paint()}).observe(be,{childList:true,characterData:true,subtree:true});
+  var obs=new MutationObserver(function(){paint()}),cfg={childList:true,characterData:true,subtree:true};
+  ["total","lines","quantity","buffSumTotal","vkl-coin-balance"].forEach(function(i){var e=$(i);if(e)obs.observe(e,cfg)});
+  var oc=$("orderSection");if(oc)obs.observe(oc,{attributes:true,attributeFilter:["class","style"]});
+  var cq=$("cloneQuantitySection");if(cq)obs.observe(cq,{attributes:true,attributeFilter:["style"]});
+  new MutationObserver(function(){if(document.body.classList.contains("product-open")){load();paint()}}).observe(document.body,{attributes:true,attributeFilter:["class"]});
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
