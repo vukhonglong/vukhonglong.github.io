@@ -15088,7 +15088,7 @@ window.vklSvcPrice=function(t){var p=window.vklSvcPct();t=Number(t)||0;return p>
  function upd(){
   var q=document.getElementById("vklBbQ"),pr=info?Number(info.price||0):0;qty=Math.max(1,Math.min(maxQ(),parseInt(q.value)||1));
   if(document.activeElement!==q)q.value=qty;
-  var be=document.getElementById("vkl-coin-balance"),bv=window.vklBbBalance!=null?window.vklBbBalance:(be&&/\d/.test(be.textContent)?parseInt(be.textContent.replace(/\D/g,"")):null),bl=document.getElementById("vklBbBal");
+  var be=document.getElementById("vkl-coin-balance");if(!be||!/\d/.test(be.textContent))be=document.getElementById("home-info-balance");var bv=window.vklBbBalance!=null?window.vklBbBalance:(be&&/\d/.test(be.textContent)?parseInt(be.textContent.replace(/\D/g,"")):null),bl=document.getElementById("vklBbBal");
   if(bl){if(bv==null)bl.textContent="Đăng nhập để xem";else{bl.textContent=fmt(bv)+" Xu";bl.style.color=bv<pr*qty?"#ff6b78":"#52e5a6"}}
   document.getElementById("vklBbN").textContent=qty;document.getElementById("vklBbT").textContent=fmt(pr*qty)+" Xu";
  }
@@ -15163,7 +15163,7 @@ window.vklSvcPrice=function(t){var p=window.vklSvcPct();t=Number(t)||0;return p>
    [].forEach.call(a.querySelectorAll(".bb-it button"),function(b){b.onclick=async function(){try{await window.vklDb.rpc("admin_blind_bag_delete",{p_id:+b.dataset.id});adm()}catch(e){am(e.message,1)}}});
   }catch(e){a.innerHTML='<h3>Quản lý túi mù (admin)</h3>Lỗi: '+esc(e&&e.message)+' (đã chạy SQL 69 chưa?)'}
  }
- window.vklBagOpen=function(){window.vklBbBalance=null;paint();ov.classList.add("on");document.body.style.overflow="hidden";load()};
+ window.vklBagOpen=function(){window.vklBbBalance=null; (async function(){try{var u=window.auth&&window.auth.currentUser;if(!u)return;var d=await firebase.firestore().collection("wallets").doc(u.uid).get();if(d&&d.exists){window.vklBbBalance=Number(d.data().coins||0);if(document.getElementById("vklBbQ"))upd()}}catch(e){}})();paint();ov.classList.add("on");document.body.style.overflow="hidden";load()};
 })();
 </script>
 </body>
