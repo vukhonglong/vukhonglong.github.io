@@ -15260,7 +15260,7 @@ body.dark.product-open #orderSection .summary div{background:#141b30;border:1px 
   if(bv){var bc=bt?num(bt.textContent):0;if(x==null){bv.textContent="Đăng nhập để xem";bv.style.color=""}else{bv.textContent=fmt(x)+" Xu";bv.style.color=(bc&&x<bc)?"#ff6b78":"#52e5a6"}}
   var btn=$("createOrderButton");if(btn&&/XÁC NHẬN ĐƠN HÀNG/i.test(btn.textContent)&&!btn.dataset.vklm)btn.textContent="Mua ngay";
   var st=($("quantity")||{}).textContent||"",cls="",lb="";
-  if(/hết/i.test(st)){cls="no";lb="Hết hàng"}else if(/hoạt/i.test(st)){cls="ok";lb="Còn hàng"}
+  if(/hết/i.test(st)){cls="no";lb="Hết hàng"}else if(/hoạt|còn/i.test(st)){cls="ok";lb="Còn hàng"}
   var ch=$("vklPChips");if(ch)ch.innerHTML='<span>'+BAG+' '+cat()+'</span>'+(lb?'<span class="'+cls+'">'+DOT+' '+lb+'</span>':"");
  }
  async function load(){
