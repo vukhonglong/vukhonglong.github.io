@@ -15087,6 +15087,8 @@ window.vklSvcPrice=function(t){var p=window.vklSvcPct();t=Number(t)||0;return p>
  function upd(){
   var q=document.getElementById("vklBbQ"),pr=info?Number(info.price||0):0;qty=Math.max(1,Math.min(maxQ(),parseInt(q.value)||1));
   if(document.activeElement!==q)q.value=qty;
+  var be=document.getElementById("vkl-coin-balance"),bv=window.vklBbBalance!=null?window.vklBbBalance:(be&&/\d/.test(be.textContent)?parseInt(be.textContent.replace(/\D/g,"")):null),bl=document.getElementById("vklBbBal");
+  if(bl){if(bv==null)bl.textContent="Đăng nhập để xem";else{bl.textContent=fmt(bv)+" Xu";bl.style.color=bv<pr*qty?"#ff6b78":"#52e5a6"}}
   document.getElementById("vklBbN").textContent=qty;document.getElementById("vklBbT").textContent=fmt(pr*qty)+" Xu";
  }
  function paint(){
@@ -15099,7 +15101,7 @@ window.vklSvcPrice=function(t){var p=window.vklSvcPct();t=Number(t)||0;return p>
    '<ul class="bb-ul"><li>Mở túi nhận ngẫu nhiên 1 tài khoản</li></ul>'+
    '<div class="bb-card"><div class="bb-line"><span>Số lượng</span><div class="bb-qty"><button type="button" id="vklBbMi">−</button><input id="vklBbQ" type="number" min="1" max="50" value="'+qty+'" inputmode="numeric"><button type="button" id="vklBbPl">+</button></div></div>'+
    '<div class="bb-box"><div class="bb-r"><span>Đơn giá</span><b>'+(info?fmt(info.price):"--")+' Xu</b></div><div class="bb-r l"><span>Số lượng</span><b>× <span id="vklBbN">1</span></b></div>'+
-   '<div class="bb-tot"><span>Tổng thanh toán</span><strong id="vklBbT">0 Xu</strong></div></div>'+
+   '<div class="bb-tot"><span>Tổng thanh toán</span><strong id="vklBbT">0 Xu</strong></div><div class="bb-r" style="padding-bottom:0"><span>💰 Số dư của bạn</span><b id="vklBbBal">--</b></div></div>'+
    '<button id="vklBbOpen" type="button"'+(can?'':' disabled')+'>'+(!ok?"Tạm đóng":stock<=0?"Hết hàng":"Mua ngay")+'</button><p id="vklBbMsg"></p><div id="vklBbRes"></div>'+
    '<div class="bb-foot"><span><i>⚡</i> Giao acc tức thì</span><span><i>🧾</i> Xem lại ở Đơn hàng</span></div></div><div id="vklBbAdm" style="display:none"></div>';
   document.getElementById("vklBbX").onclick=close;
@@ -15128,7 +15130,7 @@ window.vklSvcPrice=function(t){var p=window.vklSvcPct();t=Number(t)||0;return p>
    document.getElementById("vklBbRes").innerHTML='<div class="bb-res"><b>Chúc mừng! '+got.length+' tài khoản của bạn:</b>'+got.map(function(r){return '<div><span>'+esc(r.account)+' | <b>'+esc(r.password)+'</b></span></div>'}).join("")+
     '<button type="button" id="vklBbCp" style="margin-top:8px">Chép tất cả</button><p style="font-size:12px;color:#aab8df;margin:8px 0 0">Đã lưu trong mục Đơn hàng · Số dư còn: '+fmt(bal)+' Xu</p></div>';
    document.getElementById("vklBbCp").onclick=function(){copy(all,this)};
-   try{info.stock=Math.max(0,info.stock-got.length)}catch(e){}
+   try{info.stock=Math.max(0,info.stock-got.length)}catch(e){}window.vklBbBalance=bal;
   }
   if(err)msg(err+(got.length?" (đã mở "+got.length+"/"+qty+")":""),true);else msg("Mua thành công!");
   busy=false;
@@ -15160,7 +15162,7 @@ window.vklSvcPrice=function(t){var p=window.vklSvcPct();t=Number(t)||0;return p>
    [].forEach.call(a.querySelectorAll(".bb-it button"),function(b){b.onclick=async function(){try{await window.vklDb.rpc("admin_blind_bag_delete",{p_id:+b.dataset.id});adm()}catch(e){am(e.message,1)}}});
   }catch(e){a.innerHTML='<h3>Quản lý túi mù (admin)</h3>Lỗi: '+esc(e&&e.message)+' (đã chạy SQL 69 chưa?)'}
  }
- window.vklBagOpen=function(){paint();ov.classList.add("on");document.body.style.overflow="hidden";load()};
+ window.vklBagOpen=function(){window.vklBbBalance=null;paint();ov.classList.add("on");document.body.style.overflow="hidden";load()};
 })();
 </script>
 </body>
