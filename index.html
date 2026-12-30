@@ -2349,6 +2349,7 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
     <div><span>Số lượng đặt</span><b id="buffSumAmount"></b></div>
     <div><span>Đơn giá</span><b id="buffSumPrice"></b></div>
     <div class="buff-total"><span>Tổng thanh toán</span><b id="buffSumTotal"></b></div>
+    <div id="vklBuffBal"><span>Số dư của bạn</span><b id="vklBuffBalV">--</b></div>
    </div>
    <button type="button" id="buffSubmit" onclick="submitBuffOrder()">ĐẶT ĐƠN NGAY</button>
   </div>
@@ -15164,6 +15165,72 @@ window.vklSvcPrice=function(t){var p=window.vklSvcPct();t=Number(t)||0;return p>
   }catch(e){a.innerHTML='<h3>Quản lý túi mù (admin)</h3>Lỗi: '+esc(e&&e.message)+' (đã chạy SQL 69 chưa?)'}
  }
  window.vklBagOpen=function(){window.vklBbBalance=null; (async function(){try{var u=window.auth&&window.auth.currentUser;if(!u)return;var d=await firebase.firestore().collection("wallets").doc(u.uid).get();if(d&&d.exists){window.vklBbBalance=Number(d.data().coins||0);if(document.getElementById("vklBbQ"))upd()}}catch(e){}})();paint();ov.classList.add("on");document.body.style.overflow="hidden";load()};
+})();
+</script>
+<style>
+/* Giao diện mua gọn, đồng bộ với Túi mù */
+body.product-open #productPage{padding:12px 14px 14px}
+body.product-open #productPage .product-bar{margin-bottom:10px}
+body.product-open #productPage #productImage{width:100%;max-height:190px;aspect-ratio:693/404;height:auto;object-fit:cover;border-radius:16px}
+body.product-open #productPage #productName{margin:12px 0 4px;font-size:21px;line-height:1.2}
+body.product-open #productPage #productPrice{font-size:20px;font-weight:900;margin:0 0 6px}
+body.product-open #orderSection{padding:14px 13px;border-radius:20px}
+body.product-open #orderSection .section-head h2{font-size:17px;margin:0 0 8px}
+body.product-open #orderSection #selectedText{font-size:13.5px;margin-bottom:6px}
+body.product-open #orderSection label{font-size:14px}
+body.product-open #orderSection #cloneQuantitySection>div:first-of-type{max-width:none!important;gap:6px!important;margin-top:6px}
+body.product-open #orderSection #cloneQuantitySection button{width:38px!important;height:38px!important;border-radius:11px!important;font-size:20px!important}
+body.product-open #orderSection #cloneQuantitySection input{height:38px!important;font-size:16px!important;border-radius:11px!important}
+body.product-open #orderSection .summary{margin-top:10px;gap:8px}
+body.product-open #orderSection .summary div{padding:9px 12px;border-radius:13px}
+body.product-open #orderSection .summary small{font-size:12px}
+body.product-open #orderSection .summary strong{font-size:17px;margin-top:3px}
+body.product-open #orderSection .total{margin-top:8px;padding:11px 13px;border-radius:15px}
+body.product-open #orderSection .total b{font-size:15px}
+body.product-open #orderSection .total strong{font-size:20px;white-space:nowrap}
+body.product-open #orderSection .total .muted{font-size:12px}
+body.product-open #orderSection #vklPBal{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:8px 13px;border-radius:13px;font-size:14px}
+body.product-open #orderSection #vklPBal span{display:inline-flex;align-items:center;gap:6px}
+body.product-open #orderSection #vklPBal b{font-weight:700}
+body.product-open #orderSection #createOrderButton{margin-top:12px!important;padding:13px;font-size:15.5px;border-radius:13px}
+body.dark.product-open #productPage,body.dark.product-open #orderSection{background:#18203a;border:1px solid #2e3957}
+body.dark.product-open #orderSection .summary div,body.dark.product-open #orderSection .total,body.dark.product-open #orderSection #vklPBal{background:#141b30;border:1px solid #2e3957}
+</style>
+<script>
+(function(){
+ var ICON='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16.5" cy="14" r="1.2"/></svg>';
+ var bal=null,busy=false;
+ function num(t){return parseInt(String(t||"").replace(/\D/g,""),10)}
+ function fmt(n){return Number(n||0).toLocaleString("vi-VN")}
+ function ensure(){
+  var tot=document.querySelector("#orderSection .total");if(!tot)return null;
+  var b=document.getElementById("vklPBal");
+  if(!b){b=document.createElement("div");b.id="vklPBal";b.innerHTML='<span>'+ICON+' Số dư của bạn</span><b id="vklPBalV">--</b>';tot.insertAdjacentElement("afterend",b)}
+  return b;
+ }
+ function paint(){
+  var b=ensure();if(!b)return;
+  var v=document.getElementById("vklPBalV"),t=document.getElementById("total"),cost=t?num(t.textContent):0;
+  var el=document.getElementById("vkl-coin-balance");if(!el||!/\d/.test(el.textContent))el=document.getElementById("home-info-balance");
+  var x=bal!=null?bal:(el&&/\d/.test(el.textContent)?num(el.textContent):null);
+  if(x==null){v.textContent="Đăng nhập để xem";v.style.color=""}else{v.textContent=fmt(x)+" Xu";v.style.color=(cost&&x<cost)?"#ff6b78":"#52e5a6"}
+  var bv=document.getElementById("vklBuffBalV"),bt=document.getElementById("buffSumTotal");
+  if(bv){var bc=bt?num(bt.textContent):0;if(x==null){bv.textContent="Đăng nhập để xem";bv.style.color=""}else{bv.textContent=fmt(x)+" Xu";bv.style.color=(bc&&x<bc)?"#ff6b78":"#52e5a6"}}
+ }
+ async function load(){
+  if(busy)return;busy=true;
+  try{var u=window.auth&&window.auth.currentUser;if(u){var d=await firebase.firestore().collection("wallets").doc(u.uid).get();if(d&&d.exists)bal=Number(d.data().coins||0)}else bal=null}catch(e){}
+  busy=false;paint();
+ }
+ function start(){
+  var t=document.getElementById("total");if(!t)return;
+  paint();
+  new MutationObserver(paint).observe(t,{childList:true,characterData:true,subtree:true});
+  var bt=document.getElementById("buffSumTotal");if(bt)new MutationObserver(paint).observe(bt,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(function(){if(document.body.classList.contains("product-open"))load()}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  var be=document.getElementById("vkl-coin-balance");if(be)new MutationObserver(function(){bal=null;paint()}).observe(be,{childList:true,characterData:true,subtree:true});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
 </body>
