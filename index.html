@@ -2157,7 +2157,7 @@ body.dark .vkl-ht-ic{color:#b9c2ff;background:#7a86d52b}
    </button>
    <button type="button" class="svc-cat" data-cat="bag" onclick="vklBagOpen()">
     <img src="banners/cat-tuimu-v2.jpg?v=1" alt="" width="693" height="404">
-    <b>TÚI MÙ ACC</b>
+    <b>TÚI MÙ 3K</b>
     <span class="svc-cta">MỞ TÚI</span>
    </button>
   </div>
@@ -15108,11 +15108,11 @@ window.vklSvcPrice=function(t){var p=window.vklSvcPct();t=Number(t)||0;return p>
  }
  function paint(){
   var ok=info&&info.enabled,stock=info?Number(info.stock||0):0,can=ok&&stock>0;
-  var st=!info?"":!ok?'<span class="bb-chip no"><svg class="bb-ic" viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg> Tạm đóng</span>':stock<=0?'<span class="bb-chip no"><svg class="bb-ic" viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg> Hết hàng</span>':'<span class="bb-chip ok"><svg class="bb-ic" viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg> Còn hàng ('+fmt(stock)+')</span>';
+  var st=!info?"":!ok?'<span class="bb-chip no"><svg class="bb-ic" viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg> Tạm đóng</span>':stock<=0?'<span class="bb-chip no"><svg class="bb-ic" viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg> Hết hàng</span>':'<span class="bb-chip ok"><svg class="bb-ic" viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg> Còn hàng</span>';
   box.innerHTML='<button class="bb-x" type="button" id="vklBbX"><svg class="bb-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Quay lại</button>'+
-   '<div class="bb-chips"><span class="bb-chip"><svg class="bb-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Túi mù</span>'+st+'</div>'+
+   '<div class="bb-chips"><span class="bb-chip"><svg class="bb-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Túi Mù 3K</span>'+st+'</div>'+
    '<img class="bb-img" src="banners/cat-tuimu-v2.jpg?v=1" alt="">'+
-   '<h2>Túi mù acc</h2><div class="bb-price">'+(info?fmt(info.price):"--")+' Xu</div>'+
+   '<h2>Túi Mù 3K</h2><div class="bb-price">'+(info?fmt(info.price):"--")+' Xu</div>'+
    '<ul class="bb-ul"><li>Mở túi nhận ngẫu nhiên 1 tài khoản</li></ul>'+
    '<div class="bb-card"><div class="bb-line"><span>Số lượng</span><div class="bb-qty"><button type="button" id="vklBbMi">−</button><input id="vklBbQ" type="number" min="1" max="50" value="'+qty+'" inputmode="numeric"><button type="button" id="vklBbPl">+</button></div></div>'+
    '<div class="bb-box"><div class="bb-r"><span>Đơn giá</span><b>'+(info?fmt(info.price):"--")+' Xu</b></div><div class="bb-r l"><span>Số lượng</span><b>× <span id="vklBbN">1</span></b></div>'+
