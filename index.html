@@ -4351,7 +4351,7 @@ if (transferUser) {
      <p class="muted" style="margin:0">Khám phá ưu đãi và nhận thêm quà từ VUKHONGLONG</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:16px">
-     <a href="wheel.html" aria-label="Mở vòng quay may mắn" style="position:relative;isolation:isolate;overflow:hidden;min-height:132px;display:flex;align-items:center;gap:16px;padding:18px;border:1px solid #9d8bff;border-radius:21px;background:radial-gradient(circle at 92% 10%,#a78bfa88 0,transparent 34%),linear-gradient(115deg,#21145c,#4b2ba8 58%,#7652dc);color:#fff;text-decoration:none!important;cursor:pointer;box-shadow:0 9px 22px #5335b833">
+     <a href="wheel.html" data-vkl-off="wheel" aria-hidden="true" tabindex="-1" aria-label="Mở vòng quay may mắn" style="position:relative;isolation:isolate;overflow:hidden;min-height:132px;display:flex;align-items:center;gap:16px;padding:18px;border:1px solid #9d8bff;border-radius:21px;background:radial-gradient(circle at 92% 10%,#a78bfa88 0,transparent 34%),linear-gradient(115deg,#21145c,#4b2ba8 58%,#7652dc);color:#fff;text-decoration:none!important;cursor:pointer;box-shadow:0 9px 22px #5335b833">
       <span aria-hidden="true" style="position:absolute;z-index:-1;right:-17px;bottom:-42px;font-size:145px;opacity:.10;transform:rotate(-14deg)">🎡</span>
       <span style="width:72px;height:72px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:21px;background:linear-gradient(145deg,#a78bfa,#6841df);border:1px solid #ffffff66;box-shadow:0 7px 18px #12083d66;font-size:42px">🎡</span>
       <span style="min-width:0;display:block;flex:1">
@@ -4362,6 +4362,7 @@ if (transferUser) {
        <span style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:20px;background:#fff;color:#5130b8;font-size:10px;font-weight:950">THAM GIA NGAY <span aria-hidden="true">➜</span></span>
       </span>
      </a>
+     <div class="vkl-ev-empty">Sự kiện mới sẽ sớm được cập nhật. Bạn quay lại sau nhé!</div>
     </div>
    </div>
   `;
@@ -4776,6 +4777,9 @@ XEM THÊM
 <p><b>VUKHONGLONG.IO.VN</b> là website <b>chung sức Liên Quân</b> tự động: đặt <b>rương SS</b>, <b>full sự kiện</b>, <b>vé theo mã sự kiện</b> và <b>mua acc clone Liên Quân</b> chỉ với vài thao tác. Nạp Xu bằng chuyển khoản hoặc quét mã QR, hệ thống cộng Xu tự động, đơn thường được xử lý trong khoảng 5–10 phút và theo dõi rõ ràng ngay trong mục <b>Đơn hàng</b>.</p>
 <p>Thành viên lên cấp theo số tiền nạp, cấp càng cao thì <b>giảm giá dịch vụ</b> và <b>cộng thêm Xu khi nạp</b> càng nhiều. Cần hỗ trợ, bạn nhắn Hỗ trợ khách hàng ngay trên website hoặc gửi email về vukhonglongg@gmail.com.</p>
 <div class="vi-kw"><span>chung sức liên quân</span><span>vukhonglong.io.vn</span><span>chéo mã chung sức</span><span>acc clone liên quân</span><span>nhập mã chung sức liên quân</span><span>dịch vụ chung sức liên quân</span><span>mua acc clone liên quân</span><span>hỗ trợ sự kiện</span></div></div>
+<style>/* Tạm ẩn Vòng quay may mắn, bật lại bằng cách xoá khối này */
+a[data-vkl-off="wheel"]{display:none!important}
+.vkl-ev-empty{padding:26px 16px;border:1px dashed #9d8bff88;border-radius:18px;text-align:center;color:#c9c2ee;font-weight:700;font-size:14px}</style>
 <section id="vklKbSec" class="vkl-kbsec"><div class="kb-h"><h2>Kiến thức Chung Sức Liên Quân</h2><button type="button" onclick="window.vklKbOpen()">Xem tất cả ›</button></div><div id="kbCards"></div></section>
 </section>
 <style>
