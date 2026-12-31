@@ -14528,6 +14528,9 @@ body:not(.dark) #vklFlash .vf-price{background:none;-webkit-text-fill-color:#d42
 /* Flash Sale: banner + danh sách 1 cột */
 #vklFlash .vf-hero2{margin:10px 0 14px;padding:20px 20px 22px;border-radius:26px;color:#fff;background:linear-gradient(120deg,#3b5bf0,#5a4be6 55%,#7a4fe8);box-shadow:0 10px 28px #4c3fd855}
 #vklFlash .vf-hero2-chip{display:inline-block;padding:8px 16px;border-radius:99px;border:1px solid #ffffff4d;background:#ffffff26;font-size:13px;font-weight:900}
+#vklFlash .vf-hero2-chip{display:inline-flex;align-items:center;gap:10px}
+#vklFlash .vf-dot{width:12px;height:12px;border-radius:50%;background:#2fe6a6;box-shadow:0 0 0 3px #2fe6a644,0 0 10px #2fe6a6;flex:none;animation:vfDot 1.6s ease-in-out infinite}
+@keyframes vfDot{0%,100%{opacity:1}50%{opacity:.45}}
 #vklFlash .vf-hero2 b{display:block;margin:14px 0 6px;font-size:26px;line-height:1.2;font-weight:950}
 #vklFlash .vf-hero2 p{margin:0;font-size:15px;line-height:1.5;opacity:.92}
 #vklFlash .vf-grid{grid-template-columns:1fr;gap:18px}
@@ -14609,7 +14612,7 @@ body:not(.dark) #vklFlash .vf-price{background:none;-webkit-text-fill-color:#d42
   }
   function shop(){
     var w=h('div');
-    w.appendChild(h('div',{class:'vf-hero2'},h('span',{class:'vf-hero2-chip',text:'● Flash Sale · số lượng có hạn'}),h('b',{text:'Săn giá ưu đãi'}),h('p',{text:'Nạp sẵn Xu, thấy sản phẩm ưng ý thì bấm MUA NGAY. Hết lượt là hết, nhanh tay nhé!'})));
+    w.appendChild(h('div',{class:'vf-hero2'},h('span',{class:'vf-hero2-chip'},h('i',{class:'vf-dot'}),'Flash Sale · số lượng có hạn'),h('b',{text:'Săn giá ưu đãi'}),h('p',{text:'Nạp sẵn Xu, thấy sản phẩm ưng ý thì bấm MUA NGAY. Hết lượt là hết, nhanh tay nhé!'})));
     var regN=cache.list.filter(isReg).length;
     var chips=h('div',{class:'vf-chips'});
     [['all','Tất cả',cache.list.length],['clone','Acc Clone',cache.list.filter(isClone).length],['reg','Acc reg',regN]].forEach(function(c){
