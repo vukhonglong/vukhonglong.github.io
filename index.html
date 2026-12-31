@@ -15294,6 +15294,39 @@ body.dark.product-open #orderSection .summary div{background:#141b30;border:1px 
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<script>
+/* Nút quay lại của điện thoại: đóng cửa sổ phủ (Kiến thức, Flash Sale, Túi mù, Điều khoản, các trang mở dạng modal) thay vì rời khỏi trang */
+(function(){
+ var SID="ov"+Date.now()+Math.random(),pushed=false,closing=false;
+ var LIST=[
+  ["vklKb","show",function(){if(window.vklKbClose)window.vklKbClose()}],
+  ["vklFlash","on",function(){var b=document.getElementById("vfBack");if(b)b.click()}],
+  ["vklBbOv","on",function(){var b=document.getElementById("vklBbX");if(b)b.click();else{var o=document.getElementById("vklBbOv");o.classList.remove("on");document.body.style.overflow=""}}],
+  ["vklLegal","show",function(){if(window.vklLegalClose)window.vklLegalClose()}],
+  ["modal","show",function(){if(window.closeModal)window.closeModal()}]
+ ];
+ function isOpen(x){var e=document.getElementById(x[0]);return !!(e&&e.classList.contains(x[1]))}
+ function anyOpen(){return LIST.some(isOpen)}
+ function sync(){
+  if(closing)return;
+  var o=anyOpen();
+  if(o&&!pushed){try{history.pushState({vklOv:1,sid:SID},"");pushed=true}catch(e){}}
+  else if(!o&&pushed){pushed=false;if(history.state&&history.state.vklOv&&history.state.sid===SID){try{history.back()}catch(e){}}}
+ }
+ LIST.forEach(function(x){
+  var e=document.getElementById(x[0]);if(!e)return;
+  new MutationObserver(sync).observe(e,{attributes:true,attributeFilter:["class"]});
+ });
+ window.addEventListener("popstate",function(ev){
+  var own=ev.state&&ev.state.vklOv&&ev.state.sid===SID;
+  if(own)return;
+  if(!pushed)return;
+  pushed=false;closing=true;
+  try{LIST.forEach(function(x){if(isOpen(x))x[2]()})}catch(e){}
+  closing=false;
+ });
+})();
+</script>
 </body>
 
 <style id="vkl-policy-dark-theme">
