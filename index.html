@@ -14721,7 +14721,7 @@ body:not(.dark) #vklFlash .vf-ribbon{background:#5a4be61a;color:#4b3fd0}
               nt=nt.slice(0,80);
               if(!price||price<1){lm.style.color='#ff8a8a';lm.textContent='Giá không hợp lệ, hãy nhập số Xu.';return}
               lm.style.color='#9fb0ff';lm.textContent='Đang lưu...';
-              act(function(){return rpc('flash_update',{p_id:l.id,p_title:nt,p_desc:edd.value,p_price:price,p_auto:ea.value}).catch(function(e){lm.style.color='#ff8a8a';lm.textContent='Lỗi: '+err(e);throw e})},'Đã lưu thay đổi.')}}));
+              act(function(){return rpc('flash_update',{p_id:l.id,p_title:nt,p_desc:edd.value,p_price:price,p_auto:ea.value}).then(async function(res){var my=await rpc('flash_my'),row=((my&&my.listings)||[]).filter(function(x){return x.id===l.id})[0];if(row&&Number(row.price)!==price)throw new Error('Máy chủ trả lời OK nhưng giá vẫn là '+row.price+' (bạn nhập '+price+'). Kết quả máy chủ: '+JSON.stringify(res));return res}).catch(function(e){lm.style.color='#ff8a8a';lm.textContent='Lỗi: '+err(e);throw e})},'Đã lưu thay đổi.')}}));
             ed.appendChild(lm);
           }});
           r.appendChild(h('div',{class:'vf-btns'},cache.isAdmin?editBtn:null,h('button',{class:'vf-btn alt',type:'button',text:'HUỶ TIN',onclick:function(){if(confirm('Huỷ tin này?'))act(function(){return rpc('flash_cancel',{p_id:l.id})},'Đã huỷ tin.')}})));
