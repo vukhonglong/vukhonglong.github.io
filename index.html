@@ -14525,6 +14525,21 @@ body:not(.dark) #vklFlash .vf-card{background:#fff;border-color:#0000001a}
 #vklFlash .vf-price{font-size:18px;font-weight:950;background:linear-gradient(180deg,#fff0a8,#ffb52e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #ffb52e66)}
 body:not(.dark) #vklFlash .vf-price{background:none;-webkit-text-fill-color:#d4202c;color:#d4202c;filter:none}
 #vklFlash .vf-btn:not(.alt):not(.ok){background:linear-gradient(120deg,#ff8a1e,#e11d63);border-color:#ffd27a88;box-shadow:0 5px 14px #e11d6355,inset 0 1px 0 #ffffff55}
+/* Flash Sale: banner + danh sách 1 cột */
+#vklFlash .vf-hero2{margin:10px 0 14px;padding:20px 20px 22px;border-radius:26px;color:#fff;background:linear-gradient(120deg,#3b5bf0,#5a4be6 55%,#7a4fe8);box-shadow:0 10px 28px #4c3fd855}
+#vklFlash .vf-hero2-chip{display:inline-block;padding:8px 16px;border-radius:99px;border:1px solid #ffffff4d;background:#ffffff26;font-size:13px;font-weight:900}
+#vklFlash .vf-hero2 b{display:block;margin:14px 0 6px;font-size:26px;line-height:1.2;font-weight:950}
+#vklFlash .vf-hero2 p{margin:0;font-size:15px;line-height:1.5;opacity:.92}
+#vklFlash .vf-grid{grid-template-columns:1fr;gap:18px}
+#vklFlash .vf-card{border-radius:24px;box-shadow:0 8px 22px #1b254022}
+#vklFlash .vf-img{aspect-ratio:16/10}
+#vklFlash .vf-ribbon{left:auto;right:14px;top:14px;padding:7px 14px;font-size:12px;background:#ffffffd9;color:#4b3fd0;box-shadow:0 3px 12px #0003}
+#vklFlash .vf-info{padding:16px 18px 18px;gap:8px}
+#vklFlash .vf-info .vf-lbl{display:none}
+#vklFlash .vf-info b{font-size:19px;line-height:1.3}
+#vklFlash .vf-info p{font-size:14.5px;opacity:.7;-webkit-line-clamp:2}
+#vklFlash .vf-price{font-size:21px;margin-top:2px}
+#vklFlash .vf-info .vf-btn{margin-top:6px;padding:13px 14px;font-size:15px;border-radius:14px}
 .vf-sel{width:100%;box-sizing:border-box;margin:6px 0;padding:11px;border-radius:11px;border:1px solid #ffffff2a;background:#0e1424;color:#fff;font-size:14px;font-family:inherit}
 </style>
 <div id="vklFlash" role="dialog" aria-label="Flash Sale"><div class="vf-top"><button type="button" id="vfBack"><svg class="bb-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Quay lại</button><h2>⚡ FLASH SALE</h2><span style="width:78px"></span></div>
@@ -14594,7 +14609,7 @@ body:not(.dark) #vklFlash .vf-price{background:none;-webkit-text-fill-color:#d42
   }
   function shop(){
     var w=h('div');
-    w.appendChild(h('div',{class:'vf-hero'},h('span',{class:'vf-hero-bolt',text:'⚡'}),h('div',{},h('b',{text:'FLASH SALE'}))));
+    w.appendChild(h('div',{class:'vf-hero2'},h('span',{class:'vf-hero2-chip',text:'● Flash Sale · số lượng có hạn'}),h('b',{text:'Săn giá ưu đãi'}),h('p',{text:'Nạp sẵn Xu, thấy sản phẩm ưng ý thì bấm MUA NGAY. Hết lượt là hết, nhanh tay nhé!'})));
     var regN=cache.list.filter(isReg).length;
     var chips=h('div',{class:'vf-chips'});
     [['all','Tất cả',cache.list.length],['clone','Acc Clone',cache.list.filter(isClone).length],['reg','Acc reg',regN]].forEach(function(c){
