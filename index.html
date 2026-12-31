@@ -2642,7 +2642,7 @@ function showServiceCategory(category, shouldScroll = true, fromHistory = false)
  if(!document.body.classList.contains("cat-open")){ vklCatScroll = window.scrollY; }
  document.body.classList.add("cat-open");
  document.body.classList.toggle("cat-clone", category === "clone");
- if(!fromHistory){ try{ history.pushState({ vklCat: category }, ""); }catch(e){} }
+ if(!fromHistory){ try{ history.pushState({ vklCat: category, sid: VKL_SID }, ""); }catch(e){} }
  clearSelectedService();
  const cards = Array.from(document.querySelectorAll("#serviceList .service"));
  cards.forEach(card => {
@@ -2657,6 +2657,8 @@ function showServiceCategory(category, shouldScroll = true, fromHistory = false)
 }
 
 let vklCatScroll = 0;
+const VKL_SID = String(Date.now()) + Math.random();
+function vklOwnState(k){ return !!(history.state && history.state[k] && history.state.sid === VKL_SID); }
 // Acc Clone: bấm MUA NGAY thì hiện phần mua ngay bên dưới, không sang trang khác.
 function buyHere(type){
  choose(type);
@@ -2666,7 +2668,7 @@ function buyHere(type){
  }, 60);
 }
 function showServiceCategories(){
- if (history.state && history.state.vklCat) { history.back(); return; }
+ if (vklOwnState("vklCat")) { history.back(); return; }
  exitServiceCategory();
 }
 function exitServiceCategory(){
@@ -2693,7 +2695,7 @@ function openProductPage(type){
  if (!PRODUCT_PAGES[type]) return choose(type);
  productPageScroll = window.scrollY;
  showProductPage(type);
- history.pushState({ vklProduct: type }, "");
+ history.pushState({ vklProduct: type, sid: VKL_SID }, "");
 }
 
 function showProductPage(type){
@@ -2880,14 +2882,15 @@ function hideProductPage(){
 }
 
 function leaveProductPage(){
- if (history.state && history.state.vklProduct) history.back();
+ if (vklOwnState("vklProduct")) history.back();
  else hideProductPage();
 }
 
 // Nút/vuốt "quay lại" của trình duyệt cũng đóng trang sản phẩm.
 window.addEventListener("popstate", event => {
- const type = event.state && event.state.vklProduct;
- const cat = event.state && event.state.vklCat;
+ const own = event.state && event.state.sid === VKL_SID;
+ const type = own && event.state.vklProduct;
+ const cat = own && event.state.vklCat;
  if (type && PRODUCT_PAGES[type]) showProductPage(type);
  else if (cat) { hideProductPage(); showServiceCategory(cat, false, true); }
  else { hideProductPage(); if (document.body.classList.contains("cat-open")) exitServiceCategory(); }
