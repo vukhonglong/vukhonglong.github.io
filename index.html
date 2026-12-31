@@ -14712,13 +14712,17 @@ body:not(.dark) #vklFlash .vf-ribbon{background:#5a4be61a;color:#4b3fd0}
             etype.value=isReg(l)?'reg':isClone(l)?'clone':'n';
             ed.appendChild(et);ed.appendChild(etype);ed.appendChild(ep);ed.appendChild(edd);
             ed.appendChild(h('div',{style:'margin-top:6px;font-weight:800;color:#8f9bff;font-size:12px',text:'⚡ THÔNG TIN TỰ GIAO ACC (ẨN)'}));ed.appendChild(ea);
+            var lm=h('div',{style:'margin-top:8px;font-size:13px;font-weight:800;line-height:1.4'});
             ed.appendChild(h('button',{class:'vf-btn',type:'button',style:'width:100%;margin-top:6px',text:'LƯU THAY ĐỔI',onclick:function(){
               var price=Math.floor(Number(String(ep.value).replace(/[^0-9]/g,'')));
               var nt=String(et.value||'').replace(/^\s*(Acc reg|Acc Clone)\s*·\s*/i,'');
               if(etype.value==='reg'&&!/(^|[^a-z0-9])reg([^a-z0-9]|$)/i.test(nt))nt='Acc reg · '+nt;
               if(etype.value==='clone'&&!/(^|[^a-z0-9])clone([^a-z0-9]|$)/i.test(nt))nt='Acc Clone · '+nt;
               nt=nt.slice(0,80);
-              act(function(){return rpc('flash_update',{p_id:l.id,p_title:nt,p_desc:edd.value,p_price:price,p_auto:ea.value})},'Đã lưu thay đổi.')}}));
+              if(!price||price<1){lm.style.color='#ff8a8a';lm.textContent='Giá không hợp lệ, hãy nhập số Xu.';return}
+              lm.style.color='#9fb0ff';lm.textContent='Đang lưu...';
+              act(function(){return rpc('flash_update',{p_id:l.id,p_title:nt,p_desc:edd.value,p_price:price,p_auto:ea.value}).catch(function(e){lm.style.color='#ff8a8a';lm.textContent='Lỗi: '+err(e);throw e})},'Đã lưu thay đổi.')}}));
+            ed.appendChild(lm);
           }});
           r.appendChild(h('div',{class:'vf-btns'},cache.isAdmin?editBtn:null,h('button',{class:'vf-btn alt',type:'button',text:'HUỶ TIN',onclick:function(){if(confirm('Huỷ tin này?'))act(function(){return rpc('flash_cancel',{p_id:l.id})},'Đã huỷ tin.')}})));
           r.appendChild(ed);
