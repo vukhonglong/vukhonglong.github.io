@@ -71,6 +71,8 @@
 #vklHn .hn-scene svg{width:100%;height:100%;display:block}\
 #vklHn .hn-st{animation:hnTw 3s ease-in-out infinite}\
 @keyframes hnTw{0%,100%{opacity:.25}50%{opacity:1}}\
+#vklHn .hn-scene2{display:none}\
+@media (orientation:landscape){#vklHn .hn-scene{display:none}#vklHn .hn-scene2{display:block}#vklHn .hn-ln{display:none}}\
 #vklHn .hn-ln{position:absolute;width:30px;height:40px;border-radius:42% 42% 46% 46%;background:linear-gradient(180deg,#ffd590,#ec6f2c);box-shadow:0 0 18px #ff9f4aaa;animation:hnFl 7s ease-in-out infinite alternate;opacity:.9}\
 #vklHn .hn-ln:before{content:'';position:absolute;left:8px;right:8px;top:-5px;height:6px;border-radius:3px;background:#7a3b12}\
 #vklHn .hn-ln:after{content:'';position:absolute;left:14px;width:2px;top:40px;height:14px;background:linear-gradient(#ffb84d,transparent)}\
@@ -185,6 +187,25 @@
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
 
   /* cảnh nền tự vẽ: bầu trời đêm, trăng, núi, sóng, đèn lồng */
+var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>'+
+'<linearGradient id="hlS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121848"/><stop offset=".55" stop-color="#2d3278"/><stop offset="1" stop-color="#8a5a98"/></linearGradient>'+
+'<radialGradient id="hlM" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6de"/><stop offset=".75" stop-color="#ffe3ac"/><stop offset="1" stop-color="#ffc57a" stop-opacity="0"/></radialGradient>'+
+'<linearGradient id="hlL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd590"/><stop offset="1" stop-color="#ec6f2c"/></linearGradient>'+
+'<linearGradient id="hlW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46a0c8"/><stop offset="1" stop-color="#17508a"/></linearGradient>'+
+'<linearGradient id="hlW2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6fa6"/><stop offset="1" stop-color="#0d2f66"/></linearGradient>'+
+'</defs><rect width="800" height="400" fill="url(#hlS)"/>'+
+'<circle cx="40" cy="30" r="1.2" fill="#fff" opacity=".7"/><circle cx="120" cy="80" r="1" fill="#fff" opacity=".7"/><circle cx="210" cy="20" r="1.4" fill="#fff" opacity=".7"/><circle cx="380" cy="60" r="1" fill="#fff" opacity=".7"/><circle cx="560" cy="25" r="1.2" fill="#fff" opacity=".7"/><circle cx="610" cy="70" r="1" fill="#fff" opacity=".7"/><circle cx="760" cy="30" r="1.3" fill="#fff" opacity=".7"/><circle cx="700" cy="160" r="1" fill="#fff" opacity=".7"/><circle cx="90" cy="150" r="1" fill="#fff" opacity=".7"/><circle cx="330" cy="130" r="1" fill="#fff" opacity=".7"/>'+
+'<circle cx="430" cy="215" r="120" fill="url(#hlM)" opacity=".6"/><circle cx="430" cy="215" r="82" fill="#fff0cc"/>'+
+'<path d="M250 250 Q330 195 430 235 Q540 190 640 250 L640 300 L250 300Z" fill="#e9a25a" opacity=".55"/>'+
+'<g fill="#3a2a5e" opacity=".7"><rect x="352" y="232" width="12" height="26"/><path d="M344 234 L358 222 L372 234Z"/><path d="M347 246 L358 237 L369 246Z"/></g>'+
+'<path d="M0 0 H70 Q40 60 90 120 Q150 190 120 260 Q95 320 150 400 H0Z" fill="url(#hlW)" opacity=".95"/>'+
+'<path d="M20 90 Q70 110 60 160 Q50 200 100 230" stroke="#eaf6ff" stroke-width="5" fill="none" opacity=".8" stroke-linecap="round"/>'+
+'<path d="M0 300 Q120 240 230 300 T470 310 T800 290 V400 H0Z" fill="url(#hlW)"/>'+
+'<path d="M0 340 Q140 290 280 345 T560 345 T800 330 V400 H0Z" fill="url(#hlW2)"/>'+
+'<path d="M620 400 Q640 330 720 320 Q790 312 800 270 V400Z" fill="#f2e3c9" opacity=".85"/>'+
+'<path d="M0 60 Q60 40 110 70 Q150 50 190 75 Q130 95 60 85Z" fill="#f0a755" opacity=".85"/>'+
+'<path d="M620 60 Q690 35 760 70 Q800 55 800 85 Q720 100 640 88Z" fill="#f0a755" opacity=".8"/>'+
+'<g transform="translate(300 60) scale(1)"><line x1="0" y1="-30" x2="0" y2="-6" stroke="#c9a15a" stroke-width="1.5"/><rect x="-11" y="-8" width="22" height="5" rx="2" fill="#8a4a1e"/><ellipse cx="0" cy="8" rx="13" ry="16" fill="url(#hlL)"/><rect x="-11" y="22" width="22" height="4" rx="2" fill="#8a4a1e"/><line x1="0" y1="26" x2="0" y2="44" stroke="#ffc46b" stroke-width="2"/><ellipse cx="0" cy="8" rx="20" ry="24" fill="#ff9f4a" opacity=".18"/></g><g transform="translate(470 90) scale(1.5)"><line x1="0" y1="-30" x2="0" y2="-6" stroke="#c9a15a" stroke-width="1.5"/><rect x="-11" y="-8" width="22" height="5" rx="2" fill="#8a4a1e"/><ellipse cx="0" cy="8" rx="13" ry="16" fill="url(#hlL)"/><rect x="-11" y="22" width="22" height="4" rx="2" fill="#8a4a1e"/><line x1="0" y1="26" x2="0" y2="44" stroke="#ffc46b" stroke-width="2"/><ellipse cx="0" cy="8" rx="20" ry="24" fill="#ff9f4a" opacity=".18"/></g><g transform="translate(650 40) scale(0.9)"><line x1="0" y1="-30" x2="0" y2="-6" stroke="#c9a15a" stroke-width="1.5"/><rect x="-11" y="-8" width="22" height="5" rx="2" fill="#8a4a1e"/><ellipse cx="0" cy="8" rx="13" ry="16" fill="url(#hlL)"/><rect x="-11" y="22" width="22" height="4" rx="2" fill="#8a4a1e"/><line x1="0" y1="26" x2="0" y2="44" stroke="#ffc46b" stroke-width="2"/><ellipse cx="0" cy="8" rx="20" ry="24" fill="#ff9f4a" opacity=".18"/></g><g transform="translate(720 110) scale(0.8)"><line x1="0" y1="-30" x2="0" y2="-6" stroke="#c9a15a" stroke-width="1.5"/><rect x="-11" y="-8" width="22" height="5" rx="2" fill="#8a4a1e"/><ellipse cx="0" cy="8" rx="13" ry="16" fill="url(#hlL)"/><rect x="-11" y="22" width="22" height="4" rx="2" fill="#8a4a1e"/><line x1="0" y1="26" x2="0" y2="44" stroke="#ffc46b" stroke-width="2"/><ellipse cx="0" cy="8" rx="20" ry="24" fill="#ff9f4a" opacity=".18"/></g><g transform="translate(60 300) scale(1.7)"><line x1="0" y1="-30" x2="0" y2="-6" stroke="#c9a15a" stroke-width="1.5"/><rect x="-11" y="-8" width="22" height="5" rx="2" fill="#8a4a1e"/><ellipse cx="0" cy="8" rx="13" ry="16" fill="url(#hlL)"/><rect x="-11" y="22" width="22" height="4" rx="2" fill="#8a4a1e"/><line x1="0" y1="26" x2="0" y2="44" stroke="#ffc46b" stroke-width="2"/><ellipse cx="0" cy="8" rx="20" ry="24" fill="#ff9f4a" opacity=".18"/></g><g transform="translate(420 30) scale(0.7)"><line x1="0" y1="-30" x2="0" y2="-6" stroke="#c9a15a" stroke-width="1.5"/><rect x="-11" y="-8" width="22" height="5" rx="2" fill="#8a4a1e"/><ellipse cx="0" cy="8" rx="13" ry="16" fill="url(#hlL)"/><rect x="-11" y="22" width="22" height="4" rx="2" fill="#8a4a1e"/><line x1="0" y1="26" x2="0" y2="44" stroke="#ffc46b" stroke-width="2"/><ellipse cx="0" cy="8" rx="20" ry="24" fill="#ff9f4a" opacity=".18"/></g><g transform="translate(150 50) scale(0.8)"><line x1="0" y1="-30" x2="0" y2="-6" stroke="#c9a15a" stroke-width="1.5"/><rect x="-11" y="-8" width="22" height="5" rx="2" fill="#8a4a1e"/><ellipse cx="0" cy="8" rx="13" ry="16" fill="url(#hlL)"/><rect x="-11" y="22" width="22" height="4" rx="2" fill="#8a4a1e"/><line x1="0" y1="26" x2="0" y2="44" stroke="#ffc46b" stroke-width="2"/><ellipse cx="0" cy="8" rx="20" ry="24" fill="#ff9f4a" opacity=".18"/></g></svg>';
   var SCENE = '<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
     '<linearGradient id="hnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a48"/><stop offset=".45" stop-color="#2a2f76"/><stop offset=".78" stop-color="#5d4091"/><stop offset="1" stop-color="#8b5094"/></linearGradient>' +
     '<radialGradient id="hnMoon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6de"/><stop offset=".7" stop-color="#ffe0a6"/><stop offset="1" stop-color="#ffc57a" stop-opacity=".0"/></radialGradient>' +
@@ -202,11 +223,12 @@
 
   root.innerHTML = DEFS;
   var scene = h("div", { class: "hn-scene", html: SCENE });
+  var scene2 = h("div", { class: "hn-scene hn-scene2", html: SCENE2 });
   [[8, 90, 7], [78, 190, 9], [14, 330, 8], [88, 420, 10], [50, 520, 6]].forEach(function (l, i) {
     var d = h("div", { class: "hn-ln", style: "left:" + l[0] + "%;top:" + l[1] + "px;animation-duration:" + l[2] + "s;animation-delay:-" + i + "s;transform:scale(" + (0.7 + (i % 3) * 0.25) + ")" });
     scene.appendChild(d);
   });
-  root.appendChild(scene);
+  root.appendChild(scene); root.appendChild(scene2);
   var wrapEl = h("div", { class: "hn-wrap" });
   root.appendChild(wrapEl);
   root.appendChild(h("div", { class: "hn-turn" },
