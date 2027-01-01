@@ -149,6 +149,26 @@
 #vklHn .hn-empty{text-align:center;opacity:.65;padding:22px 8px;font-weight:700}\
 #vklHn input.hn-in{width:100%;box-sizing:border-box;padding:11px;margin:6px 0;border-radius:12px;border:1px solid #ffffff33;background:#0b1126;color:#fff;font-size:14px;font-family:inherit}\
 #vklHn .hn-rules li{margin:0 0 8px;font-size:13.5px;line-height:1.5}\
+#vklHn .hn-rot{display:none;margin:4px 0 8px;padding:7px 10px;border-radius:12px;border:1px dashed #ffd27a99;background:#ffffff14;color:#ffe9a8;font-size:12.5px;font-weight:800;text-align:center}\
+@media (orientation:portrait){#vklHn .hn-rot{display:block}}\
+@media (orientation:landscape){\
+#vklHn .hn-top{padding:calc(env(safe-area-inset-top,0px) + 6px) 14px 2px 64px}\
+#vklHn .hn-logo{font-size:24px}\
+#vklHn .hn-res{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:68px;padding:0;width:330px;z-index:4}\
+#vklHn .hn-rc{padding:3px 5px 3px 8px}\
+#vklHn .hn-rail{gap:0;bottom:4px;overflow:auto;width:78px;scrollbar-width:none}\
+#vklHn .hn-dmq{width:34px;height:34px;margin:8px 0 3px}\
+#vklHn .hn-dmq .hn-ic{width:22px;height:22px}\
+#vklHn .hn-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);column-gap:18px;align-content:start;padding:0 14px 20px 88px}\
+#vklHn .hn-stage>.hn-prizes{grid-column:1;grid-row:1;margin-top:4px}\
+#vklHn .hn-stage>.hn-meds{grid-column:1;grid-row:2;margin:26px 0 0}\
+#vklHn .hn-stage>.hn-cab{grid-column:2;grid-row:1/span 3;margin:0;width:100%}\
+#vklHn .hn-stage>.hn-rot{display:none}\
+#vklHn .hn-arch{width:104px}#vklHn .hn-arch.big{width:116px}\
+#vklHn .hn-base{padding:8px 6px 8px}#vklHn .hn-pills{margin-bottom:8px}\
+#vklHn .hn-go{padding:5px 10px 8px;font-size:19px}\
+#vklHn .hn-msg{margin:6px 2px 0;min-height:16px}\
+}\
 #vklHn .hn-pop{position:absolute;inset:0;z-index:9;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px}\
 #vklHn .hn-pop>div{width:100%;max-width:340px;border-radius:26px;padding:22px 18px;text-align:center;background:linear-gradient(180deg,#fff6dc,#f5dca0);color:#5a2a00;border:2px solid #ffd27a;box-shadow:0 14px 40px #000a}\
 #vklHn .hn-pop h4{margin:0 0 8px;font-size:20px;font-weight:950;color:#c9461a}\
@@ -456,6 +476,7 @@
     if (S.admin) rail.appendChild(dm("adm", "Quản lý", "empty"));
 
     var stage = h("div", { class: "hn-stage" });
+    stage.appendChild(h("div", { class: "hn-rot", text: "Xoay ngang điện thoại để xem giao diện đầy đủ như trong game." }));
     stage.appendChild(h("div", { class: "hn-prizes" },
       arch("free1", "Miễn phí 1 mã Rương SS", "Giải nhì"),
       arch("free2", "Miễn phí 1 mã Full SK", "Giải nhất", true),
