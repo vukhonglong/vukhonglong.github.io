@@ -149,6 +149,13 @@
 #vklHn .hn-empty{text-align:center;opacity:.65;padding:22px 8px;font-weight:700}\
 #vklHn input.hn-in{width:100%;box-sizing:border-box;padding:11px;margin:6px 0;border-radius:12px;border:1px solid #ffffff33;background:#0b1126;color:#fff;font-size:14px;font-family:inherit}\
 #vklHn .hn-rules li{margin:0 0 8px;font-size:13.5px;line-height:1.5}\
+#vklHn .hn-turn{display:none;position:absolute;inset:0;z-index:60;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:linear-gradient(180deg,#1b1f55,#0d0f30);color:#ffe9a8}\
+#vklHn .hn-turn b{font-size:20px;font-weight:950}#vklHn .hn-turn span{font-size:14px;font-weight:700;opacity:.85;line-height:1.5}\
+#vklHn .hn-ph{width:64px;height:108px;border:5px solid #ffd27a;border-radius:14px;position:relative;animation:hnTurn 2.4s ease-in-out infinite}\
+#vklHn .hn-ph:after{content:'';position:absolute;left:50%;bottom:6px;width:18px;height:4px;margin-left:-9px;border-radius:3px;background:#ffd27a}\
+@keyframes hnTurn{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}\
+#vklHn .hn-turn button{margin-top:6px;padding:9px 22px;border-radius:14px;border:2px solid #ffd27a;background:#5a3420;color:#ffe9a8;font-weight:900;font-size:14px}\
+@media (orientation:portrait){#vklHn .hn-turn{display:flex}}\
 #vklHn .hn-rot{display:none;margin:4px 0 8px;padding:7px 10px;border-radius:12px;border:1px dashed #ffd27a99;background:#ffffff14;color:#ffe9a8;font-size:12.5px;font-weight:800;text-align:center}\
 @media (orientation:portrait){#vklHn .hn-rot{display:block}}\
 @media (orientation:landscape){\
@@ -202,6 +209,11 @@
   root.appendChild(scene);
   var wrapEl = h("div", { class: "hn-wrap" });
   root.appendChild(wrapEl);
+  root.appendChild(h("div", { class: "hn-turn" },
+    h("div", { class: "hn-ph" }),
+    h("b", { text: "Hãy xoay ngang điện thoại" }),
+    h("span", { text: "Sự kiện Hội Ngộ cần xoay ngang màn hình. Nhớ tắt khóa xoay màn hình của iPhone (Trung tâm điều khiển)." }),
+    h("button", { type: "button", text: "Đóng", onclick: function () { if (window.vklHn) window.vklHn.close(); } })));
 
 /* ---------- dữ liệu ---------- */
   async function load() {
@@ -521,6 +533,7 @@
   var api = {
     open: function () {
       root.classList.add("on"); document.body.style.overflow = "hidden";
+      try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {}); } catch (e) {}
       S.sheet = null;
       if (!S.info) wrapEl.appendChild(h("div", { class: "hn-empty", style: "margin-top:40vh", text: "Đang tải..." }));
       load();
