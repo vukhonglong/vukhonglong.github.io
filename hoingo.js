@@ -215,50 +215,50 @@
 ";
 
 /* Giao dien Hoi Ngo mobile: hien thi doc, khong bat xoay ngang */
-CSS += "\\
-#vklHn{background:#10183f}\\
-#vklHn .hn-turn{display:none!important}\\
-#vklHn .hn-wrap{overflow:hidden;background:linear-gradient(180deg,#10183f22,#11183c55)}\\
-#vklHn .hn-scene,#vklHn .hn-scene2{opacity:1}\\
-@media (orientation:portrait){\\
-#vklHn .hn-top{padding:calc(env(safe-area-inset-top,0px) + 9px) 14px 7px}\\
-#vklHn .hn-logo{font-size:26px;letter-spacing:1px}\\
-#vklHn .hn-res{padding:3px 12px 9px;gap:9px}\\
-#vklHn .hn-main{display:flex;flex-direction:column;min-height:0;overflow:auto;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}\\
-#vklHn .hn-rail{position:relative;inset:auto;width:auto;display:flex;flex-direction:row;justify-content:space-evenly;align-items:center;gap:3px;padding:3px 7px 8px;z-index:3}\\
-#vklHn .hn-dm{min-width:0;flex:1}\\
-#vklHn .hn-dmq{width:38px;height:38px;margin:3px auto 4px;border-radius:11px}\\
-#vklHn .hn-dmq .hn-ic{width:23px;height:23px}\\
-#vklHn .hn-dml{font-size:9px;padding:3px 5px;white-space:normal;text-align:center;line-height:1.15;min-height:22px;display:flex;align-items:center;justify-content:center}\\
-#vklHn .hn-stage{position:relative;inset:auto;overflow:visible;display:flex;flex-direction:column;gap:8px;padding:2px 12px 18px}\\
-#vklHn .hn-stage>.hn-rot{display:none!important}\\
-#vklHn .hn-prizes{gap:7px;margin:5px 0 0;align-items:flex-end}\\
-#vklHn .hn-arch{flex:1;min-width:0;width:auto;padding:12px 4px 20px;border-radius:40px 40px 13px 13px}\\
-#vklHn .hn-arch.big{width:auto;margin-top:0;padding-top:15px}\\
-#vklHn .hn-arch .hn-ic{width:38px;height:38px}\\
-#vklHn .hn-arch.big .hn-ic{width:44px;height:44px}\\
-#vklHn .hn-arch small{font-size:10px;min-height:27px}\\
-#vklHn .hn-rb{font-size:11px;bottom:-10px}\\
-#vklHn .hn-meds{gap:15px;margin:9px 0 0}\\
-#vklHn .hn-med{width:42px;height:42px}\\
-#vklHn .hn-cab{width:100%;max-width:360px;margin:4px auto 0;padding-top:12px}\\
-#vklHn .hn-roof{height:25px}\\
-#vklHn .hn-frame{padding:24px 8px 0}\\
-#vklHn .hn-col{height:104px}\\
-#vklHn .hn-cell{height:88px}\\
-#vklHn .hn-cell .hn-ic{width:44px;height:44px}\\
-#vklHn .hn-base{padding:10px 5px 9px}\\
-#vklHn .hn-pills{gap:8px;margin-bottom:9px}\\
-#vklHn .hn-pill{flex:1;padding:8px 7px;font-size:12px}\\
-#vklHn .hn-go{font-size:19px;padding:10px}\\
-#vklHn .hn-msg{margin-top:7px}\\
-}\\
-@media (max-width:370px) and (orientation:portrait){\\
-#vklHn .hn-dmq{width:33px;height:33px}\\
-#vklHn .hn-dml{font-size:8px}\\
-#vklHn .hn-arch small{font-size:9px}\\
-#vklHn .hn-pill{font-size:11px}\\
-}\\
+CSS += "\
+#vklHn{background:#10183f}\
+#vklHn .hn-turn{display:none!important}\
+#vklHn .hn-wrap{overflow:hidden;background:linear-gradient(180deg,#10183f22,#11183c55)}\
+#vklHn .hn-scene,#vklHn .hn-scene2{opacity:1}\
+@media (orientation:portrait){\
+#vklHn .hn-top{padding:calc(env(safe-area-inset-top,0px) + 9px) 14px 7px}\
+#vklHn .hn-logo{font-size:26px;letter-spacing:1px}\
+#vklHn .hn-res{padding:3px 12px 9px;gap:9px}\
+#vklHn .hn-main{display:flex;flex-direction:column;min-height:0;overflow:auto;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}\
+#vklHn .hn-rail{position:relative;inset:auto;width:auto;display:flex;flex-direction:row;justify-content:space-evenly;align-items:center;gap:3px;padding:3px 7px 8px;z-index:3}\
+#vklHn .hn-dm{min-width:0;flex:1}\
+#vklHn .hn-dmq{width:38px;height:38px;margin:3px auto 4px;border-radius:11px}\
+#vklHn .hn-dmq .hn-ic{width:23px;height:23px}\
+#vklHn .hn-dml{font-size:9px;padding:3px 5px;white-space:normal;text-align:center;line-height:1.15;min-height:22px;display:flex;align-items:center;justify-content:center}\
+#vklHn .hn-stage{position:relative;inset:auto;overflow:visible;display:flex;flex-direction:column;gap:8px;padding:2px 12px 18px}\
+#vklHn .hn-stage>.hn-rot{display:none!important}\
+#vklHn .hn-prizes{gap:7px;margin:5px 0 0;align-items:flex-end}\
+#vklHn .hn-arch{flex:1;min-width:0;width:auto;padding:12px 4px 20px;border-radius:40px 40px 13px 13px}\
+#vklHn .hn-arch.big{width:auto;margin-top:0;padding-top:15px}\
+#vklHn .hn-arch .hn-ic{width:38px;height:38px}\
+#vklHn .hn-arch.big .hn-ic{width:44px;height:44px}\
+#vklHn .hn-arch small{font-size:10px;min-height:27px}\
+#vklHn .hn-rb{font-size:11px;bottom:-10px}\
+#vklHn .hn-meds{gap:15px;margin:9px 0 0}\
+#vklHn .hn-med{width:42px;height:42px}\
+#vklHn .hn-cab{width:100%;max-width:360px;margin:4px auto 0;padding-top:12px}\
+#vklHn .hn-roof{height:25px}\
+#vklHn .hn-frame{padding:24px 8px 0}\
+#vklHn .hn-col{height:104px}\
+#vklHn .hn-cell{height:88px}\
+#vklHn .hn-cell .hn-ic{width:44px;height:44px}\
+#vklHn .hn-base{padding:10px 5px 9px}\
+#vklHn .hn-pills{gap:8px;margin-bottom:9px}\
+#vklHn .hn-pill{flex:1;padding:8px 7px;font-size:12px}\
+#vklHn .hn-go{font-size:19px;padding:10px}\
+#vklHn .hn-msg{margin-top:7px}\
+}\
+@media (max-width:370px) and (orientation:portrait){\
+#vklHn .hn-dmq{width:33px;height:33px}\
+#vklHn .hn-dml{font-size:8px}\
+#vklHn .hn-arch small{font-size:9px}\
+#vklHn .hn-pill{font-size:11px}\
+}\
 ";
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
 
