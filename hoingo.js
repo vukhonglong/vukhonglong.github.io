@@ -255,7 +255,7 @@ CSS += "\
 #vklHn .hn-arch small{font-size:9px}\
 #vklHn .hn-pill{font-size:11px}\
 }\
-#vklHn{background-color:#10183f;background-image:linear-gradient(180deg,rgba(8,13,40,.38),rgba(8,13,40,.58)),url('https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/CD12974F-25AA-4F1D-8E47-EC402EBDB94F.png');background-size:cover;background-position:center center;background-repeat:no-repeat}\
+#vklHn{background-color:#10183f;background-image:linear-gradient(180deg,rgba(8,13,40,.08),rgba(8,13,40,.16)),url('https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/CD12974F-25AA-4F1D-8E47-EC402EBDB94F.png');background-size:cover;background-position:center center;background-repeat:no-repeat}\
 #vklHn .hn-scene{display:none!important}\
 #vklHn .hn-wrap{background:transparent!important}\
 #vklHn .hn-main{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden;padding-bottom:0}\
@@ -265,7 +265,7 @@ CSS += "\
 #vklHn .hn-dmq .hn-ic{width:21px;height:21px}\
 #vklHn .hn-dml{font-size:9px;padding:3px 4px;white-space:normal;text-align:center;line-height:1.1;min-height:20px}\
 #vklHn .hn-stage{position:absolute;isolation:isolate;inset:46px 0 0 0;flex:none;width:100%;height:auto;max-height:none;min-height:0;overflow:visible;padding:0;margin:0;background:none!important;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;touch-action:pan-y}\
-#vklHn .hn-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:url('https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/FF66B227-B5A8-4434-BFB7-B7BD60DFD940.png') calc(50% + 3%) center/70% 70% no-repeat;pointer-events:none;-webkit-user-drag:none;user-select:none}\
+#vklHn .hn-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:url('https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/FF66B227-B5A8-4434-BFB7-B7BD60DFD940.png') calc(50% + 3%) center/70% 70% no-repeat;pointer-events:none;-webkit-user-drag:none;user-select:none;filter:contrast(1.08) saturate(1.12)}\
 #vklHn .hn-stage>.hn-rot{display:none!important}\
 #vklHn .hn-prizes{position:absolute;left:16.5%;top:16%;width:37%;height:40%;display:block;margin:0;pointer-events:none}\
 #vklHn .hn-arch{position:absolute;display:block;width:30%;height:84%;min-width:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#713516}\
@@ -312,6 +312,7 @@ CSS += "\
 #vklHn .hn-pet{position:absolute;top:-20px;width:11px;height:11px;border-radius:50% 0 50% 0;pointer-events:none;opacity:.9;animation:hnFall linear infinite}\
 @keyframes hnFall{to{transform:translate(40px,110vh) rotate(540deg)}}\
 @media (prefers-reduced-motion:reduce){#vklHn .hn-pet,#vklHn .hn-ln2{animation:none}}\
+@media (orientation:landscape){#vklHn .hn-top{padding-left:calc(env(safe-area-inset-left,0px) + 14px);padding-right:calc(env(safe-area-inset-right,0px) + 14px)}#vklHn .hn-res{right:calc(env(safe-area-inset-right,0px) + 68px)}}\
 #vklHn .hn-col .hn-cs{opacity:0}\
 #vklHn.hn-spinning .hn-col .hn-cs{opacity:1}\
 #vklHn .hn-idle{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .2s}\
@@ -460,6 +461,15 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
   }
 
 
+  var mvOld = null;
+  function fullBleed(on) {
+    try {
+      var mv = document.querySelector('meta[name="viewport"]');
+      if (!mv) return;
+      if (on) { if (mvOld === null) mvOld = mv.getAttribute("content") || ""; if (!/viewport-fit/.test(mvOld)) mv.setAttribute("content", mvOld + ", viewport-fit=cover"); }
+      else if (mvOld !== null) { mv.setAttribute("content", mvOld); mvOld = null; }
+    } catch (e) {}
+  }
   var KLAB = { spin: "Vé quay", xu: "Xu", empty: "Chúc may mắn", free1: "Free Rương SS", free2: "Free Full SK" };
   function selFrame() {
     var ns = "http://www.w3.org/2000/svg", d = document.createElement("div");
@@ -824,14 +834,14 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
   /* ---------- mở / đóng ---------- */
   var api = {
     open: function () {
-      root.classList.add("on"); document.body.style.overflow = "hidden";
+      root.classList.add("on"); document.body.style.overflow = "hidden"; fullBleed(true);
       try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {}); } catch (e) {}
       S.sheet = null;
       if (!S.info) wrapEl.appendChild(h("div", { class: "hn-empty", style: "margin-top:40vh", text: "Đang tải..." }));
       load();
     },
     close: function () {
-      root.classList.remove("on"); document.body.style.overflow = "";
+      root.classList.remove("on"); document.body.style.overflow = ""; fullBleed(false);
     },
     _state: S
   };
