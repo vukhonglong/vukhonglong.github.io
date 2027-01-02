@@ -288,6 +288,7 @@ CSS += "\
 #vklHn .hn-go{position:absolute;left:19%;top:80%;width:62%;height:16%;padding:0;border:0;border-radius:28px;background:transparent;color:transparent;font-size:0;box-shadow:none;text-shadow:none}\
 #vklHn .hn-go small,#vklHn .hn-go div{opacity:0;font-size:0}\
 #vklHn .hn-msg{position:absolute;left:0;right:0;top:100%;margin:2px 0 0;min-height:16px;font-size:11px;color:#ffe9a8}\
+#vklHn .hn-arch small,#vklHn .hn-arch .hn-ic,#vklHn .hn-idle{display:none!important}\
 #vklHn .hn-col .hn-cs{opacity:0}\
 #vklHn.hn-spinning .hn-col .hn-cs{opacity:1}\
 #vklHn .hn-idle{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .2s}\
