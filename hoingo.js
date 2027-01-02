@@ -296,6 +296,9 @@ CSS += "\
 #vklHn .hn-trk{position:absolute;left:50%;top:0;bottom:0;display:flex;align-items:center;will-change:transform}\
 #vklHn .hn-rcard{box-sizing:border-box;flex:none;width:var(--cw);height:var(--ch);margin-right:var(--cg);border-radius:14px;border:3px solid #f3c14f;background:linear-gradient(180deg,#fff3cf,#ffdc95 60%,#ffe9b8);box-shadow:inset 0 0 0 3px #b01c32,inset 0 0 0 5px #ffe9a8,0 4px 12px #0007;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#8a0f22;font-weight:950}\
 #vklHn .hn-rcard .hn-ic{width:56%;height:auto;aspect-ratio:1}\
+#vklHn .hn-rcard.hn-image-card{padding:7px;gap:5px}\
+#vklHn .hn-rcard.hn-image-card img{display:block;width:100%;height:calc(100% - 24px);min-height:0;object-fit:contain;border-radius:8px}\
+#vklHn .hn-rcard.hn-image-card small{font-size:clamp(10px,1.3vw,15px);line-height:1.15}\
 #vklHn .hn-rcard small{font-size:clamp(10px,1.6vw,14px);line-height:1.15;padding:0 4px}\
 #vklHn .hn-rcard.win{animation:hnWin .5s ease-out 2}\
 @keyframes hnWin{50%{transform:scale(1.08);box-shadow:0 0 26px #fff0b0}}\
@@ -485,10 +488,21 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     var H = root.clientHeight || 390, bh = Math.round(H * 0.56), ch = Math.round(bh * 0.74), cw = Math.round(ch * 0.74), cg = Math.round(cw * 0.16);
     var winKind = kindOfPrize(prize), pool = ["empty", "spin", "xu", "free1", "free2", "xu", "spin", "empty"];
     var N = 34, target = 28, trk = h("div", { class: "hn-trk" }), cards = [];
+    var landscapeBanners = [
+      "17551079-4479-4C6F-AB9C-06337D598AF0.png",
+      "2A721DBC-F3BF-4977-845A-879EAA06ABE1.png",
+      "5647AA9A-4212-43AF-A5B7-43931CCA8615.png",
+      "CE2B3EEB-78F6-4829-B1DD-EA90C5C6BFB5.png"
+    ];
+    var showBannerCards = window.matchMedia && window.matchMedia("(orientation: landscape)").matches;
     for (var i = 0; i < N; i++) {
       var k = i === target ? winKind : pool[Math.floor(Math.random() * pool.length)];
       var lab = i === target ? String((prize && prize.label) || KLAB[k]) : KLAB[k];
-      var c = h("div", { class: "hn-rcard" }, icon(k), h("small", { text: lab }));
+      var c = showBannerCards
+        ? h("div", { class: "hn-rcard hn-image-card" },
+            h("img", { src: "https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/" + landscapeBanners[i % landscapeBanners.length], alt: "" }),
+            h("small", { text: lab }))
+        : h("div", { class: "hn-rcard" }, icon(k), h("small", { text: lab }));
       cards.push(c); trk.appendChild(c);
     }
     var band = h("div", { class: "hn-band" }, trk, h("div", { class: "hn-sf l" }), h("div", { class: "hn-sf r" }), selFrame());
