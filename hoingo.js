@@ -52,7 +52,7 @@
     '</defs></svg>';
   var ICON = {
     spin: '<svg viewBox="0 0 64 64"><g transform="rotate(-18 32 32)"><path d="M10 18h44v10a4 4 0 0 0 0 8v10H10V36a4 4 0 0 0 0-8z" fill="url(#hnGold)" stroke="#b96a0c" stroke-width="2"/><path d="M32 22l3.2 6.6 7.2 1-5.2 5 1.3 7.2L32 38.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1z" fill="#c9590c"/></g></svg>',
-    bells: '<svg viewBox="0 0 64 64"><defs><linearGradient id="hnBellGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".55" stop-color="#ffc43d"/><stop offset="1" stop-color="#d98216"/></linearGradient></defs><g fill="url(#hnBellGold)" stroke="#9a570e" stroke-width="2.4" stroke-linejoin="round"><path d="M7 42c4-5 5-10 5-18 0-9 5-15 13-15s13 6 13 15c0 8 1 13 5 18H7Z"/><path d="M28 42c4-5 5-10 5-18 0-9 5-15 13-15s13 6 13 15c0 8 1 13 5 18H28Z"/></g><g fill="#b96a0c"><circle cx="25" cy="47" r="4"/><circle cx="46" cy="47" r="4"/></g><path d="M19 8c2-4 6-5 10-4M40 8c2-4 6-5 10-4" fill="none" stroke="#fff2c2" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    bells: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="#ffc43d" stroke="#8f4b0b" stroke-width="3" stroke-linejoin="round"><path d="M5 43c5-5 6-11 6-20C11 11 18 5 27 5s16 6 16 18c0 9 1 15 6 20H5Z"/><path d="M24 43c5-5 6-11 6-20 0-12 7-18 16-18s16 6 16 18c0 9 1 15 6 20H24Z"/></g><path d="M18 48c2 8 15 8 17 0M37 48c2 8 15 8 17 0" fill="none" stroke="#ffd978" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="44" r="4" fill="#b96a0c"/><circle cx="46" cy="44" r="4" fill="#b96a0c"/></svg>',
     xu: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="url(#hnGold)" stroke="#b96a0c" stroke-width="2.5"/><circle cx="32" cy="32" r="16.5" fill="none" stroke="#c9780f" stroke-width="2" stroke-dasharray="3 3"/><text x="32" y="38" text-anchor="middle" font-size="17" font-weight="900" fill="#9a4d06" font-family="Arial,sans-serif">XU</text></svg>',
     empty: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="#ffffff55" stroke="#c9b48a" stroke-width="2.5" stroke-dasharray="5 5"/><path d="M24 32h16" stroke="#c9b48a" stroke-width="3" stroke-linecap="round"/></svg>',
     free1: '<svg viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="26" rx="3" fill="url(#hnTeal)" stroke="#0c6f63" stroke-width="2"/><rect x="9" y="21" width="46" height="10" rx="3" fill="url(#hnTeal)" stroke="#0c6f63" stroke-width="2"/><rect x="29" y="21" width="6" height="33" fill="url(#hnRed)"/><path d="M32 21c-8-12-18-4-8 0zM32 21c8-12 18-4 8 0z" fill="none" stroke="#d6284a" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -134,6 +134,9 @@
 #vklHn .hn-pb{overflow:auto;-webkit-overflow-scrolling:touch;padding:4px 14px calc(env(safe-area-inset-bottom,0px) + 22px)}\
 #vklHn .hn-card{border-radius:20px;border:1px solid #ffd27a55;background:#ffffff10;padding:14px;margin-bottom:12px}\
 #vklHn .hn-buy{display:flex;align-items:center;gap:10px;flex-wrap:wrap}\
+ #vklHn .hn-buy>.hn-ic{display:block!important;visibility:visible!important;opacity:1!important;width:54px!important;height:54px!important;flex:0 0 54px!important}\\
+ #vklHn .hn-buy>.hn-ic svg{display:block!important;width:100%!important;height:100%!important}\\
+ #vklHn .hn-dmq>.hn-ic{display:block!important;visibility:visible!important;opacity:1!important}\\
 #vklHn .hn-buy h3{margin:0 0 2px;font-size:16px}\
 #vklHn .hn-qty{display:flex;gap:8px;margin:10px 0}\
 #vklHn .hn-qty button{flex:1;padding:10px 0;border-radius:12px;border:1px solid #ffffff33;background:#ffffff12;color:#fff;font-weight:900;font-size:15px;font-family:inherit}\
