@@ -178,6 +178,7 @@
 #vklHn .hn-pop>div{width:100%;max-width:340px;border-radius:26px;padding:22px 18px;text-align:center;background:linear-gradient(180deg,#fff6dc,#f5dca0);color:#5a2a00;border:2px solid #ffd27a;box-shadow:0 14px 40px #000a}\
 #vklHn .hn-pop h4{margin:0 0 8px;font-size:20px;font-weight:950;color:#c9461a}\
 #vklHn .hn-pop .hn-ic{width:88px;height:88px;margin:6px 0}\
+#vklHn .hn-pop .hn-btn{background:linear-gradient(180deg,#e63a52,#a8132a);border:2px solid #f3c14f;color:#ffe9a8;text-shadow:0 1px 2px #5a0a16;box-shadow:0 4px 12px #a8132a88,inset 0 0 0 2px #ffffff22}\
 #vklHn .hn-pop p{margin:6px 0 14px;font-weight:800;line-height:1.45;font-size:15px}\
 @media (orientation:landscape){\
 #vklHn .hn-wrap{background:linear-gradient(90deg,#07132a22,#07132a08)}\
