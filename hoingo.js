@@ -287,6 +287,15 @@ CSS += "\
 #vklHn .hn-go{position:absolute;left:19%;top:80%;width:62%;height:16%;padding:0;border:0;border-radius:28px;background:transparent;color:transparent;font-size:0;box-shadow:none;text-shadow:none}\
 #vklHn .hn-go small,#vklHn .hn-go div{opacity:0;font-size:0}\
 #vklHn .hn-msg{position:absolute;left:0;right:0;top:100%;margin:2px 0 0;min-height:16px;font-size:11px;color:#ffe9a8}\
+@media (min-width:700px) and (orientation:landscape){\
+#vklHn{background-size:100% 100%,min(112%,calc(100vh*2.165*1.12)) auto;background-size:100% 100%,min(112%,calc(100dvh*2.165*1.12)) auto;background-position:center center,center bottom}\
+#vklHn .hn-rail{position:absolute;left:calc(env(safe-area-inset-left,0px) + 6px);top:6px;bottom:0;width:72px;max-width:none;margin:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:2px;padding:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;z-index:5}\
+#vklHn .hn-rail::-webkit-scrollbar{display:none}\
+#vklHn .hn-dm{flex:none;min-width:0;width:100%}\
+#vklHn .hn-dmq{width:30px;height:30px;margin:7px auto 3px;border-radius:8px}\
+#vklHn .hn-dmq .hn-ic{width:19px;height:19px}\
+#vklHn .hn-dml{font-size:9px;padding:2px 4px;min-height:0;line-height:1.1}\
+}\
 @media (min-width:700px){#vklHn .hn-stage{left:50%;right:auto;top:auto;bottom:0;width:min(112%,calc(100vh*2.165*1.12));width:min(112%,calc(100dvh*2.165*1.12));height:auto;aspect-ratio:1455/672;max-height:none;transform:translateX(-50%)}#vklHn .hn-rail{max-width:700px;margin:0 auto}#vklHn .hn-arch small{font-size:clamp(9px,1vw,14px)}}\
 ";
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
