@@ -429,7 +429,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     else if (k === "xu") { title = "Chúc mừng nhận được"; text = num(prize.amount) + " Xu đã được cộng vào ví của bạn."; }
     else { title = "Chúc mừng nhận được"; text = "Vé nằm trong mục Vé Free của bạn, dùng khi bạn đặt đơn Chung Sức."; }
     var pop = h("div", { class: "hn-pop" },
-      h("div", {}, h("h4", { text: title }), icon(k), h("b", { text: k === "empty" ? "" : prize.label, style: "display:block;font-size:18px" }),
+      h("div", {}, h("h4", { text: title }), h("img", { src: "https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/015DB578-1AFC-4A0E-BF53-2D1ECBA7F7F9.jpeg", alt: "Hình ảnh kết quả quay thưởng", style: "display:block;width:100%;max-height:260px;object-fit:contain;border-radius:14px;margin:8px auto" }), h("b", { text: k === "empty" ? "" : prize.label, style: "display:block;font-size:18px" }),
         h("p", { text: text + (spinsLeft != null ? " Còn " + num(spinsLeft) + " vé quay." : "") }),
         h("button", { class: "hn-btn full", type: "button", text: "Chạm để tiếp tục", onclick: function () { pop.remove(); } })));
     pop.onclick = function (e) { if (e.target === pop) pop.remove(); };
