@@ -287,6 +287,14 @@ CSS += "\
 #vklHn .hn-go{position:absolute;left:19%;top:80%;width:62%;height:16%;padding:0;border:0;border-radius:28px;background:transparent;color:transparent;font-size:0;box-shadow:none;text-shadow:none}\
 #vklHn .hn-go small,#vklHn .hn-go div{opacity:0;font-size:0}\
 #vklHn .hn-msg{position:absolute;left:0;right:0;top:100%;margin:2px 0 0;min-height:16px;font-size:11px;color:#ffe9a8}\
+#vklHn .hn-col .hn-cs{opacity:0}\
+#vklHn.hn-spinning .hn-col .hn-cs{opacity:1}\
+#vklHn .hn-idle{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .2s}\
+#vklHn.hn-spinning .hn-idle{opacity:0}\
+#vklHn .hn-idle-row{display:flex;align-items:center;height:100%;width:max-content;animation:hnMq 22s linear infinite}\
+#vklHn .hn-idle-row .hn-ic{flex:none;width:var(--ic,44px);height:var(--ic,44px);margin:0 calc(var(--ic,44px)*.55);opacity:.95}\
+@keyframes hnMq{from{transform:translateX(0)}to{transform:translateX(-50%)}}\
+@media (prefers-reduced-motion:reduce){#vklHn .hn-idle-row{animation:none}}\
 @media (min-width:700px) and (orientation:landscape){\
 #vklHn{background-size:100% 100%,min(112%,calc(100vh*2.165*1.12)) auto;background-size:100% 100%,min(112%,calc(100dvh*2.165*1.12)) auto;background-position:center center,center bottom}\
 #vklHn .hn-rail{position:absolute;left:calc(env(safe-area-inset-left,0px) + 6px);top:6px;bottom:0;width:72px;max-width:none;margin:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:2px;padding:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;z-index:5}\
@@ -371,6 +379,15 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
   function randKind() { return KINDS[Math.floor(Math.random() * KINDS.length)]; }
   function kindOfPrize(p) { return p && p.kind ? p.kind : "empty"; }
   function cellEl(k) { return h("div", { class: "hn-cell", style: "height:" + CH + "px" }, icon(k)); }
+  function idleRow() {
+    var kinds = ["spin", "xu", "free1", "empty", "free2", "xu", "spin", "free1"], row = h("div", { class: "hn-idle-row" });
+    for (var r = 0; r < 2; r++) kinds.forEach(function (k) { row.appendChild(icon(k)); });
+    return h("div", { class: "hn-idle" }, row);
+  }
+  function sizeIdle() {
+    var col = document.querySelector("#vklHn .hn-col"), idle = document.querySelector("#vklHn .hn-idle");
+    if (col && idle && col.clientHeight > 20) idle.style.setProperty("--ic", Math.round(col.clientHeight * 0.5) + "px");
+  }
   function measure(strips) { var p = strips[0] && strips[0].parentElement, hh = p ? p.clientHeight : 0; if (hh > 20) { CH = hh; VH = hh; } }
   function offY(idx) { return -(idx * CH) + (VH - CH) / 2; }
   function finalKinds(k) {
@@ -434,9 +451,10 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     }
     catch (e) { S.busy = false; btn.disabled = false; setMsg(errText(e), false); return; }
     var strips = [].slice.call(document.querySelectorAll("#vklHn .hn-cs"));
+    root.classList.add("hn-spinning");
     var finals = finalKinds(kindOfPrize(res.prize));
     spinCols(strips, finals, async function () {
-      S.busy = false; S.last = finals;
+      S.busy = false; S.last = finals; root.classList.remove("hn-spinning");
       popup(res.prize, res.spins);
       try { S.info = await rpc("hn_info"); } catch (e) {}
       try { S.wins = await rpc("hn_recent_wins"); } catch (e) {}
@@ -697,7 +715,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     if (closed || S.busy) go.disabled = true;
     stage.appendChild(h("div", { class: "hn-cab" }, h("div", { class: "hn-roof" }),
       h("div", { class: "hn-frame" },
-        h("div", { class: "hn-win" }, cols),
+        h("div", { class: "hn-win" }, cols, idleRow()),
         h("div", { class: "hn-base" },
           h("div", { class: "hn-pills" },
             h("button", { class: "hn-pill", type: "button", text: "Bảng giải", onclick: function () { openSheet("giai"); } }),
@@ -721,6 +739,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
       sh.querySelector(".hn-pb").scrollTop = keepPb;
     }
     buildIdle([].slice.call(stage.querySelectorAll(".hn-cs")));
+    sizeIdle();
     stage.scrollTop = keepStage;
   }
 
