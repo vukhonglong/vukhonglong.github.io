@@ -272,7 +272,7 @@ CSS += "\
 #vklHn .hn-arch:nth-child(2){left:31%;top:29%}\
 #vklHn .hn-arch:nth-child(3){left:64%;top:-8%}\
 #vklHn .hn-arch .hn-ic,#vklHn .hn-arch .hn-rb{display:none!important}\
-#vklHn .hn-arch{background:url('https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/7B98D543-A2DA-4389-96EC-39B43665362A.png') center/100% 100% no-repeat!important}\
+#vklHn .hn-arch{background-image:url('https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/7B98D543-A2DA-4389-96EC-39B43665362A.png')!important;background-size:76% 76%!important;background-position:center center!important;background-repeat:no-repeat!important}\
 #vklHn .hn-arch small{position:absolute;left:5%;right:5%;top:30%;min-height:0;margin:0;font-size:clamp(6px,1.65vw,10px);line-height:1.1;font-weight:900;text-align:center;color:#8b4b25;text-shadow:0 1px 1px #fff8}\
 #vklHn .hn-meds{display:none!important}\
 #vklHn .hn-stage>.hn-cab{position:absolute;left:58%;top:15%;width:32%;height:66%;max-width:none;margin:0;padding:0}\
