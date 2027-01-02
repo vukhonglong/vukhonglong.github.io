@@ -52,6 +52,7 @@
     '</defs></svg>';
   var ICON = {
     spin: '<svg viewBox="0 0 64 64"><g transform="rotate(-18 32 32)"><path d="M10 18h44v10a4 4 0 0 0 0 8v10H10V36a4 4 0 0 0 0-8z" fill="url(#hnGold)" stroke="#b96a0c" stroke-width="2"/><path d="M32 22l3.2 6.6 7.2 1-5.2 5 1.3 7.2L32 38.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1z" fill="#c9590c"/></g></svg>',
+    bells: '<svg viewBox="0 0 64 64"><defs><linearGradient id="hnBellGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".55" stop-color="#ffc43d"/><stop offset="1" stop-color="#d98216"/></linearGradient></defs><g fill="url(#hnBellGold)" stroke="#9a570e" stroke-width="2.4" stroke-linejoin="round"><path d="M7 42c4-5 5-10 5-18 0-9 5-15 13-15s13 6 13 15c0 8 1 13 5 18H7Z"/><path d="M28 42c4-5 5-10 5-18 0-9 5-15 13-15s13 6 13 15c0 8 1 13 5 18H28Z"/></g><g fill="#b96a0c"><circle cx="25" cy="47" r="4"/><circle cx="46" cy="47" r="4"/></g><path d="M19 8c2-4 6-5 10-4M40 8c2-4 6-5 10-4" fill="none" stroke="#fff2c2" stroke-width="2.5" stroke-linecap="round"/></svg>',
     xu: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="url(#hnGold)" stroke="#b96a0c" stroke-width="2.5"/><circle cx="32" cy="32" r="16.5" fill="none" stroke="#c9780f" stroke-width="2" stroke-dasharray="3 3"/><text x="32" y="38" text-anchor="middle" font-size="17" font-weight="900" fill="#9a4d06" font-family="Arial,sans-serif">XU</text></svg>',
     empty: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="#ffffff55" stroke="#c9b48a" stroke-width="2.5" stroke-dasharray="5 5"/><path d="M24 32h16" stroke="#c9b48a" stroke-width="3" stroke-linecap="round"/></svg>',
     free1: '<svg viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="26" rx="3" fill="url(#hnTeal)" stroke="#0c6f63" stroke-width="2"/><rect x="9" y="21" width="46" height="10" rx="3" fill="url(#hnTeal)" stroke="#0c6f63" stroke-width="2"/><rect x="29" y="21" width="6" height="33" fill="url(#hnRed)"/><path d="M32 21c-8-12-18-4-8 0zM32 21c8-12 18-4 8 0z" fill="none" stroke="#d6284a" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -99,7 +100,7 @@
 #vklHn .hn-bd{position:absolute;right:-6px;top:3px;min-width:18px;height:18px;border-radius:9px;background:#e11d48;color:#fff;font-size:11px;font-weight:950;display:flex;align-items:center;justify-content:center;transform:rotate(-45deg)}\
 #vklHn .hn-stage{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 40px) 84px}\
 #vklHn .hn-prizes{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:8px;margin:6px 0 2px}\
-#vklHn .hn-arch{position:relative;width:88px;padding:14px 6px 22px;border-radius:44px 44px 16px 16px;border:2px solid #d98b4a;background:linear-gradient(180deg,#fff4d2,#f3cf8e);box-shadow:0 6px 16px #0007,inset 0 0 0 3px #fff8e6aa;text-align:center;color:#7a3b12}\
+#vklHn .hn-arch{position:relative;width:88px;padding:14px 6px 22px;border:0;background:transparent;box-shadow:none;border-radius:0;text-align:center;color:#fff3dc}\
 #vklHn .hn-arch.big{width:98px;margin-top:22px;padding-top:18px}\
 #vklHn .hn-arch .hn-ic{width:46px;height:46px}#vklHn .hn-arch.big .hn-ic{width:54px;height:54px}\
 #vklHn .hn-arch small{display:block;font-size:11px;font-weight:950;line-height:1.2;margin-top:2px;min-height:26px}\
@@ -760,7 +761,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     var buy = h("button", { class: "hn-btn full", type: "button", text: "MUA " + S.qty + " VÉ · " + num(i.spinPrice * S.qty) + " Xu", onclick: function () { doBuy(this); } });
     if (!i.enabled) buy.disabled = true;
     w.appendChild(h("div", { class: "hn-card" },
-      h("div", { class: "hn-buy" }, icon("spin", 40), h("div", {}, h("h3", { text: "Mua thêm vé quay" }), h("small", { text: num(i.spinPrice) + " Xu / vé", style: "opacity:.75" }))),
+      h("div", { class: "hn-buy" }, icon("bells", 40), h("div", {}, h("h3", { text: "Mua thêm vé quay" }), h("small", { text: num(i.spinPrice) + " Xu / vé", style: "opacity:.75" }))),
       h("div", { class: "hn-qty" }, qtys.map(function (q) { return h("button", { type: "button", class: S.qty === q ? "on" : "", text: "x" + q, onclick: function () { S.qty = q; render(); } }); })),
       buy));
     w.appendChild(h("div", { class: "hn-msg", id: "hnMsg2" }));
@@ -799,7 +800,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
         h("span", { class: "hn-dmq" }, icon(kind), badge ? h("span", { class: "hn-bd", text: String(badge) }) : null), h("span", { class: "hn-dml", text: label }));
       return b;
     }
-    var rail = h("div", { class: "hn-rail" }, dm("moc", "Mốc nạp", "spin"), dm("free", "Vé Free", "free1", vcount), dm("buy", "Mua vé", "xu"), dm(null, "Quay thưởng", "free2", 0, true));
+    var rail = h("div", { class: "hn-rail" }, dm("moc", "Mốc nạp", "spin"), dm("free", "Vé Free", "free1", vcount), dm("buy", "Mua vé", "bells"), dm(null, "Quay thưởng", "free2", 0, true));
     if (S.admin) rail.appendChild(dm("adm", "Quản lý", "empty"));
 
     var stage = h("div", { class: "hn-stage" });
