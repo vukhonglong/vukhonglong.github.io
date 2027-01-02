@@ -289,20 +289,28 @@ CSS += "\
 #vklHn .hn-go small,#vklHn .hn-go div{opacity:0;font-size:0}\
 #vklHn .hn-msg{position:absolute;left:0;right:0;top:100%;margin:2px 0 0;min-height:16px;font-size:11px;color:#ffe9a8}\
 #vklHn .hn-arch small,#vklHn .hn-arch .hn-ic,#vklHn .hn-idle{display:none!important}\
-#vklHn .hn-roll{position:absolute;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:rgba(5,8,28,.78);opacity:0;transition:opacity .25s}\
+#vklHn .hn-roll{position:absolute;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,rgba(90,12,26,.86),rgba(22,4,12,.93) 75%);opacity:0;transition:opacity .25s}\
 #vklHn .hn-roll.on{opacity:1}\
-#vklHn .hn-band{position:relative;width:min(86%,920px);height:var(--bh);overflow:hidden;border-top:3px solid #f0c27a;border-bottom:3px solid #f0c27a;background:linear-gradient(180deg,rgba(255,218,160,.30),rgba(255,190,110,.18) 50%,rgba(255,218,160,.30));box-shadow:0 0 40px #ff9a3c55}\
+#vklHn .hn-band{position:relative;width:min(86%,920px);height:var(--bh);overflow:hidden;border-top:4px solid #f3c14f;border-bottom:4px solid #f3c14f;background:linear-gradient(180deg,#7d1022,#b01c32 50%,#7d1022);box-shadow:inset 0 0 0 2px #6a0c1c,inset 0 0 40px #4a0814,0 0 46px #ffb83a66}\
 #vklHn .hn-trk{position:absolute;left:50%;top:0;bottom:0;display:flex;align-items:center;will-change:transform}\
-#vklHn .hn-rcard{flex:none;width:var(--cw);height:var(--ch);margin-right:var(--cg);border-radius:14px;border:2px solid #f3c98b;background:linear-gradient(180deg,#ffc77a,#f59a45 55%,#ffe0a8);box-shadow:inset 0 0 0 3px #fff3d6aa,0 4px 12px #0005;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#6a2f10;font-weight:950}\
+#vklHn .hn-rcard{box-sizing:border-box;flex:none;width:var(--cw);height:var(--ch);margin-right:var(--cg);border-radius:14px;border:3px solid #f3c14f;background:linear-gradient(180deg,#fff3cf,#ffdc95 60%,#ffe9b8);box-shadow:inset 0 0 0 3px #b01c32,inset 0 0 0 5px #ffe9a8,0 4px 12px #0007;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#8a0f22;font-weight:950}\
 #vklHn .hn-rcard .hn-ic{width:56%;height:auto;aspect-ratio:1}\
 #vklHn .hn-rcard small{font-size:clamp(10px,1.6vw,14px);line-height:1.15;padding:0 4px}\
 #vklHn .hn-rcard.win{animation:hnWin .5s ease-out 2}\
 @keyframes hnWin{50%{transform:scale(1.08);box-shadow:0 0 26px #fff0b0}}\
 #vklHn .hn-sel{position:absolute;left:50%;top:50%;width:calc(var(--cw) + 16px);height:calc(var(--ch) + 16px);margin:calc((var(--ch) + 16px)/-2) 0 0 calc((var(--cw) + 16px)/-2);pointer-events:none;filter:drop-shadow(0 0 10px #ff8a4c)}\
 #vklHn .hn-sel svg{width:100%;height:100%;overflow:visible}\
-#vklHn .hn-sf{position:absolute;top:0;bottom:0;width:13%;z-index:3;background:repeating-linear-gradient(90deg,#5a3420 0 6px,#3a2010 6px 9px);box-shadow:0 0 14px #000a}\
-#vklHn .hn-sf.l{left:0;border-radius:0 999px 999px 0/0 50% 50% 0}\
-#vklHn .hn-sf.r{right:0;border-radius:999px 0 0 999px/50% 0 0 50%}\
+#vklHn .hn-sf{position:absolute;top:0;bottom:0;width:13%;z-index:3;background:repeating-linear-gradient(90deg,#b01c32 0 6px,#8a1024 6px 9px);box-shadow:0 0 14px #000a}\
+#vklHn .hn-sf.l{left:0;border-radius:0 999px 999px 0/0 50% 50% 0;border-right:5px solid #f3c14f}\
+#vklHn .hn-sf.r{right:0;border-radius:999px 0 0 999px/50% 0 0 50%;border-left:5px solid #f3c14f}\
+#vklHn .hn-tet{position:absolute;left:50%;transform:translateX(-50%);top:calc(50% - var(--bh)/2 - 46px);padding:5px 22px;border-radius:999px;border:2px solid #f3c14f;background:linear-gradient(180deg,#c8233c,#8a0f22);color:#ffe9a8;font-weight:950;font-size:clamp(13px,2.2vw,18px);letter-spacing:.5px;box-shadow:0 3px 10px #0008;white-space:nowrap}\
+#vklHn .hn-ln2{position:absolute;top:calc(50% - var(--bh)/2 - 6px);width:46px;z-index:4;transform-origin:50% 0;animation:hnSw 3.2s ease-in-out infinite}\
+#vklHn .hn-ln2.a{left:calc(50% - min(86%,920px)/2 + 16px)}\
+#vklHn .hn-ln2.b{left:calc(50% + min(86%,920px)/2 - 62px);animation-delay:-1.6s}\
+@keyframes hnSw{50%{transform:rotate(7deg)}0%,100%{transform:rotate(-7deg)}}\
+#vklHn .hn-pet{position:absolute;top:-20px;width:11px;height:11px;border-radius:50% 0 50% 0;pointer-events:none;opacity:.9;animation:hnFall linear infinite}\
+@keyframes hnFall{to{transform:translate(40px,110vh) rotate(540deg)}}\
+@media (prefers-reduced-motion:reduce){#vklHn .hn-pet,#vklHn .hn-ln2{animation:none}}\
 #vklHn .hn-col .hn-cs{opacity:0}\
 #vklHn.hn-spinning .hn-col .hn-cs{opacity:1}\
 #vklHn .hn-idle{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .2s}\
@@ -473,7 +481,18 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
       cards.push(c); trk.appendChild(c);
     }
     var band = h("div", { class: "hn-band" }, trk, h("div", { class: "hn-sf l" }), h("div", { class: "hn-sf r" }), selFrame());
-    var ov = h("div", { class: "hn-roll" }, band);
+    var lant = '<svg viewBox="0 0 46 96" width="46"><line x1="23" y1="0" x2="23" y2="14" stroke="#f3c14f" stroke-width="2"/><rect x="15" y="12" width="16" height="6" rx="2" fill="#f3c14f"/><ellipse cx="23" cy="36" rx="20" ry="20" fill="#d62a42"/><path d="M23 16 C10 24 10 48 23 56 C36 48 36 24 23 16Z" fill="#ff5a6e" opacity=".55"/><rect x="15" y="54" width="16" height="6" rx="2" fill="#f3c14f"/><line x1="23" y1="60" x2="23" y2="92" stroke="#f3c14f" stroke-width="2.5"/><circle cx="23" cy="93" r="3.5" fill="#f3c14f"/><text x="23" y="42" text-anchor="middle" font-size="16" font-weight="900" fill="#ffe27a" font-family="serif">✦</text></svg>';
+    var ov = h("div", { class: "hn-roll" }, band,
+      h("div", { class: "hn-tet", text: "Vạn sự như ý" }),
+      h("div", { class: "hn-ln2 a", html: lant }), h("div", { class: "hn-ln2 b", html: lant }));
+    for (var pi = 0; pi < 16; pi++) {
+      var pet = h("span", { class: "hn-pet" });
+      pet.style.left = Math.round(Math.random() * 100) + "%";
+      pet.style.background = pi % 3 === 0 ? "#ff9ec0" : "#ffd23f";
+      pet.style.animationDuration = (5 + Math.random() * 5).toFixed(1) + "s";
+      pet.style.animationDelay = "-" + (Math.random() * 8).toFixed(1) + "s";
+      ov.appendChild(pet);
+    }
     ov.style.setProperty("--bh", bh + "px"); ov.style.setProperty("--ch", ch + "px"); ov.style.setProperty("--cw", cw + "px"); ov.style.setProperty("--cg", cg + "px");
     root.appendChild(ov);
     requestAnimationFrame(function () { ov.classList.add("on"); });
