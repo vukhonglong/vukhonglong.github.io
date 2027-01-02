@@ -168,10 +168,6 @@
 #vklHn .hn-rail{gap:0;bottom:4px;overflow:auto;width:78px;scrollbar-width:none}\
 #vklHn .hn-dmq{width:34px;height:34px;margin:8px 0 3px}\
 #vklHn .hn-dmq .hn-ic{width:22px;height:22px}\
-#vklHn .hn-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);column-gap:18px;align-content:start;padding:0 14px 20px 88px}\
-#vklHn .hn-stage>.hn-prizes{grid-column:1;grid-row:1;margin-top:4px}\
-#vklHn .hn-stage>.hn-meds{grid-column:1;grid-row:2;margin:26px 0 0}\
-#vklHn .hn-stage>.hn-cab{grid-column:2;grid-row:1/span 3;margin:0;width:100%}\
 #vklHn .hn-stage>.hn-rot{display:none}\
 #vklHn .hn-arch{width:104px}#vklHn .hn-arch.big{width:116px}\
 #vklHn .hn-base{padding:8px 6px 8px}#vklHn .hn-pills{margin-bottom:8px}\
@@ -279,7 +275,7 @@ CSS += "\
 #vklHn .hn-arch .hn-ic,#vklHn .hn-arch .hn-rb{display:none!important}\
 #vklHn .hn-arch small{position:absolute;left:5%;right:5%;top:30%;min-height:0;margin:0;font-size:clamp(6px,1.65vw,10px);line-height:1.1;font-weight:900;text-align:center;color:#8b4b25;text-shadow:0 1px 1px #fff8}\
 #vklHn .hn-meds{display:none!important}\
-#vklHn .hn-cab{position:absolute;left:58%;top:15%;width:32%;height:66%;max-width:none;margin:0;padding:0}\
+#vklHn .hn-stage>.hn-cab{position:absolute;left:58%;top:15%;width:32%;height:66%;max-width:none;margin:0;padding:0}\
 #vklHn .hn-roof{display:none!important}\
 #vklHn .hn-frame{position:absolute;inset:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}\
 #vklHn .hn-win{position:absolute;left:11%;top:4%;width:78%;height:47%;box-sizing:border-box;display:flex;gap:3%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}\
