@@ -483,7 +483,6 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     var band = h("div", { class: "hn-band" }, trk, h("div", { class: "hn-sf l" }), h("div", { class: "hn-sf r" }), selFrame());
     var lant = '<svg viewBox="0 0 46 96" width="46"><line x1="23" y1="0" x2="23" y2="14" stroke="#f3c14f" stroke-width="2"/><rect x="15" y="12" width="16" height="6" rx="2" fill="#f3c14f"/><ellipse cx="23" cy="36" rx="20" ry="20" fill="#d62a42"/><path d="M23 16 C10 24 10 48 23 56 C36 48 36 24 23 16Z" fill="#ff5a6e" opacity=".55"/><rect x="15" y="54" width="16" height="6" rx="2" fill="#f3c14f"/><line x1="23" y1="60" x2="23" y2="92" stroke="#f3c14f" stroke-width="2.5"/><circle cx="23" cy="93" r="3.5" fill="#f3c14f"/><text x="23" y="42" text-anchor="middle" font-size="16" font-weight="900" fill="#ffe27a" font-family="serif">✦</text></svg>';
     var ov = h("div", { class: "hn-roll" }, band,
-      h("div", { class: "hn-tet", text: "Vạn sự như ý" }),
       h("div", { class: "hn-ln2 a", html: lant }), h("div", { class: "hn-ln2 b", html: lant }));
     for (var pi = 0; pi < 16; pi++) {
       var pet = h("span", { class: "hn-pet" });
