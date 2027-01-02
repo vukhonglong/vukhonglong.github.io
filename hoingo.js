@@ -261,7 +261,37 @@ CSS += "\
 }\
 #vklHn{background-color:#10183f;background-image:linear-gradient(180deg,rgba(8,13,40,.38),rgba(8,13,40,.58)),url('https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/CD12974F-25AA-4F1D-8E47-EC402EBDB94F.png');background-size:cover;background-position:center center;background-repeat:no-repeat}\
 #vklHn .hn-scene{display:none!important}\
-#vklHn .hn-wrap{background:transparent!important}\
+#vklHn .hn-wrap{background:transparent!important}\\
+#vklHn .hn-main{display:flex;flex-direction:column;min-height:0;overflow:auto;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}\\
+#vklHn .hn-rail{position:relative;inset:auto;width:auto;display:flex;flex-direction:row;justify-content:space-evenly;align-items:center;gap:3px;padding:2px 7px 7px;z-index:3}\\
+#vklHn .hn-dm{min-width:0;flex:1}\\
+#vklHn .hn-dmq{width:34px;height:34px;margin:2px auto 3px}\\
+#vklHn .hn-dmq .hn-ic{width:21px;height:21px}\\
+#vklHn .hn-dml{font-size:9px;padding:3px 4px;white-space:normal;text-align:center;line-height:1.1;min-height:20px}\\
+#vklHn .hn-stage{position:relative;inset:auto;flex:none;width:100%;height:53.3vw;max-height:290px;min-height:195px;overflow:visible;padding:0;margin:0;background:url('https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/546ED980-9AEB-4C50-A50A-57E14F7A2629.png') center/100% 100% no-repeat}\\
+#vklHn .hn-stage>.hn-rot{display:none!important}\\
+#vklHn .hn-prizes{position:absolute;left:16.5%;top:16%;width:37%;height:40%;display:block;margin:0;pointer-events:none}\\
+#vklHn .hn-arch{position:absolute;display:block;width:30%;height:84%;min-width:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#713516}\\
+#vklHn .hn-arch:nth-child(1){left:0;top:24%}\\
+#vklHn .hn-arch:nth-child(2){left:31%;top:29%}\\
+#vklHn .hn-arch:nth-child(3){left:64%;top:-8%}\\
+#vklHn .hn-arch .hn-ic,#vklHn .hn-arch .hn-rb{display:none!important}\\
+#vklHn .hn-arch small{position:absolute;left:5%;right:5%;top:30%;min-height:0;margin:0;font-size:clamp(6px,1.65vw,10px);line-height:1.1;font-weight:900;text-align:center;color:#8b4b25;text-shadow:0 1px 1px #fff8}\\
+#vklHn .hn-meds{display:none!important}\\
+#vklHn .hn-cab{position:absolute;left:58%;top:15%;width:32%;height:66%;max-width:none;margin:0;padding:0}\\
+#vklHn .hn-roof{display:none!important}\\
+#vklHn .hn-frame{position:absolute;inset:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}\\
+#vklHn .hn-win{position:absolute;left:11%;top:4%;width:78%;height:47%;box-sizing:border-box;display:flex;gap:3%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}\\
+#vklHn .hn-col{height:100%;min-width:0;border:0;border-radius:10px;background:transparent;overflow:hidden}\\
+#vklHn .hn-cell{height:100%}\\
+#vklHn .hn-cell .hn-ic{width:78%;height:78%}\\
+#vklHn .hn-base{position:absolute;inset:0;padding:0;text-align:center}\\
+#vklHn .hn-pills{position:absolute;left:12%;top:63%;width:76%;height:12%;display:flex;gap:4%;margin:0}\\
+#vklHn .hn-pill{flex:1;min-width:0;height:100%;padding:0;border:0;border-radius:20px;background:transparent;color:transparent;font-size:0;text-shadow:none;box-shadow:none}\\
+#vklHn .hn-go{position:absolute;left:19%;top:80%;width:62%;height:16%;padding:0;border:0;border-radius:28px;background:transparent;color:transparent;font-size:0;box-shadow:none;text-shadow:none}\\
+#vklHn .hn-go small,#vklHn .hn-go div{opacity:0;font-size:0}\\
+#vklHn .hn-msg{position:absolute;left:0;right:0;top:100%;margin:2px 0 0;min-height:16px;font-size:11px;color:#ffe9a8}\\
+@media (min-width:700px){#vklHn .hn-stage{height:min(53.3vw,360px);max-height:360px}#vklHn .hn-rail{max-width:700px;margin:0 auto}#vklHn .hn-arch small{font-size:clamp(9px,1vw,14px)}}\\
 ";
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
 
