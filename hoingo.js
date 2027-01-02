@@ -153,8 +153,8 @@
 #vklHn .hn-rules li{margin:0 0 8px;font-size:13.5px;line-height:1.5}\
 #vklHn .hn-turn{display:none;position:absolute;inset:0;z-index:60;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:linear-gradient(180deg,#1b1f55,#0d0f30);color:#ffe9a8}\
 #vklHn .hn-turn b{font-size:20px;font-weight:950}#vklHn .hn-turn span{font-size:14px;font-weight:700;opacity:.85;line-height:1.5}\
-#vklHn .hn-ph{width:64px;height:108px;border:5px solid #ffd27a;border-radius:14px;position:relative;animation:hnTurn 2.4s ease-in-out infinite}\
-#vklHn .hn-ph:after{content:'';position:absolute;left:50%;bottom:6px;width:18px;height:4px;margin-left:-9px;border-radius:3px;background:#ffd27a}\
+#vklHn .hn-phone{width:64px;height:108px;border:5px solid #ffd27a;border-radius:14px;position:relative;animation:hnTurn 2.4s ease-in-out infinite}\
+#vklHn .hn-phone:after{content:'';position:absolute;left:50%;bottom:6px;width:18px;height:4px;margin-left:-9px;border-radius:3px;background:#ffd27a}\
 @keyframes hnTurn{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}\
 #vklHn .hn-turn button{margin-top:6px;padding:9px 22px;border-radius:14px;border:2px solid #ffd27a;background:#5a3420;color:#ffe9a8;font-weight:900;font-size:14px}\
 @media (orientation:portrait){#vklHn .hn-turn{display:flex}}\
@@ -378,7 +378,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
   var wrapEl = h("div", { class: "hn-wrap" });
   root.appendChild(wrapEl);
   root.appendChild(h("div", { class: "hn-turn" },
-    h("div", { class: "hn-ph" }),
+    h("div", { class: "hn-phone" }),
     h("b", { text: "Hãy xoay ngang điện thoại" }),
     h("span", { text: "Sự kiện Hội Ngộ cần xoay ngang màn hình. Nhớ tắt khóa xoay màn hình của iPhone (Trung tâm điều khiển)." }),
     h("button", { type: "button", text: "Đóng", onclick: function () { if (window.vklHn) window.vklHn.close(); } })));
