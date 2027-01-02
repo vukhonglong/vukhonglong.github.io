@@ -312,7 +312,7 @@ CSS += "\
 #vklHn .hn-pet{position:absolute;top:-20px;width:11px;height:11px;border-radius:50% 0 50% 0;pointer-events:none;opacity:.9;animation:hnFall linear infinite}\
 @keyframes hnFall{to{transform:translate(40px,110vh) rotate(540deg)}}\
 @media (prefers-reduced-motion:reduce){#vklHn .hn-pet,#vklHn .hn-ln2{animation:none}}\
-@media (orientation:landscape){#vklHn .hn-top{padding-left:calc(env(safe-area-inset-left,0px) + 14px);padding-right:calc(env(safe-area-inset-right,0px) + 14px)}#vklHn .hn-res{position:absolute;top:auto;right:auto;left:calc(env(safe-area-inset-left,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:auto;padding:0;gap:8px;z-index:7}}\
+@media (orientation:landscape){#vklHn .hn-top{padding-left:calc(env(safe-area-inset-left,0px) + 14px);padding-right:calc(env(safe-area-inset-right,0px) + 14px)}#vklHn .hn-res{position:absolute;top:auto;right:auto;left:calc(env(safe-area-inset-left,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:auto;padding:0;gap:8px;z-index:7}#vklHn .hn-res .hn-rc{flex:none;min-width:118px;width:max-content}#vklHn .hn-res .hn-rc b{flex:1 0 auto;min-width:3ch;overflow:visible;text-overflow:clip}#vklHn .hn-res .hn-rc:nth-child(2){min-width:150px}}\
 #vklHn .hn-col .hn-cs{opacity:0}\
 #vklHn.hn-spinning .hn-col .hn-cs{opacity:1}\
 #vklHn .hn-idle{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .2s}\
