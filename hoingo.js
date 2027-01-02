@@ -263,7 +263,7 @@ CSS += "\
 #vklHn .hn-dmq{width:34px;height:34px;margin:2px auto 3px}\
 #vklHn .hn-dmq .hn-ic{width:21px;height:21px}\
 #vklHn .hn-dml{font-size:9px;padding:3px 4px;white-space:normal;text-align:center;line-height:1.1;min-height:20px}\
-#vklHn .hn-stage{position:relative;isolation:isolate;inset:auto;flex:none;width:100%;height:43.5vw;max-height:260px;min-height:170px;overflow:visible;padding:0;margin:0;background:none!important;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;touch-action:pan-y}\
+#vklHn .hn-stage{position:relative;isolation:isolate;inset:auto;flex:1 1 auto;width:100%;height:calc(100vh - 150px);max-height:none;min-height:320px;overflow:visible;padding:0;margin:0;background:none!important;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;touch-action:pan-y}\
 #vklHn .hn-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:url('https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/546ED980-9AEB-4C50-A50A-57E14F7A2629.png') center/100% 100% no-repeat;pointer-events:none;-webkit-user-drag:none;user-select:none}\
 #vklHn .hn-stage>.hn-rot{display:none!important}\
 #vklHn .hn-prizes{position:absolute;left:16.5%;top:16%;width:37%;height:40%;display:block;margin:0;pointer-events:none}\
