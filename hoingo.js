@@ -213,7 +213,6 @@
 /* Giao dien Hoi Ngo mobile: hien thi doc, khong bat xoay ngang */
 CSS += "\
 #vklHn{background:#10183f}\
-#vklHn .hn-turn{display:none!important}\
 #vklHn .hn-wrap{overflow:hidden;background:linear-gradient(180deg,#10183f22,#11183c55)}\
 #vklHn .hn-scene,#vklHn .hn-scene2{opacity:1}\
 @media (orientation:portrait){\
@@ -362,7 +361,8 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
   var CH = 96, VH = 112;
   function randKind() { return KINDS[Math.floor(Math.random() * KINDS.length)]; }
   function kindOfPrize(p) { return p && p.kind ? p.kind : "empty"; }
-  function cellEl(k) { return h("div", { class: "hn-cell" }, icon(k)); }
+  function cellEl(k) { return h("div", { class: "hn-cell", style: "height:" + CH + "px" }, icon(k)); }
+  function measure(strips) { var p = strips[0] && strips[0].parentElement, hh = p ? p.clientHeight : 0; if (hh > 20) { CH = hh; VH = hh; } }
   function offY(idx) { return -(idx * CH) + (VH - CH) / 2; }
   function finalKinds(k) {
     if (k !== "empty") return [k, k, k, k];
@@ -371,6 +371,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     return a;
   }
   function buildIdle(strips) {
+    measure(strips);
     strips.forEach(function (el, c) {
       el.style.transition = "none"; el.textContent = "";
       for (var i = 0; i < 5; i++) el.appendChild(cellEl(i === 2 ? ((S.last && S.last[c]) || randKind()) : randKind()));
@@ -379,6 +380,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
   }
   function spinCols(strips, finals, done) {
     var L = 22, total = 26, longest = 0;
+    measure(strips);
     strips.forEach(function (el, c) {
       el.style.transition = "none"; el.textContent = "";
       for (var i = 0; i < total; i++) el.appendChild(cellEl(i === L ? finals[c] : randKind()));
