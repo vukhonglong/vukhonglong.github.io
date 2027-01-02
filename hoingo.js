@@ -183,6 +183,37 @@
 #vklHn .hn-pop h4{margin:0 0 8px;font-size:20px;font-weight:950;color:#c9461a}\
 #vklHn .hn-pop .hn-ic{width:88px;height:88px;margin:6px 0}\
 #vklHn .hn-pop p{margin:6px 0 14px;font-weight:800;line-height:1.45;font-size:15px}\
+#vklHn{background:#10183f url("/hoingo-background.webp") center center/cover no-repeat!important}\\
+#vklHn .hn-scene{display:none!important}\\
+@media (orientation:landscape){\\
+#vklHn .hn-wrap{background:linear-gradient(90deg,#07132a22,#07132a08)}\\
+#vklHn .hn-top{padding:calc(env(safe-area-inset-top,0px) + 5px) 2vw 0 2vw}\\
+#vklHn .hn-logo{font-size:clamp(18px,2vw,30px)}\\
+#vklHn .hn-res{top:calc(env(safe-area-inset-top,0px) + 8px);right:5vw;width:min(300px,28vw)}\\
+#vklHn .hn-rail{left:1vw;bottom:2vh;width:64px;gap:2px}\\
+#vklHn .hn-stage{grid-template-columns:minmax(0,1fr) minmax(290px,36%);column-gap:3vw;align-items:center;padding:2vh 5vw 3vh 7vw}\\
+#vklHn .hn-stage>.hn-prizes{gap:clamp(8px,1.5vw,24px);align-items:center;margin:0}\\
+#vklHn .hn-arch{width:clamp(82px,11vw,170px);padding:clamp(12px,2vh,24px) 8px 28px;border-radius:48px 48px 18px 18px}\\
+#vklHn .hn-arch.big{width:clamp(92px,12vw,185px);margin-top:3vh;padding-top:clamp(16px,2.5vh,30px)}\\
+#vklHn .hn-arch .hn-ic{width:clamp(42px,5vw,76px);height:clamp(42px,5vw,76px)}\\
+#vklHn .hn-arch.big .hn-ic{width:clamp(48px,5.5vw,84px);height:clamp(48px,5.5vw,84px)}\\
+#vklHn .hn-arch small{font-size:clamp(11px,1.15vw,17px)}\\
+#vklHn .hn-rb{font-size:clamp(12px,1.3vw,18px);padding:5px 2px}\\
+#vklHn .hn-stage>.hn-meds{gap:clamp(12px,3vw,42px);margin:5vh 0 0}\\
+#vklHn .hn-med{width:clamp(48px,7vw,104px);height:clamp(48px,7vw,104px)}\\
+#vklHn .hn-med .hn-ic{width:65%;height:65%}\\
+#vklHn .hn-stage>.hn-cab{max-width:none;width:100%;margin:0;padding-top:18px}\\
+#vklHn .hn-roof{height:clamp(24px,4vh,48px)}\\
+#vklHn .hn-frame{padding:clamp(20px,4vh,44px) 10px 0}\\
+#vklHn .hn-win{gap:clamp(5px,.8vw,12px);padding:clamp(7px,1vw,14px)}\\
+#vklHn .hn-col{height:clamp(110px,27vh,260px);border-radius:18px}\\
+#vklHn .hn-cell{height:clamp(92px,22vh,210px)}\\
+#vklHn .hn-cell .hn-ic{width:clamp(42px,5vw,72px);height:clamp(42px,5vw,72px)}\\
+#vklHn .hn-base{padding:clamp(10px,2vh,22px) 8px}\\
+#vklHn .hn-pills{gap:clamp(8px,1vw,16px);margin-bottom:clamp(8px,1.5vh,16px)}\\
+#vklHn .hn-pill{font-size:clamp(11px,1.1vw,16px);padding:clamp(6px,1vh,10px) clamp(10px,1.3vw,20px)}\\
+#vklHn .hn-go{font-size:clamp(17px,1.8vw,25px);padding:clamp(8px,1.5vh,16px)}\\
+}\\
 ";
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
 
