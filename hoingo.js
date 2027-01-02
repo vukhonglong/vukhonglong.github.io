@@ -134,9 +134,9 @@
 #vklHn .hn-pb{overflow:auto;-webkit-overflow-scrolling:touch;padding:4px 14px calc(env(safe-area-inset-bottom,0px) + 22px)}\
 #vklHn .hn-card{border-radius:20px;border:1px solid #ffd27a55;background:#ffffff10;padding:14px;margin-bottom:12px}\
 #vklHn .hn-buy{display:flex;align-items:center;gap:10px;flex-wrap:wrap}\
- #vklHn .hn-buy>.hn-ic{display:block!important;visibility:visible!important;opacity:1!important;width:54px!important;height:54px!important;flex:0 0 54px!important}\\
- #vklHn .hn-buy>.hn-ic svg{display:block!important;width:100%!important;height:100%!important}\\
- #vklHn .hn-dmq>.hn-ic{display:block!important;visibility:visible!important;opacity:1!important}\\
+ #vklHn .hn-buy>.hn-ic{display:block!important;visibility:visible!important;opacity:1!important;width:54px!important;height:54px!important;flex:0 0 54px!important}\
+ #vklHn .hn-buy>.hn-ic svg{display:block!important;width:100%!important;height:100%!important}\
+ #vklHn .hn-dmq>.hn-ic{display:block!important;visibility:visible!important;opacity:1!important}\
 #vklHn .hn-buy h3{margin:0 0 2px;font-size:16px}\
 #vklHn .hn-qty{display:flex;gap:8px;margin:10px 0}\
 #vklHn .hn-qty button{flex:1;padding:10px 0;border-radius:12px;border:1px solid #ffffff33;background:#ffffff12;color:#fff;font-weight:900;font-size:15px;font-family:inherit}\
