@@ -211,7 +211,7 @@
 #vklHn .hn-pills{gap:clamp(8px,1vw,16px);margin-bottom:clamp(8px,1.5vh,16px)}\
 #vklHn .hn-pill{font-size:clamp(11px,1.1vw,16px);padding:clamp(6px,1vh,10px) clamp(10px,1.3vw,20px)}\
 #vklHn .hn-go{font-size:clamp(17px,1.8vw,25px);padding:clamp(8px,1.5vh,16px)}\
-}\\
+}\
 ";
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
 
