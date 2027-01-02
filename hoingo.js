@@ -490,11 +490,13 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     var N = 34, target = 28, trk = h("div", { class: "hn-trk" }), cards = [];
     var blackBanner = "17551079-4479-4C6F-AB9C-06337D598AF0.png";
     var goldBanner = "7B98D543-A2DA-4389-96EC-39B43665362A.png";
+    var spinBanner = "5CAD0918-4181-40F4-A0BD-BC04D149A949.png";
+    var emptyBanner = "FEB227AC-A294-4AF8-8BCC-7221422A9306.png";
     var showBannerCards = window.matchMedia && window.matchMedia("(orientation: landscape)").matches;
     for (var i = 0; i < N; i++) {
       var k = i === target ? winKind : pool[Math.floor(Math.random() * pool.length)];
       var lab = i === target ? String((prize && prize.label) || KLAB[k]) : KLAB[k];
-      var banner = k === "free1" ? blackBanner : (k === "free2" ? goldBanner : "");
+      var banner = k === "free1" ? blackBanner : (k === "free2" ? goldBanner : (k === "spin" ? spinBanner : (k === "empty" ? emptyBanner : "")));
       var c = showBannerCards && banner
         ? h("div", { class: "hn-rcard hn-image-card" },
             h("img", { src: "https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/" + banner, alt: lab }),
