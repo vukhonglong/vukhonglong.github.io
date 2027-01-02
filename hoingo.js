@@ -257,13 +257,13 @@ CSS += "\
 #vklHn{background-color:#10183f;background-image:linear-gradient(180deg,rgba(8,13,40,.38),rgba(8,13,40,.58)),url('https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/CD12974F-25AA-4F1D-8E47-EC402EBDB94F.png');background-size:cover;background-position:center center;background-repeat:no-repeat}\
 #vklHn .hn-scene{display:none!important}\
 #vklHn .hn-wrap{background:transparent!important}\
-#vklHn .hn-main{display:flex;flex-direction:column;min-height:0;overflow:auto;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}\
+#vklHn .hn-main{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden;padding-bottom:0}\
 #vklHn .hn-rail{position:relative;inset:auto;width:auto;display:flex;flex-direction:row;justify-content:space-evenly;align-items:center;gap:3px;padding:2px 7px 7px;z-index:3}\
 #vklHn .hn-dm{min-width:0;flex:1}\
 #vklHn .hn-dmq{width:34px;height:34px;margin:2px auto 3px}\
 #vklHn .hn-dmq .hn-ic{width:21px;height:21px}\
 #vklHn .hn-dml{font-size:9px;padding:3px 4px;white-space:normal;text-align:center;line-height:1.1;min-height:20px}\
-#vklHn .hn-stage{position:relative;isolation:isolate;inset:auto;flex:1 1 auto;width:100%;height:calc(100vh - 150px);max-height:none;min-height:320px;overflow:visible;padding:0;margin:0;background:none!important;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;touch-action:pan-y}\
+#vklHn .hn-stage{position:absolute;isolation:isolate;inset:46px 0 0 0;flex:none;width:100%;height:auto;max-height:none;min-height:0;overflow:visible;padding:0;margin:0;background:none!important;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;touch-action:pan-y}\
 #vklHn .hn-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:url('https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/546ED980-9AEB-4C50-A50A-57E14F7A2629.png') center/100% 100% no-repeat;pointer-events:none;-webkit-user-drag:none;user-select:none}\
 #vklHn .hn-stage>.hn-rot{display:none!important}\
 #vklHn .hn-prizes{position:absolute;left:16.5%;top:16%;width:37%;height:40%;display:block;margin:0;pointer-events:none}\
