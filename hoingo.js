@@ -289,6 +289,20 @@ CSS += "\
 #vklHn .hn-go small,#vklHn .hn-go div{opacity:0;font-size:0}\
 #vklHn .hn-msg{position:absolute;left:0;right:0;top:100%;margin:2px 0 0;min-height:16px;font-size:11px;color:#ffe9a8}\
 #vklHn .hn-arch small,#vklHn .hn-arch .hn-ic,#vklHn .hn-idle{display:none!important}\
+#vklHn .hn-roll{position:absolute;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:rgba(5,8,28,.78);opacity:0;transition:opacity .25s}\
+#vklHn .hn-roll.on{opacity:1}\
+#vklHn .hn-band{position:relative;width:min(86%,920px);height:var(--bh);overflow:hidden;border-top:3px solid #f0c27a;border-bottom:3px solid #f0c27a;background:linear-gradient(180deg,rgba(255,218,160,.30),rgba(255,190,110,.18) 50%,rgba(255,218,160,.30));box-shadow:0 0 40px #ff9a3c55}\
+#vklHn .hn-trk{position:absolute;left:50%;top:0;bottom:0;display:flex;align-items:center;will-change:transform}\
+#vklHn .hn-rcard{flex:none;width:var(--cw);height:var(--ch);margin-right:var(--cg);border-radius:14px;border:2px solid #f3c98b;background:linear-gradient(180deg,#ffc77a,#f59a45 55%,#ffe0a8);box-shadow:inset 0 0 0 3px #fff3d6aa,0 4px 12px #0005;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#6a2f10;font-weight:950}\
+#vklHn .hn-rcard .hn-ic{width:56%;height:auto;aspect-ratio:1}\
+#vklHn .hn-rcard small{font-size:clamp(10px,1.6vw,14px);line-height:1.15;padding:0 4px}\
+#vklHn .hn-rcard.win{animation:hnWin .5s ease-out 2}\
+@keyframes hnWin{50%{transform:scale(1.08);box-shadow:0 0 26px #fff0b0}}\
+#vklHn .hn-sel{position:absolute;left:50%;top:50%;width:calc(var(--cw) + 16px);height:calc(var(--ch) + 16px);margin:calc((var(--ch) + 16px)/-2) 0 0 calc((var(--cw) + 16px)/-2);pointer-events:none;filter:drop-shadow(0 0 10px #ff8a4c)}\
+#vklHn .hn-sel svg{width:100%;height:100%;overflow:visible}\
+#vklHn .hn-sf{position:absolute;top:0;bottom:0;width:13%;z-index:3;background:repeating-linear-gradient(90deg,#5a3420 0 6px,#3a2010 6px 9px);box-shadow:0 0 14px #000a}\
+#vklHn .hn-sf.l{left:0;border-radius:0 999px 999px 0/0 50% 50% 0}\
+#vklHn .hn-sf.r{right:0;border-radius:999px 0 0 999px/50% 0 0 50%}\
 #vklHn .hn-col .hn-cs{opacity:0}\
 #vklHn.hn-spinning .hn-col .hn-cs{opacity:1}\
 #vklHn .hn-idle{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .2s}\
@@ -437,6 +451,49 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
   }
 
 
+  var KLAB = { spin: "Vé quay", xu: "Xu", empty: "Chúc may mắn", free1: "Free Rương SS", free2: "Free Full SK" };
+  function selFrame() {
+    var ns = "http://www.w3.org/2000/svg", d = document.createElement("div");
+    d.className = "hn-sel";
+    d.innerHTML = '<svg viewBox="0 0 100 140" preserveAspectRatio="none"><defs><linearGradient id="hnSg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ff0d0"/><stop offset=".5" stop-color="#ffb066"/><stop offset="1" stop-color="#ff6a3c"/></linearGradient></defs>' +
+      '<rect x="2" y="4" width="96" height="132" rx="10" fill="none" stroke="#ff9a5c" stroke-width="2.6"/>' +
+      '<path d="M14 4 C30 -8 46 6 58 2 C72 -4 86 4 96 22 C90 10 78 8 68 12 C54 18 40 4 28 8Z" fill="url(#hnSg)" opacity=".95"/>' +
+      '<path d="M86 136 C70 148 54 134 42 138 C28 144 14 136 4 118 C10 130 22 132 32 128 C46 122 60 136 72 132Z" fill="url(#hnSg)" opacity=".95"/>' +
+      '<path d="M50 -4 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z M50 134 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#fff6e0"/></svg>';
+    return d;
+  }
+  function rollerSpin(prize, done) {
+    var H = root.clientHeight || 390, bh = Math.round(H * 0.56), ch = Math.round(bh * 0.74), cw = Math.round(ch * 0.74), cg = Math.round(cw * 0.16);
+    var winKind = kindOfPrize(prize), pool = ["empty", "spin", "xu", "free1", "free2", "xu", "spin", "empty"];
+    var N = 34, target = 28, trk = h("div", { class: "hn-trk" }), cards = [];
+    for (var i = 0; i < N; i++) {
+      var k = i === target ? winKind : pool[Math.floor(Math.random() * pool.length)];
+      var lab = i === target ? String((prize && prize.label) || KLAB[k]) : KLAB[k];
+      var c = h("div", { class: "hn-rcard" }, icon(k), h("small", { text: lab }));
+      cards.push(c); trk.appendChild(c);
+    }
+    var band = h("div", { class: "hn-band" }, trk, h("div", { class: "hn-sf l" }), h("div", { class: "hn-sf r" }), selFrame());
+    var ov = h("div", { class: "hn-roll" }, band);
+    ov.style.setProperty("--bh", bh + "px"); ov.style.setProperty("--ch", ch + "px"); ov.style.setProperty("--cw", cw + "px"); ov.style.setProperty("--cg", cg + "px");
+    root.appendChild(ov);
+    requestAnimationFrame(function () { ov.classList.add("on"); });
+    var step = cw + cg, x0 = -(2 * step + cw / 2), xf = -(target * step + cw / 2), fin = false;
+    function end() {
+      if (fin) return; fin = true;
+      cards[target].classList.add("win");
+      setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); done(); }, 1300);
+    }
+    trk.style.transform = "translateX(" + x0 + "px)";
+    try {
+      var a = trk.animate([
+        { transform: "translateX(" + x0 + "px)", filter: "blur(5px)" },
+        { transform: "translateX(" + (x0 + (xf - x0) * 0.72) + "px)", filter: "blur(2px)", offset: 0.5 },
+        { transform: "translateX(" + xf + "px)", filter: "blur(0px)" }
+      ], { duration: 4600, delay: 1500, easing: "cubic-bezier(.16,.7,.12,1)", fill: "forwards" });
+      a.onfinish = end;
+      setTimeout(end, 8200);
+    } catch (e) { trk.style.transform = "translateX(" + xf + "px)"; setTimeout(end, 800); }
+  }
   async function doSpin(btn) {
     if (S.busy) return;
     if (!loggedIn()) { setMsg("Vui lòng đăng nhập để quay thưởng.", false); return; }
@@ -455,7 +512,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     var strips = [].slice.call(document.querySelectorAll("#vklHn .hn-cs"));
     root.classList.add("hn-spinning");
     var finals = finalKinds(kindOfPrize(res.prize));
-    spinCols(strips, finals, async function () {
+    rollerSpin(res.prize, async function () {
       S.busy = false; S.last = finals; root.classList.remove("hn-spinning");
       popup(res.prize, res.spins);
       try { S.info = await rpc("hn_info"); } catch (e) {}
