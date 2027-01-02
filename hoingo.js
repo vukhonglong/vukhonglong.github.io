@@ -183,8 +183,6 @@
 #vklHn .hn-pop h4{margin:0 0 8px;font-size:20px;font-weight:950;color:#c9461a}\
 #vklHn .hn-pop .hn-ic{width:88px;height:88px;margin:6px 0}\
 #vklHn .hn-pop p{margin:6px 0 14px;font-weight:800;line-height:1.45;font-size:15px}\
-#vklHn{background:#10183f url("/hoingo-background.webp") center center/cover no-repeat!important}\\
-#vklHn .hn-scene{display:none!important}\\
 @media (orientation:landscape){\\
 #vklHn .hn-wrap{background:linear-gradient(90deg,#07132a22,#07132a08)}\\
 #vklHn .hn-top{padding:calc(env(safe-area-inset-top,0px) + 5px) 2vw 0 2vw}\\
