@@ -488,19 +488,16 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     var H = root.clientHeight || 390, bh = Math.round(H * 0.56), ch = Math.round(bh * 0.74), cw = Math.round(ch * 0.74), cg = Math.round(cw * 0.16);
     var winKind = kindOfPrize(prize), pool = ["empty", "spin", "xu", "free1", "free2", "xu", "spin", "empty"];
     var N = 34, target = 28, trk = h("div", { class: "hn-trk" }), cards = [];
-    var landscapeBanners = [
-      "17551079-4479-4C6F-AB9C-06337D598AF0.png",
-      "2A721DBC-F3BF-4977-845A-879EAA06ABE1.png",
-      "5647AA9A-4212-43AF-A5B7-43931CCA8615.png",
-      "CE2B3EEB-78F6-4829-B1DD-EA90C5C6BFB5.png"
-    ];
+    var blackBanner = "17551079-4479-4C6F-AB9C-06337D598AF0.png";
+    var goldBanner = "7B98D543-A2DA-4389-96EC-39B43665362A.png";
     var showBannerCards = window.matchMedia && window.matchMedia("(orientation: landscape)").matches;
     for (var i = 0; i < N; i++) {
       var k = i === target ? winKind : pool[Math.floor(Math.random() * pool.length)];
       var lab = i === target ? String((prize && prize.label) || KLAB[k]) : KLAB[k];
-      var c = showBannerCards
+      var banner = k === "free1" ? blackBanner : (k === "free2" ? goldBanner : "");
+      var c = showBannerCards && banner
         ? h("div", { class: "hn-rcard hn-image-card" },
-            h("img", { src: "https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/" + landscapeBanners[i % landscapeBanners.length], alt: "" }),
+            h("img", { src: "https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/" + banner, alt: lab }),
             h("small", { text: lab }))
         : h("div", { class: "hn-rcard" }, icon(k), h("small", { text: lab }));
       cards.push(c); trk.appendChild(c);
