@@ -763,7 +763,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     var buy = h("button", { class: "hn-btn full", type: "button", text: "MUA " + S.qty + " VÉ · " + num(i.spinPrice * S.qty) + " Xu", onclick: function () { doBuy(this); } });
     if (!i.enabled) buy.disabled = true;
     w.appendChild(h("div", { class: "hn-card" },
-      h("div", { class: "hn-buy" }, icon("bells", 40), h("div", {}, h("h3", { text: "Mua thêm vé quay" }), h("small", { text: num(i.spinPrice) + " Xu / vé", style: "opacity:.75" }))),
+      h("div", { class: "hn-buy" }, h("img", { class: "hn-ticket-img", src: "https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/5CAD0918-4181-40F4-A0BD-BC04D149A949.png", alt: "Vé hình chuông", style: "width:54px;height:54px;object-fit:contain;display:block;flex:none" }), h("div", {}, h("h3", { text: "Mua thêm vé quay" }), h("small", { text: num(i.spinPrice) + " Xu / vé", style: "opacity:.75" }))),
       h("div", { class: "hn-qty" }, qtys.map(function (q) { return h("button", { type: "button", class: S.qty === q ? "on" : "", text: "x" + q, onclick: function () { S.qty = q; render(); } }); })),
       buy));
     w.appendChild(h("div", { class: "hn-msg", id: "hnMsg2" }));
@@ -799,7 +799,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     var vcount = (i.vouchers || []).length;
     function dm(key, label, kind, badge, on) {
       var b = h("button", { class: "hn-dm" + (on ? " on" : ""), type: "button", onclick: function () { if (key) openSheet(key); } },
-        h("span", { class: "hn-dmq" }, icon(kind), badge ? h("span", { class: "hn-bd", text: String(badge) }) : null), h("span", { class: "hn-dml", text: label }));
+        h("span", { class: "hn-dmq" }, kind === "bells" ? h("img", { class: "hn-ticket-img", src: "https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/5CAD0918-4181-40F4-A0BD-BC04D149A949.png", alt: "Vé hình chuông", style: "width:34px;height:34px;object-fit:contain;display:block" }) : icon(kind), badge ? h("span", { class: "hn-bd", text: String(badge) }) : null), h("span", { class: "hn-dml", text: label }));
       return b;
     }
     var rail = h("div", { class: "hn-rail" }, dm("moc", "Mốc nạp", "spin"), dm("free", "Vé Free", "free1", vcount), dm("buy", "Mua vé", "bells"), dm(null, "Quay thưởng", "free2", 0, true));
