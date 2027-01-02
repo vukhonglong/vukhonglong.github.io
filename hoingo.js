@@ -259,6 +259,9 @@ CSS += "\
 #vklHn .hn-arch small{font-size:9px}\
 #vklHn .hn-pill{font-size:11px}\
 }\
+#vklHn{background-color:#10183f;background-image:linear-gradient(180deg,rgba(8,13,40,.38),rgba(8,13,40,.58)),url("https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/CD12974F-25AA-4F1D-8E47-EC402EBDB94F.png");background-size:cover;background-position:center center;background-repeat:no-repeat}\\
+#vklHn .hn-scene{display:none!important}\\
+#vklHn .hn-wrap{background:transparent!important}\\
 ";
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
 
