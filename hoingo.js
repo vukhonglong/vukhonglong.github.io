@@ -312,7 +312,7 @@ CSS += "\
 #vklHn .hn-pet{position:absolute;top:-20px;width:11px;height:11px;border-radius:50% 0 50% 0;pointer-events:none;opacity:.9;animation:hnFall linear infinite}\
 @keyframes hnFall{to{transform:translate(40px,110vh) rotate(540deg)}}\
 @media (prefers-reduced-motion:reduce){#vklHn .hn-pet,#vklHn .hn-ln2{animation:none}}\
-@media (orientation:landscape){#vklHn .hn-top{padding-left:calc(env(safe-area-inset-left,0px) + 14px);padding-right:calc(env(safe-area-inset-right,0px) + 14px)}#vklHn .hn-res{right:calc(env(safe-area-inset-right,0px) + 68px)}}\
+@media (orientation:landscape){#vklHn .hn-top{padding-left:calc(env(safe-area-inset-left,0px) + 14px);padding-right:calc(env(safe-area-inset-right,0px) + 14px)}#vklHn .hn-res{position:absolute;top:auto;right:auto;left:calc(env(safe-area-inset-left,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:auto;padding:0;gap:8px;z-index:7}}\
 #vklHn .hn-col .hn-cs{opacity:0}\
 #vklHn.hn-spinning .hn-col .hn-cs{opacity:1}\
 #vklHn .hn-idle{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .2s}\
@@ -323,7 +323,7 @@ CSS += "\
 @media (prefers-reduced-motion:reduce){#vklHn .hn-idle-row{animation:none}}\
 @media (min-width:700px) and (orientation:landscape){\
 #vklHn{background-size:100% 100%,min(112%,calc(100vh*2.165*1.12)) auto;background-size:100% 100%,min(112%,calc(100dvh*2.165*1.12)) auto;background-position:center center,center bottom}\
-#vklHn .hn-rail{position:absolute;left:calc(env(safe-area-inset-left,0px) + 6px);top:6px;bottom:0;width:72px;max-width:none;margin:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:2px;padding:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;z-index:5}\
+#vklHn .hn-rail{position:absolute;left:calc(env(safe-area-inset-left,0px) + 6px);top:6px;bottom:48px;width:72px;max-width:none;margin:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:2px;padding:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;z-index:5}\
 #vklHn .hn-rail::-webkit-scrollbar{display:none}\
 #vklHn .hn-dm{flex:none;min-width:0;width:100%}\
 #vklHn .hn-dmq{width:30px;height:30px;margin:7px auto 3px;border-radius:8px}\
