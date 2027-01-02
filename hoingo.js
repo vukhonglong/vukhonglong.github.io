@@ -353,8 +353,11 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     if (S.admin === null && loggedIn()) {
       try { S.admin = await rpc("hn_admin_get"); } catch (e) { S.admin = false; }
     }
+    if (S.admin) await loadStats();
+    if (loggedIn()) { try { S.wins = await rpc("hn_recent_wins"); } catch (e) { S.wins = []; } }
     render();
   }
+  async function loadStats() { try { S.stats = await rpc("hn_admin_stats"); } catch (e) { S.stats = null; } }
   function setMsg(t, good) { ["hnMsg", "hnMsg2"].forEach(function (id) { var m = document.getElementById(id); if (m) { m.textContent = t || ""; m.className = "hn-msg " + (good ? "good" : "bad"); } }); }
 
   /* ---------- cuộn ô ---------- */
@@ -414,7 +417,14 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     if (!S.info || S.info.spins < 1) { setMsg("Bạn hết vé quay. Hãy nạp theo mốc hoặc mua thêm vé.", false); return; }
     S.busy = true; btn.disabled = true; setMsg("", true);
     var res;
-    try { res = await rpc("hn_spin", { p_request_id: rid() }); }
+    var reqId = rid();
+    try {
+      try { res = await rpc("hn_spin2", { p_request_id: reqId }); }
+      catch (e0) {
+        if (/hn_spin2|schema cache|does not exist|Could not find/i.test(errText(e0))) res = await rpc("hn_spin", { p_request_id: reqId });
+        else throw e0;
+      }
+    }
     catch (e) { S.busy = false; btn.disabled = false; setMsg(errText(e), false); return; }
     var strips = [].slice.call(document.querySelectorAll("#vklHn .hn-cs"));
     var finals = finalKinds(kindOfPrize(res.prize));
@@ -422,6 +432,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
       S.busy = false; S.last = finals;
       popup(res.prize, res.spins);
       try { S.info = await rpc("hn_info"); } catch (e) {}
+      try { S.wins = await rpc("hn_recent_wins"); } catch (e) {}
       render();
     });
   }
@@ -503,6 +514,12 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
       var sub = p.kind === "free1" ? "Miễn phí 1 mã Rương SS" : p.kind === "free2" ? "Miễn phí 1 mã Full SK" : p.kind === "spin" ? "Cộng vào số vé quay của bạn" : p.kind === "xu" ? "Cộng thẳng vào ví Xu" : "Không có quà";
       w.appendChild(h("div", { class: "hn-row" }, icon(p.kind, 42), h("div", { class: "hn-grow" }, h("b", { text: p.label }), h("small", { text: sub }))));
     });
+    var wins = S.wins || [];
+    w.appendChild(h("div", { class: "hn-note", style: "margin-top:14px", text: "Người trúng giải lớn gần đây" }));
+    if (!wins.length) w.appendChild(h("div", { class: "hn-empty", text: "Chưa có ai trúng giải lớn." }));
+    wins.forEach(function (x) {
+      w.appendChild(h("div", { class: "hn-row" }, icon(x.kind, 34), h("div", { class: "hn-grow" }, h("b", { text: x.name + " trúng " + x.label }), h("small", { text: new Date(x.at).toLocaleString("vi-VN") }))));
+    });
     return w;
   }
 
@@ -516,6 +533,44 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
     return w;
   }
 
+  function adminExtras(w) {
+    var st = S.stats;
+    if (st) {
+      var k = st.byKind || {};
+      w.appendChild(h("div", { class: "hn-card" },
+        h("b", { text: "Thống kê" }),
+        h("div", { class: "hn-note", text: "Hôm nay: " + num(st.spinsToday) + " lượt quay, " + num(st.playersToday) + " người chơi, đã phát " + num(st.xuPaidToday) + " Xu. Tổng: " + num(st.spinsTotal) + " lượt, " + num(st.playersTotal) + " người. Quỹ Xu: " + num(st.poolGiven) + "/" + num(st.poolTotal) + "." }),
+        h("div", { class: "hn-note", text: "Đã trúng: ô trống " + num(k.empty || 0) + ", vé " + num(k.spin || 0) + ", Xu " + num(k.xu || 0) + ", Free Rương SS " + num(k.free1 || 0) + ", Free Full SK " + num(k.free2 || 0) + "." }),
+        (st.bigWins || []).length ? h("div", {}, h("small", { text: "Giải lớn gần đây" }), (st.bigWins || []).slice(0, 8).map(function (x) {
+          return h("div", { class: "hn-note", text: (x.name || "?") + " · " + x.label + " · " + new Date(x.at).toLocaleString("vi-VN") });
+        })) : null));
+      var dl = h("input", { class: "hn-in", value: String(st.dailyLimit), inputmode: "numeric" });
+      var gp = h("input", { class: "hn-in", value: String(st.gapSeconds), inputmode: "numeric" });
+      w.appendChild(h("div", { class: "hn-card" },
+        h("b", { text: "Giới hạn chống spam" }),
+        h("small", { text: "Tối đa lượt quay mỗi người mỗi ngày (0 = không giới hạn)" }), dl,
+        h("small", { text: "Giây tối thiểu giữa 2 lượt quay" }), gp,
+        h("button", { class: "hn-btn full", type: "button", text: "LƯU GIỚI HẠN", onclick: async function () {
+          try { await rpc("hn_admin_set_limits", { p_daily_limit: Number(dl.value), p_gap_seconds: Number(gp.value) }); await loadStats(); render(); setMsg("Đã lưu giới hạn.", true); }
+          catch (e) { setMsg(errText(e), false); } } })));
+      var gl = (st.grants || []);
+      if (gl.length) w.appendChild(h("div", { class: "hn-note", text: "Cộng vé gần đây: " + gl.map(function (g) { return g.target + " " + (g.qty > 0 ? "+" : "") + g.qty; }).join(" · ") }));
+    }
+    var tg = h("input", { class: "hn-in", placeholder: "ID số hoặc mã tài khoản người chơi" });
+    var qt = h("input", { class: "hn-in", value: "5", inputmode: "numeric" });
+    var nt = h("input", { class: "hn-in", placeholder: "Ghi chú (không bắt buộc)" });
+    w.appendChild(h("div", { class: "hn-card" },
+      h("b", { text: "Cộng / trừ vé quay cho người chơi" }),
+      h("small", { text: "Người chơi" }), tg,
+      h("small", { text: "Số vé (số âm để trừ)" }), qt, nt,
+      h("button", { class: "hn-btn full", type: "button", text: "XÁC NHẬN", onclick: async function () {
+        var q = Number(qt.value);
+        if (!tg.value.trim() || !q) { setMsg("Nhập người chơi và số vé.", false); return; }
+        if (!confirm("Cộng " + q + " vé cho " + tg.value.trim() + "?")) return;
+        try { var r = await rpc("hn_admin_grant_spins", { p_target: tg.value.trim(), p_qty: q, p_note: nt.value.trim() });
+          await loadStats(); render(); setMsg("Xong. Người chơi hiện có " + r.spins + " vé.", true); }
+        catch (e) { setMsg(errText(e), false); } } })));
+  }
   function tabAdmin() {
     var w = h("div"), a = S.admin, s = a.settings;
     var sum = a.prizes.reduce(function (t, p) { return t + (p.active ? p.weight : 0); }, 0);
@@ -534,6 +589,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
         try { await rpc("hn_admin_set_settings", { p_enabled: en.checked, p_spin_price: Number(pr.value), p_xu_pool_total: Number(pool.value), p_reset_count_from: rs.checked });
           S.admin = await rpc("hn_admin_get"); S.info = await rpc("hn_info"); render(); setMsg("Đã lưu cài đặt.", true); }
         catch (e) { setMsg(errText(e), false); } } })));
+    adminExtras(w);
     w.appendChild(h("div", { class: "hn-note", text: "Bảng tỉ lệ: số càng lớn càng dễ trúng. Tỉ lệ thật = số của ô / tổng các ô đang bật (hiện tổng = " + sum + "). Ô Xu có thể đổi số Xu, ô vé quay đổi số vé. Giới hạn = tối đa bao nhiêu lần trúng (để trống = không giới hạn)." }));
     a.prizes.forEach(function (p) {
       var wt = h("input", { class: "hn-in", value: String(p.weight), inputmode: "numeric", style: "width:80px;margin:0" });
