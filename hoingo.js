@@ -793,7 +793,7 @@ var SCENE2 = '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" ar
       h("span", { class: "hn-sp" }),
       h("button", { class: "hn-x", type: "button", text: "✕", "aria-label": "Đóng", onclick: function () { api.close(); } })));
     wrapEl.appendChild(h("div", { class: "hn-res" },
-      h("div", { class: "hn-rc" }, icon("spin", 26), h("b", { text: num(i.spins) }), h("button", { class: "hn-plus", type: "button", text: "+", "aria-label": "Mua vé", onclick: function () { openSheet("buy"); } })),
+      h("div", { class: "hn-rc" }, h("img", { class: "hn-ticket-img", src: "https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/5CAD0918-4181-40F4-A0BD-BC04D149A949.png", alt: "Vé quay", style: "width:26px;height:26px;object-fit:contain;display:block;flex:none" }), h("b", { text: num(i.spins) }), h("button", { class: "hn-plus", type: "button", text: "+", "aria-label": "Mua vé", onclick: function () { openSheet("buy"); } })),
       h("div", { class: "hn-rc" }, icon("xu", 26), h("b", { text: bal || "—" }))));
 
     var vcount = (i.vouchers || []).length;
