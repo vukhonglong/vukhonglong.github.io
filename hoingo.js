@@ -268,7 +268,8 @@ CSS += "\
 #vklHn .hn-dmq{width:34px;height:34px;margin:2px auto 3px}\
 #vklHn .hn-dmq .hn-ic{width:21px;height:21px}\
 #vklHn .hn-dml{font-size:9px;padding:3px 4px;white-space:normal;text-align:center;line-height:1.1;min-height:20px}\
-#vklHn .hn-stage{position:relative;inset:auto;flex:none;width:100%;height:53.3vw;max-height:290px;min-height:195px;overflow:visible;padding:0;margin:0;background:url('https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/546ED980-9AEB-4C50-A50A-57E14F7A2629.png') center/100% 100% no-repeat}\
+#vklHn .hn-stage{position:relative;isolation:isolate;inset:auto;flex:none;width:100%;height:43.5vw;max-height:260px;min-height:170px;overflow:visible;padding:0;margin:0;background:none!important;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;touch-action:pan-y}\\
+#vklHn .hn-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:url('https://raw.githubusercontent.com/vukhonglong/vukhonglong.github.io/main/banners/546ED980-9AEB-4C50-A50A-57E14F7A2629.png') center/100% 100% no-repeat;pointer-events:none;-webkit-user-drag:none;user-select:none}\\\
 #vklHn .hn-stage>.hn-rot{display:none!important}\
 #vklHn .hn-prizes{position:absolute;left:16.5%;top:16%;width:37%;height:40%;display:block;margin:0;pointer-events:none}\
 #vklHn .hn-arch{position:absolute;display:block;width:30%;height:84%;min-width:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#713516}\
@@ -291,7 +292,7 @@ CSS += "\
 #vklHn .hn-go{position:absolute;left:19%;top:80%;width:62%;height:16%;padding:0;border:0;border-radius:28px;background:transparent;color:transparent;font-size:0;box-shadow:none;text-shadow:none}\
 #vklHn .hn-go small,#vklHn .hn-go div{opacity:0;font-size:0}\
 #vklHn .hn-msg{position:absolute;left:0;right:0;top:100%;margin:2px 0 0;min-height:16px;font-size:11px;color:#ffe9a8}\
-@media (min-width:700px){#vklHn .hn-stage{height:min(53.3vw,360px);max-height:360px}#vklHn .hn-rail{max-width:700px;margin:0 auto}#vklHn .hn-arch small{font-size:clamp(9px,1vw,14px)}}\
+@media (min-width:700px){#vklHn .hn-stage{height:min(43.5vw,300px);max-height:300px}#vklHn .hn-rail{max-width:700px;margin:0 auto}#vklHn .hn-arch small{font-size:clamp(9px,1vw,14px)}}\
 ";
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
 
